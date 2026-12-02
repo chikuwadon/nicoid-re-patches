@@ -88,7 +88,43 @@ public final class LegacyOkHttpPrune262 {
  private static String hex(byte[] b){StringBuilder s=new StringBuilder(b.length*2);for(byte v:b){s.append(Character.forDigit((v>>>4)&15,16));s.append(Character.forDigit(v&15,16));}return s.toString();}
  private static String namesHash(Collection<String> names)throws Exception{MessageDigest m=MessageDigest.getInstance("SHA-256");for(String n:new TreeSet<String>(names)){m.update(n.getBytes(StandardCharsets.UTF_8));m.update((byte)10);}return hex(m.digest());}
  static boolean isSupportedOriginalApk(File file) throws Exception {
-  return APK.equals(fileHash(file));
+  return APK.equals(fileHash(file)) || matchesStockContent231(file);
+ }
+ // Only ZIP container metadata and standard JAR signing records may differ.
+ // Both local and central directory views must describe the same bytes.
+ private static final String STOCK_CONTENT231="f02ce938488018fafdb034f2cee04cd96462fe6ed330f18e87a7bfa1cf084e2a";
+ private static boolean signingRecord231(String name){
+  return name.matches("(?i)META-INF/(?:MANIFEST\\.MF|[A-Z0-9_-]+\\.(?:SF|RSA|DSA|EC))");
+ }
+ private static String entryRecord231(java.util.zip.ZipEntry e,InputStream in,long[] total)throws Exception{
+  String name=e.getName();
+  if(!name.matches("[ -~]+")||name.indexOf('\\')>=0||name.startsWith("/")||name.contains("//")||Arrays.asList(name.split("/")).contains("..")||Arrays.asList(name.split("/")).contains("."))throw new IOException("Invalid APK entry name");
+  MessageDigest m=MessageDigest.getInstance("SHA-256");byte[] b=new byte[16384];long size=0;int n;
+  while((n=in.read(b))!=-1){size+=n;total[0]+=n;if(size>10000000L||total[0]>20000000L)throw new IOException("APK content limit");m.update(b,0,n);}
+  if((e.getSize()>=0&&e.getSize()!=size)||(e.isDirectory()&&size!=0))throw new IOException("APK entry length mismatch");
+  return size+"\t"+hex(m.digest());
+ }
+ private static boolean matchesStockContent231(File file)throws Exception{
+  if(file.length()>32000000L)return false;
+  try{
+   TreeMap<String,String> central=new TreeMap<>(),local=new TreeMap<>();long[] total={0};
+   try(java.util.zip.ZipFile z=new java.util.zip.ZipFile(file)){
+    if(z.size()>3000)return false;
+    Enumeration<? extends java.util.zip.ZipEntry> en=z.entries();
+    while(en.hasMoreElements()){java.util.zip.ZipEntry e=en.nextElement();try(InputStream in=z.getInputStream(e)){if(central.put(e.getName(),entryRecord231(e,in,total))!=null)return false;}}
+   }
+   total[0]=0;
+   try(java.util.zip.ZipInputStream z=new java.util.zip.ZipInputStream(new BufferedInputStream(new FileInputStream(file)))){
+    java.util.zip.ZipEntry e;while((e=z.getNextEntry())!=null){if(local.size()>=3000||local.put(e.getName(),entryRecord231(e,z,total))!=null)return false;z.closeEntry();}
+   }
+   if(!central.equals(local))return false;
+   MessageDigest digest=MessageDigest.getInstance("SHA-256");int count=0;
+   for(Map.Entry<String,String> e:central.entrySet()){
+    String name=e.getKey();if(name.endsWith("/")||signingRecord231(name))continue;
+    count++;digest.update((name+"\t"+e.getValue()+"\n").getBytes(StandardCharsets.UTF_8));
+   }
+   return count==1510&&STOCK_CONTENT231.equals(hex(digest.digest()));
+  }catch(IOException|IllegalArgumentException malformed){return false;}
  }
  private static String fileHash(File f)throws Exception{MessageDigest m=MessageDigest.getInstance("SHA-256");try(InputStream in=new FileInputStream(f)){byte[] b=new byte[65536];int n;while((n=in.read(b))!=-1)m.update(b,0,n);}return hex(m.digest());}
  // Evaluate both legacy families in one walk. Precompile the exact dev.64 dotted-name pattern.

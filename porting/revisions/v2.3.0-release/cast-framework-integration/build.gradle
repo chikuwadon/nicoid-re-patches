@@ -10,6 +10,12 @@ android {
                 minifyEnabled true
                 shrinkResources false
                 proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'r8-audit.pro'
+                def externalRules = providers.gradleProperty('nicoidR8ExternalRules').orNull
+                if (externalRules != null) {
+                    def rules = file(externalRules)
+                    if (!rules.isFile()) throw new GradleException("Missing R8 external keep rules")
+                    proguardFile rules
+                }
             }
         }
     }

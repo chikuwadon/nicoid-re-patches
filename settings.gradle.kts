@@ -22,7 +22,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        // Latest stable Android Gradle plugin compatible with Gradle 9.9.2.
+        // Latest stable Android Gradle plugin compatible with the Gradle 9.9.x series.
         classpath("com.android.tools.build:gradle:9.5.1")
 
         // Security updates for AGP / Morphe buildscript transitive dependencies.

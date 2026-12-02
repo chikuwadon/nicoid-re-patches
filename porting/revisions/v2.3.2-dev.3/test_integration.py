@@ -21,6 +21,23 @@ class Test(unittest.TestCase):
         m.assert_abi(old,old,"Lfoo/A;")
         with self.assertRaisesRegex(ValueError,"ABI"):
             m.assert_abi(old,old.replace("public static","private static"),"Lfoo/A;")
+    def test_r8_clinit_is_not_callable_abi(self):
+        old=".class public Lfoo/A;\n.super Ljava/lang/Object;\n.field public static value:I\n.method static constructor <clinit>()V\n    .locals 0\n    return-void\n.end method\n.method public static f()V\n.end method\n"
+        new=old.replace(".method static constructor <clinit>()V\n    .locals 0\n    return-void\n.end method\n","").replace("value:I\n","value:I = 0x0\n")
+        m.assert_abi(old,new,"Lfoo/A;",optimized=True)
+        with self.assertRaisesRegex(ValueError,"ABI"):
+            m.assert_abi(old,new,"Lfoo/A;")
+        with self.assertRaisesRegex(ValueError,"ABI"):
+            m.assert_abi(old,new.replace("public static f()V","private static f()V"),"Lfoo/A;",optimized=True)
+        with self.assertRaisesRegex(ValueError,"ABI"):
+            m.assert_abi(old,new.replace(".field public static value:I = 0x0\n",""),"Lfoo/A;",optimized=True)
+        with self.assertRaisesRegex(ValueError,"flags"):
+            m.assert_abi(old,new.replace(".class public",".class public final"),"Lfoo/A;",optimized=True)
+    def test_resource_initializer_remains_protected(self):
+        old=".class public Lfoo/R$styleable;\n.super Ljava/lang/Object;\n.field public static arr:[I\n.method static constructor <clinit>()V\n    .locals 0\n    return-void\n.end method\n"
+        new=old.replace(".method static constructor <clinit>()V\n    .locals 0\n    return-void\n.end method\n","")
+        with self.assertRaisesRegex(ValueError,"Resource initializer"):
+            m.assert_abi(old,new,"Lfoo/R$styleable;",optimized=True)
     def test_reflection_names(self):
         n="Lapp/nicoid/castvendor/androidx/core/Foo;"
         lookup={"androidx.core.Foo":{n},"androidx/core/Foo":{n}}

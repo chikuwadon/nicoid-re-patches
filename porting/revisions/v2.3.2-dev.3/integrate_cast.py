@@ -183,23 +183,43 @@ def abi(raw):
                 flags[key]=line.split(" = ",1)[1]
     return parents,members,flags
 
-def assert_abi(old,new,name):
+def abi_differences(old,new,name,optimized=False):
     a,am,af=abi(old)
     b,bm,bf=abi(new)
-    require(a==b,"Protected inheritance changed: "+name)
+    errors=[]
+    if a!=b:
+        errors.append("Protected inheritance changed: "+name)
+    # <clinit> is invoked by the VM, never an external callable ABI member.
+    # R8 may replace its body with encoded static field values, or remove an
+    # empty initializer. Only the optimized donor gets this exception.
+    # Retain exact R/styleable initialization checks below.
     for key,flags in am.items():
-        require(key in bm and flags==bm[key],"Protected member ABI changed: "+name+"->"+key)
+        if optimized and key=="<clinit>()V" and not R_CLASS.search(name):
+            continue
+        if key not in bm or flags!=bm[key]:
+            errors.append("Protected member ABI changed: "+name+"->"+key+
+                          " old="+str(sorted(flags))+" new="+str(sorted(bm[key]) if key in bm else None))
     if R_CLASS.search(name):
-        require(af==bf,"Resource ID constants changed: "+name)
-        # R.styleable arrays are initialized in code rather than static fields.
-        # Require exact initializer equivalence, ignoring only jumbo encoding.
+        if af!=bf:
+            errors.append("Resource ID constants changed: "+name)
         clinit=re.compile(r"(?ms)^\.method [^\n]* <clinit>\(\)V\n.*?^\.end method$")
         a_init=clinit.search(old)
         b_init=clinit.search(new)
-        require(bool(a_init)==bool(b_init),"Resource initializer changed: "+name)
-        if a_init:
-            require(JUMBO.sub(rb"\1const-string",a_init[0].encode())==JUMBO.sub(rb"\1const-string",b_init[0].encode()),
-                    "Resource initializer instructions changed: "+name)
+        if bool(a_init)!=bool(b_init) or (a_init and b_init and
+            JUMBO.sub(rb"\1const-string",a_init[0].encode())!=JUMBO.sub(rb"\1const-string",b_init[0].encode())):
+            errors.append("Resource initializer instructions changed: "+name)
+    # Class access/type flags are part of linkage, not implementation details.
+    def class_flags(raw):
+        m=mod.CLASS.search(raw)
+        require(m,"Missing class declaration")
+        return set((m[1] or "").split())&{"public","protected","private","interface","annotation","enum","abstract","final"}
+    if class_flags(old)!=class_flags(new):
+        errors.append("Protected class flags changed: "+name)
+    return errors
+
+def assert_abi(old,new,name,optimized=False):
+    errors=abi_differences(old,new,name,optimized)
+    require(not errors,"\n".join(errors))
 
 def refs(raw):
     # Only actual instruction references, not comments or quoted strings.
@@ -236,7 +256,7 @@ def check_members(before,after,external):
         out=set()
         for caller,raw in classes.items():
             for owner,member in refs(raw):
-                if owner in before or owner in after or (caller in after and owner in external):
+                if owner in before or owner in after or (caller in before or caller in after) and owner in external:
                     if owner not in infos or resolve(infos,owner,member) is False:
                         out.add((caller,owner,member))
         return out
@@ -281,9 +301,17 @@ def integrate(base,d8,r8,tools,output,report):
                 if "$$ExternalSynthetic" not in n and not n.endswith("-IA;"):
                     protected.add(n)
         require(protected<=new.keys(),"Missing protected SDK classes: "+str(sorted(protected-new.keys())[:40]))
+        # Collect all genuine differences in one run, rather than stopping
+        # at the first member and forcing repeated donor rebuilds.
+        failures=[]
         for n in sorted(protected):
-            assert_abi(old[n],reference[n],n)
-            assert_abi(old[n],new[n],n)
+            failures.extend("D8: "+e for e in abi_differences(old[n],reference[n],n))
+            failures.extend("R8: "+e for e in abi_differences(old[n],new[n],n,optimized=True))
+        abi_report=report.with_name("protected-abi-differences.json")
+        abi_report.write_text(json.dumps({"protected_classes":len(protected),
+            "differences":failures},indent=2)+"\n")
+        require(not failures,"Protected ABI differences ("+str(len(failures))+"):\n"+"\n".join(failures[:100]))
+        print("PASS protected ABI:",len(protected),"classes",flush=True)
         external=disasm({PARTS[0]:parts[PARTS[0]],**{Path(k).name+".dex":v for k,v in other.items()}},w/"external",cp)
         require(ENTRYPOINTS<=external.keys(),"Missing repaired Cast entrypoints")
         require(not new.keys()&external.keys(),"SDK collision with application helpers")

@@ -23,6 +23,9 @@ with tempfile.TemporaryDirectory() as d:
  for name in ('ModernShorts','PatchVersion237'):
   p=s/'helpers/e/e/a'/f'{name}.smali'
   p.write_text(p.read_text().replace('2.2.1-dev.27',version))
+ if version == '2.3.2-dev.1':
+  from ambient_pacing232 import apply
+  apply(s/'helpers',out.parent/'ambient-source.diff')
  for n,dest,count in [('helpers','helpers.mpe',8908),('method-delta','method-delta.dex',247)]:
   assert len(list((s/n).rglob('*.smali')))==count
   subprocess.run(['java','-Xmx1300m','-cp',cp,'org.jf.smali.Main','assemble','-j','1','-a','28','-o',str(out/'nicoid'/dest),str(s/n)],check=True)
@@ -41,7 +44,7 @@ for row in (cast/'SHA256SUMS').read_text().splitlines():
  (out/'nicoid'/name).write_bytes(data)
 
 # Keep v2.3.0 reconstruction immutable. Apply the reviewed hotfix only to the next series.
-if version.startswith('2.3.1'):
+if version.startswith('2.3.1') or version == '2.3.2-dev.1':
  from repair_cast_entrypoints import repair_sdk
  repair_sdk(out/'nicoid/cast-sdk.zip',cp)
 

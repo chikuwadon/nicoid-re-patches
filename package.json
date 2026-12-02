@@ -9,7 +9,7 @@
     "conventional-commits-filter": "^6.0.1",
     "conventional-commits-parser": "^7.1.4",
     "gradle-semantic-release-plugin": "^1.10.3",
-    "semantic-release": "^25.0.9"
+    "semantic-release": "^26.0.1"
   },
   "overrides": {
     "undici@6": "6.29.1",

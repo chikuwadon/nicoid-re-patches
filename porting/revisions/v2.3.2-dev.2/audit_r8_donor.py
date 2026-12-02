@@ -21,23 +21,34 @@ require=mod.require
 def runtime(root):
     artifacts={}
     owners=collections.defaultdict(list)
-    for line in (root/"coordinates.tsv").read_text().splitlines():
+    seen={}
+    for line in sorted((root/"coordinates.tsv").read_text().splitlines()):
         coordinate,name=line.split("\t")
+        require(Path(name).name==name,"Invalid runtime artifact filename: "+name)
         data=(root/name).read_bytes()
-        require(coordinate not in artifacts,"Duplicate resolved coordinate: "+coordinate)
-        artifacts[coordinate]={"file":name,"sha256":mod.sha(data),"bytes":len(data)}
+        record={"file":name,"sha256":mod.sha(data),"bytes":len(data)}
+        key=(coordinate,name)
+        if key in seen:
+            require(seen[key]==record,"Conflicting artifact identity: "+str(key))
+            continue
+        seen[key]=record
+        artifacts.setdefault(coordinate,[]).append(record)
         jars=[]
         if name.endswith(".aar"):
             with ZipFile(io.BytesIO(data)) as z:
-                jars=[(n,z.read(n)) for n in z.namelist() if n=="classes.jar" or (n.startswith("libs/") and n.endswith(".jar"))]
+                require(z.testzip() is None and len(z.namelist())==len(set(z.namelist())),"Invalid AAR: "+name)
+                jars=[(n,z.read(n)) for n in sorted(z.namelist()) if n=="classes.jar" or (n.startswith("libs/") and n.endswith(".jar"))]
         elif name.endswith(".jar"):
             jars=[(name,data)]
         for jar,raw in jars:
             with ZipFile(io.BytesIO(raw)) as z:
-                for n in z.namelist():
+                require(z.testzip() is None and len(z.namelist())==len(set(z.namelist())),"Invalid class JAR: "+name+"/"+jar)
+                for n in sorted(z.namelist()):
                     if n.endswith(".class") and not n.startswith("META-INF/"):
-                        owners[n].append({"coordinate":coordinate,"jar":jar,"sha256":mod.sha(z.read(n))})
-    return artifacts,{n:rows for n,rows in sorted(owners.items()) if len(rows)>1}
+                        owners[n].append({"coordinate":coordinate,"artifact":name,"jar":jar,"sha256":mod.sha(z.read(n))})
+    return artifacts,{n:rows for n,rows in sorted(owners.items()) if len(rows)>1},set(owners)
+
+
 
 def apk(path):
     result={"classes":set(),"dex_bytes":0,"methods":0,"fields":0}
@@ -54,14 +65,24 @@ def apk(path):
     return result
 
 def audit(before,after,runtime_before,runtime_after,mapping,out):
-    a,dups=runtime(runtime_before);b,dups2=runtime(runtime_after)
-    require(a==b and dups==dups2,"R8 and D8 dependency resolution differs")
+    a,dups,declared=runtime(runtime_before);b,dups2,declared2=runtime(runtime_after)
+    require(a==b and dups==dups2 and declared==declared2,"R8 and D8 dependency resolution differs")
+    print("Resolved runtime:",len(a),"coordinates,",sum(map(len,a.values())),"distinct files",flush=True)
     lock=json.loads((p.parents[1]/"provenance/sdk-lock-dev24.json").read_text())
     for row in lock:
         key="com.google.android.gms:"+row["module"]+":"+row["version"]
-        require(key in a and a[key]["sha256"]==row["downloads"]["aar"]["sha256"],"Official SDK lock mismatch: "+key)
+        matches=[v for v in a.get(key,[]) if v["file"].endswith(row["module"]+"-"+row["version"]+".aar")]
+        require(matches and all(v["sha256"]==row["downloads"]["aar"]["sha256"] for v in matches),"Official SDK lock mismatch: "+key)
     x,y=apk(before),apk(after)
-    protected={n for n in x["classes"] if n.startswith(("Lcom/google/android/gms/","Lapp/nicoid/castmigration/"))}
+    # D8 and R8 may generate different compiler-only synthetic implementations.
+    # Protect every declared GMS class and every named bridge class present in
+    # the original DEX, not D8-only external synthetic lambda implementation names.
+    sdk_declared={"L"+n[:-6]+";" for n in declared}
+    gms={n for n in x["classes"] if n.startswith("Lcom/google/android/gms/")}
+    bridge={n for n in x["classes"] if n.startswith("Lapp/nicoid/castmigration/")}
+    generated=re.compile(r"\$\$(?:External|Internal)?Synthetic[A-Za-z0-9_$]*;$")
+    protected={n for n in gms|bridge if n in sdk_declared or not generated.search(n)}
+    compiler_only=(gms|bridge)-protected
     require(protected<=y["classes"],"R8 removed protected GMS/bridge type: "+str(sorted(protected-y["classes"])))
     removed=x["classes"]-y["classes"]
     added=y["classes"]-x["classes"]
@@ -72,7 +93,7 @@ def audit(before,after,runtime_before,runtime_after,mapping,out):
             "before_dex_bytes":x["dex_bytes"],"after_dex_bytes":y["dex_bytes"],
             "before_method_ids":x["methods"],"after_method_ids":y["methods"],
             "before_field_ids":x["fields"],"after_field_ids":y["fields"],
-            "removed_classes":sorted(removed),"added_classes":sorted(added),"protected_classes":len(protected),
+            "removed_classes":sorted(removed),"added_classes":sorted(added),"protected_classes":len(protected),"compiler_generated_protected_namespace_classes":sorted(compiler_only),
             "runtime_artifacts":a,"duplicate_classfiles":dups,
             "identical_duplicate_classfiles":sum(len({v["sha256"] for v in rows})==1 for rows in dups.values()),
             "conflicting_duplicate_classfiles":sum(len({v["sha256"] for v in rows})!=1 for rows in dups.values()),

@@ -1,3 +1,15 @@
+## 2.3.1 (2026-12-02)
+
+## 🐛 Bug Fixes
+
+* **nicoid:** Fix a crash when starting video playback caused by an incompatibility in the migrated Google Cast implementation
+* **nicoid:** Fix patching failures when using original nicoid v6.49 APKs with identical contents but different ZIP packaging
+
+## 🔧 Improvements
+
+* **nicoid:** Improve original APK integrity verification while maintaining strict protection against modified or corrupted APKs
+* **nicoid:** Improve patching compatibility across supported Morphe Patcher versions
+
 ## 2.3.0 (2026-12-02)
 
 ## ✨ New Features

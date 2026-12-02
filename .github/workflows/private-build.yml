@@ -1304,7 +1304,9 @@ jobs:
         run: python3 porting/revisions/v2.3.2-dev.1/test_ambient_pacing.py
       - name: Test Cast inventory and conservative pruning
         if: steps.version.outputs.version == '2.3.2-dev.2'
-        run: python3 porting/revisions/v2.3.2-dev.2/test_cast_optimize.py
+        run: |
+          python3 porting/revisions/v2.3.2-dev.2/test_cast_optimize.py
+          python3 porting/revisions/v2.3.2-dev.2/test_kotlin_fetch.py
       - name: Rebuild development MPP from pinned inputs
         if: steps.version.outputs.build == 'true'
         shell: bash

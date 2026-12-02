@@ -64,6 +64,25 @@ def apk(path):
     require(result["classes"],"Empty donor DEX inventory")
     return result
 
+def protected_types(classes,declared):
+    """Preserve declared classes and named bridge types; recognize D8-only helpers."""
+    sdk_declared={"L"+n[:-6]+";" for n in declared}
+    scoped={n for n in classes if n.startswith(("Lcom/google/android/gms/","Lapp/nicoid/castmigration/"))}
+    generated=re.compile(r"\$\$(?:External|Internal)?Synthetic[A-Za-z0-9_$]*;$")
+    compiler_only=set()
+    for name in scoped:
+        if name in sdk_declared:
+            continue
+        if generated.search(name):
+            compiler_only.add(name)
+        elif name.endswith("-IA;") and name[:-4]+";" in classes:
+            # D8 interface desugaring initialization helper: '-' is not a
+            # Java identifier character, and its original owner is retained.
+            # Do not exempt any declared AAR type or an arbitrary '-IA' name.
+            compiler_only.add(name)
+    return scoped-compiler_only,compiler_only
+
+
 def audit(before,after,runtime_before,runtime_after,mapping,out):
     a,dups,declared=runtime(runtime_before);b,dups2,declared2=runtime(runtime_after)
     require(a==b and dups==dups2 and declared==declared2,"R8 and D8 dependency resolution differs")
@@ -74,15 +93,7 @@ def audit(before,after,runtime_before,runtime_after,mapping,out):
         matches=[v for v in a.get(key,[]) if v["file"].endswith(row["module"]+"-"+row["version"]+".aar")]
         require(matches and all(v["sha256"]==row["downloads"]["aar"]["sha256"] for v in matches),"Official SDK lock mismatch: "+key)
     x,y=apk(before),apk(after)
-    # D8 and R8 may generate different compiler-only synthetic implementations.
-    # Protect every declared GMS class and every named bridge class present in
-    # the original DEX, not D8-only external synthetic lambda implementation names.
-    sdk_declared={"L"+n[:-6]+";" for n in declared}
-    gms={n for n in x["classes"] if n.startswith("Lcom/google/android/gms/")}
-    bridge={n for n in x["classes"] if n.startswith("Lapp/nicoid/castmigration/")}
-    generated=re.compile(r"\$\$(?:External|Internal)?Synthetic[A-Za-z0-9_$]*;$")
-    protected={n for n in gms|bridge if n in sdk_declared or not generated.search(n)}
-    compiler_only=(gms|bridge)-protected
+    protected,compiler_only=protected_types(x["classes"],declared)
     require(protected<=y["classes"],"R8 removed protected GMS/bridge type: "+str(sorted(protected-y["classes"])))
     removed=x["classes"]-y["classes"]
     added=y["classes"]-x["classes"]

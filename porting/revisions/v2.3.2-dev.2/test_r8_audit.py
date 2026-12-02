@@ -37,6 +37,22 @@ class RuntimeInventoryTest(unittest.TestCase):
             self.assertEqual(len({r["sha256"] for r in duplicates["a/Shared.class"]}),1)
             self.assertEqual(len({r["sha256"] for r in duplicates["a/Conflict.class"]}),2)
             self.assertEqual(audit.runtime(root),(items,duplicates,declared))
+    def test_desugar_helpers_not_public_api(self):
+        owner="Lapp/nicoid/castmigration/NicoidCastRoutes;"
+        ia=owner[:-1]+"-IA;"
+        orphan="Lapp/nicoid/castmigration/Unknown-IA;"
+        named="Lapp/nicoid/castmigration/NicoidCastRoutes$Callback;"
+        gms="Lcom/google/android/gms/cast/Session;"
+        synthetic=gms[:-1]+"$$ExternalSyntheticLambda0;"
+        declared_synthetic=gms[:-1]+"$$ExternalSyntheticLambda1;"
+        classes={owner,ia,orphan,named,gms,synthetic,declared_synthetic}
+        declared={gms[1:-1]+".class",declared_synthetic[1:-1]+".class"}
+        protected,generated=audit.protected_types(classes,declared)
+        self.assertEqual(generated,{ia,synthetic})
+        self.assertEqual(protected,{owner,orphan,named,gms,declared_synthetic})
+        # An unusual but declared classfile must never be exempted by spelling.
+        protected,_=audit.protected_types(classes,declared|{ia[1:-1]+".class"})
+        self.assertIn(ia,protected)
     def test_reject_bad_archive(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)

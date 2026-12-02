@@ -38,6 +38,38 @@ class Test(unittest.TestCase):
         new=old.replace(".method static constructor <clinit>()V\n    .locals 0\n    return-void\n.end method\n","")
         with self.assertRaisesRegex(ValueError,"Resource initializer"):
             m.assert_abi(old,new,"Lfoo/R$styleable;",optimized=True)
+    def test_r8_guided_closure_preserves_original_dependency_chain(self):
+        a=m.VENDOR+"androidx/core/A;"
+        b=m.VENDOR+"androidx/core/B;"
+        c=m.VENDOR+"androidx/core/C;"
+        d=m.VENDOR+"androidx/core/D;"
+        g="Lcom/google/android/gms/Test;"
+        def raw(name,body=""):
+            return ".class public "+name+"\n.super Ljava/lang/Object;\n"+body
+        classes={a:raw(a,".method public Load("+b+")V\n.end method\n"),
+                 b:raw(b,'const-string v0, "'+m.dotted(c)+'"\n'),
+                 c:raw(c),d:raw(d),g:raw(g)}
+        removed,report=m.select_closed_removals(classes,{a},{g})
+        self.assertEqual(removed,{d})
+        self.assertEqual(report["restored_by_baseline_closure"],2)
+    def test_never_prune_shared_or_dynamic_class(self):
+        vendor=m.VENDOR+"androidx/core/"
+        root=vendor+"Root;"
+        parcel=vendor+"Parcel;"
+        native=vendor+"Native;"
+        private=vendor+"Private;"
+        gms="Lcom/google/android/gms/Test;"
+        raw=lambda n,body="":".class public "+n+"\n.super Ljava/lang/Object;\n"+body
+        classes={root:raw(root),parcel:raw(parcel,".implements Landroid/os/Parcelable;\n"),
+                 native:raw(native,".method public native f()V\n.end method\n"),
+                 private:raw(private),gms:raw(gms)}
+        self.assertEqual(m.select_closed_removals(classes,set(),{root})[0],{private})
+    def test_arrays_and_original_namespace_references(self):
+        a=m.VENDOR+"androidx/core/Foo;"
+        b=m.VENDOR+"androidx/core/Bar;"
+        index,simple=m.alias_index({a,b})
+        value=".method public getList([Landroidx/core/Foo;)"+b+'\nconst-string v0, "Bar"\n'
+        self.assertEqual(m.text_references(value,index,simple),{a,b})
     def test_reflection_names(self):
         n="Lapp/nicoid/castvendor/androidx/core/Foo;"
         lookup={"androidx.core.Foo":{n},"androidx/core/Foo":{n}}

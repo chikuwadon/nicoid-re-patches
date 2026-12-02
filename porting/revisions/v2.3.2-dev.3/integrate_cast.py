@@ -271,7 +271,7 @@ def check_members(before,after,external):
                         "External member lost: "+owner+"->"+member)
     return len(old),len(new)
 
-def integrate(base,d8,r8,tools,output,report):
+def integrate_full_r8(base,d8,r8,tools,output,report):
     parts,other,res=inputs(base)
     cp=":".join(str(p) for p in sorted(tools.rglob("*.jar")))
     require(cp,"Missing pinned smali tools")
@@ -372,11 +372,186 @@ def integrate(base,d8,r8,tools,output,report):
         report.write_text(json.dumps(stats,indent=2)+"\n")
         print("PASS R8 relocated Cast integration:",json.dumps({k:v for k,v in stats.items() if k not in {"removed_classes","added_classes","root_reasons"}}),flush=True)
 
+# R8's rewritten donor is not directly compatible with the reviewed DEX.
+# Use its class liveness inventory only. Retain original executable code.
+DESCRIPTOR=re.compile(r'L[^;\s<>"{},():=\[\]]+;')
+NATIVE=re.compile(r"(?m)^\.method\b[^\n]*\bnative\b")
+DYNAMIC_CLASS=re.compile(r"(?m)^\.class\b[^\n]*\b(?:annotation|enum)\b")
+DYNAMIC_SUPERS=("Landroid/os/Parcelable;","Ljava/io/Serializable;",
+                "Landroid/app/Service;","Landroid/app/Activity;",
+                "Landroid/content/BroadcastReceiver;","Landroid/content/ContentProvider;",
+                "Landroid/app/Application;","Landroidx/startup/Initializer;",
+                VENDOR+"androidx/startup/Initializer;")
+
+def alias_index(names):
+    index=collections.defaultdict(set)
+    simple=collections.defaultdict(set)
+    for n in names:
+        for v in (n,original(n)):
+            index[dotted(v)].add(n)
+            index[v[1:-1]].add(n)
+        simple[n.rsplit("/",1)[-1][:-1]].add(n)
+    return index,simple
+
+def text_references(text,index,simple):
+    result=names_from_text(text,index)
+    for descriptor in DESCRIPTOR.findall(text):
+        result.update(index.get(descriptor[1:-1],()))
+    for quoted in QUOTED.findall(text):
+        value=quoted[1:-1]
+        result.update(simple.get(value,()))
+        result.update(names_from_text(value,index))
+    return result
+
+def select_closed_removals(classes,r8_types,roots):
+    names=set(classes)
+    require(roots<=names,"Unknown root type")
+    index,simple=alias_index(names)
+    eligible={n for n in names-r8_types if n.startswith(VENDOR)}
+    dynamic=set()
+    for n in eligible:
+        raw=classes[n]
+        if NATIVE.search(raw) or DYNAMIC_CLASS.search(raw) or R_CLASS.search(n):
+            dynamic.add(n)
+        elif any(line.startswith((".super ",".implements ")) and
+                 line.split()[-1] in DYNAMIC_SUPERS for line in raw.splitlines()):
+            dynamic.add(n)
+    initial=names-eligible | roots | dynamic
+    kept=set(initial)
+    pending=list(sorted(kept))
+    while pending:
+        name=pending.pop()
+        needed=text_references(classes[name],index,simple)-kept
+        kept.update(needed)
+        pending.extend(sorted(needed))
+    removed=names-kept
+    require(removed<=eligible and not removed&roots,"Pruning escaped audited private class set")
+    return removed,{"r8_missing_private_classes":len(eligible),"explicit_roots":len(roots),
+                   "dynamic_roots":sorted(dynamic),"restored_by_baseline_closure":len(kept-initial),
+                   "initial_kept":len(initial),"retained":len(kept)}
+
+def integrate(base,d8,r8,tools,output,report):
+    parts,other,res=inputs(base)
+    cp=":".join(str(p) for p in sorted(tools.rglob("*.jar")))
+    require(cp,"Missing pinned smali tools")
+    roots,reasons=keep_roots(parts,other,res)
+    sdk_names=inventory({n:parts[n] for n in PARTS[1:]})
+    d8_names={relocated(n) for n in inventory(apk_parts(d8)) if n!=SHARED}
+    r8_names={relocated(n) for n in inventory(apk_parts(r8)) if n!=SHARED}
+    expected_extra={VENDOR+"androidx/core/location/LocationManagerCompat$$ExternalSyntheticLambda2;"}
+    require(d8_names-sdk_names==expected_extra and not sdk_names-d8_names,
+            "D8 donor inventory differs from reviewed SDK")
+    index,simple=alias_index(sdk_names)
+    extra_roots=set()
+    for data in [parts[PARTS[0]],*other.values()]:
+        info=mod.dex_inventory(data)
+        for value in info["strings"]:
+            extra_roots.update(simple.get(value,()))
+            extra_roots.update(names_from_text(value,index))
+        extra_roots.update({t.lstrip("[") for t in info["types"]}&sdk_names)
+    with ZipFile(io.BytesIO(res)) as z:
+        for n in z.namelist():
+            extra_roots.update(names_from_text(n,index))
+            if n=="resources.arsc" or n=="AndroidManifest.xml" or n.endswith((".xml",".properties",".json",".txt",".html",".js")):
+                data=z.read(n)
+                for enc,blob in (("utf-8",data),("utf-16le",data),("utf-16le",data[1:])):
+                    extra_roots.update(names_from_text(blob.decode(enc,errors="ignore"),index))
+    for n in PARTS[1:]:
+        info=mod.dex_inventory(parts[n])
+        for value in info["strings"]:
+            extra_roots.update(simple.get(value,()))
+    roots|=extra_roots
+    reasons["additional_external_and_literal_roots"]=sorted(extra_roots)
+    with tempfile.TemporaryDirectory() as tmp:
+        w=Path(tmp)
+        classes={}
+        owner={}
+        folders={}
+        for n in PARTS[1:]:
+            folder=w/n.removesuffix(".dex")
+            folders[n]=folder
+            indexed=mod.disassemble(parts[n],folder,cp)
+            require(not classes.keys()&indexed.keys(),"Duplicate reviewed SDK class")
+            classes.update(indexed)
+            owner.update({k:n for k in indexed})
+        require(set(classes)==sdk_names,"Reviewed SDK inventory changed")
+        original_text={n:v[1] for n,v in classes.items()}
+        removed,selection=select_closed_removals(original_text,r8_names,roots)
+        selection_report=report.with_name("r8-pruning-selection.json")
+        selection_report.write_text(json.dumps({**selection,"removed_classes":sorted(removed),
+            "root_reasons":reasons,"scope":"R8-guided class pruning; original instructions retained"},indent=2)+"\n")
+        print("R8-guided selection:",json.dumps({k:v for k,v in selection.items() if k!="dynamic_roots"}),
+              "removal candidates:",len(removed),flush=True)
+        require(removed,"No R8-guided deletion proved safe by original-code closure")
+        for n in sorted(removed):
+            classes[n][0].unlink()
+        result=dict(parts)
+        for n in PARTS[1:]:
+            deleted={k for k in removed if owner[k]==n}
+            if not deleted:
+                continue
+            target=w/("pruned-"+n)
+            subprocess.run(["java","-Xmx1000m","-cp",cp,"org.jf.smali.Main","assemble",
+                            "-a","28","-j","1","-o",str(target),str(folders[n])],check=True)
+            result[n]=target.read_bytes()
+            emitted=mod.disassemble(result[n],w/("check-"+n.removesuffix(".dex")),cp)
+            expected={k for k in classes if owner[k]==n}-removed
+            require(emitted.keys()==expected,"Unexpected emitted SDK class delta")
+            changed=[]
+            for k in sorted(expected):
+                a=JUMBO.sub(rb"\1const-string",classes[k][1].encode())
+                b=JUMBO.sub(rb"\1const-string",emitted[k][1].encode())
+                if a!=b:
+                    changed.append(k)
+            require(not changed,"Retained SDK code differs: "+str(changed[:50]))
+        all_final=inventory(result)
+        require(all_final==(sdk_names-removed)|ENTRYPOINTS,"Final Cast class inventory differs")
+        for n,data in {**result,**other}.items():
+            info=mod.dex_inventory(data)
+            dangling={t.lstrip("[") for t in info["types"]}&removed
+            require(not dangling,"Removed DEX type IDs in "+n+": "+str(sorted(dangling)[:50]))
+            found=set()
+            for value in info["strings"]:
+                found.update(names_from_text(value,index)&removed)
+                found.update(simple.get(value,set())&removed)
+            require(not found,"Removed class name still appears in "+n+": "+str(sorted(found)[:50]))
+        require(result[PARTS[0]]==parts[PARTS[0]],"Repaired entrypoints changed")
+        before_size=sum(map(len,parts.values()))
+        after_size=sum(map(len,result.values()))
+        require(after_size<before_size,"No DEX reduction")
+        with ZipFile(output,"x") as z:
+            for n in PARTS:
+                item=ZipInfo(n,(2026,12,2,0,0,0))
+                item.compress_type=ZIP_DEFLATED
+                item.external_attr=0o100644<<16
+                z.writestr(item,result[n],compresslevel=9)
+        with ZipFile(base) as z:
+            old_zip_size=len(z.read(SDK))
+        require(output.stat().st_size<old_zip_size,"No compressed SDK size reduction")
+        h,d=(mod.dex_inventory(v)["names"] for v in other.values())
+        duplicates_before=mod.dependency_inventory(original_text,h,d)
+        duplicates_after=mod.dependency_inventory({n:v for n,v in original_text.items() if n not in removed},h,d)
+        stats={"mode":"R8-guided original DEX class pruning; no optimized code transplant",
+               "baseline_mpp_sha256":BASE_SHA,"candidate_sdk_sha256":mod.sha(output.read_bytes()),
+               "baseline_classes":len(sdk_names)+3,"candidate_classes":len(all_final),
+               "removed_classes":sorted(removed),"added_classes":[],
+               "before_dex_bytes":before_size,"after_dex_bytes":after_size,
+               "before_sdk_zip_bytes":old_zip_size,"after_sdk_zip_bytes":output.stat().st_size,
+               "protected_classes":len(roots),"root_reasons":reasons,"selection":selection,
+               "retained_code_verified":True,"entrypoint_sha256":mod.sha(parts[PARTS[0]]),
+               "resource_sha256":mod.sha(res),"dependency_inventory_before":duplicates_before,
+               "dependency_inventory_after":duplicates_after,"device_verified":False,"stock_apk_verified":False}
+        report.write_text(json.dumps(stats,indent=2)+"\n")
+        print("PASS R8-guided Cast SDK pruning:",json.dumps({k:v for k,v in stats.items()
+            if k not in {"removed_classes","added_classes","root_reasons","selection","dependency_inventory_before","dependency_inventory_after"}}),flush=True)
+
 if __name__=="__main__":
     args=sys.argv[1:]
     if args[0]=="rules" and len(args)==4:
         write_rules(*map(Path,args[1:]))
     elif args[0]=="integrate" and len(args)==7:
         integrate(*map(Path,args[1:]))
+    elif args[0]=="strict-r8-audit" and len(args)==7:
+        integrate_full_r8(*map(Path,args[1:]))
     else:
         raise SystemExit("Usage: integrate_cast.py rules BASE RULES REPORT | integrate BASE D8 R8 TOOLS SDK_ZIP REPORT")

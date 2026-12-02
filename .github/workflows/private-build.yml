@@ -1285,6 +1285,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The integration artifact includes a diff from the exact reviewed dev.2 commit.
+          fetch-depth: 0
       - name: Check hotfix version
         id: version
         shell: bash

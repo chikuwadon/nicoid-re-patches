@@ -9,6 +9,12 @@ sdk_project="$r/cast-framework-integration"
 base="$w/delivery/nicoid-re-v2.3.2-dev.2.mpp"
 audit="$w/r8-integration-audit"
 mkdir -p "$audit"
+# Fail before costly SDK builds if the source provenance cannot be produced.
+base_commit=0368a4b653147e0f5051aa4caac47da2a9f6649f
+git cat-file -e "$base_commit^{commit}"
+git merge-base --is-ancestor "$base_commit" HEAD
+git diff --no-ext-diff --binary "$base_commit" HEAD > "$audit/source.diff"
+test -s "$audit/source.diff"
 python3 "$rev/test_integration.py"
 python3 "$repo/porting/revisions/v2.3.2-dev.2/test_r8_audit.py"
 python3 "$rev/integrate_cast.py" rules "$base" "$audit/external-keep.pro" "$audit/keep-roots.json"
@@ -43,4 +49,4 @@ python3 "$rev/verify_candidate.py" "$base" "$candidate" "$w/smali" "$audit/integ
 mkdir "$w/dev3-delivery"
 cp "$candidate" "$audit/verification.json" "$audit/integration.json" "$audit/resource-ids.json" "$audit/r8-donor.json" "$w/dev3-delivery/"
 (cd "$w/dev3-delivery" && sha256sum *.mpp > SHA256SUMS)
-git diff --no-ext-diff --binary 0368a4b653147e0f5051aa4caac47da2a9f6649f HEAD > "$w/dev3-delivery/source.diff"
+cp "$audit/source.diff" "$w/dev3-delivery/source.diff"

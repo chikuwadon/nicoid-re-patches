@@ -40,6 +40,11 @@ for row in (cast/'SHA256SUMS').read_text().splitlines():
   raise ValueError('Cast input checksum differs: '+name)
  (out/'nicoid'/name).write_bytes(data)
 
+# Keep v2.3.0 reconstruction immutable. Apply the reviewed hotfix only to the next series.
+if version.startswith('2.3.1'):
+ from repair_cast_entrypoints import repair_sdk
+ repair_sdk(out/'nicoid/cast-sdk.zip',cp)
+
 # Retain the upstream license/notice texts next to the distributed patch bundle.
 notices=root/'cast-notices'
 for file in sorted(notices.rglob('*')):

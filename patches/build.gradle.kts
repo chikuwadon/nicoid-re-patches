@@ -75,7 +75,7 @@ run {
         dependsOn(prepareCumulativeSmali)
         inputs.property("patchVersion", project.version.toString())
         val script = auditSources.resolve("gradle/stage.sh")
-        inputs.files(script, auditSources.resolve("tools/stage.py"),
+        inputs.files(script, auditSources.resolve("tools/stage.py"), auditSources.resolve("tools/repair_cast_entrypoints.py"),
             auditSources.resolve("cumulative-smali.zip"), auditSources.resolve("resource-input.zip"))
         inputs.dir(auditWorkspace.resolve("smali")); inputs.dir(auditSources.resolve("cast-payload")); inputs.dir(auditSources.resolve("cast-notices"))
         outputs.dir(cumulativeResources)

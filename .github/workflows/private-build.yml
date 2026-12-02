@@ -826,7 +826,7 @@ jobs:
               builder=""
             fi
           fi
-          if [[ "$version" == "2.3.2-dev.1" ]]; then
+          if [[ "$version" == "2.3.2-dev.1" || "$version" == "2.3.2-dev.2" ]]; then
             echo "Use the independent cumulative hotfix job; do not distribute raw Gradle MPP."
             exit 0
           fi
@@ -1290,7 +1290,7 @@ jobs:
         shell: bash
         run: |
           version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
-          if [[ "$version" =~ ^2\.3\.1-dev\.[0-9]+$ || "$version" == "2.3.2-dev.1" ]]; then
+          if [[ "$version" =~ ^2\.3\.1-dev\.[0-9]+$ || "$version" == "2.3.2-dev.1" || "$version" == "2.3.2-dev.2" ]]; then
             echo "build=true" >> "$GITHUB_OUTPUT"
             echo "version=$version" >> "$GITHUB_OUTPUT"
           fi
@@ -1300,8 +1300,11 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Test ambient overlay on the actual cumulative source before downloading tools
-        if: steps.version.outputs.version == '2.3.2-dev.1'
+        if: startsWith(steps.version.outputs.version, '2.3.2-dev.')
         run: python3 porting/revisions/v2.3.2-dev.1/test_ambient_pacing.py
+      - name: Test Cast inventory and conservative pruning
+        if: steps.version.outputs.version == '2.3.2-dev.2'
+        run: python3 porting/revisions/v2.3.2-dev.2/test_cast_optimize.py
       - name: Rebuild development MPP from pinned inputs
         if: steps.version.outputs.build == 'true'
         shell: bash
@@ -1333,6 +1336,17 @@ jobs:
           curl --proto '=https' --proto-redir '=https' -fLsS --retry 2 --max-time 180 https://github.com/chikuwadon/nicoid-re-patches/releases/download/v2.3.1/patches-2.3.1.mpp -o "$w/published.mpp"
           python3 porting/revisions/v2.3.2-dev.1/verify_candidate.py "$w/published.mpp" "$w/delivery/nicoid-re-v2.3.2-dev.1.mpp" "$w/smali" "$w/delivery/verification.json"
           cp "$w/ambient-source.diff" "$w/delivery/"
+      - name: Verify Cast optimization against exact device-reviewed dev.1 candidate
+        if: steps.version.outputs.version == '2.3.2-dev.2'
+        shell: bash
+        run: |
+          set -euo pipefail
+          r="$GITHUB_WORKSPACE/porting/revisions/v2.3.0-release"
+          w="$RUNNER_TEMP/v231"
+          python3 "$r/tools/stage.py" "$w/smali" "$w/dev1-resources" 2.3.2-dev.1
+          python3 "$r/pack.py" "$w/dev1-resources" "$w/compiled" "$w/dev1.mpp" 2.3.2-dev.1
+          python3 porting/revisions/v2.3.2-dev.2/verify_candidate.py "$w/dev1.mpp" "$w/delivery/nicoid-re-v2.3.2-dev.2.mpp" "$w/smali" "$w/cast-optimization.json" "$w/delivery/verification.json"
+          cp "$w/cast-optimization.json" "$w/ambient-source.diff" "$w/delivery/"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.version.outputs.build == 'true'
         with:
@@ -1360,4 +1374,60 @@ jobs:
           name: nicoid-re-v2.3.1-stable-candidate-NOT-PUBLISHED
           path: ${{ runner.temp }}/v231/stable-delivery/*
           if-no-files-found: error
+          retention-days: 3
+
+  cast-r8-audit:
+    name: Audit standalone Cast SDK with R8 (not distributed)
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check optimization audit version
+        id: version
+        shell: bash
+        run: |
+          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]2-dev[.]2[[:space:]]*$' gradle.properties; then
+            echo "audit=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: steps.version.outputs.audit == 'true'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build and compare pinned CAF donor with R8
+        if: steps.version.outputs.audit == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          r="$GITHUB_WORKSPACE/porting/revisions/v2.3.0-release/cast-framework-integration"
+          w="$RUNNER_TEMP/cast-r8-audit"
+          mkdir -p "$w/report"
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$sdk"
+          if [[ ! -f "$sdk/platforms/android-37.2/android.jar" ]]; then sdkmanager --install 'platforms;android-37.2'; fi
+          ./gradlew -p "$r" -PnicoidResolvedActivity --no-daemon --console=plain exportCastRuntime assembleRelease 2>&1 | tee "$w/report/d8-build.log"
+          mapfile -t baseline < <(find "$r/build/outputs/apk/release" -name '*.apk' -type f)
+          test "${#baseline[@]}" -eq 1
+          cp "${baseline[0]}" "$w/d8.apk"
+          cp -a "$r/build/cast-runtime" "$w/d8-runtime"
+          ./gradlew -p "$r" -PnicoidResolvedActivity -PnicoidR8Audit --no-daemon --console=plain clean exportCastRuntime assembleRelease 2>&1 | tee "$w/report/r8-build.log"
+          mapfile -t optimized < <(find "$r/build/outputs/apk/release" -name '*.apk' -type f)
+          test "${#optimized[@]}" -eq 1
+          mapping="$r/build/outputs/mapping/release/mapping.txt"
+          python3 porting/revisions/v2.3.2-dev.2/audit_r8_donor.py "$w/d8.apk" "${optimized[0]}" "$w/d8-runtime" "$r/build/cast-runtime" "$mapping" "$w/report/r8-audit.json"
+          for name in mapping.txt usage.txt seeds.txt configuration.txt; do
+            if [[ -f "$r/build/outputs/mapping/release/$name" ]]; then cp "$r/build/outputs/mapping/release/$name" "$w/report/"; fi
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.version.outputs.audit == 'true'
+        with:
+          name: nicoid-re-v2.3.2-dev.2-cast-r8-audit-NOT-APPLICATION
+          path: ${{ runner.temp }}/cast-r8-audit/report/*
+          if-no-files-found: warn
           retention-days: 3

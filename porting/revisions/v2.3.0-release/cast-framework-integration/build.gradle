@@ -4,6 +4,15 @@ android {
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
+    buildTypes {
+        release {
+            if (providers.gradleProperty('nicoidR8Audit').isPresent()) {
+                minifyEnabled true
+                shrinkResources false
+                proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'r8-audit.pro'
+            }
+        }
+    }
     defaultConfig {
         applicationId = 'com.sauzask.nicoid.hls'
         minSdk = 24

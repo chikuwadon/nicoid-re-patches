@@ -77,6 +77,7 @@ run {
         val script = auditSources.resolve("gradle/stage.sh")
         inputs.files(script, auditSources.resolve("tools/stage.py"), auditSources.resolve("tools/repair_cast_entrypoints.py"),
             auditSources.resolve("tools/ambient_pacing232.py"),
+            auditSources.resolve("tools/cast_optimize232.py"),
             auditSources.resolve("cumulative-smali.zip"), auditSources.resolve("resource-input.zip"))
         inputs.dir(auditWorkspace.resolve("smali")); inputs.dir(auditSources.resolve("cast-payload")); inputs.dir(auditSources.resolve("cast-notices"))
         outputs.dir(cumulativeResources)

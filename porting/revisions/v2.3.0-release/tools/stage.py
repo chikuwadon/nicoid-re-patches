@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory() as d:
  for name in ('ModernShorts','PatchVersion237'):
   p=s/'helpers/e/e/a'/f'{name}.smali'
   p.write_text(p.read_text().replace('2.2.1-dev.27',version))
- if version == '2.3.2-dev.1':
+ if version in ('2.3.2-dev.1','2.3.2-dev.2'):
   from ambient_pacing232 import apply
   apply(s/'helpers',out.parent/'ambient-source.diff')
  for n,dest,count in [('helpers','helpers.mpe',8908),('method-delta','method-delta.dex',247)]:
@@ -44,9 +44,15 @@ for row in (cast/'SHA256SUMS').read_text().splitlines():
  (out/'nicoid'/name).write_bytes(data)
 
 # Keep v2.3.0 reconstruction immutable. Apply the reviewed hotfix only to the next series.
-if version.startswith('2.3.1') or version == '2.3.2-dev.1':
+if version.startswith('2.3.1') or version in ('2.3.2-dev.1','2.3.2-dev.2'):
  from repair_cast_entrypoints import repair_sdk
  repair_sdk(out/'nicoid/cast-sdk.zip',cp)
+
+# Separate, conservative optimization of the already repaired SDK payload.
+if version == '2.3.2-dev.2':
+ from cast_optimize232 import optimize
+ optimize(out/'nicoid/cast-sdk.zip',out/'nicoid/resources.zip',out/'nicoid/helpers.mpe',
+          out/'nicoid/method-delta.dex',cp,out.parent/'cast-optimization.json')
 
 # Retain the upstream license/notice texts next to the distributed patch bundle.
 notices=root/'cast-notices'

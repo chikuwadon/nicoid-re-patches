@@ -1355,7 +1355,17 @@ jobs:
         if: steps.version.outputs.build == 'true'
         with:
           name: nicoid-re-v${{ steps.version.outputs.version }}-hotfix-mpp
-          path: ${{ runner.temp }}/v231/delivery/*
+          path: ${{ runner.temp }}/v231/delivery/*.mpp
+          if-no-files-found: error
+          retention-days: 3
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.version.outputs.build == 'true'
+        with:
+          name: nicoid-re-v${{ steps.version.outputs.version }}-hotfix-verification
+          path: |
+            ${{ runner.temp }}/v231/delivery/SHA256SUMS
+            ${{ runner.temp }}/v231/delivery/*.json
+            ${{ runner.temp }}/v231/delivery/*.diff
           if-no-files-found: error
           retention-days: 3
       - name: Build gated v2.3.2-dev.3 R8 integration candidate
@@ -1374,7 +1384,7 @@ jobs:
         if: steps.cast_integration.outcome == 'success'
         with:
           name: nicoid-re-v2.3.2-dev.3-hotfix-mpp
-          path: ${{ runner.temp }}/v231/dev3-delivery/*
+          path: ${{ runner.temp }}/v231/dev3-delivery/*.mpp
           if-no-files-found: error
           retention-days: 3
       - name: Verify stable candidate against the recorded dev.2 MPP
@@ -1395,7 +1405,17 @@ jobs:
         if: steps.version.outputs.version == '2.3.1-dev.2'
         with:
           name: nicoid-re-v2.3.1-stable-candidate-NOT-PUBLISHED
-          path: ${{ runner.temp }}/v231/stable-delivery/*
+          path: ${{ runner.temp }}/v231/stable-delivery/*.mpp
+          if-no-files-found: error
+          retention-days: 3
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.version.outputs.version == '2.3.1-dev.2'
+        with:
+          name: nicoid-re-v2.3.1-stable-candidate-verification
+          path: |
+            ${{ runner.temp }}/v231/stable-delivery/SHA256SUMS
+            ${{ runner.temp }}/v231/stable-delivery/verification.json
           if-no-files-found: error
           retention-days: 3
 

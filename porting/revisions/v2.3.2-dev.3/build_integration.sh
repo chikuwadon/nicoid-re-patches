@@ -47,6 +47,9 @@ python3 "$repo/.github/scripts/verify_android_mpp.py" "$candidate" 2.3.2-dev.3
 python3 "$rev/verify_candidate.py" "$base" "$candidate" "$w/smali" "$audit/integration.json" "$audit/verification.json"
 # No candidate is delivered before all the gates above pass.
 mkdir "$w/dev3-delivery"
-cp "$candidate" "$audit/verification.json" "$audit/integration.json" "$audit/resource-ids.json" "$audit/r8-donor.json" "$w/dev3-delivery/"
-(cd "$w/dev3-delivery" && sha256sum *.mpp > SHA256SUMS)
-cp "$audit/source.diff" "$w/dev3-delivery/source.diff"
+# Keep the user-facing ZIP MPP-only. Every verification report, source diff
+# and the digest remain in the separately uploaded audit artifact.
+cp "$candidate" "$w/dev3-delivery/"
+(cd "$w/dev3-delivery" && sha256sum *.mpp) > "$audit/SHA256SUMS"
+test "$(find "$w/dev3-delivery" -maxdepth 1 -type f | wc -l)" -eq 1
+(cd "$w/dev3-delivery" && sha256sum -c "$audit/SHA256SUMS")

@@ -7,6 +7,9 @@ p=Path(__file__).resolve().parents[1]/"v2.3.0-release/tools/ambient_pacing232.py
 spec=importlib.util.spec_from_file_location("ambient", p)
 mod=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
+verify_spec=importlib.util.spec_from_file_location("verify_candidate", Path(__file__).with_name("verify_candidate.py"))
+verify=importlib.util.module_from_spec(verify_spec)
+verify_spec.loader.exec_module(verify)
 
 FIXTURE=""".class final Le/e/a/AmbientLight$Layer;
 .super Ljava/lang/Object;
@@ -72,6 +75,16 @@ class Test(unittest.TestCase):
     def test_reject_ambiguous_retry(self):
         with self.assertRaises(ValueError):
             mod.transform(FIXTURE.replace("div-int/2addr v2, v3", "const-wide/16 v2, 0x15e"))
+    def test_jumbo_encoding_equivalence(self):
+        original = b'    const-string v3, "literal"\n    return-object v3\n'
+        jumbo = original.replace(b"const-string ", b"const-string/jumbo ")
+        self.assertEqual(verify.normalize_encoding(original), verify.normalize_encoding(jumbo))
+        self.assertNotEqual(verify.normalize_encoding(original), verify.normalize_encoding(jumbo.replace(b"literal", b"changed")))
+        self.assertNotEqual(verify.normalize_encoding(original), verify.normalize_encoding(jumbo.replace(b"v3,", b"v4,")))
+        self.assertNotEqual(verify.normalize_encoding(original), verify.normalize_encoding(jumbo.replace(b"return-object", b"return-void")))
+        # Quoted text is not an opcode.
+        embedded = b'    const-string v0, "const-string/jumbo v2,"\n'
+        self.assertEqual(verify.normalize_encoding(embedded), embedded)
     def test_reject_repeat(self):
         with self.assertRaises(ValueError):
             mod.transform(mod.transform(FIXTURE))

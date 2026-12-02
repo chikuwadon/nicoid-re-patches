@@ -20,3 +20,6 @@ Stock APK is not available in the current connector session. The boundary audit 
 
 ## CI 46929932773
 Exact dev.2 reconstruction, D8 and R8 donor build, six locked SDK AAR digests, 59 dependency coordinates, 2,050 resource IDs and CodeQL all passed. Additional 1,774 keep rules yielded 7,740 → 5,473 donor classes and 8,969,756 → 5,969,400 DEX bytes. The integration gate stopped at CoroutineDebuggingKt.<clinit>()V. Treat only non-R class VM initializers as implementation, not callable ABI, in the R8 comparison; the D8 reference and R/styleable initializers remain strict. Compare all protected classes and emit the complete ABI difference report before rejecting. No candidate has passed the full integration gate yet.
+
+## Manual CI recovery
+If a push has no associated check runs, use Actions → Private patch build → Run workflow → dev. Rerunning a failed historical run uses its original commit, not the current dev HEAD. The integration candidate remains gated and does not publish a release. Do not modify the workflow or bypass verification solely to retrigger CI.

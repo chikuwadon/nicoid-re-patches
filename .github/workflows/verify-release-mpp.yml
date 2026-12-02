@@ -8,6 +8,8 @@ on:
       - '.github/scripts/verify-release-mpp.py'
       - '.github/scripts/prepare-v2.2.0-mpp.sh'
       - '.github/scripts/verify-v2.2.0-prepared-release.py'
+      - '.github/scripts/prepare-v2.3.1-mpp.sh'
+      - '.github/scripts/verify-v2.3.1-prepared-release.py'
       - '.github/scripts/prepare-v2.3.0-mpp.sh'
       - '.github/scripts/verify-v2.3.0-prepared-release.py'
       - 'porting/revisions/v2.2.0-recovery/**'
@@ -60,6 +62,8 @@ on:
       - '.github/scripts/verify-release-mpp.py'
       - '.github/scripts/prepare-v2.2.0-mpp.sh'
       - '.github/scripts/verify-v2.2.0-prepared-release.py'
+      - '.github/scripts/prepare-v2.3.1-mpp.sh'
+      - '.github/scripts/verify-v2.3.1-prepared-release.py'
       - '.github/scripts/prepare-v2.3.0-mpp.sh'
       - '.github/scripts/verify-v2.3.0-prepared-release.py'
       - 'porting/revisions/v2.2.0-recovery/**'
@@ -150,7 +154,12 @@ jobs:
         run: python3 porting/tests/VerifyCanonicalHelpers.py
       - name: Check the approved stable staging contract and release notes
         run: |
-          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]0[[:space:]]*$' gradle.properties; then
+          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]1[[:space:]]*$' gradle.properties; then
+            test -s porting/revisions/v2.3.0-release/cumulative-smali.zip
+            python3 porting/revisions/v2.3.0-release/tools/check_sources.py
+            bash -n .github/scripts/prepare-v2.3.1-mpp.sh
+            python3 -m py_compile .github/scripts/verify-v2.3.1-prepared-release.py porting/revisions/v2.3.1-release/compare_candidate.py
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]0[[:space:]]*$' gradle.properties; then
             test -s porting/revisions/v2.3.0-release/cumulative-smali.zip
             python3 porting/revisions/v2.3.0-release/tools/check_sources.py
             bash -n .github/scripts/prepare-v2.3.0-mpp.sh

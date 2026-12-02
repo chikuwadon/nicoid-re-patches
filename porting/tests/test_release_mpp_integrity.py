@@ -126,6 +126,18 @@ class ReleaseMppIntegrityTest(unittest.TestCase):
             output.writestr("post-stage-change", b"regression")
         self.assertNotEqual(run("check").returncode, 0)
 
+    def test_unreviewed_v231_mpp_is_rejected(self):
+        self.create_bundle()
+        candidate = self.folder / "patches-2.3.1.mpp"
+        with ZipFile(self.bundle) as original, ZipFile(candidate, "w") as out:
+            for name in original.namelist():
+                payload = original.read(name)
+                if name == "META-INF/MANIFEST.MF":
+                    payload = payload.replace(b"Version: 2.1.1", b"Version: 2.3.1")
+                out.writestr(name, payload)
+        with self.assertRaisesRegex(ValueError, "Unreviewed v2.3.1 MPP"):
+            validator.inspect(candidate, "2.3.1")
+
     def test_release_configuration_never_runs_gradle_publish(self):
         cfg = json.loads((ROOT / ".releaserc").read_text(encoding="utf-8"))
         self.assertNotIn("gradle-semantic-release-plugin", cfg["plugins"])

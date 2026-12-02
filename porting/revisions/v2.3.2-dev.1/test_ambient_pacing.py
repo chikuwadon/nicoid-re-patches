@@ -2,6 +2,7 @@
 import importlib.util
 from pathlib import Path
 import unittest
+from zipfile import ZipFile
 p=Path(__file__).resolve().parents[1]/"v2.3.0-release/tools/ambient_pacing232.py"
 spec=importlib.util.spec_from_file_location("ambient", p)
 mod=importlib.util.module_from_spec(spec)
@@ -50,6 +51,24 @@ class Test(unittest.TestCase):
     def test_retry_int_to_long(self):
         output = mod.transform(FIXTURE.replace("const-wide/16 v2, 0x15e", "const/16 v2, 0x15e\n    int-to-long v2, v2"))
         self.assertIn("int-to-long v2, v2\n    invoke-virtual", output)
+    def test_success_int_to_long(self):
+        output = mod.transform(FIXTURE.replace("div-int/2addr v2, v3", "div-int/2addr v2, v3\n    int-to-long v2, v2"))
+        self.assertIn("int-to-long v2, v2\n    invoke-static", output)
+        self.assertIn(".class final " + mod.NAME, output)
+    def test_range(self):
+        output = mod.transform(FIXTURE.replace("invoke-virtual {v0, v1, v2, v3}", "invoke-virtual/range {v0 .. v3}"))
+        self.assertIn("invoke-static/range {v0 .. v3}, " + mod.NAME + "->ambient232Schedule", output)
+    def test_exact_cumulative_archive(self):
+        archive = p.parents[1] / "cumulative-smali.zip"
+        with ZipFile(archive) as z:
+            original = z.read("helpers/e/e/a/AmbientLight$Layer.smali").decode("utf-8")
+        output = mod.transform(original)
+        self.assertIsInstance(output, str)
+        self.assertEqual(output.count("->ambient232Read("), 1)
+        self.assertEqual(output.count("->ambient232Schedule("), 1)
+        self.assertEqual(output.count("->getBitmap(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"), 1)
+        self.assertEqual(output.count(".field private static ambient232DelayMs:J"), 1)
+        print("PASS exact cumulative archive ambient overlay preflight")
     def test_reject_ambiguous_retry(self):
         with self.assertRaises(ValueError):
             mod.transform(FIXTURE.replace("div-int/2addr v2, v3", "const-wide/16 v2, 0x15e"))

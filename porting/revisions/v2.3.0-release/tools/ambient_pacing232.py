@@ -114,9 +114,9 @@ def transform(source):
         if w["op"].startswith("const-wide") and re.fullmatch(r",\s*(?:0x15e|350)(?:L)?\s*", w["args"]):
             retry.append(call)
         elif w["op"] == "int-to-long":
-            source = re.fullmatch(r",\s*([vp]\d+)\s*", w["args"])
-            if source:
-                reg = source[1]
+            operand = re.fullmatch(r",\s*([vp]\d+)\s*", w["args"])
+            if operand:
+                reg = operand[1]
                 prev = list(re.finditer(r"(?m)^\s*(?P<op>const(?:/\w+)?|move\S*|aget\S*|iget\S*|sget\S*|div-\S+|add-\S+|sub-\S+|mul-\S+)\s+" + re.escape(reg) + r"(?=[,\s]|$)(?P<args>[^\n]*)$", prefix[:w.start()]))
                 if prev and prev[-1]["op"].startswith("const") and re.fullmatch(r",\s*(?:0x15e|350)\s*", prev[-1]["args"]):
                     retry.append(call)

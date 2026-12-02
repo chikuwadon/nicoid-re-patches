@@ -1299,6 +1299,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Test ambient overlay on the actual cumulative source before downloading tools
+        if: steps.version.outputs.version == '2.3.2-dev.1'
+        run: python3 porting/revisions/v2.3.2-dev.1/test_ambient_pacing.py
       - name: Rebuild development MPP from pinned inputs
         if: steps.version.outputs.build == 'true'
         shell: bash
@@ -1327,7 +1330,6 @@ jobs:
         run: |
           set -euo pipefail
           w="$RUNNER_TEMP/v231"
-          python3 porting/revisions/v2.3.2-dev.1/test_ambient_pacing.py
           curl --proto '=https' --proto-redir '=https' -fLsS --retry 2 --max-time 180 https://github.com/chikuwadon/nicoid-re-patches/releases/download/v2.3.1/patches-2.3.1.mpp -o "$w/published.mpp"
           python3 porting/revisions/v2.3.2-dev.1/verify_candidate.py "$w/published.mpp" "$w/delivery/nicoid-re-v2.3.2-dev.1.mpp" "$w/smali" "$w/delivery/verification.json"
           cp "$w/ambient-source.diff" "$w/delivery/"

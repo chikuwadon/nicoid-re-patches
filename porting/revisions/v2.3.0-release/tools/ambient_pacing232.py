@@ -88,16 +88,44 @@ def transform(source):
     changed_run = CAPTURE.sub(lambda m: m[1] + "invoke-static" + (m[2] or "") + " " + m[3] +
                              ", " + NAME + "->ambient232Read(Landroid/view/TextureView;Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;",
                              run[0].group())
-    # The historical publish method schedules a 350ms retry if the backdrop
-    # is unavailable, and schedules 1000/config[8] after successful publication.
-    # Require the two distinct calls and the successful delay calculation.
+    # Smali block ordering is not Java source ordering. Identify the retry
+    # using its actual literal 350ms argument, not the first/last call.
     original_publish = publish[0].group()
     delays = list(DELAY.finditer(original_publish))
-    require(len(delays) == 2, "Unexpected publish scheduling inventory")
-    tail = original_publish[delays[0].end():delays[1].start()]
-    require(re.search(r"(?m)^\s*div-int(?:/2addr|/lit16|/lit8)?\s", tail),
-            "No configured successful sample interval calculation")
-    last = delays[-1]
+    require(len(delays) == 2, "Unexpected publish scheduling inventory:\n" + original_publish)
+    retry = []
+    for call in delays:
+        regs = re.findall(r"[vp]\d+", call[3])
+        if call[2]:
+            require(len(regs) == 2 and regs[0][0] == regs[1][0]
+                    and int(regs[1][1:]) - int(regs[0][1:]) == 3,
+                    "Unexpected range for postDelayed: " + call[0])
+            low = regs[0][0] + str(int(regs[0][1:]) + 2)
+        else:
+            require(len(regs) == 4, "Unexpected postDelayed register list: " + call[0])
+            low = regs[2]
+        # Read the most recent direct assignment to the low word. Recognize
+        # literal wide constants and the int-to-long form of the same value.
+        prefix = original_publish[:call.start()]
+        writes = list(re.finditer(r"(?m)^\s*(?P<op>(?:const(?:-wide)?(?:/\w+)?|move(?:-wide)?(?:/\w+)?|move-result(?:-wide|-object)?|int-to-long|div-\S+|mul-\S+|add-\S+|sub-\S+|iget\S*|sget\S*|aget\S*))\s+" + re.escape(low) + r"(?=[,\s]|$)(?P<args>[^\n]*)$", prefix))
+        if not writes:
+            continue
+        w = writes[-1]
+        if w["op"].startswith("const-wide") and re.fullmatch(r",\s*(?:0x15e|350)(?:L)?\s*", w["args"]):
+            retry.append(call)
+        elif w["op"] == "int-to-long":
+            source = re.fullmatch(r",\s*([vp]\d+)\s*", w["args"])
+            if source:
+                reg = source[1]
+                prev = list(re.finditer(r"(?m)^\s*(?P<op>const(?:/\w+)?|move\S*|aget\S*|iget\S*|sget\S*|div-\S+|add-\S+|sub-\S+|mul-\S+)\s+" + re.escape(reg) + r"(?=[,\s]|$)(?P<args>[^\n]*)$", prefix[:w.start()]))
+                if prev and prev[-1]["op"].startswith("const") and re.fullmatch(r",\s*(?:0x15e|350)\s*", prev[-1]["args"]):
+                    retry.append(call)
+    require(len(retry) == 1, "Cannot identify unique literal 350ms retry:\n" + original_publish)
+    last = next(call for call in delays if call is not retry[0])
+    # A successful publication must still update its glow. Keep the actual
+    # retry invocation untouched even when the compiler places it last.
+    require("->invalidateSelf()V" in original_publish or re.search(r"(?m)^\s*div-(?:int|long)(?:/\S+)?\s", original_publish),
+            "No successful publication marker:\n" + original_publish)
     call = last[1] + "invoke-static" + (last[2] or "") + " " + last[3] + ", " + NAME + "->ambient232Schedule(Landroid/os/Handler;Ljava/lang/Runnable;J)Z"
     changed_publish = original_publish[:last.start()] + call + original_publish[last.end():]
     changes = [(run[0], changed_run), (publish[0], changed_publish)]

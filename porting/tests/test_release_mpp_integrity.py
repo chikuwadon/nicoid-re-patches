@@ -83,7 +83,14 @@ class ReleaseMppIntegrityTest(unittest.TestCase):
     def test_jvm_jar_is_isolated_from_android_mpp(self):
         gradle = (ROOT / "patches/build.gradle.kts").read_text()
         self.assertIn('val jvmPatchJar = tasks.register<Jar>("jvmPatchJar")', gradle)
-        self.assertNotIn('tasks.named<Jar>("jar") {', gradle)
+        # The compatibility manifest setting must not relocate the Android archive.
+        manifest_only = 'tasks.named<Jar>("jar") {\n            manifest.attributes("Patcher-Version" to "2.5.0")\n        }'
+        self.assertLessEqual(gradle.count(manifest_only), 1)
+        self.assertNotIn('tasks.named<Jar>("jar") {', gradle.replace(manifest_only, ''))
+        if manifest_only in gradle:
+            prepare = (ROOT / ".github/scripts/prepare-v2.3.0-mpp.sh").read_text()
+            self.assertIn('generatePatchesList changed the compiled Android MPP', prepare)
+            self.assertIn('compare_reviewed.py" independent', prepare)
         self.assertIn('destinationDirectory.set(layout.buildDirectory.dir("jvm-libs"))', gradle)
         self.assertIn('from(sourceSets["main"].output)', gradle)
         self.assertIn('attributes["Version"] = project.version.toString()', gradle)

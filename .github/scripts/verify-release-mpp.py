@@ -65,6 +65,10 @@ def inspect(bundle: Path, version: str, baseline: Path | None = None) -> dict:
             native = archive.read("nicoid/method-delta.dex")
             require(helpers.startswith(b"dex\n"), "Invalid helper DEX signature")
             require(native.startswith(b"dex\n"), "Invalid native DEX signature")
+            if version == "2.3.0":
+                require(sha256(bundle.read_bytes()) == "06cfb2479e19e27fa4621fa5a0aa4ca0fbd7a14fedfcaaf35282f79a4cabc662", "Unreviewed v2.3.0 MPP")
+                require(len(archive.namelist()) == len(set(archive.namelist())) == 87, "Unexpected v2.3.0 package members")
+                require("nicoid/cast-sdk.zip" in archive.namelist() and "META-INF/nicoid-cast/NOTICE.txt" in archive.namelist(), "Cast SDK or notices missing")
             if version == "2.2.0":
                 # Reviewed notice-only package. The source/license/release gates are separate.
                 require(sha256(bundle.read_bytes()) ==

@@ -780,7 +780,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]2[.]0[[:space:]]*$' gradle.properties; then
+          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]0[[:space:]]*$' gradle.properties; then
+            bash .github/scripts/prepare-v2.3.0-mpp.sh
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]2[.]0[[:space:]]*$' gradle.properties; then
             sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
             test -n "$sdk"
             android="$sdk/platforms/android-37.2/android.jar"
@@ -825,7 +827,11 @@ jobs:
             fi
           fi
           output="/tmp/nicoid-re-$version.mpp"
-          if [[ "$version" == "2.2.0" ]]; then
+          if [[ "$version" == "2.3.0" ]]; then
+            compiled="patches/build/libs/patches-$version.mpp"
+            python3 .github/scripts/verify-release-mpp.py check 2.3.0 "$compiled"
+            cp "$compiled" "$output"
+          elif [[ "$version" == "2.2.0" ]]; then
             compiled="patches/build/libs/patches-$version.mpp"
             test -s "$compiled"
             python3 .github/scripts/verify-release-mpp.py check 2.2.0 "$compiled"

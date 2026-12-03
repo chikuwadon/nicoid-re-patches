@@ -35,3 +35,39 @@ def normalized_labels(body):
     if not mapping:return body
     token=re.compile(r'"(?:\\.|[^"\\])*"|#[^\n]*|(?<![\w$])(?::[A-Za-z_][A-Za-z0-9_$]*)')
     return token.sub(lambda m:mapping.get(m[0],m[0]),body)
+
+
+def normalized_debug_positions(body):
+    """Canonicalize only adjacent label/line directives at the same DEX PC.
+
+    Neither directive emits an instruction. Preserve the order of line records
+    relative to other line records, and labels relative to other labels.
+    Never cross an instruction, catch, payload or other debug directive.
+    """
+    label=re.compile(r"^[ \t]*:[A-Za-z_][A-Za-z0-9_$]*[ \t]*$")
+    line=re.compile(r"^[ \t]*\.line [0-9]+[ \t]*$")
+    lines=body.splitlines()
+    result=[]
+    pending=[]
+    def flush():
+        if not pending:return
+        labels=[x for x in pending if label.fullmatch(x)]
+        records=[x for x in pending if line.fullmatch(x)]
+        if labels and records:
+            result.extend(labels)
+            result.extend(records)
+        else:
+            result.extend(pending)
+        pending.clear()
+    for item in lines:
+        if not item.strip():
+            # Blank lines do not advance PC; the previous comparator already
+            # ignores whitespace-only separators.
+            continue
+        if label.fullmatch(item) or line.fullmatch(item):
+            pending.append(item)
+        else:
+            flush()
+            result.append(item)
+    flush()
+    return "\n".join(result)+("\n" if body.endswith("\n") else "")

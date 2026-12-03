@@ -25,6 +25,23 @@ class Policy(unittest.TestCase):
         self.assertEqual(normalized_labels(a),normalized_labels(b))
         self.assertNotEqual(normalized_labels(a),normalized_labels(b.replace("v0","v2")))
         self.assertIn('":new_branch"',normalized_labels(a))
+    def test_debug_label_same_pc(self):
+        a='    if-eqz v0, :original_category_240\n    return-object v0\n    :original_category_240\n\n    .line 173\n    invoke-virtual {p0}, Landroid/preference/Preference;->getKey()Ljava/lang/String;\n'
+        b='    if-eqz v0, :cond_0\n    return-object v0\n    .line 173\n    :cond_0\n    invoke-virtual {p0}, Landroid/preference/Preference;->getKey()Ljava/lang/String;\n'
+        canonical=lambda body:normalized_debug_positions(normalized_labels(body))
+        self.assertEqual(canonical(a),canonical(b))
+        self.assertNotEqual(canonical(a),canonical(b.replace(".line 173",".line 174")))
+        self.assertNotEqual(canonical(a),canonical(b.replace("{p0}","{v1}")))
+        self.assertNotEqual(canonical(a),canonical(b.replace("return-object v0\n    .line 173"," .line 173\n    return-object v0")))
+    def test_debug_does_not_cross_other_directives(self):
+        a='    :cond_0\n    .local v0, "x":I\n    .line 173\n    return-void\n'
+        b='    .line 173\n    .local v0, "x":I\n    :cond_0\n    return-void\n'
+        self.assertNotEqual(normalized_debug_positions(a),normalized_debug_positions(b))
+    def test_multiple_debug_records(self):
+        a='    .line 173\n    :cond_0\n    .line 174\n    :goto_0\n    return-void\n'
+        b='    :cond_0\n    :goto_0\n    .line 173\n    .line 174\n    return-void\n'
+        self.assertEqual(normalized_debug_positions(a),normalized_debug_positions(b))
+        self.assertNotEqual(normalized_debug_positions(a),normalized_debug_positions(b.replace(".line 173\n    .line 174",".line 174\n    .line 173")))
     def test_callback(self):
         source=(HERE/"stock_callback.smali").read_text()
         self.assertEqual(source.count(".field public "),3)

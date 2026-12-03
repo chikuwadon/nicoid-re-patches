@@ -43,9 +43,9 @@ def changes(old,donor):
 def compare_edited(want,actual,name,relocations):
     # Other classes continue using the prior strict comparator unchanged.
     for sig,body in prev.methods(want).items():
-        want=want.replace(body,normalized_labels(body),1)
+        want=want.replace(body,normalized_debug_positions(normalized_labels(body)),1)
     for sig,body in prev.methods(actual).items():
-        actual=actual.replace(body,normalized_labels(body),1)
+        actual=actual.replace(body,normalized_debug_positions(normalized_labels(body)),1)
     p.compare_class(want,actual,name,relocations)
 def build_delta(data,w,cp):
     old=m.disassemble(data,w/"delta-before",cp)

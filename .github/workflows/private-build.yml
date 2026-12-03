@@ -1291,23 +1291,33 @@ jobs:
           persist-credentials: false
           # The integration artifact includes a diff from the exact reviewed dev.2 commit.
           fetch-depth: 0
-      - name: Reuse exact verified dev.6 for audit-only changes
+      - name: Reuse exact verified dev.6 for the bounded dev.8 overlay
         id: dependency_reuse
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          anchor=b45797222b4ab010c95eec1a4d1cb5e8f4b9e251
-          if ! git merge-base --is-ancestor "$anchor" HEAD || ! git diff --quiet "$anchor" HEAD -- . ':(exclude).github/workflows/private-build.yml' ':(exclude)porting/revisions/v2.3.2-dependency-audit/**' ':(exclude)porting/revisions/v2.3.2-dev.7/README.md'; then
-            echo "Not an audit-only tree; use the full reconstruction path"
+          anchor=8a1f472ad0a2e5170fd972d05c0e3b819cb5ff9d
+          if ! git merge-base --is-ancestor "$anchor" HEAD || ! git diff --quiet "$anchor" HEAD -- . ':(exclude).github/workflows/private-build.yml' ':(exclude)porting/revisions/v2.3.2-dev.8/**' ':(exclude)extensions/extension/src/main/java/e/e/a/PageCache.java'; then
+            echo "Not the bounded dev.8 overlay; use the full reconstruction path"
             exit 0
           fi
           w="$RUNNER_TEMP/v231"
           mkdir -p "$w/dependency-audit"
           if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15675087946/zip" > "$w/dev6-audit-input.zip"; then
-            python3 porting/revisions/v2.3.2-dependency-audit/audit_dependencies.py "$w/dev6-audit-input.zip" "$w/dependency-audit/dependency-audit.json"
-            echo "37411679ad11debcc48a2cc0541866dcf9ebdd3772a814d53b1d21568ff79cf0  $w/dependency-audit/dependency-audit.json" | sha256sum -c -
+            python3 - "$w" <<'PY'
+          import hashlib, sys
+          from pathlib import Path
+          from zipfile import ZipFile
+          w=Path(sys.argv[1])
+          name="nicoid-re-v2.3.2-dev.6.mpp"
+          with ZipFile(w/"dev6-audit-input.zip") as z:
+              assert z.namelist()==[name] and z.testzip() is None
+              data=z.read(name)
+          assert hashlib.sha256(data).hexdigest()=="e0f7101164ff4c8fa26ec8c67a8b633c5364abc55b488880cbb195cee0b92188"
+          (w/name).write_bytes(data)
+          PY
             echo "reused=true" >> "$GITHUB_OUTPUT"
           else
             rm -f "$w/dev6-audit-input.zip"
@@ -1324,7 +1334,7 @@ jobs:
             echo "version=$version" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        if: steps.version.outputs.build == 'true'
+        if: steps.version.outputs.build == 'true' || steps.dependency_reuse.outputs.reused == 'true'
         with:
           distribution: temurin
           java-version: '21'
@@ -1413,33 +1423,25 @@ jobs:
         if: steps.cast_integration.outcome == 'success'
         shell: bash
         run: bash porting/revisions/v2.3.2-dev.6/build_candidate.sh "$RUNNER_TEMP/v231"
-      - name: Audit remaining dependencies of reconstructed dev.6
-        if: steps.morphe_compatibility.outcome == 'success'
+      - name: Build and verify dev.8 cache regression candidate
+        id: quality_dev8
+        if: steps.dependency_reuse.outputs.reused == 'true' || steps.morphe_compatibility.outcome == 'success'
         shell: bash
-        run: |
-          set -euo pipefail
-          w="$RUNNER_TEMP/v231"
-          mkdir -p "$w/dependency-audit"
-          python3 porting/revisions/v2.3.2-dependency-audit/audit_dependencies.py "$w/nicoid-re-v2.3.2-dev.6.mpp" "$w/dependency-audit/dependency-audit.json"
-          echo "37411679ad11debcc48a2cc0541866dcf9ebdd3772a814d53b1d21568ff79cf0  $w/dependency-audit/dependency-audit.json" | sha256sum -c -
+        run: bash porting/revisions/v2.3.2-dev.8/build_candidate.sh "$RUNNER_TEMP/v231"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.dependency_reuse.outputs.reused == 'true'
+        if: steps.quality_dev8.outcome == 'success'
         with:
-          name: nicoid-re-dev6-dependency-audit
-          path: ${{ runner.temp }}/v231/dependency-audit/dependency-audit.json
+          name: nicoid-re-v2.3.2-dev.8-hotfix-mpp
+          path: ${{ runner.temp }}/v231/dev8-delivery/*.mpp
           if-no-files-found: error
           retention-days: 3
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always() && steps.version.outputs.version == '2.3.2-dev.2'
+        if: always() && (steps.dependency_reuse.outputs.reused == 'true' || steps.version.outputs.version == '2.3.2-dev.2')
         with:
-          name: nicoid-re-dev6-dependency-verification
+          name: nicoid-re-v2.3.2-dev.8-verification
           path: |
-            ${{ runner.temp }}/v231/delivery/SHA256SUMS
-            ${{ runner.temp }}/v231/delivery/*.json
-            ${{ runner.temp }}/v231/delivery/*.diff
-            ${{ runner.temp }}/v231/r8-integration-audit/*
+            ${{ runner.temp }}/v231/dev8-audit/*
             ${{ runner.temp }}/v231/dev6-audit/*
-            ${{ runner.temp }}/v231/dependency-audit/*
           if-no-files-found: warn
           retention-days: 3
       - name: Verify stable candidate against the recorded dev.2 MPP

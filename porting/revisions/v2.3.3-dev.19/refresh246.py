@@ -26,8 +26,12 @@ def refresh(body):
         "    iget-object v1, p1, "+SESSION+"->anchor:Ljava/lang/String;\n\n"
         "    iget v2, p1, "+SESSION+"->position:I\n\n"
         "    invoke-static {v0, v1, v2}, "+OWNER+"->findRow246("+ARRAY+"Ljava/lang/String;I)I\n\n"
-        "    move-result p0\n\n    :goto_3\n")
+        "    move-result p0\n\n")
     body=body[:m.start()]+replacement+body[m.end():]
+    # No branch to the old success label remains after replacing the loop.
+    # Do not leave an unreferenced label that baksmali necessarily discards.
+    if re.search(r"\b(?:goto(?:/16|/32)?|if-[^\s]+)[^\n]*:goto_3\b",body):
+        raise ValueError("Unexpected remaining branch to removed anchor")
     body=once(body,"    :cond_7\n    add-int/lit8 p0, p0, 0x1\n\n    goto :goto_2\n\n","")
     return once(body,"    invoke-virtual {v1, p0, p2}, "+LIST+"->setSelectionFromTop(II)V",
                      "    invoke-static {v1, p0, p2}, "+OWNER+"->restorePosition246("+LIST+"II)V")

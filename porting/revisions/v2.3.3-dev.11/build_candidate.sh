@@ -70,7 +70,7 @@ echo "7bb8a40d5d029a8a3dd0e8aec5019949b021f61d8ece357902678fe819c33272  $base" |
 candidate="$w/delivery/nicoid-re-v$version.mpp"
 timeout 240 python3 "$rev/overlay.py" "$base" "$w/dex/classes.dex" "$toolroot/smali" "$candidate" "$w/audit/verification.json" "$version"
 python3 .github/scripts/verify_android_mpp.py "$candidate" "$version"
-if [[ "$version" == 2.3.3-dev.14 || "$version" == 2.3.3-dev.15 || "$version" == 2.3.3-dev.16 || "$version" == 2.3.3-dev.17 || "$version" == 2.3.3-dev.18 ]]; then
+if [[ "$version" == 2.3.3-dev.14 || "$version" == 2.3.3-dev.15 || "$version" == 2.3.3-dev.16 || "$version" == 2.3.3-dev.17 || "$version" == 2.3.3-dev.18 || "$version" == 2.3.3-dev.19 ]]; then
   python3 .github/scripts/verify_runtime_inventory.py "$candidate" "$version" | tee "$w/audit/runtime-inventory.txt"
 fi
 (cd "$w/delivery" && sha256sum *.mpp) > "$w/audit/SHA256SUMS"

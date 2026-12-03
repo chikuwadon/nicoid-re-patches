@@ -19,6 +19,7 @@ class RefreshContract(unittest.TestCase):
         self.assertEqual(result.count("->findRow246("),1)
         self.assertEqual(result.count("->restorePosition246("),1)
         self.assertNotIn(":goto_2",result)
+        self.assertNotIn(":goto_3",result)
         with self.assertRaises(ValueError):refresh(result)
     def test_cache(self):
         src=(".registers 10\n    invoke-static {v2, v3}, "+TOP+"\n\n"

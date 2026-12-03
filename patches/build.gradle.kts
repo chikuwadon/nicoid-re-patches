@@ -85,12 +85,13 @@ run {
             inputs.file(layout.buildDirectory.file("libs/patches-2.3.2.mpp"))
             outputs.upToDateWhen { false }
         }
-        if (project.version.toString() == "2.3.3-dev.5") {
+        if (project.version.toString() == "2.3.3-dev.6") {
             inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.1"))
             inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.2"))
             inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.3"))
             inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.4"))
             inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.5"))
+            inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.6"))
             outputs.upToDateWhen { false }
         }
         outputs.dir(cumulativeResources)

@@ -4,6 +4,7 @@ import copy, importlib.util, json, re, subprocess, sys, tempfile
 from pathlib import Path
 from zipfile import ZipFile
 from hooks241 import *
+import audit241
 root=Path(__file__).resolve().parents[1]
 _saved=sys.path[:]
 try:
@@ -21,6 +22,31 @@ def edit(raw,sig,fn):
 def changes(old):
     return {HOST:edit(old[HOST][1],"bar()V",bar),
             "Le/e/a/Refresh192;":edit(old["Le/e/a/Refresh192;"][1],"finish(Ljava/lang/Object;Le/e/a/Refresh192$Session;Z)V",refresh)}
+def patch_root(data,w,cp):
+    # The hotfix builds from a pinned MPP, not the Gradle-compiled root.
+    # Update the two executable patcher classes as well as source mirrors.
+    m.require(m.sha(data)==audit241.ROOT_SHA,"Unexpected root patch DEX")
+    old=m.disassemble(data,w/"root-before",cp)
+    legacy=audit241.LEGACY;cast=audit241.CAST
+    changed={
+        legacy:edit(edit(old[legacy][1],"<clinit>()V",audit241.register_motion),
+                    "requireAuditedCastInventory(Ljava/lang/Object;)V",audit241.legacy_guard),
+        cast:edit(old[cast][1],"installCastSdk(Lapp/morphe/patcher/patch/BytecodePatchContext;Ljava/io/InputStream;)V",audit241.cast_guard),
+    }
+    for name,raw in changed.items():old[name][0].write_text(raw,encoding="utf-8")
+    dest=w/"root-fixed.dex"
+    subprocess.run(["java","-Xmx900m","-cp",cp,"org.jf.smali.Main","assemble","-j","1","-a","28","-o",str(dest),str(w/"root-before")],check=True,timeout=90)
+    result=dest.read_bytes()
+    actual=m.disassemble(result,w/"root-after",cp)
+    m.require(old.keys()==actual.keys() and len(actual)==29,"Unexpected root class inventory")
+    for name,(_,raw) in actual.items():
+        want=changed.get(name,old[name][1])
+        if prev.norm(want)!=prev.norm(raw):
+            if name in changed:v10.compare_edited(want,raw,name,[])
+            else:p.compare_class(want,raw,name,[])
+    m.require(actual[legacy][1].count('"'+OWNER+'"')==1,"Missing explicit motion inventory")
+    return result
+
 def build(base,donor,tools,out,report):
     m.require(m.sha(base.read_bytes())==BASE,"Not exact verified dev.10")
     cp=":".join(str(f) for f in sorted(tools.rglob("*.jar")));m.require(cp,"Missing smali tools")
@@ -31,6 +57,7 @@ def build(base,donor,tools,out,report):
         compiled=m.disassemble(donor.read_bytes(),w/"donor",cp)
         m.require(set(compiled)=={OWNER} and OWNER not in old,"Unexpected donor classes")
         new=changes(old)
+        root_dex=patch_root(a.read("classes.dex"),w,cp)
         m.require(len(old)==8908 and not set(new)&m.dex_inventory(a.read("nicoid/method-delta.dex"))["names"],"Helper override/inventory")
         m.require(OWNER not in m.dex_inventory(a.read("nicoid/method-delta.dex"))["names"],"Donor overlaps delta")
         donorpath=w/"before/e/e/a/TabMotion241.smali"
@@ -50,14 +77,14 @@ def build(base,donor,tools,out,report):
                 if name in new or name==OWNER:v10.compare_edited(want,actual,name,relocations)
                 else:p.compare_class(want,actual,name,relocations)
         manifest=a.read(prev.MANIFEST);needle=("Version: "+OLD+"\r\n").encode();m.require(manifest.count(needle)==1,"Manifest version")
-        updates={prev.HELPERS:dest.read_bytes(),prev.MANIFEST:manifest.replace(needle,("Version: "+NEW+"\r\n").encode())}
+        updates={"classes.dex":root_dex,prev.HELPERS:dest.read_bytes(),prev.MANIFEST:manifest.replace(needle,("Version: "+NEW+"\r\n").encode())}
         with ZipFile(out,"x") as z:
             for info in a.infolist():z.writestr(copy.copy(info),updates.get(info.filename,a.read(info.filename)),compresslevel=9)
         with ZipFile(out) as b:
             m.require(b.testzip() is None and b.namelist()==names,"MPP inventory")
             for name in names:m.require(b.read(name)==updates.get(name,a.read(name)),"Unexpected member "+name)
         result={"baseline_sha256":BASE,"candidate_sha256":m.sha(out.read_bytes()),"bytes":out.stat().st_size,
-                "classes":len(emitted),"changed_classes":sorted(new),"added_classes":[OWNER],"unchanged_members":len(names)-2,
+                "classes":len(emitted),"changed_classes":sorted(new),"added_classes":[OWNER],"unchanged_members":len(names)-3,"audited_inventory":{"merged":16925,"post_prune":11425,"legacy_sdk":527,"removed":5500,"base_hash_unchanged":True},"root_sha256":m.sha(root_dex),
                 "encoding_equivalent":relocations,"visual_feedback":"main tab underline movement and missing refresh anchor fallback","device_verified":False}
     report.write_text(json.dumps(result,indent=2)+"\n");print("PASS dev.11 tab motion and refresh identity",json.dumps(result),flush=True)
 if __name__=="__main__":build(*map(Path,sys.argv[1:]))

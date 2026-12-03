@@ -45,6 +45,7 @@ public final class PruneCompatibilityTest {
         Class<?> memory=Class.forName("app.morphe.patcher.dex.MemoryDexFile");
         memory.getMethod("getOriginalFile");memory.getMethod("getBytes");
         prune.getMethod("requireAuditedCastInventory",Object.class);
+        prune.getMethod("runAudited",Object.class);
         Class<?> type=Class.forName("app.nicoid.patches.LegacyGoogleServicesKt");
         Method profile=type.getDeclaredMethod("legacySdkReferenceProfile",Map.class,Map.class);
         Map<String,Integer> expected=new LinkedHashMap<>(),unpruned=new LinkedHashMap<>();

@@ -207,6 +207,11 @@ public final class LegacyOkHttpPrune262 {
  private static boolean supportedModernPatcher(String version){
   return "2.7.0".equals(version)||"2.8.1".equals(version);
  }
+ // Keep the Kotlin call site on its original source line; do not shift unrelated debug tables.
+ public static void runAudited(Object context)throws Exception{
+  run(context);
+  requireAuditedCastInventory(context);
+ }
  public static void requireAuditedCastInventory(Object context)throws Exception{
   Object pc=call(context,"getPatchClasses$morphe_patcher");
   Map<?,?> map=(Map<?,?>)call(pc,"getClassMap$morphe_patcher");

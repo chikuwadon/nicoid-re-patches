@@ -794,8 +794,7 @@ val nicoidModPatch = bytecodePatch(
                 """.trimIndent())
             }
         }
-        LegacyOkHttpPrune262.run(this)
-        LegacyOkHttpPrune262.requireAuditedCastInventory(this)
+        LegacyOkHttpPrune262.runAudited(this)
         migrateCastPublicCalls()
         isolateLegacyGoogleServices()
         Payload.open("cast-sdk.zip").use { installCastSdk(it) }

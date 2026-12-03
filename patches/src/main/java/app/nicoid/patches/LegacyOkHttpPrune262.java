@@ -206,7 +206,7 @@ public final class LegacyOkHttpPrune262 {
  private static final String OWNER="Le/d/b/b/e/n/r/b;";
  // Explicitly reviewed modern compiler versions; never accept unknown versions.
  private static boolean supportedModernPatcher(String version){
-  return "2.7.0".equals(version)||"2.8.1".equals(version);
+  return "2.7.0".equals(version)||"2.8.1".equals(version)||"2.8.2".equals(version);
  }
  // Keep the Kotlin call site on its original source line; do not shift unrelated debug tables.
  public static void runAudited(Object context)throws Exception{

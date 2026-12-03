@@ -4,6 +4,7 @@ repo=$(cd "$(dirname "$0")/../../.." && pwd -P); cd "$repo"
 w=$(realpath -m "$1"); toolroot=$(realpath -m "${2:-$w}")
 rev="$repo/porting/revisions/v2.3.3-dev.11"
 version="${3:-2.3.3-dev.11}"
+if [[ "$version" == "2.3.3-dev.27" ]]; then exec bash "$repo/porting/revisions/v2.3.3-dev.27/build_candidate.sh" "$w" "$toolroot"; fi
 if [[ "$version" == "2.3.3-dev.26" ]]; then exec bash "$repo/porting/revisions/v2.3.3-dev.26/build_candidate.sh" "$w" "$toolroot"; fi
 if [[ "$version" == "2.3.3-dev.25" ]]; then exec bash "$repo/porting/revisions/v2.3.3-dev.25/build_candidate.sh" "$w" "$toolroot"; fi
 if [[ "$version" == "2.3.3-dev.24" ]]; then exec bash "$repo/porting/revisions/v2.3.3-dev.24/build_candidate.sh" "$w" "$toolroot"; fi

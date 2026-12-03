@@ -85,7 +85,7 @@ run {
             inputs.file(layout.buildDirectory.file("libs/patches-2.3.2.mpp"))
             outputs.upToDateWhen { false }
         }
-        if (project.version.toString() in setOf("2.3.3-dev.11", "2.3.3-dev.12", "2.3.3-dev.13", "2.3.3-dev.14", "2.3.3-dev.15", "2.3.3-dev.16", "2.3.3-dev.17", "2.3.3-dev.18", "2.3.3-dev.19", "2.3.3-dev.20", "2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26")) {
+        if (project.version.toString() in setOf("2.3.3-dev.11", "2.3.3-dev.12", "2.3.3-dev.13", "2.3.3-dev.14", "2.3.3-dev.15", "2.3.3-dev.16", "2.3.3-dev.17", "2.3.3-dev.18", "2.3.3-dev.19", "2.3.3-dev.20", "2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26", "2.3.3-dev.27")) {
             inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.1"))
             inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.2"))
             inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.3"))
@@ -97,20 +97,21 @@ run {
             inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.9"))
             inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.10"))
             inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.11"))
-            if (project.version.toString() in setOf("2.3.3-dev.15", "2.3.3-dev.16", "2.3.3-dev.17", "2.3.3-dev.18", "2.3.3-dev.19", "2.3.3-dev.20", "2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.15"))
-            if (project.version.toString() in setOf("2.3.3-dev.16", "2.3.3-dev.17", "2.3.3-dev.18", "2.3.3-dev.19", "2.3.3-dev.20", "2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.16"))
-            if (project.version.toString() in setOf("2.3.3-dev.17", "2.3.3-dev.18", "2.3.3-dev.19", "2.3.3-dev.20", "2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.17"))
-            if (project.version.toString() in setOf("2.3.3-dev.18", "2.3.3-dev.19", "2.3.3-dev.20", "2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.18"))
-            if (project.version.toString() in setOf("2.3.3-dev.19", "2.3.3-dev.20", "2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.19"))
-            if (project.version.toString() in setOf("2.3.3-dev.20", "2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.20"))
-            if (project.version.toString() in setOf("2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.21"))
-            if (project.version.toString() in setOf("2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.22"))
-            if (project.version.toString() in setOf("2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.23"))
-            if (project.version.toString() in setOf("2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.24"))
-            if (project.version.toString() in setOf("2.3.3-dev.25", "2.3.3-dev.26")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.25"))
-            if (project.version.toString() == "2.3.3-dev.26") {
+            if (project.version.toString() in setOf("2.3.3-dev.15", "2.3.3-dev.16", "2.3.3-dev.17", "2.3.3-dev.18", "2.3.3-dev.19", "2.3.3-dev.20", "2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26", "2.3.3-dev.27")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.15"))
+            if (project.version.toString() in setOf("2.3.3-dev.16", "2.3.3-dev.17", "2.3.3-dev.18", "2.3.3-dev.19", "2.3.3-dev.20", "2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26", "2.3.3-dev.27")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.16"))
+            if (project.version.toString() in setOf("2.3.3-dev.17", "2.3.3-dev.18", "2.3.3-dev.19", "2.3.3-dev.20", "2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26", "2.3.3-dev.27")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.17"))
+            if (project.version.toString() in setOf("2.3.3-dev.18", "2.3.3-dev.19", "2.3.3-dev.20", "2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26", "2.3.3-dev.27")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.18"))
+            if (project.version.toString() in setOf("2.3.3-dev.19", "2.3.3-dev.20", "2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26", "2.3.3-dev.27")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.19"))
+            if (project.version.toString() in setOf("2.3.3-dev.20", "2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26", "2.3.3-dev.27")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.20"))
+            if (project.version.toString() in setOf("2.3.3-dev.21", "2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26", "2.3.3-dev.27")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.21"))
+            if (project.version.toString() in setOf("2.3.3-dev.22", "2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26", "2.3.3-dev.27")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.22"))
+            if (project.version.toString() in setOf("2.3.3-dev.23", "2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26", "2.3.3-dev.27")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.23"))
+            if (project.version.toString() in setOf("2.3.3-dev.24", "2.3.3-dev.25", "2.3.3-dev.26", "2.3.3-dev.27")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.24"))
+            if (project.version.toString() in setOf("2.3.3-dev.25", "2.3.3-dev.26", "2.3.3-dev.27")) inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.25"))
+            if (project.version.toString() in setOf("2.3.3-dev.26", "2.3.3-dev.27")) {
                 inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.26"))
                 inputs.file(rootProject.file(".github/scripts/audit_predictive_back.py"))
+                if (project.version.toString() == "2.3.3-dev.27") inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.27"))
             }
             outputs.upToDateWhen { false }
         }

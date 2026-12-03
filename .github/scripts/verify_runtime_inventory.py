@@ -85,13 +85,13 @@ def dex_inventory(data):
 
 
 def verify_payloads(read, version):
-    require(version in PROFILE_VERSIONS or version in {'2.3.3-dev.27','2.3.3-dev.29','2.3.3-dev.30'}, 'No reviewed dual-runtime inventory profile for '+version)
-    executables = EXECUTABLES_29 if version in {'2.3.3-dev.29','2.3.3-dev.30'} else EXECUTABLES_27 if version == '2.3.3-dev.27' else EXECUTABLES
+    require(version in PROFILE_VERSIONS or version in {'2.3.3-dev.27','2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31'}, 'No reviewed dual-runtime inventory profile for '+version)
+    executables = EXECUTABLES_29 if version in {'2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31'} else EXECUTABLES_27 if version == '2.3.3-dev.27' else EXECUTABLES
     for name, expected in executables.items():
         require(digest(read(name)) == expected, 'Unreviewed or stale executable: '+name)
     for name, expected in INVENTORIES.items():
         require(dex_inventory(read(name)) == expected, 'Unreviewed class inventory: '+name)
-    return {'profile': 'device-reviewed-dev.29' if version in {'2.3.3-dev.29','2.3.3-dev.30'} else 'device-reviewed-dev.27' if version == '2.3.3-dev.27' else 'device-reviewed-dev.13', 'executables': len(executables), 'inventories': len(INVENTORIES)}
+    return {'profile': 'device-reviewed-dev.29' if version in {'2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31'} else 'device-reviewed-dev.27' if version == '2.3.3-dev.27' else 'device-reviewed-dev.13', 'executables': len(executables), 'inventories': len(INVENTORIES)}
 
 
 def verify_bundle(bundle, version):

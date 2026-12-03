@@ -3,14 +3,14 @@ set -euo pipefail
 source_dir=$(realpath "$1"); out=$(realpath -m "$2"); work=$(realpath "$3")
 tmp=$(mktemp -d); trap 'rm -rf -- "$tmp"' EXIT
 version="${4:?patch version required}"
-if [[ "$version" == 2.3.2 || "$version" == 2.3.3-dev.3 ]]; then
+if [[ "$version" == 2.3.2 || "$version" == 2.3.3-dev.4 ]]; then
   repo=$(realpath "$source_dir/../../..")
   if [[ "$version" == 2.3.2 ]]; then
     bundle="$repo/patches/build/libs/patches-2.3.2.mpp"
     python3 "$repo/.github/scripts/verify-release-mpp.py" check 2.3.2 "$bundle"
   else
-    bash "$repo/porting/revisions/v2.3.3-dev.3/build_candidate.sh" "$tmp/candidate" "$work"
-    bundle="$tmp/candidate/delivery/nicoid-re-v2.3.3-dev.3.mpp"
+    bash "$repo/porting/revisions/v2.3.3-dev.4/build_candidate.sh" "$tmp/candidate" "$work"
+    bundle="$tmp/candidate/delivery/nicoid-re-v2.3.3-dev.4.mpp"
   fi
   python3 - "$bundle" "$tmp/payload" <<'PY'
 import stat, sys

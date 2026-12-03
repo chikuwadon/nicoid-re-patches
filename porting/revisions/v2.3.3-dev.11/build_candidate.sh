@@ -4,6 +4,7 @@ repo=$(cd "$(dirname "$0")/../../.." && pwd -P); cd "$repo"
 w=$(realpath -m "$1"); toolroot=$(realpath -m "${2:-$w}")
 rev="$repo/porting/revisions/v2.3.3-dev.11"
 version="${3:-2.3.3-dev.11}"
+if [[ "$version" == "2.3.3-dev.25" ]]; then exec bash "$repo/porting/revisions/v2.3.3-dev.25/build_candidate.sh" "$w" "$toolroot"; fi
 if [[ "$version" == "2.3.3-dev.24" ]]; then exec bash "$repo/porting/revisions/v2.3.3-dev.24/build_candidate.sh" "$w" "$toolroot"; fi
 case "$version" in 2.3.3-dev.11|2.3.3-dev.12|2.3.3-dev.13|2.3.3-dev.14|2.3.3-dev.15|2.3.3-dev.16|2.3.3-dev.17|2.3.3-dev.18|2.3.3-dev.19|2.3.3-dev.20|2.3.3-dev.21|2.3.3-dev.22|2.3.3-dev.23) ;; *) echo "Unsupported candidate version: $version" >&2; exit 1;; esac
 mkdir -p "$w/audit" "$w/delivery" "$w/classes" "$w/dex" "$toolroot/build/libs"

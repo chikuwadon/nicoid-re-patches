@@ -74,7 +74,20 @@ jobs:
             python3 porting/revisions/v2.3.3-dev.11/test_motion241.py
             # Trace real Java/Kotlin sources and both motion donors. The private
             # candidate job independently verifies actual MPP bytecode/resources.
-            timeout 12m ./gradlew :patches:compileJava :patches:compileKotlin :patches:compileNicoidHelpers --no-daemon --no-build-cache --rerun-tasks
+            # Retry only the exact pinned plugin resolution failure, not compilation errors.
+            for attempt in 1 2 3; do
+              gradle_log="$RUNNER_TEMP/codeql-gradle-$attempt.log"
+              if timeout 5m ./gradlew :patches:compileJava :patches:compileKotlin :patches:compileNicoidHelpers --no-daemon --no-build-cache --rerun-tasks 2>&1 | tee "$gradle_log"; then
+                break
+              else
+                result=$?
+                if [[ "$attempt" == 3 ]] || ! grep -Fq "Plugin [id: 'app.morphe.patches', version: '2.1.2'] was not found" "$gradle_log"; then
+                  exit "$result"
+                fi
+                echo "::warning::Pinned Morphe plugin resolution failed; retry $attempt of 2"
+                sleep "$((attempt * 10))"
+              fi
+            done
             sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
             android="$sdk/platforms/android-37.2/android.jar"
             if [[ ! -f "$android" ]]; then timeout 180 sdkmanager --install 'platforms;android-37.2'; fi
@@ -125,7 +138,184 @@ jobs:
                 fi
               fi
             fi
+            if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]3[012][[:space:]]*
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]2[.]0[[:space:]]*$' gradle.properties; then
+            sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+            test -n "$sdk"
+            android="$sdk/platforms/android-37.2/android.jar"
+            if [[ ! -f "$android" ]]; then
+              sdkmanager --install 'platforms;android-37.2'
+            fi
+            test -f "$android"
+            test -x "${JAVA_HOME_21_X64:?Java 21 required}/bin/java"
+            python3 porting/revisions/v2.2.0-recovery/prepare-ci-inputs.py "$RUNNER_TEMP/v220-inputs" --android-jar "$android"
+            bash .github/scripts/prepare-v2.2.0-mpp.sh "$RUNNER_TEMP/v220-inputs" "$JAVA_HOME_21_X64"
+            python3 .github/scripts/verify-release-mpp.py record 2.2.0
+            python3 .github/scripts/verify-v2.2.0-prepared-release.py 2.2.0
+            # Smali payloads require separate bytecode security and reference audits.
+          else
+            ./gradlew clean :patches:buildAndroid :patches:generatePatchesList --no-daemon --no-build-cache --rerun-tasks
+          fi
+      - name: Verify XXE and URL denial-of-service security regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/nicoid-codeql-security-tests
+          curl -fLs --retry 2 https://repo.maven.apache.org/maven2/org/json/json/20260814/json-20260814.jar -o /tmp/nicoid-codeql-orgjson.jar
+          javac --release 8 -cp /tmp/nicoid-codeql-orgjson.jar -d /tmp/nicoid-codeql-security-tests \
+            extensions/extension/src/main/java/e/e/a/HistoryRules.java \
+            extensions/extension/src/main/java/e/e/a/ChannelFeed.java \
+            extensions/extension/src/main/java/e/e/a/DetailData.java \
+            porting/tests/CodeqlSecurityTest.java
+          java -cp /tmp/nicoid-codeql-security-tests:/tmp/nicoid-codeql-orgjson.jar e.e.a.CodeqlSecurityTest
+      - name: Analyze CodeQL Java/Kotlin
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          upload-database: false
+
+  other-languages:
+    name: Analyze ${{ matrix.language }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+      - name: Analyze CodeQL
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          upload-database: false
+ gradle.properties; then
+              motion_src=porting/revisions/v2.3.3-dev.30/TabMotion241.java
+              motion_extra+=(porting/revisions/v2.3.3-dev.30/ListMotion257Test.java)
+            fi
             javac --release 8 -cp "$android" -d "$RUNNER_TEMP/ui233-codeql" porting/revisions/v2.3.3-dev.2/Motion233.java porting/revisions/v2.3.3-dev.3/Polish233.java porting/revisions/v2.3.3-dev.4/Surface234.java porting/revisions/v2.3.3-dev.5/Startup235.java porting/revisions/v2.3.3-dev.5/Motion235.java porting/revisions/v2.3.3-dev.6/Feedback236.java porting/revisions/v2.3.3-dev.7/Feedback237.java porting/revisions/v2.3.3-dev.8/Feedback238.java porting/revisions/v2.3.3-dev.9/Gesture239.java porting/revisions/v2.3.3-dev.10/compile-only/PanelUi.java porting/revisions/v2.3.3-dev.10/Polish240.java "$motion_src" "${motion_extra[@]}"
+            if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]3[12][[:space:]]*
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]2[.]0[[:space:]]*$' gradle.properties; then
+            sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+            test -n "$sdk"
+            android="$sdk/platforms/android-37.2/android.jar"
+            if [[ ! -f "$android" ]]; then
+              sdkmanager --install 'platforms;android-37.2'
+            fi
+            test -f "$android"
+            test -x "${JAVA_HOME_21_X64:?Java 21 required}/bin/java"
+            python3 porting/revisions/v2.2.0-recovery/prepare-ci-inputs.py "$RUNNER_TEMP/v220-inputs" --android-jar "$android"
+            bash .github/scripts/prepare-v2.2.0-mpp.sh "$RUNNER_TEMP/v220-inputs" "$JAVA_HOME_21_X64"
+            python3 .github/scripts/verify-release-mpp.py record 2.2.0
+            python3 .github/scripts/verify-v2.2.0-prepared-release.py 2.2.0
+            # Smali payloads require separate bytecode security and reference audits.
+          else
+            ./gradlew clean :patches:buildAndroid :patches:generatePatchesList --no-daemon --no-build-cache --rerun-tasks
+          fi
+      - name: Verify XXE and URL denial-of-service security regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/nicoid-codeql-security-tests
+          curl -fLs --retry 2 https://repo.maven.apache.org/maven2/org/json/json/20260814/json-20260814.jar -o /tmp/nicoid-codeql-orgjson.jar
+          javac --release 8 -cp /tmp/nicoid-codeql-orgjson.jar -d /tmp/nicoid-codeql-security-tests \
+            extensions/extension/src/main/java/e/e/a/HistoryRules.java \
+            extensions/extension/src/main/java/e/e/a/ChannelFeed.java \
+            extensions/extension/src/main/java/e/e/a/DetailData.java \
+            porting/tests/CodeqlSecurityTest.java
+          java -cp /tmp/nicoid-codeql-security-tests:/tmp/nicoid-codeql-orgjson.jar e.e.a.CodeqlSecurityTest
+      - name: Analyze CodeQL Java/Kotlin
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          upload-database: false
+
+  other-languages:
+    name: Analyze ${{ matrix.language }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+      - name: Analyze CodeQL
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          upload-database: false
+ gradle.properties; then
+              javac --release 8 -cp "$android" -d "$RUNNER_TEMP/ui233-codeql" porting/revisions/v2.3.3-dev.31/Feedback258.java porting/revisions/v2.3.3-dev.31/Feedback258Test.java
+              java -cp "$RUNNER_TEMP/ui233-codeql:$android" e.e.a.Feedback258Test
+            fi
+            if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]32[[:space:]]*
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]2[.]0[[:space:]]*$' gradle.properties; then
+            sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+            test -n "$sdk"
+            android="$sdk/platforms/android-37.2/android.jar"
+            if [[ ! -f "$android" ]]; then
+              sdkmanager --install 'platforms;android-37.2'
+            fi
+            test -f "$android"
+            test -x "${JAVA_HOME_21_X64:?Java 21 required}/bin/java"
+            python3 porting/revisions/v2.2.0-recovery/prepare-ci-inputs.py "$RUNNER_TEMP/v220-inputs" --android-jar "$android"
+            bash .github/scripts/prepare-v2.2.0-mpp.sh "$RUNNER_TEMP/v220-inputs" "$JAVA_HOME_21_X64"
+            python3 .github/scripts/verify-release-mpp.py record 2.2.0
+            python3 .github/scripts/verify-v2.2.0-prepared-release.py 2.2.0
+            # Smali payloads require separate bytecode security and reference audits.
+          else
+            ./gradlew clean :patches:buildAndroid :patches:generatePatchesList --no-daemon --no-build-cache --rerun-tasks
+          fi
+      - name: Verify XXE and URL denial-of-service security regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/nicoid-codeql-security-tests
+          curl -fLs --retry 2 https://repo.maven.apache.org/maven2/org/json/json/20260814/json-20260814.jar -o /tmp/nicoid-codeql-orgjson.jar
+          javac --release 8 -cp /tmp/nicoid-codeql-orgjson.jar -d /tmp/nicoid-codeql-security-tests \
+            extensions/extension/src/main/java/e/e/a/HistoryRules.java \
+            extensions/extension/src/main/java/e/e/a/ChannelFeed.java \
+            extensions/extension/src/main/java/e/e/a/DetailData.java \
+            porting/tests/CodeqlSecurityTest.java
+          java -cp /tmp/nicoid-codeql-security-tests:/tmp/nicoid-codeql-orgjson.jar e.e.a.CodeqlSecurityTest
+      - name: Analyze CodeQL Java/Kotlin
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          upload-database: false
+
+  other-languages:
+    name: Analyze ${{ matrix.language }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+      - name: Analyze CodeQL
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          upload-database: false
+ gradle.properties; then
+              javac --release 8 -cp "$android" -d "$RUNNER_TEMP/ui233-codeql" porting/revisions/v2.3.3-dev.32/ListImage259.java porting/revisions/v2.3.3-dev.32/ListImage259Test.java
+              java -cp "$RUNNER_TEMP/ui233-codeql:$android" e.e.a.ListImage259Test
+            fi
           elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]2[.]0[[:space:]]*$' gradle.properties; then
             sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
             test -n "$sdk"

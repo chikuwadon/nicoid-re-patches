@@ -1,8 +1,25 @@
 #!/usr/bin/env python3
+import importlib.util
+import sys
 import unittest
+from pathlib import Path
+
+# This test must resolve dev.4 even when historic modules share a filename.
+HERE=Path(__file__).resolve().parent
+ORIGINAL_PATH=sys.path[:]
 from popup_palette import *
-from overlay import change_row,v3,FOLLOW
+assert sys.path==ORIGINAL_PATH, "palette import modified module search path"
+spec=importlib.util.spec_from_file_location("nicoid_dev4_overlay",HERE/"overlay.py")
+current=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(current)
+change_row,v3,FOLLOW=current.change_row,current.v3,current.FOLLOW
 class SurfaceTests(unittest.TestCase):
+    def test_revision_import_isolation(self):
+        self.assertEqual(Path(current.__file__).resolve(),HERE/"overlay.py")
+        self.assertEqual(Path(v3.__file__).resolve(),HERE.parent/"v2.3.3-dev.3"/"overlay.py")
+        self.assertEqual(sys.path,ORIGINAL_PATH)
+        self.assertEqual(current.NEW,"2.3.3-dev.4")
+        self.assertEqual(v3.NEW,"2.3.3-dev.3")
     def test_drawable_color_only(self):
         self.assertEqual(drawable(b"abc"+val(2,OLD)+b"def"),b"abc"+val(2,ATTR)+b"def")
         with self.assertRaises(ValueError):drawable(val(2,OLD)*2)

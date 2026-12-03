@@ -5,9 +5,16 @@ from pathlib import Path
 from zipfile import ZipFile
 from popup_palette import update
 root=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(root/"v2.3.3-dev.3"))
-spec=importlib.util.spec_from_file_location("v3",root/"v2.3.3-dev.3/overlay.py")
-v3=importlib.util.module_from_spec(spec);spec.loader.exec_module(v3)
+# Older revisions import their own adjacent utilities. Scope their lookup
+# paths to the explicit load so they cannot shadow this revision afterwards.
+_saved_path=sys.path[:]
+try:
+    sys.path.insert(0,str(root/"v2.3.3-dev.3"))
+    spec=importlib.util.spec_from_file_location("nicoid_dev3_overlay",root/"v2.3.3-dev.3/overlay.py")
+    v3=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(v3)
+finally:
+    sys.path[:]=_saved_path
 m=v3.m;prev=v3.prev;p=v3.p;OWNER=v3.OWNER
 BASE="feb2266339035584262e9f6d541471b96ca569f82c7213b56f7fe655e6664895"
 OLD="2.3.3-dev.3";NEW="2.3.3-dev.4";DONOR="Le/e/a/Surface234;"

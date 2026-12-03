@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 """Dev.4: add a dedicated popup color attribute without recoloring other UI."""
-import copy, hashlib, io, struct, sys
+import copy, hashlib, importlib.util, io, struct
 from pathlib import Path
 from zipfile import ZipFile
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"v2.3.3-dev.3"))
-from menu_resources import P,H,u,h,chunks,append_pool,val,value_map,require
+# Load the historical utility by its exact path; do not reorder sys.path.
+_resource_path=Path(__file__).resolve().parents[1]/"v2.3.3-dev.3"/"menu_resources.py"
+_resource_spec=importlib.util.spec_from_file_location("nicoid_dev3_menu_resources",_resource_path)
+_resources=importlib.util.module_from_spec(_resource_spec)
+_resource_spec.loader.exec_module(_resources)
+P,H,u,h,chunks,append_pool,val,value_map,require=(
+    _resources.P,_resources.H,_resources.u,_resources.h,_resources.chunks,
+    _resources.append_pool,_resources.val,_resources.value_map,_resources.require
+)
 BASE="d2165be057b493bf3e756c8eddcaa1f576b6c3d18968530466087d5116adf365"
 TABLE="ce919a00183ec84b31cf4cea245aa0a6d83b404c14c3ed7540c5cd2369257400"
 OLD=0x7f030197

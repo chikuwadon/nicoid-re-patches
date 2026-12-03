@@ -22,16 +22,12 @@ desktop="$w/desktop-2.6.3.jar"
 curl --proto '=https' --proto-redir '=https' -fLsS --retry 2 --max-time 180 https://github.com/MorpheApp/morphe-desktop/releases/download/v2.6.3/morphe-desktop-2.6.3-all.jar -o "$desktop"
 echo "21f8c7a3f92a809d1d0f1927e6cd132eb3c0b5cc044341f55a3892ae90254628  $desktop" | sha256sum -c -
 cp "$rev/CompilerPolicy256.java" "$w/donor-src/LegacyOkHttpPrune262.java"
-python3 - "$desktop" "$w/negative.jar" "$w/repacked.jar" <<'PY'
+python3 - "$desktop" "$w/repacked.jar" <<'PY'
 from zipfile import ZipFile
 import sys
-missing="app/morphe/patcher/dex/MemoryDexFile.class"
-with ZipFile(sys.argv[1]) as src, ZipFile(sys.argv[2],"x") as bad, ZipFile(sys.argv[3],"x") as good:
-    assert src.namelist().count(missing)==1
+with ZipFile(sys.argv[1]) as src, ZipFile(sys.argv[2],"x") as good:
     for info in src.infolist():
-        data=src.read(info.filename)
-        if info.filename!=missing:bad.writestr(info,data)
-        good.writestr(info,data)
+        good.writestr(info,src.read(info.filename))
     good.writestr("META-INF/nicoid-abi-test.txt",b"changed packaging")
 PY
 javac --release 8 -g:none -d "$w/donor-classes" "$w/donor-src/LegacyOkHttpPrune262.java"
@@ -50,6 +46,8 @@ javac -d "$w/profile-tests" "$rev/Policy256Test.java"
 cp "$candidate" "$w/candidate.jar"
 java -Xverify:all -cp "$w/profile-tests:$w/candidate.jar:$desktop" Policy256Test true | tee "$w/audit/runtime-2.8.2.txt"
 java -Xverify:all -cp "$w/profile-tests:$w/candidate.jar:$w/repacked.jar" Policy256Test true | tee "$w/audit/repacked-abi.txt"
-java -Xverify:all -cp "$w/profile-tests:$w/candidate.jar:$w/negative.jar" Policy256Test false | tee "$w/audit/negative-abi.txt"
+javac -d "$w/profile-tests" "$rev/Policy256IsolationTest.java"
+java -Xverify:all -cp "$w/profile-tests" Policy256IsolationTest "$w/donor-classes" "$desktop" | tee "$w/audit/negative-abi.txt"
+echo "b84ccc2c2b0d00e2a01450be8021b81263fffe8f5e4c7766ae7f39379b17cdc6  $candidate" | sha256sum -c -
 (cd "$w/delivery" && sha256sum *.mpp) > "$w/audit/SHA256SUMS"
 (cd "$w/delivery" && sha256sum -c "$w/audit/SHA256SUMS")

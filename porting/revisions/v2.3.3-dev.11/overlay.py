@@ -47,8 +47,20 @@ def patch_root(data,w,cp):
     m.require(actual[legacy][1].count('"'+OWNER+'"')==1,"Missing explicit motion inventory")
     return result
 
+JVM_CLASSES=("app/nicoid/patches/LegacyOkHttpPrune262.class","app/nicoid/patches/LateCastIntegrationKt.class")
+def patch_jvm(a,w):
+    # Manager's embedded JVM loads these .class entries, not classes.dex.
+    inputs=[w/"legacy-in.class",w/"cast-in.class"]
+    outputs=[w/"legacy-out.class",w/"cast-out.class"]
+    for name,path in zip(JVM_CLASSES,inputs):path.write_bytes(a.read(name))
+    source=root/"v2.3.3-dev.13/PatchJvm241.java"
+    subprocess.run(["java","--add-exports","java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED","--add-exports","java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",str(source),*map(str,inputs),*map(str,outputs)],check=True,timeout=90)
+    result={name:path.read_bytes() for name,path in zip(JVM_CLASSES,outputs)}
+    m.require(b", expected=11425, sdk=" in result[JVM_CLASSES[0]] and b", expected=11424, sdk=" not in result[JVM_CLASSES[0]],"JVM diagnostic mismatch")
+    return result
+
 def build(base,donor,tools,out,report,NEW="2.3.3-dev.11"):
-    m.require(NEW in {"2.3.3-dev.11","2.3.3-dev.12"},"Unsupported candidate version")
+    m.require(NEW in {"2.3.3-dev.11","2.3.3-dev.12","2.3.3-dev.13"},"Unsupported candidate version")
     m.require(m.sha(base.read_bytes())==BASE,"Not exact verified dev.10")
     cp=":".join(str(f) for f in sorted(tools.rglob("*.jar")));m.require(cp,"Missing smali tools")
     with tempfile.TemporaryDirectory() as tmp,ZipFile(base) as a:
@@ -79,6 +91,8 @@ def build(base,donor,tools,out,report,NEW="2.3.3-dev.11"):
                 else:p.compare_class(want,actual,name,relocations)
         manifest=a.read(prev.MANIFEST);needle=("Version: "+OLD+"\r\n").encode();m.require(manifest.count(needle)==1,"Manifest version")
         updates={"classes.dex":root_dex,prev.HELPERS:dest.read_bytes(),prev.MANIFEST:manifest.replace(needle,("Version: "+NEW+"\r\n").encode())}
+        jvm_updates=patch_jvm(a,w) if NEW=="2.3.3-dev.13" else {}
+        updates.update(jvm_updates)
         with ZipFile(out,"x") as z:
             for info in a.infolist():z.writestr(copy.copy(info),updates.get(info.filename,a.read(info.filename)),compresslevel=9)
         with ZipFile(out) as b:
@@ -86,8 +100,14 @@ def build(base,donor,tools,out,report,NEW="2.3.3-dev.11"):
             m.require(b", expected=11425, sdk=" in b.read("classes.dex") and b", expected=11424, sdk=" not in b.read("classes.dex"),"Packaged pruning diagnostic is stale")
             m.require(("Version: "+NEW+"\r\n").encode() in b.read(prev.MANIFEST),"Packaged manifest version mismatch")
             for name in names:m.require(b.read(name)==updates.get(name,a.read(name)),"Unexpected member "+name)
+            if NEW=="2.3.3-dev.13":
+                m.require(set(jvm_updates)==set(JVM_CLASSES),"Missing JVM classes")
+                m.require(b", expected=11425, sdk=" in b.read(JVM_CLASSES[0]),"Missing corrected JVM diagnostic")
+                for name in names:
+                    if name.endswith(".class") or name=="classes.dex":
+                        m.require(b", expected=11424, sdk=" not in b.read(name),"Stale executable diagnostic: "+name)
         result={"version":NEW,"baseline_sha256":BASE,"candidate_sha256":m.sha(out.read_bytes()),"bytes":out.stat().st_size,
-                "classes":len(emitted),"changed_classes":sorted(new),"added_classes":[OWNER],"unchanged_members":len(names)-3,"audited_inventory":{"merged":16925,"post_prune":11425,"legacy_sdk":527,"removed":5500,"base_hash_unchanged":True},"root_sha256":m.sha(root_dex),
+                "classes":len(emitted),"changed_classes":sorted(new),"added_classes":[OWNER],"unchanged_members":len(names)-len(updates),"jvm_sha256":{name:m.sha(data) for name,data in jvm_updates.items()},"audited_inventory":{"merged":16925,"post_prune":11425,"legacy_sdk":527,"removed":5500,"base_hash_unchanged":True},"root_sha256":m.sha(root_dex),
                 "encoding_equivalent":relocations,"visual_feedback":"main tab underline movement and missing refresh anchor fallback","device_verified":False}
     report.write_text(json.dumps(result,indent=2)+"\n");print("PASS "+NEW+" tab motion and refresh identity",json.dumps(result),flush=True)
 if __name__=="__main__":

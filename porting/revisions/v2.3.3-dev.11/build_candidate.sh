@@ -4,7 +4,7 @@ repo=$(cd "$(dirname "$0")/../../.." && pwd -P); cd "$repo"
 w=$(realpath -m "$1"); toolroot=$(realpath -m "${2:-$w}")
 rev="$repo/porting/revisions/v2.3.3-dev.11"
 version="${3:-2.3.3-dev.11}"
-case "$version" in 2.3.3-dev.11|2.3.3-dev.12) ;; *) echo "Unsupported candidate version: $version" >&2; exit 1;; esac
+case "$version" in 2.3.3-dev.11|2.3.3-dev.12|2.3.3-dev.13) ;; *) echo "Unsupported candidate version: $version" >&2; exit 1;; esac
 mkdir -p "$w/audit" "$w/delivery" "$w/classes" "$w/dex" "$toolroot/build/libs"
 python3 porting/tests/VerifyCanonicalHelpers.py
 python3 "$rev/test_motion241.py"

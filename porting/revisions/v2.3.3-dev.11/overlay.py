@@ -200,7 +200,9 @@ def build(base,donor,tools,out,report,NEW="2.3.3-dev.11"):
         for name,(_,actual) in sorted(emitted.items()):
             want=compiled[OWNER][1] if name==OWNER else new[name] if name in new else old[name][1].replace(OLD,NEW) if name in prev.VERSIONS else old[name][1]
             if prev.norm(want)!=prev.norm(actual):
-                if name in new or name==OWNER:v10.compare_edited(want,actual,name,relocations)
+                if NEW=="2.3.3-dev.23" and name==st.METER:
+                    st.compare_meter(want,actual,name,relocations,prev.methods,v10.normalized_debug_positions,p.compare_class)
+                elif name in new or name==OWNER:v10.compare_edited(want,actual,name,relocations)
                 else:p.compare_class(want,actual,name,relocations)
         if NEW=="2.3.3-dev.23":
             for name,sig,marker in ((st.METER,st.INIT,"->cachedInitial250("),(st.METER,st.NETWORK,"->cachedInitial250("),(st.METER,st.TRANSFER,"->recordSample250("),(st.ADAPT,st.THRESHOLD,"->headroom250("),(sh.PENDING,"run()V","->retry250(")):

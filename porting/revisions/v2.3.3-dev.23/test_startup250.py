@@ -17,4 +17,25 @@ class Startup(unittest.TestCase):
         src=".registers 9\n->page249(\n    const-wide/16 v1, 0x4b"
         self.assertIn("retry250",retry(src))
         with self.assertRaises(ValueError):retry(src.replace("0x4b","0x32"))
+    def test_packed_switch_aliases(self):
+        src="""    :pswitch_0
+    return v0
+    :pswitch_1
+    return v1
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+        :pswitch_0
+        :pswitch_1
+    .end packed-switch
+"""
+        renamed=src.replace(":pswitch_0",":case_a").replace(":pswitch_1",":case_b")
+        expected=normalized_switch_labels(src)
+        self.assertEqual(expected,normalized_switch_labels(renamed))
+        self.assertIn("        :stable_label_0\n        :stable_label_0\n        :stable_label_1",expected)
+        self.assertNotEqual(expected,normalized_switch_labels(src.replace("        :pswitch_1","        :pswitch_0")))
+        self.assertNotEqual(expected,normalized_switch_labels(src.replace(".packed-switch 0x0",".packed-switch 0x1")))
+        with self.assertRaises(ValueError):normalized_switch_labels(src.replace(":pswitch_1\n    return",":pswitch_0\n    return"))
+        with self.assertRaises(ValueError):normalized_switch_labels(src.replace("        :pswitch_1","        :missing"))
+        with self.assertRaises(ValueError):normalized_switch_labels(src.replace(".end packed-switch",""))
 if __name__=="__main__":unittest.main()

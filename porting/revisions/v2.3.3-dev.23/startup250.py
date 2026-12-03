@@ -66,3 +66,40 @@ def meter_methods():
     return-void
 .end method
 """
+
+def normalized_switch_labels(body):
+    """Packed-switch rows are references, not label declarations."""
+    label=re.compile(r"^[ \t]*(:[A-Za-z_][A-Za-z0-9_$]*)[ \t]*$")
+    declared=[]
+    references=[]
+    packed=False
+    for line in body.splitlines():
+        stripped=line.strip()
+        if stripped.startswith(".packed-switch "):
+            if packed:raise ValueError("Nested packed switch")
+            packed=True
+            continue
+        if stripped==".end packed-switch":
+            if not packed:raise ValueError("Unexpected packed switch end")
+            packed=False
+            continue
+        match=label.fullmatch(line)
+        if match:
+            (references if packed else declared).append(match[1])
+        elif packed and stripped and not stripped.startswith("#"):
+            raise ValueError("Unexpected packed switch entry "+stripped)
+    if packed:raise ValueError("Unterminated packed switch")
+    if len(declared)!=len(set(declared)):raise ValueError("Duplicate label declaration")
+    if not set(references)<=set(declared):raise ValueError("Undeclared packed switch target")
+    mapping={name:":stable_label_"+str(i) for i,name in enumerate(declared)}
+    token=re.compile(r'"(?:\\.|[^"\\])*"|#[^\n]*|(?<![\w$])(?::[A-Za-z_][A-Za-z0-9_$]*)')
+    return token.sub(lambda m:mapping.get(m[0],m[0]),body)
+
+def compare_meter(want,actual,name,relocations,methods,debug_positions,compare_class):
+    # The full strict comparator still checks every instruction, switch row,
+    # branch relationship, field, method and literal after canonicalization.
+    for sig,body in methods(want).items():
+        want=want.replace(body,debug_positions(normalized_switch_labels(body)),1)
+    for sig,body in methods(actual).items():
+        actual=actual.replace(body,debug_positions(normalized_switch_labels(body)),1)
+    compare_class(want,actual,name,relocations)

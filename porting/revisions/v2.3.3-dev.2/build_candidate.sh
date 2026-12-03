@@ -8,6 +8,7 @@ rev="$repo/porting/revisions/v2.3.3-dev.2"
 mkdir -p "$w/audit" "$w/delivery" "$w/classes" "$w/dex" "$toolroot/build/libs"
 python3 porting/tests/VerifyCanonicalHelpers.py
 python3 "$rev/test_overlay.py"
+python3 "$rev/test_encoding.py"
 python3 "$repo/porting/revisions/v2.3.0-release/tools/prepare_ci.py" "$toolroot" --smali-only
 sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"; test -n "$sdk"
 android="$sdk/platforms/android-37.2/android.jar"

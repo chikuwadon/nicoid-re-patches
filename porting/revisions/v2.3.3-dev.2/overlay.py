@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Cumulative dev.2 overlay; preserve the exact dev.1 ABI and non-UI content."""
-import copy, importlib.util, json, re, subprocess, sys, tempfile
+import copy, difflib, importlib.util, json, re, subprocess, sys, tempfile
+from encoding import canonical_method
 from pathlib import Path
 from zipfile import ZipFile
 root=Path(__file__).resolve().parents[1]
@@ -47,14 +48,22 @@ def hook_calls(raw,method_pred,callee,hook,min_count,max_count):
     m.require(min_count<=count<=max_count,"Unexpected call-site inventory: "+callee+" = "+str(count))
     return raw,count
 
-def compare_class(expected,actual):
+def compare_class(expected,actual,name,relocations):
     a,b=prev.methods(expected),prev.methods(actual)
-    m.require(a.keys()==b.keys(),"Method inventory differs")
+    m.require(a.keys()==b.keys(),"Method inventory differs: "+name)
     def header(raw):
         return "\n".join(l for l in prev.class_header(raw).splitlines() if not l.startswith("# "))
-    m.require(header(expected)==header(actual),"Class header differs")
+    m.require(header(expected)==header(actual),"Class header differs: "+name)
     for sig in a:
-        m.require(prev.normalize_body(a[sig])==prev.normalize_body(b[sig]),"Unexpected method change: "+sig)
+        if prev.norm(a[sig])==prev.norm(b[sig]):
+            continue
+        left,right=canonical_method(a[sig]),canonical_method(b[sig])
+        if left!=right:
+            diff=list(difflib.unified_diff(left.splitlines(),right.splitlines(),fromfile="expected",tofile="emitted",n=3))
+            print("Unexpected canonical method difference: "+name+"->"+sig+"\n"+"\n".join(diff[:100]),flush=True)
+            raise ValueError("Unexpected method change: "+name+"->"+sig)
+        relocations.append(name+"->"+sig)
+
 
 def changes(old,donor):
     dm=prev.methods(donor)
@@ -98,11 +107,12 @@ def build(base,donor,tools,out,report):
                         "-o",str(dest),str(w/"before")],check=True)
         emitted=m.disassemble(dest.read_bytes(),w/"after",cp)
         m.require(old.keys()==emitted.keys(),"Helper inventory changed")
-        for name,(_,actual) in emitted.items():
-            if name in new:compare_class(new[name],actual)
-            else:
-                expected=old[name][1].replace(OLD,NEW) if name in VERSIONS else old[name][1]
-                m.require(prev.norm(expected)==prev.norm(actual),"Unrelated helper changed: "+name)
+        relocations=[]
+        for name,(_,actual) in sorted(emitted.items()):
+            expected=new[name] if name in new else old[name][1].replace(OLD,NEW) if name in VERSIONS else old[name][1]
+            if name in new or prev.norm(expected)!=prev.norm(actual):
+                compare_class(expected,actual,name,relocations)
+        print("PASS encoding-equivalent methods:",json.dumps(relocations),flush=True)
         manifest=a.read(prev.MANIFEST);old_version=("Version: "+OLD+"\r\n").encode()
         m.require(manifest.count(old_version)==1,"Unexpected manifest")
         updates={prev.HELPERS:dest.read_bytes(),prev.MANIFEST:manifest.replace(old_version,("Version: "+NEW+"\r\n").encode())}
@@ -114,7 +124,7 @@ def build(base,donor,tools,out,report):
             for name in names:m.require(b.read(name)==updates.get(name,a.read(name)),"Unrelated MPP member changed: "+name)
         data={"baseline_sha256":BASE,"candidate_sha256":m.sha(out.read_bytes()),"candidate_bytes":out.stat().st_size,
               "helper_classes":len(old),"identical_members":len(names)-2,"runtime_classes":sorted(new),
-              "hook_counts":hooks,"checkboxes_unchanged":True,"device_verified":False}
+              "hook_counts":hooks,"encoding_equivalent_methods":relocations,"checkboxes_unchanged":True,"device_verified":False}
     report.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
     print("PASS cumulative dev.2 motion overlay:",json.dumps(data),flush=True)
 if __name__=="__main__":

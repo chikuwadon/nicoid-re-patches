@@ -55,8 +55,10 @@ def patch_root(data,w,cp):
     for name,(_,actual) in after.items():
         expected=want if name==LEGACY else before[name][1]
         if old.prev.norm(expected)!=old.prev.norm(actual):
-            if name==LEGACY:old.v10.compare_edited(expected,actual,name,[])
-            else:old.p.compare_class(expected,actual,name,[])
+            # Sequential baksmali labels are already stable; use the strict
+            # encoding comparator on all methods, including packed-switch payloads.
+            # Do not normalize a payload target as though it were a declaration.
+            old.p.compare_class(expected,actual,name,[])
     require(dex_inventory(result)==INVENTORIES["classes.dex"],"Root DEX inventory changed")
     return result
 def build(base,out,report,w,tools):
@@ -67,6 +69,7 @@ def build(base,out,report,w,tools):
         require(a.testzip() is None and len(names)==len(set(names))==87,"Baseline inventory")
         jvm_in=w/"legacy-in.class";jvm_out=w/"legacy-out.class";jvm_in.write_bytes(a.read(JVM))
         subprocess.run(["java","--add-exports","java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED","--add-exports","java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",str(REV/"PatchVersion254.java"),str(jvm_in),str(jvm_out)],check=True,timeout=90)
+        require(digest(jvm_out.read_bytes())=="b96894e2498a485edfa824072f8325e4c613a6e305e6f382823f281ccaaa7d74","Unexpected JVM output versus first audited build")
         back252.OLD,back252.NEW=OLD,NEW
         manifest=a.read("META-INF/MANIFEST.MF");needle=("Version: "+OLD+"\r\n").encode()
         require(manifest.count(needle)==1,"Wrong baseline version")

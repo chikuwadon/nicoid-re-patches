@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory() as d:
  for name in ('ModernShorts','PatchVersion237'):
   p=s/'helpers/e/e/a'/f'{name}.smali'
   p.write_text(p.read_text().replace('2.2.1-dev.27',version))
- if version in ('2.3.2-dev.1','2.3.2-dev.2','2.3.2-dev.3','2.3.2-dev.4'):
+ if version in ('2.3.2-dev.1','2.3.2-dev.2','2.3.2-dev.3','2.3.2-dev.4','2.3.2-dev.5'):
   from ambient_pacing232 import apply
   apply(s/'helpers',out.parent/'ambient-source.diff')
  for n,dest,count in [('helpers','helpers.mpe',8908),('method-delta','method-delta.dex',247)]:
@@ -44,7 +44,7 @@ for row in (cast/'SHA256SUMS').read_text().splitlines():
  (out/'nicoid'/name).write_bytes(data)
 
 # Keep v2.3.0 reconstruction immutable. Apply the reviewed hotfix only to the next series.
-if version.startswith('2.3.1') or version in ('2.3.2-dev.1','2.3.2-dev.2','2.3.2-dev.3','2.3.2-dev.4'):
+if version.startswith('2.3.1') or version in ('2.3.2-dev.1','2.3.2-dev.2','2.3.2-dev.3','2.3.2-dev.4','2.3.2-dev.5'):
  from repair_cast_entrypoints import repair_sdk
  repair_sdk(out/'nicoid/cast-sdk.zip',cp)
 
@@ -56,9 +56,9 @@ if version == '2.3.2-dev.2':
 
 # The R8 integration candidate requires explicit audited inputs; never silently
 # fall back to the old SDK under the new version number.
-if version in ('2.3.2-dev.3','2.3.2-dev.4'):
+if version in ('2.3.2-dev.3','2.3.2-dev.4','2.3.2-dev.5'):
  import io,json
- if len(sys.argv)!=6:raise ValueError('dev.3/dev.4 require audited SDK ZIP and report')
+ if len(sys.argv)!=6:raise ValueError('dev.3/dev.4/dev.5 require audited SDK ZIP and report')
  candidate=Path(sys.argv[4]).read_bytes()
  report=json.loads(Path(sys.argv[5]).read_text())
  old=(out/'nicoid/cast-sdk.zip').read_bytes()

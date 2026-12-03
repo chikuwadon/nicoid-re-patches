@@ -1239,6 +1239,7 @@ jobs:
           retention-days: 2
 
       - name: Package complete source archives
+        if: github.ref != 'refs/heads/dev' || steps.candidate.outputs.version != ''
         id: source
         shell: bash
         run: |
@@ -1256,6 +1257,7 @@ jobs:
           tar -tzf "/tmp/nicoid-v2-source/nicoid-re-$version-source.tar.gz" > /dev/null
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.source.outputs.version != ''
         with:
           name: ${{ (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/feature/bulk-video-list-actions') && format('nicoid-re-v{0}-source', steps.source.outputs.version) || 'nicoid-re-v2.0.0-dev-source' }}
           path: /tmp/nicoid-v2-source/*-source.zip
@@ -1266,6 +1268,7 @@ jobs:
       # Keep both source formats, but avoid forcing every user to download
       # both copies when only ZIP or tar.gz is required.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.source.outputs.version != ''
         with:
           name: ${{ (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/feature/bulk-video-list-actions') && format('nicoid-re-v{0}-source-targz', steps.source.outputs.version) || 'nicoid-re-v2.0.0-dev-source-targz' }}
           path: /tmp/nicoid-v2-source/*-source.tar.gz
@@ -1325,7 +1328,15 @@ jobs:
           python3 "$r/tools/prepare_ci.py" "$w" --android-jar "$android"
           cd "$w"
           python3 "$r/tools/fetch_kotlin.py" tools/kotlin
-          bash "$r/tools/compile.sh" "$r/patch-implementation" compiled
+          # Reconstruct the historical baseline with its exact historical host
+          # sources, not the current compatibility fix.
+          if [[ "${{ steps.version.outputs.version }}" == "2.3.2-dev.2" ]]; then
+            mkdir -p "$w/baseline-host"
+            git -C "$GITHUB_WORKSPACE" archive 16f637b55106b8cf3df790997efeae6ae9ea83e5 porting/revisions/v2.3.0-release/patch-implementation | tar -x -C "$w/baseline-host"
+            bash "$r/tools/compile.sh" "$w/baseline-host/porting/revisions/v2.3.0-release/patch-implementation" compiled
+          else
+            bash "$r/tools/compile.sh" "$r/patch-implementation" compiled
+          fi
           python3 "$r/tools/stage.py" "$w/smali" "$w/resources" "${{ steps.version.outputs.version }}"
           mkdir -p delivery
           python3 "$r/pack.py" "$w/resources" "$w/compiled" "delivery/nicoid-re-v${{ steps.version.outputs.version }}.mpp" "${{ steps.version.outputs.version }}"
@@ -1352,14 +1363,14 @@ jobs:
           python3 porting/revisions/v2.3.2-dev.2/verify_candidate.py "$w/dev1.mpp" "$w/delivery/nicoid-re-v2.3.2-dev.2.mpp" "$w/smali" "$w/cast-optimization.json" "$w/delivery/verification.json"
           cp "$w/cast-optimization.json" "$w/ambient-source.diff" "$w/delivery/"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.version.outputs.build == 'true'
+        if: steps.version.outputs.build == 'true' && steps.version.outputs.version != '2.3.2-dev.2'
         with:
           name: nicoid-re-v${{ steps.version.outputs.version }}-hotfix-mpp
           path: ${{ runner.temp }}/v231/delivery/*.mpp
           if-no-files-found: error
           retention-days: 3
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.version.outputs.build == 'true'
+        if: steps.version.outputs.build == 'true' && steps.version.outputs.version != '2.3.2-dev.2'
         with:
           name: nicoid-re-v${{ steps.version.outputs.version }}-hotfix-verification
           path: |
@@ -1373,38 +1384,29 @@ jobs:
         if: steps.version.outputs.version == '2.3.2-dev.2'
         shell: bash
         run: bash porting/revisions/v2.3.2-dev.3/build_integration.sh "$RUNNER_TEMP/v231"
+      - name: Build Patcher 2.8.1 compatibility candidate
+        id: morphe_compatibility
+        if: steps.cast_integration.outcome == 'success'
+        shell: bash
+        run: bash porting/revisions/v2.3.2-dev.5/build_candidate.sh "$RUNNER_TEMP/v231"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.morphe_compatibility.outcome == 'success'
+        with:
+          name: nicoid-re-v2.3.2-dev.5-hotfix-mpp
+          path: ${{ runner.temp }}/v231/dev5-delivery/*.mpp
+          if-no-files-found: error
+          retention-days: 3
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && steps.version.outputs.version == '2.3.2-dev.2'
         with:
-          name: nicoid-re-v2.3.2-dev.3-r8-integration-audit
-          path: ${{ runner.temp }}/v231/r8-integration-audit/*
+          name: nicoid-re-v2.3.2-dev.5-verification
+          path: |
+            ${{ runner.temp }}/v231/delivery/SHA256SUMS
+            ${{ runner.temp }}/v231/delivery/*.json
+            ${{ runner.temp }}/v231/delivery/*.diff
+            ${{ runner.temp }}/v231/r8-integration-audit/*
+            ${{ runner.temp }}/v231/dev5-audit/*
           if-no-files-found: warn
-          retention-days: 3
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.cast_integration.outcome == 'success'
-        with:
-          name: nicoid-re-v2.3.2-dev.3-hotfix-mpp
-          path: ${{ runner.temp }}/v231/dev3-delivery/*.mpp
-          if-no-files-found: error
-          retention-days: 3
-      - name: Audit private SDK methods and Patcher 2.8.1 compatibility
-        id: cast_private_audit
-        if: steps.cast_integration.outcome == 'success'
-        shell: bash
-        run: bash porting/revisions/v2.3.2-dev.4/build_candidate.sh "$RUNNER_TEMP/v231"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always() && steps.cast_integration.outcome == 'success'
-        with:
-          name: nicoid-re-v2.3.2-dev.4-verification
-          path: ${{ runner.temp }}/v231/dev4-audit/*
-          if-no-files-found: warn
-          retention-days: 3
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.cast_private_audit.outcome == 'success'
-        with:
-          name: nicoid-re-v2.3.2-dev.4-hotfix-mpp
-          path: ${{ runner.temp }}/v231/dev4-delivery/*.mpp
-          if-no-files-found: error
           retention-days: 3
       - name: Verify stable candidate against the recorded dev.2 MPP
         if: steps.version.outputs.version == '2.3.1-dev.2'
@@ -1438,61 +1440,3 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
-  cast-r8-audit:
-    name: Audit standalone Cast SDK with R8 (not distributed)
-    if: github.ref == 'refs/heads/dev' && github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read
-      packages: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Check optimization audit version
-        id: version
-        shell: bash
-        run: |
-          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]2-dev[.]2[[:space:]]*$' gradle.properties; then
-            echo "audit=true" >> "$GITHUB_OUTPUT"
-          fi
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        if: steps.version.outputs.audit == 'true'
-        with:
-          distribution: temurin
-          java-version: '21'
-      - name: Test multi-artifact runtime inventory
-        if: steps.version.outputs.audit == 'true'
-        run: python3 porting/revisions/v2.3.2-dev.2/test_r8_audit.py
-      - name: Build and compare pinned CAF donor with R8
-        if: steps.version.outputs.audit == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          r="$GITHUB_WORKSPACE/porting/revisions/v2.3.0-release/cast-framework-integration"
-          w="$RUNNER_TEMP/cast-r8-audit"
-          mkdir -p "$w/report"
-          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-          test -n "$sdk"
-          if [[ ! -f "$sdk/platforms/android-37.2/android.jar" ]]; then sdkmanager --install 'platforms;android-37.2'; fi
-          ./gradlew -p "$r" -PnicoidResolvedActivity --no-daemon --console=plain exportCastRuntime assembleRelease 2>&1 | tee "$w/report/d8-build.log"
-          mapfile -t baseline < <(find "$r/build/outputs/apk/release" -name '*.apk' -type f)
-          test "${#baseline[@]}" -eq 1
-          cp "${baseline[0]}" "$w/d8.apk"
-          cp -a "$r/build/cast-runtime" "$w/d8-runtime"
-          ./gradlew -p "$r" -PnicoidResolvedActivity -PnicoidR8Audit --no-daemon --console=plain clean exportCastRuntime assembleRelease 2>&1 | tee "$w/report/r8-build.log"
-          mapfile -t optimized < <(find "$r/build/outputs/apk/release" -name '*.apk' -type f)
-          test "${#optimized[@]}" -eq 1
-          mapping="$r/build/outputs/mapping/release/mapping.txt"
-          python3 porting/revisions/v2.3.2-dev.2/audit_r8_donor.py "$w/d8.apk" "${optimized[0]}" "$w/d8-runtime" "$r/build/cast-runtime" "$mapping" "$w/report/r8-audit.json"
-          for name in mapping.txt usage.txt seeds.txt configuration.txt; do
-            if [[ -f "$r/build/outputs/mapping/release/$name" ]]; then cp "$r/build/outputs/mapping/release/$name" "$w/report/"; fi
-          done
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always() && steps.version.outputs.audit == 'true'
-        with:
-          name: nicoid-re-v2.3.2-dev.2-cast-r8-audit-NOT-APPLICATION
-          path: ${{ runner.temp }}/cast-r8-audit/report/*
-          if-no-files-found: warn
-          retention-days: 3

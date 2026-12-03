@@ -69,7 +69,7 @@ jobs:
             # reviewed resources. Do not regenerate or overwrite the MPP.
             ./gradlew :patches:compileJava :patches:compileKotlin :patches:compileNicoidHelpers :patches:processResources --no-daemon --no-build-cache --rerun-tasks
             python3 .github/scripts/verify-v2.3.2-prepared-release.py 2.3.2
-          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.](1[123456789]|2[0123456789])[[:space:]]*$' gradle.properties; then
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.](1[123456789]|2[0123456789]|30)[[:space:]]*$' gradle.properties; then
             python3 porting/tests/VerifyCanonicalHelpers.py
             python3 porting/revisions/v2.3.3-dev.11/test_motion241.py
             # Trace real Java/Kotlin sources and both motion donors. The private
@@ -84,37 +84,37 @@ jobs:
             if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]15[[:space:]]*$' gradle.properties; then
               python3 porting/revisions/v2.3.3-dev.15/test_settings_motion242.py
               motion_src=porting/revisions/v2.3.3-dev.15/TabMotion241.java
-            elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.](1[6789]|2[0123456789])[[:space:]]*$' gradle.properties; then
+            elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.](1[6789]|2[0123456789]|30)[[:space:]]*$' gradle.properties; then
               python3 porting/revisions/v2.3.3-dev.15/test_settings_motion242.py
               python3 porting/revisions/v2.3.3-dev.16/test_browse_motion243.py
               python3 porting/revisions/v2.3.3-dev.17/test_prune_scope244.py
               motion_src=porting/revisions/v2.3.3-dev.16/TabMotion241.java
-              if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.](1[89]|2[0123456789])[[:space:]]*$' gradle.properties; then
+              if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.](1[89]|2[0123456789]|30)[[:space:]]*$' gradle.properties; then
                 python3 porting/revisions/v2.3.3-dev.18/test_common_motion245.py
                 motion_src=porting/revisions/v2.3.3-dev.18/TabMotion241.java
               fi
-              if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.](19|2[0123456789])[[:space:]]*$' gradle.properties; then
+              if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.](19|2[0123456789]|30)[[:space:]]*$' gradle.properties; then
                 python3 porting/revisions/v2.3.3-dev.19/test_refresh246.py
                 motion_src=porting/revisions/v2.3.3-dev.19/TabMotion241.java
                 motion_extra=(porting/revisions/v2.3.3-dev.19/compile-only/ListActions.java)
               fi
-              if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]2[0123456789][[:space:]]*$' gradle.properties; then
+              if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.](2[0123456789]|30)[[:space:]]*$' gradle.properties; then
                 python3 porting/revisions/v2.3.3-dev.20/test_scroll247.py
                 motion_src=porting/revisions/v2.3.3-dev.20/TabMotion241.java
               fi
-              if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]2[123456789][[:space:]]*$' gradle.properties; then
+              if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.](2[123456789]|30)[[:space:]]*$' gradle.properties; then
                 python3 porting/revisions/v2.3.3-dev.21/test_scroll248.py
                 motion_src=porting/revisions/v2.3.3-dev.21/TabMotion241.java
               fi
-              if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]2[23456789][[:space:]]*$' gradle.properties; then
+              if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.](2[23456789]|30)[[:space:]]*$' gradle.properties; then
                 python3 porting/revisions/v2.3.3-dev.22/test_scroll249.py
                 motion_src=porting/revisions/v2.3.3-dev.22/TabMotion241.java
-                if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]2[3456789][[:space:]]*$' gradle.properties; then
+                if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.](2[3456789]|30)[[:space:]]*$' gradle.properties; then
                   python3 porting/revisions/v2.3.3-dev.23/test_startup250.py
                   motion_src=porting/revisions/v2.3.3-dev.23/TabMotion241.java
-                  if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]2[456789][[:space:]]*$' gradle.properties; then
+                  if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.](2[456789]|30)[[:space:]]*$' gradle.properties; then
                     python3 porting/revisions/v2.3.3-dev.24/test_page251.py
-                    if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]2[56789][[:space:]]*$' gradle.properties; then
+                    if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.](2[56789]|30)[[:space:]]*$' gradle.properties; then
                       python3 porting/revisions/v2.3.3-dev.25/test_back252.py
                       python3 .github/scripts/audit_predictive_back.py --self-test
                       python3 porting/revisions/v2.3.3-dev.26/test_back253.py

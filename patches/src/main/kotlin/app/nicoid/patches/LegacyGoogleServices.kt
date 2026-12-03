@@ -101,7 +101,8 @@ internal fun BytecodePatchContext.isolateLegacyGoogleServices() {
             "Application code references a private SDK helper: $caller"
         }
         for (method in mutableClassDefBy(caller).methods) {
-            for (instruction in method.implementation?.instructions.orEmpty()) {
+            val implementation = method.implementation ?: continue
+            for (instruction in implementation.instructions) {
                 val ref = (instruction as? ReferenceInstruction)?.reference as? MethodReference ?: continue
                 val signature = relocation(ref) ?: continue
                 check(instruction.opcode == Opcode.INVOKE_STATIC || instruction.opcode == Opcode.INVOKE_STATIC_RANGE) {
@@ -150,7 +151,8 @@ internal fun BytecodePatchContext.isolateLegacyGoogleServices() {
     val verified = mutableMapOf<String, Int>()
     classDefForEach { type ->
         for (method in type.methods) {
-            for (instruction in method.implementation?.instructions.orEmpty()) {
+            val implementation = method.implementation ?: continue
+            for (instruction in implementation.instructions) {
                 val ref = (instruction as? ReferenceInstruction)?.reference as? MethodReference ?: continue
                 val descriptor = formatter.getMethodDescriptor(ref)
                 check(relocation(ref) == null) { "Stale SDK helper reference in ${type.type}: $descriptor" }

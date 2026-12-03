@@ -1388,24 +1388,24 @@ jobs:
         id: morphe_compatibility
         if: steps.cast_integration.outcome == 'success'
         shell: bash
-        run: bash porting/revisions/v2.3.2-dev.5/build_candidate.sh "$RUNNER_TEMP/v231"
+        run: bash porting/revisions/v2.3.2-dev.6/build_candidate.sh "$RUNNER_TEMP/v231"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.morphe_compatibility.outcome == 'success'
         with:
-          name: nicoid-re-v2.3.2-dev.5-hotfix-mpp
-          path: ${{ runner.temp }}/v231/dev5-delivery/*.mpp
+          name: nicoid-re-v2.3.2-dev.6-hotfix-mpp
+          path: ${{ runner.temp }}/v231/dev6-delivery/*.mpp
           if-no-files-found: error
           retention-days: 3
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && steps.version.outputs.version == '2.3.2-dev.2'
         with:
-          name: nicoid-re-v2.3.2-dev.5-verification
+          name: nicoid-re-v2.3.2-dev.6-verification
           path: |
             ${{ runner.temp }}/v231/delivery/SHA256SUMS
             ${{ runner.temp }}/v231/delivery/*.json
             ${{ runner.temp }}/v231/delivery/*.diff
             ${{ runner.temp }}/v231/r8-integration-audit/*
-            ${{ runner.temp }}/v231/dev5-audit/*
+            ${{ runner.temp }}/v231/dev6-audit/*
           if-no-files-found: warn
           retention-days: 3
       - name: Verify stable candidate against the recorded dev.2 MPP

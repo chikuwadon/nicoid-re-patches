@@ -19,35 +19,32 @@ private const val SDK_GLUE = "Le/d/b/b/e/n/r/b;"
 private const val PARCEL = "Landroid/os/Parcel;"
 private const val STATUS = "Lcom/google/android/gms/common/api/Status;"
 
-private data class LegacyMethod(val newName: String, val callCount: Int, val alternateCount: Int)
+private data class LegacyMethod(val newName: String, val callCount: Int)
 
-/** Two exact reference-count profiles observed on the integrity-checked stock APK.
- * Never accept a partial or mixed profile, an unknown signature, or a count range.
- */
+/** Require only the reviewed post-prune reference inventory. */
 internal fun legacySdkReferenceProfile(
-    expected: Map<String, Int>, alternate: Map<String, Int>, observed: Map<String, Int>
-): String = when (observed) {
-    expected -> "reviewed"
-    alternate -> "2.8.1-observed"
-    else -> error("Unexpected SDK helper reference counts: $observed")
+    expected: Map<String, Int>, observed: Map<String, Int>
+): String {
+    check(observed == expected) { "Unexpected post-prune SDK helper reference counts: $observed (expected $expected)" }
+    return "reviewed"
 }
 
 /** Place inlined Google SDK functions back under the bundled SDK's ownership. */
 internal fun BytecodePatchContext.isolateLegacyGoogleServices() {
     val plan = linkedMapOf(
-        "$APP_COMPAT->a(${PARCEL})I" to LegacyMethod("validateObjectHeader", 58, 98),
-        "$APP_COMPAT->a(${PARCEL}II)V" to LegacyMethod("requireParcelFieldSize", 5, 5),
-        "$APP_COMPAT->a(${STATUS}Le/d/b/b/m/d;)V" to LegacyMethod("completeStatusTask", 2, 2),
-        "$APP_COMPAT->b(${PARCEL}II)V" to LegacyMethod("requireParcelValueSize", 2, 2),
-        "$APP_COMPAT->d(Ljava/lang/Object;)Le/d/b/b/e/n/o;" to LegacyMethod("newToStringHelper", 5, 6),
-        "$APP_COMPAT->j(${PARCEL}I)V" to LegacyMethod("ensureAtParcelEnd", 57, 97),
-        "$APP_COMPAT->k(${PARCEL}I)Z" to LegacyMethod("readParcelBoolean", 23, 89),
-        "$APP_COMPAT->l(${PARCEL}I)D" to LegacyMethod("readParcelDouble", 11, 11),
-        "$APP_COMPAT->m(${PARCEL}I)F" to LegacyMethod("readParcelFloat", 7, 10),
-        "$APP_COMPAT->o(${PARCEL}I)I" to LegacyMethod("readParcelInt", 91, 146),
-        "$APP_COMPAT->p(${PARCEL}I)Ljava/lang/Integer;" to LegacyMethod("readParcelInteger", 2, 2),
-        "$APP_COMPAT->q(${PARCEL}I)J" to LegacyMethod("readParcelLong", 26, 36),
-        "$SHARED->a(${PARCEL})Le/d/b/b/f/a;" to LegacyMethod("readObjectWrapperAndRecycle", 5, 25)
+        "$APP_COMPAT->a(${PARCEL})I" to LegacyMethod("validateObjectHeader", 58),
+        "$APP_COMPAT->a(${PARCEL}II)V" to LegacyMethod("requireParcelFieldSize", 5),
+        "$APP_COMPAT->a(${STATUS}Le/d/b/b/m/d;)V" to LegacyMethod("completeStatusTask", 2),
+        "$APP_COMPAT->b(${PARCEL}II)V" to LegacyMethod("requireParcelValueSize", 2),
+        "$APP_COMPAT->d(Ljava/lang/Object;)Le/d/b/b/e/n/o;" to LegacyMethod("newToStringHelper", 5),
+        "$APP_COMPAT->j(${PARCEL}I)V" to LegacyMethod("ensureAtParcelEnd", 57),
+        "$APP_COMPAT->k(${PARCEL}I)Z" to LegacyMethod("readParcelBoolean", 23),
+        "$APP_COMPAT->l(${PARCEL}I)D" to LegacyMethod("readParcelDouble", 11),
+        "$APP_COMPAT->m(${PARCEL}I)F" to LegacyMethod("readParcelFloat", 7),
+        "$APP_COMPAT->o(${PARCEL}I)I" to LegacyMethod("readParcelInt", 91),
+        "$APP_COMPAT->p(${PARCEL}I)Ljava/lang/Integer;" to LegacyMethod("readParcelInteger", 2),
+        "$APP_COMPAT->q(${PARCEL}I)J" to LegacyMethod("readParcelLong", 26),
+        "$SHARED->a(${PARCEL})Le/d/b/b/f/a;" to LegacyMethod("readObjectWrapperAndRecycle", 5)
     )
 
     val destination = mutableClassDefBy(SDK_GLUE)
@@ -92,9 +89,8 @@ internal fun BytecodePatchContext.isolateLegacyGoogleServices() {
         if (usesGlue) callers.add(type.type)
     }
 
-    // The same certified APK can expose a different complete reference inventory
-    // with the newer patcher. Inventory the actual mutable definitions before
-    // rewriting, then validate the complete observed profile.
+    // Inventory actual mutable definitions after verified pruning.
+    // Require the exact reviewed counts before rewriting any call sites.
     val preflight = mutableMapOf<String, Int>()
     for (caller in callers) {
         check(caller.startsWith("Le/d/b/b/") || caller.startsWith("Lcom/google/android/gms/")) {
@@ -112,8 +108,7 @@ internal fun BytecodePatchContext.isolateLegacyGoogleServices() {
             }
         }
     }
-    val profile = legacySdkReferenceProfile(plan.mapValues { it.value.callCount },
-        plan.mapValues { it.value.alternateCount }, preflight)
+    val profile = legacySdkReferenceProfile(plan.mapValues { it.value.callCount }, preflight)
     val rewritten = mutableMapOf<String, Int>()
     for (caller in callers) {
         check(caller.startsWith("Le/d/b/b/") || caller.startsWith("Lcom/google/android/gms/")) {

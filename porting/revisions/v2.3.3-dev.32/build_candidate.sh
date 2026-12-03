@@ -40,7 +40,7 @@ fi
 echo "35442f85d8d21af376f9a0c5cb7b4d9ffe251eeae02e110c44994f9b36e2ab5b  $base" | sha256sum -c -
 candidate="$w/delivery/nicoid-re-v2.3.3-dev.32.mpp"
 timeout 240 python3 "$rev/overlay259.py" "$base" "$w/dex/classes.dex" "$toolroot/smali" "$candidate" "$w/audit/verification.json"
-python3 .github/scripts/verify_android_mpp.py "$candidate" 2.3.3-dev.31
-python3 .github/scripts/verify_runtime_inventory.py "$candidate" 2.3.3-dev.31 | tee "$w/audit/runtime-inventory.txt"
+python3 .github/scripts/verify_android_mpp.py "$candidate" 2.3.3-dev.32
+python3 .github/scripts/verify_runtime_inventory.py "$candidate" 2.3.3-dev.32 | tee "$w/audit/runtime-inventory.txt"
 (cd "$w/delivery" && sha256sum *.mpp) > "$w/audit/SHA256SUMS"
 (cd "$w/delivery" && sha256sum -c "$w/audit/SHA256SUMS")

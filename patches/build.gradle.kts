@@ -85,6 +85,10 @@ run {
             inputs.file(layout.buildDirectory.file("libs/patches-2.3.2.mpp"))
             outputs.upToDateWhen { false }
         }
+        if (project.version.toString() == "2.3.3-dev.1") {
+            inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.1"))
+            outputs.upToDateWhen { false }
+        }
         outputs.dir(cumulativeResources)
         commandLine("bash", script, auditSources, cumulativeResources.get().asFile, auditWorkspace, project.version.toString())
     }

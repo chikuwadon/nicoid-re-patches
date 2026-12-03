@@ -59,30 +59,39 @@ def patch_jvm(a,w):
     m.require(b", expected=11425, sdk=" in result[JVM_CLASSES[0]] and b", expected=11424, sdk=" not in result[JVM_CLASSES[0]],"JVM diagnostic mismatch")
     return result
 
-def patch_settings_delta(data,w,cp):
+def patch_settings_delta(data,w,cp,browse=False):
     m.require(m.sha(data)=="d27645249ac1842105fc093c402d05f5093c3979f561112437a791fd2874f49d","Unexpected settings delta baseline")
     spec=importlib.util.spec_from_file_location("settings_motion242",root/"v2.3.3-dev.15/settings_motion242.py")
     hooks=importlib.util.module_from_spec(spec);spec.loader.exec_module(hooks)
     old=m.disassemble(data,w/"settings-before",cp)
     name=hooks.ACTIVITY
-    changed=edit(old[name][1],"onCreate(Landroid/os/Bundle;)V",hooks.on_create)
-    old[name][0].write_text(changed,encoding="utf-8")
+    changed={name:edit(old[name][1],"onCreate(Landroid/os/Bundle;)V",hooks.on_create)}
+    if browse:
+        spec=importlib.util.spec_from_file_location("browse_motion243",root/"v2.3.3-dev.16/browse_motion243.py")
+        bh=importlib.util.module_from_spec(spec);spec.loader.exec_module(bh)
+        for activity in bh.ACTIVITIES:
+            changed[activity]=edit(old[activity][1],"onCreate(Landroid/os/Bundle;)V",lambda body:bh.on_create(activity,body))
+    for n,raw in changed.items():old[n][0].write_text(raw,encoding="utf-8")
     dest=w/"settings-delta.dex"
     subprocess.run(["java","-Xmx900m","-cp",cp,"org.jf.smali.Main","assemble","-j","1","-a","28","-o",str(dest),str(w/"settings-before")],check=True,timeout=90)
     result=dest.read_bytes()
     actual=m.disassemble(result,w/"settings-after",cp)
     m.require(old.keys()==actual.keys(),"Settings delta inventory changed")
     for n,(_,raw) in actual.items():
-        want=changed if n==name else old[n][1]
+        want=changed.get(n,old[n][1])
         if prev.norm(want)!=prev.norm(raw):
-            if n==name:v10.compare_edited(want,raw,n,[])
+            if n in changed:v10.compare_edited(want,raw,n,[])
             else:p.compare_class(want,raw,n,[])
     emitted=prev.methods(actual[name][1])["onCreate(Landroid/os/Bundle;)V"]
     m.require(emitted.count("->prepareSettings242(")==1 and emitted.count("->enterSettings242(")==1,"Missing settings motion hooks")
+    if browse:
+        for activity in bh.ACTIVITIES:
+            body=prev.methods(actual[activity][1])["onCreate(Landroid/os/Bundle;)V"]
+            m.require(body.count("->prepareSettings242(")==1 and body.count("->enterBrowse243(")==1,"Missing browse hooks "+activity)
     return result
 
 def build(base,donor,tools,out,report,NEW="2.3.3-dev.11"):
-    m.require(NEW in {"2.3.3-dev.11","2.3.3-dev.12","2.3.3-dev.13","2.3.3-dev.14","2.3.3-dev.15"},"Unsupported candidate version")
+    m.require(NEW in {"2.3.3-dev.11","2.3.3-dev.12","2.3.3-dev.13","2.3.3-dev.14","2.3.3-dev.15","2.3.3-dev.16"},"Unsupported candidate version")
     m.require(m.sha(base.read_bytes())==BASE,"Not exact verified dev.10")
     cp=":".join(str(f) for f in sorted(tools.rglob("*.jar")));m.require(cp,"Missing smali tools")
     with tempfile.TemporaryDirectory() as tmp,ZipFile(base) as a:
@@ -113,11 +122,13 @@ def build(base,donor,tools,out,report,NEW="2.3.3-dev.11"):
                 else:p.compare_class(want,actual,name,relocations)
         manifest=a.read(prev.MANIFEST);needle=("Version: "+OLD+"\r\n").encode();m.require(manifest.count(needle)==1,"Manifest version")
         updates={"classes.dex":root_dex,prev.HELPERS:dest.read_bytes(),prev.MANIFEST:manifest.replace(needle,("Version: "+NEW+"\r\n").encode())}
-        jvm_updates=patch_jvm(a,w) if NEW in {"2.3.3-dev.13","2.3.3-dev.14","2.3.3-dev.15"} else {}
+        jvm_updates=patch_jvm(a,w) if NEW in {"2.3.3-dev.13","2.3.3-dev.14","2.3.3-dev.15","2.3.3-dev.16"} else {}
         updates.update(jvm_updates)
-        if NEW=="2.3.3-dev.15":
-            updates["nicoid/method-delta.dex"]=patch_settings_delta(a.read("nicoid/method-delta.dex"),w,cp)
+        if NEW in {"2.3.3-dev.15","2.3.3-dev.16"}:
+            updates["nicoid/method-delta.dex"]=patch_settings_delta(a.read("nicoid/method-delta.dex"),w,cp,NEW=="2.3.3-dev.16")
             m.require("prepareSettings242(Landroid/app/Activity;Landroid/os/Bundle;)V" in prev.methods(emitted[OWNER][1]) and "enterSettings242(Landroid/app/Activity;)V" in prev.methods(emitted[OWNER][1]),"Missing settings motion helper methods")
+        if NEW=="2.3.3-dev.16":
+            m.require("enterBrowse243(Landroid/app/Activity;Landroid/view/View;)V" in prev.methods(emitted[OWNER][1]),"Missing browse motion helper")
         with ZipFile(out,"x") as z:
             for info in a.infolist():z.writestr(copy.copy(info),updates.get(info.filename,a.read(info.filename)),compresslevel=9)
         with ZipFile(out) as b:
@@ -125,7 +136,7 @@ def build(base,donor,tools,out,report,NEW="2.3.3-dev.11"):
             m.require(b", expected=11425, sdk=" in b.read("classes.dex") and b", expected=11424, sdk=" not in b.read("classes.dex"),"Packaged pruning diagnostic is stale")
             m.require(("Version: "+NEW+"\r\n").encode() in b.read(prev.MANIFEST),"Packaged manifest version mismatch")
             for name in names:m.require(b.read(name)==updates.get(name,a.read(name)),"Unexpected member "+name)
-            if NEW in {"2.3.3-dev.13","2.3.3-dev.14","2.3.3-dev.15"}:
+            if NEW in {"2.3.3-dev.13","2.3.3-dev.14","2.3.3-dev.15","2.3.3-dev.16"}:
                 m.require(set(jvm_updates)==set(JVM_CLASSES),"Missing JVM classes")
                 m.require(b", expected=11425, sdk=" in b.read(JVM_CLASSES[0]),"Missing corrected JVM diagnostic")
                 for name in names:
@@ -133,7 +144,7 @@ def build(base,donor,tools,out,report,NEW="2.3.3-dev.11"):
                         m.require(b", expected=11424, sdk=" not in b.read(name),"Stale executable diagnostic: "+name)
         result={"version":NEW,"baseline_sha256":BASE,"candidate_sha256":m.sha(out.read_bytes()),"bytes":out.stat().st_size,
                 "classes":len(emitted),"changed_classes":sorted(new),"added_classes":[OWNER],"unchanged_members":len(names)-len(updates),"jvm_sha256":{name:m.sha(data) for name,data in jvm_updates.items()},"audited_inventory":{"merged":16925,"post_prune":11425,"legacy_sdk":527,"removed":5500,"base_hash_unchanged":True},"root_sha256":m.sha(root_dex),
-                "encoding_equivalent":relocations,"visual_feedback":"main tab underline movement and missing refresh anchor fallback" + ("; initial settings entry fade" if NEW=="2.3.3-dev.15" else ""),"device_verified":False}
+                "encoding_equivalent":relocations,"visual_feedback":"main tab underline movement and missing refresh anchor fallback" + ("; initial settings entry fade" if NEW in {"2.3.3-dev.15","2.3.3-dev.16"} else "") + ("; five browse list entry fades" if NEW=="2.3.3-dev.16" else ""),"device_verified":False}
     report.write_text(json.dumps(result,indent=2)+"\n");print("PASS "+NEW+" tab motion and refresh identity",json.dumps(result),flush=True)
 if __name__=="__main__":
     if len(sys.argv) not in (6,7):raise SystemExit("Usage: overlay.py BASE DONOR TOOLS OUT REPORT [VERSION]")

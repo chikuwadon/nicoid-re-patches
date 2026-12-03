@@ -19,7 +19,7 @@ INVENTORIES = {
     'nicoid/helpers.mpe': (8909, 'a05fc9e5e6429ee9bc51a4612922b57525966e432599135eb12e054aba245461'),
     'nicoid/method-delta.dex': (248, '9e8f3bf6099587a31f32aad59827baa1826dc6f4ec46ce76d2ea695c152265a2'),
 }
-PROFILE_VERSIONS = {'2.3.3-dev.13', '2.3.3-dev.14', '2.3.3-dev.15'}
+PROFILE_VERSIONS = {'2.3.3-dev.13', '2.3.3-dev.14', '2.3.3-dev.15', '2.3.3-dev.16'}
 
 
 def require(ok, message):

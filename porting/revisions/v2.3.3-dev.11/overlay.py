@@ -15,7 +15,7 @@ finally:
     sys.path[:]=_saved
 m=v10.m;prev=v10.prev;p=v10.p
 BASE="7bb8a40d5d029a8a3dd0e8aec5019949b021f61d8ece357902678fe819c33272"
-OLD="2.3.3-dev.10";NEW="2.3.3-dev.11"
+OLD="2.3.3-dev.10"
 def edit(raw,sig,fn):
     body=prev.methods(raw)[sig]
     return raw.replace(body,fn(body),1)
@@ -47,7 +47,8 @@ def patch_root(data,w,cp):
     m.require(actual[legacy][1].count('"'+OWNER+'"')==1,"Missing explicit motion inventory")
     return result
 
-def build(base,donor,tools,out,report):
+def build(base,donor,tools,out,report,NEW="2.3.3-dev.11"):
+    m.require(NEW in {"2.3.3-dev.11","2.3.3-dev.12"},"Unsupported candidate version")
     m.require(m.sha(base.read_bytes())==BASE,"Not exact verified dev.10")
     cp=":".join(str(f) for f in sorted(tools.rglob("*.jar")));m.require(cp,"Missing smali tools")
     with tempfile.TemporaryDirectory() as tmp,ZipFile(base) as a:
@@ -82,9 +83,13 @@ def build(base,donor,tools,out,report):
             for info in a.infolist():z.writestr(copy.copy(info),updates.get(info.filename,a.read(info.filename)),compresslevel=9)
         with ZipFile(out) as b:
             m.require(b.testzip() is None and b.namelist()==names,"MPP inventory")
+            m.require(b", expected=11425, sdk=" in b.read("classes.dex") and b", expected=11424, sdk=" not in b.read("classes.dex"),"Packaged pruning diagnostic is stale")
+            m.require(("Version: "+NEW+"\r\n").encode() in b.read(prev.MANIFEST),"Packaged manifest version mismatch")
             for name in names:m.require(b.read(name)==updates.get(name,a.read(name)),"Unexpected member "+name)
-        result={"baseline_sha256":BASE,"candidate_sha256":m.sha(out.read_bytes()),"bytes":out.stat().st_size,
+        result={"version":NEW,"baseline_sha256":BASE,"candidate_sha256":m.sha(out.read_bytes()),"bytes":out.stat().st_size,
                 "classes":len(emitted),"changed_classes":sorted(new),"added_classes":[OWNER],"unchanged_members":len(names)-3,"audited_inventory":{"merged":16925,"post_prune":11425,"legacy_sdk":527,"removed":5500,"base_hash_unchanged":True},"root_sha256":m.sha(root_dex),
                 "encoding_equivalent":relocations,"visual_feedback":"main tab underline movement and missing refresh anchor fallback","device_verified":False}
-    report.write_text(json.dumps(result,indent=2)+"\n");print("PASS dev.11 tab motion and refresh identity",json.dumps(result),flush=True)
-if __name__=="__main__":build(*map(Path,sys.argv[1:]))
+    report.write_text(json.dumps(result,indent=2)+"\n");print("PASS "+NEW+" tab motion and refresh identity",json.dumps(result),flush=True)
+if __name__=="__main__":
+    if len(sys.argv) not in (6,7):raise SystemExit("Usage: overlay.py BASE DONOR TOOLS OUT REPORT [VERSION]")
+    build(*map(Path,sys.argv[1:6]),*sys.argv[6:])

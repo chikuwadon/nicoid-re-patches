@@ -782,7 +782,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]11[[:space:]]*$' gradle.properties; then
+          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]1[12][[:space:]]*$' gradle.properties; then
             python3 porting/revisions/v2.3.3-dev.11/test_motion241.py
             ./gradlew :patches:compileJava :patches:compileKotlin :patches:compileNicoidHelpers --no-daemon
           elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]0[[:space:]]*$' gradle.properties; then
@@ -831,7 +831,7 @@ jobs:
               builder=""
             fi
           fi
-          if [[ "$version" == "2.3.2-dev.1" || "$version" == "2.3.2-dev.2" || "$version" == "2.3.3-dev.1" || "$version" == "2.3.3-dev.2" || "$version" == "2.3.3-dev.3" || "$version" == "2.3.3-dev.4" || "$version" == "2.3.3-dev.5" || "$version" == "2.3.3-dev.6" || "$version" == "2.3.3-dev.7" || "$version" == "2.3.3-dev.8" || "$version" == "2.3.3-dev.9" || "$version" == "2.3.3-dev.10" || "$version" == "2.3.3-dev.11" ]]; then
+          if [[ "$version" == "2.3.2-dev.1" || "$version" == "2.3.2-dev.2" || "$version" == "2.3.3-dev.1" || "$version" == "2.3.3-dev.2" || "$version" == "2.3.3-dev.3" || "$version" == "2.3.3-dev.4" || "$version" == "2.3.3-dev.5" || "$version" == "2.3.3-dev.6" || "$version" == "2.3.3-dev.7" || "$version" == "2.3.3-dev.8" || "$version" == "2.3.3-dev.9" || "$version" == "2.3.3-dev.10" || "$version" == "2.3.3-dev.11" || "$version" == "2.3.3-dev.12" ]]; then
             echo "Use the independent cumulative hotfix job; do not distribute raw Gradle MPP."
             exit 0
           fi
@@ -1334,7 +1334,7 @@ jobs:
         shell: bash
         run: |
           version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
-          if [[ "$version" == "2.3.3-dev.11" ]]; then
+          if [[ "$version" == "2.3.3-dev.11" || "$version" == "2.3.3-dev.12" ]]; then
             echo "ui233=true" >> "$GITHUB_OUTPUT"
             echo "version=$version" >> "$GITHUB_OUTPUT"
           elif [[ "$version" =~ ^2\.3\.1-dev\.[0-9]+$ || "$version" == "2.3.2-dev.1" || "$version" == "2.3.2-dev.2" ]]; then
@@ -1346,25 +1346,25 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Build v2.3.3-dev.11 tab motion candidate
+      - name: Build audited tab motion candidate
         id: ui233
         if: steps.version.outputs.ui233 == 'true'
         shell: bash
         timeout-minutes: 15
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash porting/revisions/v2.3.3-dev.11/build_candidate.sh "$RUNNER_TEMP/ui233"
+        run: bash porting/revisions/v2.3.3-dev.11/build_candidate.sh "$RUNNER_TEMP/ui233" "$RUNNER_TEMP/ui233" "${{ steps.version.outputs.version }}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.ui233.outcome == 'success'
         with:
-          name: nicoid-re-v2.3.3-dev.11-hotfix-mpp
+          name: nicoid-re-v${{ steps.version.outputs.version }}-hotfix-mpp
           path: ${{ runner.temp }}/ui233/delivery/*.mpp
           if-no-files-found: error
           retention-days: 3
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.ui233.outcome == 'success'
         with:
-          name: nicoid-re-v2.3.3-dev.11-verification
+          name: nicoid-re-v${{ steps.version.outputs.version }}-verification
           path: ${{ runner.temp }}/ui233/audit/*
           if-no-files-found: error
           retention-days: 3

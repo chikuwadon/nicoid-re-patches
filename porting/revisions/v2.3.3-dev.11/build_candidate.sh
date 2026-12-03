@@ -4,7 +4,7 @@ repo=$(cd "$(dirname "$0")/../../.." && pwd -P); cd "$repo"
 w=$(realpath -m "$1"); toolroot=$(realpath -m "${2:-$w}")
 rev="$repo/porting/revisions/v2.3.3-dev.11"
 version="${3:-2.3.3-dev.11}"
-case "$version" in 2.3.3-dev.11|2.3.3-dev.12|2.3.3-dev.13|2.3.3-dev.14|2.3.3-dev.15|2.3.3-dev.16|2.3.3-dev.17|2.3.3-dev.18) ;; *) echo "Unsupported candidate version: $version" >&2; exit 1;; esac
+case "$version" in 2.3.3-dev.11|2.3.3-dev.12|2.3.3-dev.13|2.3.3-dev.14|2.3.3-dev.15|2.3.3-dev.16|2.3.3-dev.17|2.3.3-dev.18|2.3.3-dev.19) ;; *) echo "Unsupported candidate version: $version" >&2; exit 1;; esac
 mkdir -p "$w/audit" "$w/delivery" "$w/classes" "$w/dex" "$toolroot/build/libs"
 python3 porting/tests/VerifyCanonicalHelpers.py
 python3 "$rev/test_motion241.py"
@@ -18,23 +18,33 @@ d8="$toolroot/build/libs/r8.jar"
 if [[ ! -f "$d8" ]]; then curl --proto '=https' --proto-redir '=https' -fLsS --retry 2 --max-time 180 https://dl.google.com/dl/android/maven2/com/android/tools/r8/9.5.29/r8-9.5.29.jar -o "$d8";fi
 echo "f8c762ff84640b10083b934a47278758a7665977e618fab0c927fff00521dea3  $d8" | sha256sum -c -
 donor="$rev/TabMotion241.java"
+extra=()
 if [[ "$version" == "2.3.3-dev.15" ]]; then
   donor="$repo/porting/revisions/v2.3.3-dev.15/TabMotion241.java"
   python3 "$repo/porting/revisions/v2.3.3-dev.15/test_settings_motion242.py"
-elif [[ "$version" == "2.3.3-dev.16" || "$version" == "2.3.3-dev.17" || "$version" == "2.3.3-dev.18" ]]; then
+elif [[ "$version" == "2.3.3-dev.16" || "$version" == "2.3.3-dev.17" || "$version" == "2.3.3-dev.18" || "$version" == "2.3.3-dev.19" ]]; then
   donor="$repo/porting/revisions/v2.3.3-dev.16/TabMotion241.java"
   python3 "$repo/porting/revisions/v2.3.3-dev.15/test_settings_motion242.py"
   python3 "$repo/porting/revisions/v2.3.3-dev.16/test_browse_motion243.py"
-  if [[ "$version" == "2.3.3-dev.17" || "$version" == "2.3.3-dev.18" ]]; then
+  if [[ "$version" == "2.3.3-dev.17" || "$version" == "2.3.3-dev.18" || "$version" == "2.3.3-dev.19" ]]; then
     python3 "$repo/porting/revisions/v2.3.3-dev.17/test_prune_scope244.py"
   fi
-  if [[ "$version" == "2.3.3-dev.18" ]]; then
+  if [[ "$version" == "2.3.3-dev.18" || "$version" == "2.3.3-dev.19" ]]; then
     donor="$repo/porting/revisions/v2.3.3-dev.18/TabMotion241.java"
     python3 "$repo/porting/revisions/v2.3.3-dev.18/test_common_motion245.py"
   fi
+  if [[ "$version" == "2.3.3-dev.19" ]]; then
+    donor="$repo/porting/revisions/v2.3.3-dev.19/TabMotion241.java"
+    extra=("$repo/porting/revisions/v2.3.3-dev.19/compile-only/ListActions.java")
+    python3 "$repo/porting/revisions/v2.3.3-dev.19/test_refresh246.py"
+  fi
 fi
-javac --release 8 -g:none -cp "$android" -d "$w/classes" "$donor" "$rev/TabMotion241Test.java"
-if [[ "$version" == "2.3.3-dev.15" || "$version" == "2.3.3-dev.16" || "$version" == "2.3.3-dev.17" || "$version" == "2.3.3-dev.18" ]]; then
+javac --release 8 -g:none -cp "$android" -d "$w/classes" "$donor" "$rev/TabMotion241Test.java" "${extra[@]}"
+if [[ "$version" == "2.3.3-dev.19" ]]; then
+  javac --release 8 -cp "$android:$w/classes" -d "$w/classes" "$repo/porting/revisions/v2.3.3-dev.19/Refresh246Test.java"
+  java -cp "$w/classes:$android" e.e.a.Refresh246Test
+fi
+if [[ "$version" == "2.3.3-dev.15" || "$version" == "2.3.3-dev.16" || "$version" == "2.3.3-dev.17" || "$version" == "2.3.3-dev.18" || "$version" == "2.3.3-dev.19" ]]; then
   javac --release 8 -cp "$android:$w/classes" -d "$w/classes" "$repo/porting/revisions/v2.3.3-dev.15/SettingsMotion242Test.java"
   java -cp "$w/classes:$android" e.e.a.SettingsMotion242Test
 fi

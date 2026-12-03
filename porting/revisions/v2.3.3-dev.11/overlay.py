@@ -60,7 +60,7 @@ def patch_jvm(a,w):
     return result
 
 def build(base,donor,tools,out,report,NEW="2.3.3-dev.11"):
-    m.require(NEW in {"2.3.3-dev.11","2.3.3-dev.12","2.3.3-dev.13"},"Unsupported candidate version")
+    m.require(NEW in {"2.3.3-dev.11","2.3.3-dev.12","2.3.3-dev.13","2.3.3-dev.14"},"Unsupported candidate version")
     m.require(m.sha(base.read_bytes())==BASE,"Not exact verified dev.10")
     cp=":".join(str(f) for f in sorted(tools.rglob("*.jar")));m.require(cp,"Missing smali tools")
     with tempfile.TemporaryDirectory() as tmp,ZipFile(base) as a:
@@ -91,7 +91,7 @@ def build(base,donor,tools,out,report,NEW="2.3.3-dev.11"):
                 else:p.compare_class(want,actual,name,relocations)
         manifest=a.read(prev.MANIFEST);needle=("Version: "+OLD+"\r\n").encode();m.require(manifest.count(needle)==1,"Manifest version")
         updates={"classes.dex":root_dex,prev.HELPERS:dest.read_bytes(),prev.MANIFEST:manifest.replace(needle,("Version: "+NEW+"\r\n").encode())}
-        jvm_updates=patch_jvm(a,w) if NEW=="2.3.3-dev.13" else {}
+        jvm_updates=patch_jvm(a,w) if NEW in {"2.3.3-dev.13","2.3.3-dev.14"} else {}
         updates.update(jvm_updates)
         with ZipFile(out,"x") as z:
             for info in a.infolist():z.writestr(copy.copy(info),updates.get(info.filename,a.read(info.filename)),compresslevel=9)
@@ -100,7 +100,7 @@ def build(base,donor,tools,out,report,NEW="2.3.3-dev.11"):
             m.require(b", expected=11425, sdk=" in b.read("classes.dex") and b", expected=11424, sdk=" not in b.read("classes.dex"),"Packaged pruning diagnostic is stale")
             m.require(("Version: "+NEW+"\r\n").encode() in b.read(prev.MANIFEST),"Packaged manifest version mismatch")
             for name in names:m.require(b.read(name)==updates.get(name,a.read(name)),"Unexpected member "+name)
-            if NEW=="2.3.3-dev.13":
+            if NEW in {"2.3.3-dev.13","2.3.3-dev.14"}:
                 m.require(set(jvm_updates)==set(JVM_CLASSES),"Missing JVM classes")
                 m.require(b", expected=11425, sdk=" in b.read(JVM_CLASSES[0]),"Missing corrected JVM diagnostic")
                 for name in names:

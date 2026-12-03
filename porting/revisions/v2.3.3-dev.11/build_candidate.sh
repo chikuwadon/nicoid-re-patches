@@ -4,7 +4,7 @@ repo=$(cd "$(dirname "$0")/../../.." && pwd -P); cd "$repo"
 w=$(realpath -m "$1"); toolroot=$(realpath -m "${2:-$w}")
 rev="$repo/porting/revisions/v2.3.3-dev.11"
 version="${3:-2.3.3-dev.11}"
-case "$version" in 2.3.3-dev.11|2.3.3-dev.12|2.3.3-dev.13) ;; *) echo "Unsupported candidate version: $version" >&2; exit 1;; esac
+case "$version" in 2.3.3-dev.11|2.3.3-dev.12|2.3.3-dev.13|2.3.3-dev.14) ;; *) echo "Unsupported candidate version: $version" >&2; exit 1;; esac
 mkdir -p "$w/audit" "$w/delivery" "$w/classes" "$w/dex" "$toolroot/build/libs"
 python3 porting/tests/VerifyCanonicalHelpers.py
 python3 "$rev/test_motion241.py"
@@ -40,5 +40,8 @@ echo "7bb8a40d5d029a8a3dd0e8aec5019949b021f61d8ece357902678fe819c33272  $base" |
 candidate="$w/delivery/nicoid-re-v$version.mpp"
 timeout 240 python3 "$rev/overlay.py" "$base" "$w/dex/classes.dex" "$toolroot/smali" "$candidate" "$w/audit/verification.json" "$version"
 python3 .github/scripts/verify_android_mpp.py "$candidate" "$version"
+if [[ "$version" == 2.3.3-dev.14 ]]; then
+  python3 .github/scripts/verify_runtime_inventory.py "$candidate" "$version" | tee "$w/audit/runtime-inventory.txt"
+fi
 (cd "$w/delivery" && sha256sum *.mpp) > "$w/audit/SHA256SUMS"
 (cd "$w/delivery" && sha256sum -c "$w/audit/SHA256SUMS")

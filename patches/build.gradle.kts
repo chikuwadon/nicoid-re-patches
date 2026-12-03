@@ -85,7 +85,7 @@ run {
             inputs.file(layout.buildDirectory.file("libs/patches-2.3.2.mpp"))
             outputs.upToDateWhen { false }
         }
-        if (project.version.toString() in setOf("2.3.3-dev.11", "2.3.3-dev.12", "2.3.3-dev.13")) {
+        if (project.version.toString() in setOf("2.3.3-dev.11", "2.3.3-dev.12", "2.3.3-dev.13", "2.3.3-dev.14")) {
             inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.1"))
             inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.2"))
             inputs.dir(rootProject.file("porting/revisions/v2.3.3-dev.3"))

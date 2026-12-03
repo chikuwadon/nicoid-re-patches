@@ -107,24 +107,30 @@ def patch_settings_delta(data,w,cp,browse=False,protect=False,common=False):
     if common:
         for sig,marker in ch.MARKERS.items():
             m.require(prev.methods(actual[ch.BASE][1])[sig].count(marker)==1,"Missing common hook "+sig)
-        # Check every protected method in the actual delta, including methods
-        # of classes changed for unrelated lifecycle hooks.
-        checked=0
-        for full in sorted(scope.protected_methods()):
+        # The pinned delta contains only modified/new definitions, not all
+        # methods referenced by the prune source. Enumerate actual definitions
+        # independently of the smali parser, and require complete coverage.
+        spec=importlib.util.spec_from_file_location("protected_delta245",root/"v2.3.3-dev.18/protected_delta245.py")
+        pd=importlib.util.module_from_spec(spec);spec.loader.exec_module(pd)
+        protected=scope.protected_methods()
+        expected=pd.defined_protected(data,protected)
+        observed=pd.defined_protected(result,protected)
+        anchors={scope.RANKING+scope.ON_CREATE,"Lcom/sauzask/nicoid/NicoidUserVideoListActivity;"+scope.ON_CREATE}
+        m.require(anchors<=expected,"Missing mandatory protected delta definitions")
+        m.require(observed==expected,"Protected delta definition inventory changed")
+        checked=set()
+        for full in sorted(expected):
             owner,sig=full.split("->",1)
-            if owner not in old:continue
+            m.require(owner in old and owner in actual,"Protected class missing "+full)
             before=prev.methods(old[owner][1])
-            if sig not in before:continue
             after=prev.methods(actual[owner][1])
-            m.require(sig in after,"Protected method missing "+full)
+            m.require(sig in before and sig in after,"Protected method missing "+full)
             if prev.norm(before[sig])!=prev.norm(after[sig]):
-                # Use strict existing class comparator on an identical class
-                # shell with only the protected method replaced.
                 want=old[owner][1].replace(before[sig],after[sig],1)
                 p.compare_class(old[owner][1],want,owner,[])
-            checked+=1
-        m.require(checked>=40,"Incomplete emitted protected-method audit")
-        print("PASS unchanged protected delta methods:",checked,flush=True)
+            checked.add(full)
+        m.require(checked==expected,"Incomplete emitted protected-method audit")
+        print("PASS unchanged protected delta methods:",len(checked),"of",len(protected),"source signatures; exact DEX-defined coverage",flush=True)
     return result
 
 def build(base,donor,tools,out,report,NEW="2.3.3-dev.11"):

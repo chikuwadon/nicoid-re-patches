@@ -4,7 +4,7 @@ repo=$(cd "$(dirname "$0")/../../.." && pwd -P); cd "$repo"
 w=$(realpath -m "$1"); toolroot=$(realpath -m "${2:-$w}")
 rev="$repo/porting/revisions/v2.3.3-dev.11"
 version="${3:-2.3.3-dev.11}"
-case "$version" in 2.3.3-dev.11|2.3.3-dev.12|2.3.3-dev.13|2.3.3-dev.14|2.3.3-dev.15|2.3.3-dev.16|2.3.3-dev.17|2.3.3-dev.18|2.3.3-dev.19|2.3.3-dev.20|2.3.3-dev.21|2.3.3-dev.22) ;; *) echo "Unsupported candidate version: $version" >&2; exit 1;; esac
+case "$version" in 2.3.3-dev.11|2.3.3-dev.12|2.3.3-dev.13|2.3.3-dev.14|2.3.3-dev.15|2.3.3-dev.16|2.3.3-dev.17|2.3.3-dev.18|2.3.3-dev.19|2.3.3-dev.20|2.3.3-dev.21|2.3.3-dev.22|2.3.3-dev.23) ;; *) echo "Unsupported candidate version: $version" >&2; exit 1;; esac
 mkdir -p "$w/audit" "$w/delivery" "$w/classes" "$w/dex" "$toolroot/build/libs"
 python3 porting/tests/VerifyCanonicalHelpers.py
 python3 "$rev/test_motion241.py"
@@ -22,55 +22,63 @@ extra=()
 if [[ "$version" == "2.3.3-dev.15" ]]; then
   donor="$repo/porting/revisions/v2.3.3-dev.15/TabMotion241.java"
   python3 "$repo/porting/revisions/v2.3.3-dev.15/test_settings_motion242.py"
-elif [[ "$version" == "2.3.3-dev.16" || "$version" == "2.3.3-dev.17" || "$version" == "2.3.3-dev.18" || "$version" == "2.3.3-dev.19" || "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || "$version" == "2.3.3-dev.22" ]]; then
+elif [[ "$version" == "2.3.3-dev.16" || "$version" == "2.3.3-dev.17" || "$version" == "2.3.3-dev.18" || "$version" == "2.3.3-dev.19" || "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || ( "$version" == "2.3.3-dev.22" || "$version" == "2.3.3-dev.23" ) ]]; then
   donor="$repo/porting/revisions/v2.3.3-dev.16/TabMotion241.java"
   python3 "$repo/porting/revisions/v2.3.3-dev.15/test_settings_motion242.py"
   python3 "$repo/porting/revisions/v2.3.3-dev.16/test_browse_motion243.py"
-  if [[ "$version" == "2.3.3-dev.17" || "$version" == "2.3.3-dev.18" || "$version" == "2.3.3-dev.19" || "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || "$version" == "2.3.3-dev.22" ]]; then
+  if [[ "$version" == "2.3.3-dev.17" || "$version" == "2.3.3-dev.18" || "$version" == "2.3.3-dev.19" || "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || ( "$version" == "2.3.3-dev.22" || "$version" == "2.3.3-dev.23" ) ]]; then
     python3 "$repo/porting/revisions/v2.3.3-dev.17/test_prune_scope244.py"
   fi
-  if [[ "$version" == "2.3.3-dev.18" || "$version" == "2.3.3-dev.19" || "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || "$version" == "2.3.3-dev.22" ]]; then
+  if [[ "$version" == "2.3.3-dev.18" || "$version" == "2.3.3-dev.19" || "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || ( "$version" == "2.3.3-dev.22" || "$version" == "2.3.3-dev.23" ) ]]; then
     donor="$repo/porting/revisions/v2.3.3-dev.18/TabMotion241.java"
     python3 "$repo/porting/revisions/v2.3.3-dev.18/test_common_motion245.py"
   fi
-  if [[ "$version" == "2.3.3-dev.19" || "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || "$version" == "2.3.3-dev.22" ]]; then
+  if [[ "$version" == "2.3.3-dev.19" || "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || ( "$version" == "2.3.3-dev.22" || "$version" == "2.3.3-dev.23" ) ]]; then
     donor="$repo/porting/revisions/v2.3.3-dev.19/TabMotion241.java"
     extra=("$repo/porting/revisions/v2.3.3-dev.19/compile-only/ListActions.java")
     python3 "$repo/porting/revisions/v2.3.3-dev.19/test_refresh246.py"
   fi
-  if [[ "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || "$version" == "2.3.3-dev.22" ]]; then
+  if [[ "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || ( "$version" == "2.3.3-dev.22" || "$version" == "2.3.3-dev.23" ) ]]; then
     donor="$repo/porting/revisions/v2.3.3-dev.20/TabMotion241.java"
     python3 "$repo/porting/revisions/v2.3.3-dev.20/test_scroll247.py"
   fi
-  if [[ "$version" == "2.3.3-dev.21" || "$version" == "2.3.3-dev.22" ]]; then
+  if [[ "$version" == "2.3.3-dev.21" || ( "$version" == "2.3.3-dev.22" || "$version" == "2.3.3-dev.23" ) ]]; then
     donor="$repo/porting/revisions/v2.3.3-dev.21/TabMotion241.java"
     python3 "$repo/porting/revisions/v2.3.3-dev.21/test_scroll248.py"
   fi
-  if [[ "$version" == "2.3.3-dev.22" ]]; then
+  if [[ ( "$version" == "2.3.3-dev.22" || "$version" == "2.3.3-dev.23" ) ]]; then
     donor="$repo/porting/revisions/v2.3.3-dev.22/TabMotion241.java"
     python3 "$repo/porting/revisions/v2.3.3-dev.22/test_scroll249.py"
+    if [[ "$version" == "2.3.3-dev.23" ]]; then
+      donor="$repo/porting/revisions/v2.3.3-dev.23/TabMotion241.java"
+      python3 "$repo/porting/revisions/v2.3.3-dev.23/test_startup250.py"
+    fi
   fi
 fi
 javac --release 8 -g:none -cp "$android" -d "$w/classes" "$donor" "$rev/TabMotion241Test.java" "${extra[@]}"
-if [[ "$version" == "2.3.3-dev.19" || "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || "$version" == "2.3.3-dev.22" ]]; then
+if [[ "$version" == "2.3.3-dev.19" || "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || ( "$version" == "2.3.3-dev.22" || "$version" == "2.3.3-dev.23" ) ]]; then
   javac --release 8 -cp "$android:$w/classes" -d "$w/classes" "$repo/porting/revisions/v2.3.3-dev.19/Refresh246Test.java"
   java -cp "$w/classes:$android" e.e.a.Refresh246Test
 fi
-if [[ "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || "$version" == "2.3.3-dev.22" ]]; then
+if [[ "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || ( "$version" == "2.3.3-dev.22" || "$version" == "2.3.3-dev.23" ) ]]; then
   javac --release 8 -cp "$android:$w/classes" -d "$w/classes" "$repo/porting/revisions/v2.3.3-dev.20/Scroll247Test.java"
   java -cp "$w/classes:$android" e.e.a.Scroll247Test
 fi
-if [[ "$version" == "2.3.3-dev.21" || "$version" == "2.3.3-dev.22" ]]; then
+if [[ "$version" == "2.3.3-dev.21" || ( "$version" == "2.3.3-dev.22" || "$version" == "2.3.3-dev.23" ) ]]; then
   javac --release 8 -cp "$android:$w/classes" -d "$w/classes" "$repo/porting/revisions/v2.3.3-dev.21/Scroll248Test.java"
   java -cp "$w/classes:$android" e.e.a.Scroll248Test
 fi
-if [[ "$version" == "2.3.3-dev.22" ]]; then
+if [[ ( "$version" == "2.3.3-dev.22" || "$version" == "2.3.3-dev.23" ) ]]; then
   javac --release 8 -cp "$android:$w/classes" -d "$w/classes" "$repo/porting/revisions/v2.3.3-dev.22/Scroll249Test.java"
   java -cp "$w/classes:$android" e.e.a.Scroll249Test
 fi
-if [[ "$version" == "2.3.3-dev.15" || "$version" == "2.3.3-dev.16" || "$version" == "2.3.3-dev.17" || "$version" == "2.3.3-dev.18" || "$version" == "2.3.3-dev.19" || "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || "$version" == "2.3.3-dev.22" ]]; then
+if [[ "$version" == "2.3.3-dev.15" || "$version" == "2.3.3-dev.16" || "$version" == "2.3.3-dev.17" || "$version" == "2.3.3-dev.18" || "$version" == "2.3.3-dev.19" || "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || ( "$version" == "2.3.3-dev.22" || "$version" == "2.3.3-dev.23" ) ]]; then
   javac --release 8 -cp "$android:$w/classes" -d "$w/classes" "$repo/porting/revisions/v2.3.3-dev.15/SettingsMotion242Test.java"
   java -cp "$w/classes:$android" e.e.a.SettingsMotion242Test
+fi
+if [[ "$version" == "2.3.3-dev.23" ]]; then
+  javac --release 8 -cp "$android:$w/classes" -d "$w/classes" "$repo/porting/revisions/v2.3.3-dev.23/Startup250Test.java"
+  java -cp "$w/classes:$android" e.e.a.Startup250Test
 fi
 java -cp "$w/classes:$android" e.e.a.TabMotion241Test
 java -Xmx1200m -cp "$d8" com.android.tools.r8.D8 --release --min-api 28 --no-desugaring --lib "$android" --output "$w/dex" "$w/classes/e/e/a/TabMotion241.class"

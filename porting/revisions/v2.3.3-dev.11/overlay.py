@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Exact dev.10 device-approved baseline: bounded main tab motion."""
+import copy, importlib.util, json, re, subprocess, sys, tempfile
+from pathlib import Path
+from zipfile import ZipFile
+from hooks241 import *
+root=Path(__file__).resolve().parents[1]
+_saved=sys.path[:]
+try:
+    sys.path.insert(0,str(root/"v2.3.3-dev.10"))
+    spec=importlib.util.spec_from_file_location("nicoid_dev10_overlay",root/"v2.3.3-dev.10/overlay.py")
+    v10=importlib.util.module_from_spec(spec);spec.loader.exec_module(v10)
+finally:
+    sys.path[:]=_saved
+m=v10.m;prev=v10.prev;p=v10.p
+BASE="7bb8a40d5d029a8a3dd0e8aec5019949b021f61d8ece357902678fe819c33272"
+OLD="2.3.3-dev.10";NEW="2.3.3-dev.11"
+def edit(raw,sig,fn):
+    body=prev.methods(raw)[sig]
+    return raw.replace(body,fn(body),1)
+def changes(old):
+    return {HOST:edit(old[HOST][1],"bar()V",bar),
+            "Le/e/a/Refresh192;":edit(old["Le/e/a/Refresh192;"][1],"finish(Ljava/lang/Object;Le/e/a/Refresh192$Session;Z)V",refresh)}
+def build(base,donor,tools,out,report):
+    m.require(m.sha(base.read_bytes())==BASE,"Not exact verified dev.10")
+    cp=":".join(str(f) for f in sorted(tools.rglob("*.jar")));m.require(cp,"Missing smali tools")
+    with tempfile.TemporaryDirectory() as tmp,ZipFile(base) as a:
+        w=Path(tmp);names=a.namelist()
+        m.require(a.testzip() is None and len(names)==len(set(names))==87,"Invalid baseline")
+        old=m.disassemble(a.read(prev.HELPERS),w/"before",cp)
+        compiled=m.disassemble(donor.read_bytes(),w/"donor",cp)
+        m.require(set(compiled)=={OWNER} and OWNER not in old,"Unexpected donor classes")
+        new=changes(old)
+        m.require(len(old)==8908 and not set(new)&m.dex_inventory(a.read("nicoid/method-delta.dex"))["names"],"Helper override/inventory")
+        m.require(OWNER not in m.dex_inventory(a.read("nicoid/method-delta.dex"))["names"],"Donor overlaps delta")
+        donorpath=w/"before/e/e/a/TabMotion241.smali"
+        m.require(not donorpath.exists(),"Existing motion helper")
+        donorpath.write_text(compiled[OWNER][1],encoding="utf-8")
+        for name,raw in new.items():old[name][0].write_text(raw,encoding="utf-8")
+        for name in prev.VERSIONS:
+            path,raw=old[name];m.require(OLD in raw,"Missing version marker");path.write_text(raw.replace(OLD,NEW),encoding="utf-8")
+        dest=w/"candidate.dex"
+        subprocess.run(["java","-Xmx1300m","-cp",cp,"org.jf.smali.Main","assemble","-j","1","-a","28","-o",str(dest),str(w/"before")],check=True,timeout=150)
+        emitted=m.disassemble(dest.read_bytes(),w/"after",cp)
+        m.require(set(emitted)==set(old)|{OWNER},"Helper inventory")
+        relocations=[]
+        for name,(_,actual) in sorted(emitted.items()):
+            want=compiled[OWNER][1] if name==OWNER else new[name] if name in new else old[name][1].replace(OLD,NEW) if name in prev.VERSIONS else old[name][1]
+            if prev.norm(want)!=prev.norm(actual):
+                if name in new or name==OWNER:v10.compare_edited(want,actual,name,relocations)
+                else:p.compare_class(want,actual,name,relocations)
+        manifest=a.read(prev.MANIFEST);needle=("Version: "+OLD+"\r\n").encode();m.require(manifest.count(needle)==1,"Manifest version")
+        updates={prev.HELPERS:dest.read_bytes(),prev.MANIFEST:manifest.replace(needle,("Version: "+NEW+"\r\n").encode())}
+        with ZipFile(out,"x") as z:
+            for info in a.infolist():z.writestr(copy.copy(info),updates.get(info.filename,a.read(info.filename)),compresslevel=9)
+        with ZipFile(out) as b:
+            m.require(b.testzip() is None and b.namelist()==names,"MPP inventory")
+            for name in names:m.require(b.read(name)==updates.get(name,a.read(name)),"Unexpected member "+name)
+        result={"baseline_sha256":BASE,"candidate_sha256":m.sha(out.read_bytes()),"bytes":out.stat().st_size,
+                "classes":len(emitted),"changed_classes":sorted(new),"added_classes":[OWNER],"unchanged_members":len(names)-2,
+                "encoding_equivalent":relocations,"visual_feedback":"main tab underline movement and missing refresh anchor fallback","device_verified":False}
+    report.write_text(json.dumps(result,indent=2)+"\n");print("PASS dev.11 tab motion and refresh identity",json.dumps(result),flush=True)
+if __name__=="__main__":build(*map(Path,sys.argv[1:]))

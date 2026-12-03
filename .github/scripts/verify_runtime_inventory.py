@@ -22,6 +22,12 @@ INVENTORIES = {
 PROFILE_VERSIONS = {'2.3.3-dev.13', '2.3.3-dev.14', '2.3.3-dev.15', '2.3.3-dev.16', '2.3.3-dev.17', '2.3.3-dev.18', '2.3.3-dev.19', '2.3.3-dev.20', '2.3.3-dev.21', '2.3.3-dev.22', '2.3.3-dev.23', '2.3.3-dev.24', '2.3.3-dev.25', '2.3.3-dev.26'}
 
 
+# CI 47130192392, user-confirmed on Manager 2.10.2 / Patcher 2.8.2.
+EXECUTABLES_27 = dict(EXECUTABLES, **{
+    'classes.dex': '0bbbd86d79877a6d90d1930793601a13ef6393745c10ea71e16bc27ce10a6413',
+    'app/nicoid/patches/LegacyOkHttpPrune262.class': 'b96894e2498a485edfa824072f8325e4c613a6e305e6f382823f281ccaaa7d74',
+})
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -74,12 +80,13 @@ def dex_inventory(data):
 
 
 def verify_payloads(read, version):
-    require(version in PROFILE_VERSIONS, 'No reviewed dual-runtime inventory profile for '+version)
-    for name, expected in EXECUTABLES.items():
+    require(version in PROFILE_VERSIONS or version == '2.3.3-dev.27', 'No reviewed dual-runtime inventory profile for '+version)
+    executables = EXECUTABLES_27 if version == '2.3.3-dev.27' else EXECUTABLES
+    for name, expected in executables.items():
         require(digest(read(name)) == expected, 'Unreviewed or stale executable: '+name)
     for name, expected in INVENTORIES.items():
         require(dex_inventory(read(name)) == expected, 'Unreviewed class inventory: '+name)
-    return {'profile': 'device-reviewed-dev.13', 'executables': len(EXECUTABLES), 'inventories': len(INVENTORIES)}
+    return {'profile': 'device-reviewed-dev.27' if version == '2.3.3-dev.27' else 'device-reviewed-dev.13', 'executables': len(executables), 'inventories': len(INVENTORIES)}
 
 
 def verify_bundle(bundle, version):

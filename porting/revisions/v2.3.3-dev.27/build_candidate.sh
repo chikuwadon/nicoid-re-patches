@@ -26,5 +26,8 @@ echo "21f8c7a3f92a809d1d0f1927e6cd132eb3c0b5cc044341f55a3892ae90254628  $desktop
 javac -d "$w/profile-tests" "$rev/Policy254Test.java"
 cp "$candidate" "$w/candidate.jar"
 java -Xverify:all -cp "$w/profile-tests:$w/candidate.jar:$desktop" Policy254Test | tee "$w/audit/runtime-2.8.2.txt"
+python3 .github/scripts/verify_android_mpp.py "$candidate" 2.3.3-dev.27
+python3 .github/scripts/verify_runtime_inventory.py "$candidate" 2.3.3-dev.27 | tee "$w/audit/runtime-inventory.txt"
+echo "03fa53e79442cb44ed634015035e29144b16fbfef24a1d6a2551f396414ffcda  $candidate" | sha256sum -c -
 (cd "$w/delivery" && sha256sum *.mpp) > "$w/audit/SHA256SUMS"
 (cd "$w/delivery" && sha256sum -c "$w/audit/SHA256SUMS")

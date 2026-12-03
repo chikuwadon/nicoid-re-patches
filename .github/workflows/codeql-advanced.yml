@@ -116,6 +116,8 @@ jobs:
                     python3 porting/revisions/v2.3.3-dev.24/test_page251.py
                     if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]25[[:space:]]*$' gradle.properties; then
                       python3 porting/revisions/v2.3.3-dev.25/test_back252.py
+                      python3 .github/scripts/audit_predictive_back.py --self-test
+                      python3 porting/revisions/v2.3.3-dev.26/test_back253.py
                     fi
                     motion_src=porting/revisions/v2.3.3-dev.24/TabMotion241.java
                     motion_extra+=(porting/revisions/v2.3.3-dev.24/compile-only/PageCache.java porting/revisions/v2.3.3-dev.24/compile-only/MultiTabs227.java porting/revisions/v2.3.3-dev.24/compile-only/org/apache/commons/lang3/StringEscapeUtils.java)

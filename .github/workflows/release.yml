@@ -42,14 +42,16 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Require successful main verification for v2.3.2
+      - name: Require successful main, immutable gate and CodeQL verification for v2.3.2
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
           if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]2[[:space:]]*$' gradle.properties; then
-            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/verify-main.yml/runs?head_sha=$GITHUB_SHA&status=success&per_page=20" --jq '.workflow_runs | length' | grep -Eq '^[1-9][0-9]*$'
+            for workflow in verify-main.yml verify-release-mpp.yml codeql-advanced.yml; do
+              gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$GITHUB_SHA&status=success&per_page=20" --jq '.workflow_runs | length' | grep -Eq '^[1-9][0-9]*$'
+            done
           fi
       - name: Setup Java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -77,7 +79,9 @@ jobs:
           if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]2[[:space:]]*$' gradle.properties; then
             test -s porting/revisions/v2.3.0-release/cumulative-smali.zip
             python3 porting/revisions/v2.3.0-release/tools/check_sources.py
+            python3 porting/tests/VerifyV232ReleaseContract.py
             bash -n .github/scripts/prepare-v2.3.2-mpp.sh
+            bash -n porting/revisions/v2.3.2-release/rebuild_dev8.sh
             python3 -m py_compile .github/scripts/verify-v2.3.2-prepared-release.py porting/revisions/v2.3.2-release/promote.py
           elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]1[[:space:]]*$' gradle.properties; then
             test -s porting/revisions/v2.3.0-release/cumulative-smali.zip

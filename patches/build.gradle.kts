@@ -80,6 +80,11 @@ run {
             auditSources.resolve("tools/cast_optimize232.py"),
             auditSources.resolve("cumulative-smali.zip"), auditSources.resolve("resource-input.zip"))
         inputs.dir(auditWorkspace.resolve("smali")); inputs.dir(auditSources.resolve("cast-payload")); inputs.dir(auditSources.resolve("cast-notices"))
+        if (project.version.toString() == "2.3.2") {
+            // Prepared MPP is a verified input, not the output of this resource-stage task.
+            inputs.file(layout.buildDirectory.file("libs/patches-2.3.2.mpp"))
+            outputs.upToDateWhen { false }
+        }
         outputs.dir(cumulativeResources)
         commandLine("bash", script, auditSources, cumulativeResources.get().asFile, auditWorkspace, project.version.toString())
     }

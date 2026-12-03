@@ -460,6 +460,8 @@ jobs:
           check-latest: true
       - name: Verify patched Java 25 runtime
         run: python3 .github/scripts/verify-java25-cspu.py
+      - name: Check canonical helper ownership before development validation
+        run: python3 porting/tests/VerifyCanonicalHelpers.py
       - name: Check source-only v2 live regression contracts
         run: python3 porting/revisions/v2.0.0-dev.1/tests/verify-dev12.py
       - name: Verify v2.0.1 stable release configuration without publishing

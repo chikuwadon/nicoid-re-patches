@@ -46,7 +46,9 @@ jobs:
           if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]2[[:space:]]*$' gradle.properties; then
             test -s porting/revisions/v2.3.0-release/cumulative-smali.zip
             python3 porting/revisions/v2.3.0-release/tools/check_sources.py
+            python3 porting/tests/VerifyV232ReleaseContract.py
             bash -n .github/scripts/prepare-v2.3.2-mpp.sh
+            bash -n porting/revisions/v2.3.2-release/rebuild_dev8.sh
             python3 -m py_compile .github/scripts/verify-v2.3.2-prepared-release.py porting/revisions/v2.3.2-release/promote.py
           elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]1[[:space:]]*$' gradle.properties; then
             test -s porting/revisions/v2.3.0-release/cumulative-smali.zip

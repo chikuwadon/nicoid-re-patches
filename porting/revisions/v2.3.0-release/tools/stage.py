@@ -4,6 +4,7 @@ root=Path(__file__).resolve().parents[1]
 version=sys.argv[3] if len(sys.argv)>3 else "2.3.0"
 import re
 if not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+(?:-[a-z]+[.][0-9]+)?",version): raise ValueError(version)
+if version=="2.3.2":raise ValueError("Stable v2.3.2 requires .github/scripts/prepare-v2.3.2-mpp.sh; refusing obsolete cumulative payload")
 smali=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.mkdir(parents=True,exist_ok=False)
 def extract(z,dest):
  seen=set()

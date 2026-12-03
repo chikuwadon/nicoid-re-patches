@@ -16,3 +16,6 @@ Preserve checkbox-based settings; do not substitute toggle switches. Do not intr
 ## Device validation requested
 
 Check primary/secondary actions on light and dark dialogs, including playback controls, tag editor, settings and confirmation dialogs; ensure feedback stays inside the button, callbacks run once, disabled buttons do not activate, checkboxes are unchanged, and playback/comments remain smooth. CI static/bytecode checks do not prove visual behavior or Android runtime correctness.
+
+## Accepted baseline
+User confirmed operation on 2026-12-03. Private build 47028886174 and CodeQL 47028886186 succeeded, MPP SHA-256 d28123674b55125bd8f6a0467d5bc02db5376d00f6d0fa224862001794dc1742; 9,935,990 bytes. Continue with a larger cumulative UI increment in dev.2.

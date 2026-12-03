@@ -68,9 +68,9 @@ jobs:
             # reviewed resources. Do not regenerate or overwrite the MPP.
             ./gradlew :patches:compileJava :patches:compileKotlin :patches:compileNicoidHelpers :patches:processResources --no-daemon --no-build-cache --rerun-tasks
             python3 .github/scripts/verify-v2.3.2-prepared-release.py 2.3.2
-          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]1[[:space:]]*$' gradle.properties; then
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]2[[:space:]]*$' gradle.properties; then
             python3 porting/tests/VerifyCanonicalHelpers.py
-            python3 porting/revisions/v2.3.3-dev.1/test_overlay.py
+            python3 porting/revisions/v2.3.3-dev.2/test_overlay.py
             ./gradlew :patches:compileJava :patches:compileKotlin :patches:compileNicoidHelpers :patches:processResources --no-daemon --no-build-cache --rerun-tasks
           elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]2[.]0[[:space:]]*$' gradle.properties; then
             sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"

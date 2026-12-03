@@ -3,6 +3,7 @@ import copy, importlib.util, json, re, subprocess, sys, tempfile
 from pathlib import Path
 from zipfile import ZipFile
 from menu_resources import update, attr_ids
+from like_hook import add_like_feedback
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/"v2.3.3-dev.2"))
 spec=importlib.util.spec_from_file_location("previous",root/"v2.3.3-dev.2/overlay.py")
@@ -46,8 +47,7 @@ def changes(old,donor):
     for name,method in [("Le/e/a/ShortImages$Job;","lambda$0$e-e-a-ShortImages$Job("),("Le/e/a/NicoliveBrowser;","lambda$9$e-e-a-NicoliveBrowser(")]:
         new[name]=call_replace(old[name][1],method,"Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V","thumbnail233(Landroid/widget/ImageView;Landroid/graphics/Bitmap;)V")
     name="Le/e/a/Ui110;";raw=old[name][1];sig="like(Landroid/widget/Button;Z)V";body=prev.methods(raw)[sig]
-    m.require(body.count("    return-void")==1,"Unexpected like return")
-    new[name]=raw.replace(body,body.replace("    return-void","    invoke-static/range {p0 .. p0}, "+OWNER+"->like233(Landroid/view/View;)V\n\n    return-void"),1)
+    new[name]=raw.replace(body,add_like_feedback(body),1)
     for name,method,callee,hook in [
         ("Le/e/a/ThemeChoice;","spinner(","Landroid/widget/Spinner;->setPopupBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V","spinner233(Landroid/widget/Spinner;Landroid/graphics/drawable/Drawable;)V"),
         ("Le/e/a/SearchSuggestions$Candidates;","<init>(","Landroid/widget/AutoCompleteTextView;->setDropDownBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V","suggestion233(Landroid/widget/AutoCompleteTextView;Landroid/graphics/drawable/Drawable;)V"),

@@ -6,6 +6,7 @@ rev="$repo/porting/revisions/v2.3.3-dev.3"
 mkdir -p "$w/audit" "$w/delivery" "$w/classes" "$w/dex" "$toolroot/build/libs"
 python3 porting/tests/VerifyCanonicalHelpers.py
 python3 "$rev/test_resources.py"
+python3 "$rev/test_like_hook.py"
 python3 porting/revisions/v2.3.3-dev.2/test_encoding.py
 python3 porting/revisions/v2.3.0-release/tools/prepare_ci.py "$toolroot" --smali-only
 sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}";test -n "$sdk"

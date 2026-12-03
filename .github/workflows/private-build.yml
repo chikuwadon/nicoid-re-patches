@@ -1284,14 +1284,38 @@ jobs:
     permissions:
       contents: read
       packages: read
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           # The integration artifact includes a diff from the exact reviewed dev.2 commit.
           fetch-depth: 0
+      - name: Reuse exact verified dev.6 for audit-only changes
+        id: dependency_reuse
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          anchor=b45797222b4ab010c95eec1a4d1cb5e8f4b9e251
+          if ! git merge-base --is-ancestor "$anchor" HEAD || ! git diff --quiet "$anchor" HEAD -- . ':(exclude).github/workflows/private-build.yml' ':(exclude)porting/revisions/v2.3.2-dependency-audit/**' ':(exclude)porting/revisions/v2.3.2-dev.7/README.md'; then
+            echo "Not an audit-only tree; use the full reconstruction path"
+            exit 0
+          fi
+          w="$RUNNER_TEMP/v231"
+          mkdir -p "$w/dependency-audit"
+          if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15675087946/zip" > "$w/dev6-audit-input.zip"; then
+            python3 porting/revisions/v2.3.2-dependency-audit/audit_dependencies.py "$w/dev6-audit-input.zip" "$w/dependency-audit/dependency-audit.json"
+            echo "37411679ad11debcc48a2cc0541866dcf9ebdd3772a814d53b1d21568ff79cf0  $w/dependency-audit/dependency-audit.json" | sha256sum -c -
+            echo "reused=true" >> "$GITHUB_OUTPUT"
+          else
+            rm -f "$w/dev6-audit-input.zip"
+            echo "Pinned artifact unavailable; reconstruct and verify the baseline"
+          fi
       - name: Check hotfix version
         id: version
+        if: steps.dependency_reuse.outputs.reused != 'true'
         shell: bash
         run: |
           version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
@@ -1389,29 +1413,33 @@ jobs:
         if: steps.cast_integration.outcome == 'success'
         shell: bash
         run: bash porting/revisions/v2.3.2-dev.6/build_candidate.sh "$RUNNER_TEMP/v231"
-      - name: Audit and build Cast debug-local metadata optimization
-        id: cast_debug_locals
+      - name: Audit remaining dependencies of reconstructed dev.6
         if: steps.morphe_compatibility.outcome == 'success'
         shell: bash
-        run: bash porting/revisions/v2.3.2-dev.7/build_candidate.sh "$RUNNER_TEMP/v231"
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/v231"
+          mkdir -p "$w/dependency-audit"
+          python3 porting/revisions/v2.3.2-dependency-audit/audit_dependencies.py "$w/nicoid-re-v2.3.2-dev.6.mpp" "$w/dependency-audit/dependency-audit.json"
+          echo "37411679ad11debcc48a2cc0541866dcf9ebdd3772a814d53b1d21568ff79cf0  $w/dependency-audit/dependency-audit.json" | sha256sum -c -
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.cast_debug_locals.outputs.candidate == 'true'
+        if: steps.dependency_reuse.outputs.reused == 'true'
         with:
-          name: nicoid-re-v2.3.2-dev.7-hotfix-mpp
-          path: ${{ runner.temp }}/v231/dev7-delivery/*.mpp
+          name: nicoid-re-dev6-dependency-audit
+          path: ${{ runner.temp }}/v231/dependency-audit/dependency-audit.json
           if-no-files-found: error
           retention-days: 3
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && steps.version.outputs.version == '2.3.2-dev.2'
         with:
-          name: nicoid-re-v2.3.2-dev.7-verification
+          name: nicoid-re-dev6-dependency-verification
           path: |
             ${{ runner.temp }}/v231/delivery/SHA256SUMS
             ${{ runner.temp }}/v231/delivery/*.json
             ${{ runner.temp }}/v231/delivery/*.diff
             ${{ runner.temp }}/v231/r8-integration-audit/*
             ${{ runner.temp }}/v231/dev6-audit/*
-            ${{ runner.temp }}/v231/dev7-audit/*
+            ${{ runner.temp }}/v231/dependency-audit/*
           if-no-files-found: warn
           retention-days: 3
       - name: Verify stable candidate against the recorded dev.2 MPP

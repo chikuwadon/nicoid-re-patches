@@ -69,7 +69,7 @@ jobs:
             # reviewed resources. Do not regenerate or overwrite the MPP.
             ./gradlew :patches:compileJava :patches:compileKotlin :patches:compileNicoidHelpers :patches:processResources --no-daemon --no-build-cache --rerun-tasks
             python3 .github/scripts/verify-v2.3.2-prepared-release.py 2.3.2
-          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]1[1234][[:space:]]*$' gradle.properties; then
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]1[12345][[:space:]]*$' gradle.properties; then
             python3 porting/tests/VerifyCanonicalHelpers.py
             python3 porting/revisions/v2.3.3-dev.11/test_motion241.py
             # Trace real Java/Kotlin sources and both motion donors. The private
@@ -79,6 +79,66 @@ jobs:
             android="$sdk/platforms/android-37.2/android.jar"
             if [[ ! -f "$android" ]]; then timeout 180 sdkmanager --install 'platforms;android-37.2'; fi
             mkdir -p "$RUNNER_TEMP/ui233-codeql"
+            motion_src=porting/revisions/v2.3.3-dev.11/TabMotion241.java
+            if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]15[[:space:]]*            javac --release 8 -cp "$android" -d "$RUNNER_TEMP/ui233-codeql" porting/revisions/v2.3.3-dev.2/Motion233.java porting/revisions/v2.3.3-dev.3/Polish233.java porting/revisions/v2.3.3-dev.4/Surface234.java porting/revisions/v2.3.3-dev.5/Startup235.java porting/revisions/v2.3.3-dev.5/Motion235.java porting/revisions/v2.3.3-dev.6/Feedback236.java porting/revisions/v2.3.3-dev.7/Feedback237.java porting/revisions/v2.3.3-dev.8/Feedback238.java porting/revisions/v2.3.3-dev.9/Gesture239.java porting/revisions/v2.3.3-dev.10/compile-only/PanelUi.java porting/revisions/v2.3.3-dev.10/Polish240.java "$motion_src"
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]2[.]0[[:space:]]*$' gradle.properties; then
+            sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+            test -n "$sdk"
+            android="$sdk/platforms/android-37.2/android.jar"
+            if [[ ! -f "$android" ]]; then
+              sdkmanager --install 'platforms;android-37.2'
+            fi
+            test -f "$android"
+            test -x "${JAVA_HOME_21_X64:?Java 21 required}/bin/java"
+            python3 porting/revisions/v2.2.0-recovery/prepare-ci-inputs.py "$RUNNER_TEMP/v220-inputs" --android-jar "$android"
+            bash .github/scripts/prepare-v2.2.0-mpp.sh "$RUNNER_TEMP/v220-inputs" "$JAVA_HOME_21_X64"
+            python3 .github/scripts/verify-release-mpp.py record 2.2.0
+            python3 .github/scripts/verify-v2.2.0-prepared-release.py 2.2.0
+            # Smali payloads require separate bytecode security and reference audits.
+          else
+            ./gradlew clean :patches:buildAndroid :patches:generatePatchesList --no-daemon --no-build-cache --rerun-tasks
+          fi
+      - name: Verify XXE and URL denial-of-service security regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/nicoid-codeql-security-tests
+          curl -fLs --retry 2 https://repo.maven.apache.org/maven2/org/json/json/20260814/json-20260814.jar -o /tmp/nicoid-codeql-orgjson.jar
+          javac --release 8 -cp /tmp/nicoid-codeql-orgjson.jar -d /tmp/nicoid-codeql-security-tests \
+            extensions/extension/src/main/java/e/e/a/HistoryRules.java \
+            extensions/extension/src/main/java/e/e/a/ChannelFeed.java \
+            extensions/extension/src/main/java/e/e/a/DetailData.java \
+            porting/tests/CodeqlSecurityTest.java
+          java -cp /tmp/nicoid-codeql-security-tests:/tmp/nicoid-codeql-orgjson.jar e.e.a.CodeqlSecurityTest
+      - name: Analyze CodeQL Java/Kotlin
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          upload-database: false
+
+  other-languages:
+    name: Analyze ${{ matrix.language }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+      - name: Analyze CodeQL
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          upload-database: false
+ gradle.properties; then
+              python3 porting/revisions/v2.3.3-dev.15/test_settings_motion242.py
+              motion_src=porting/revisions/v2.3.3-dev.15/TabMotion241.java
+            fi
             javac --release 8 -cp "$android" -d "$RUNNER_TEMP/ui233-codeql" porting/revisions/v2.3.3-dev.2/Motion233.java porting/revisions/v2.3.3-dev.3/Polish233.java porting/revisions/v2.3.3-dev.4/Surface234.java porting/revisions/v2.3.3-dev.5/Startup235.java porting/revisions/v2.3.3-dev.5/Motion235.java porting/revisions/v2.3.3-dev.6/Feedback236.java porting/revisions/v2.3.3-dev.7/Feedback237.java porting/revisions/v2.3.3-dev.8/Feedback238.java porting/revisions/v2.3.3-dev.9/Gesture239.java porting/revisions/v2.3.3-dev.10/compile-only/PanelUi.java porting/revisions/v2.3.3-dev.10/Polish240.java porting/revisions/v2.3.3-dev.11/TabMotion241.java
           elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]2[.]0[[:space:]]*$' gradle.properties; then
             sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"

@@ -3,7 +3,7 @@ set -euo pipefail
 source_dir=$(realpath "$1"); out=$(realpath -m "$2"); work=$(realpath "$3")
 tmp=$(mktemp -d); trap 'rm -rf -- "$tmp"' EXIT
 version="${4:?patch version required}"
-if [[ "$version" == 2.3.2 || "$version" == 2.3.3-dev.11 || "$version" == 2.3.3-dev.12 || "$version" == 2.3.3-dev.13 || "$version" == 2.3.3-dev.14 ]]; then
+if [[ "$version" == 2.3.2 || "$version" == 2.3.3-dev.11 || "$version" == 2.3.3-dev.12 || "$version" == 2.3.3-dev.13 || "$version" == 2.3.3-dev.14 || "$version" == 2.3.3-dev.15 ]]; then
   repo=$(realpath "$source_dir/../../..")
   if [[ "$version" == 2.3.2 ]]; then
     bundle="$repo/patches/build/libs/patches-2.3.2.mpp"

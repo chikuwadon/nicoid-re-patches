@@ -69,9 +69,9 @@ jobs:
             # reviewed resources. Do not regenerate or overwrite the MPP.
             ./gradlew :patches:compileJava :patches:compileKotlin :patches:compileNicoidHelpers :patches:processResources --no-daemon --no-build-cache --rerun-tasks
             python3 .github/scripts/verify-v2.3.2-prepared-release.py 2.3.2
-          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]4[[:space:]]*$' gradle.properties; then
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]3-dev[.]5[[:space:]]*$' gradle.properties; then
             python3 porting/tests/VerifyCanonicalHelpers.py
-            python3 porting/revisions/v2.3.3-dev.4/test_surface.py
+            python3 porting/revisions/v2.3.3-dev.5/test_hooks235.py
             # Trace real Java/Kotlin sources and both motion donors. The private
             # candidate job independently verifies actual MPP bytecode/resources.
             timeout 12m ./gradlew :patches:compileJava :patches:compileKotlin :patches:compileNicoidHelpers --no-daemon --no-build-cache --rerun-tasks
@@ -79,7 +79,7 @@ jobs:
             android="$sdk/platforms/android-37.2/android.jar"
             if [[ ! -f "$android" ]]; then timeout 180 sdkmanager --install 'platforms;android-37.2'; fi
             mkdir -p "$RUNNER_TEMP/ui233-codeql"
-            javac --release 8 -cp "$android" -d "$RUNNER_TEMP/ui233-codeql" porting/revisions/v2.3.3-dev.2/Motion233.java porting/revisions/v2.3.3-dev.3/Polish233.java porting/revisions/v2.3.3-dev.4/Surface234.java
+            javac --release 8 -cp "$android" -d "$RUNNER_TEMP/ui233-codeql" porting/revisions/v2.3.3-dev.2/Motion233.java porting/revisions/v2.3.3-dev.3/Polish233.java porting/revisions/v2.3.3-dev.4/Surface234.java porting/revisions/v2.3.3-dev.5/Startup235.java porting/revisions/v2.3.3-dev.5/Motion235.java
           elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]2[.]0[[:space:]]*$' gradle.properties; then
             sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
             test -n "$sdk"

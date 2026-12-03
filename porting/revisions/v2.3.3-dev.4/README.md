@@ -9,3 +9,6 @@ Local resource preflight independently applied the same table changes to the dow
 
 ## CI correction — module resolution
 Private build 47048746940 failed in both source and candidate jobs before compilation: test_surface.py imported the dev.3 overlay rather than the adjacent dev.4 overlay after popup_palette prepended the historical directory to sys.path. Load historical resource helpers explicitly by file path, scope the older overlay's temporary import paths with try/finally, and load the test subject explicitly under a versioned module name. Add an import isolation regression test. The three UI changes, resource data and existing bytecode comparison rules are unchanged. Revalidate via CI before device testing.
+
+## Device acceptance
+2026-12-03: user confirmed color, display and operation. Both CI runs successful. Use exact dev.4 MPP SHA-256 a9924593f1ffabef779681f7bf391be5e2e5fb8f410049806c0be6e2bc086e16 as next baseline. Pre-existing occasional low startup quality is tracked separately in dev.5.

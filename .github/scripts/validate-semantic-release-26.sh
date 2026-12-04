@@ -26,6 +26,8 @@ const stub = JSON.parse(fs.readFileSync(path,'utf8'));
 stub.version = '14.0.0-beta.2';
 fs.writeFileSync(path, JSON.stringify(stub,null,2)+'\n');
 NODE
+# Remove the stale lock only inside the temporary migration workspace.
+rm package-lock.json
 npm install --package-lock-only --ignore-scripts --strict-peer-deps --no-audit --no-fund
 node .github/scripts/verify-release-npm.cjs
 npm ci --ignore-scripts --strict-peer-deps --no-audit --no-fund

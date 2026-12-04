@@ -45,6 +45,7 @@ else
   cp "$w/previous/delivery/nicoid-re-v2.3.3-dev.44.mpp" "$base"
 fi
 echo "e8129e28eb6a2ec747076d6b4f2c8fb7fa6ea796c5466b7d7d12ef30ce3e556e  $base" | sha256sum -c -
+python3 "$rev/audit_quality_resources.py" "$base"
 candidate="$w/delivery/nicoid-re-v2.3.3-dev.45.mpp"
 timeout 240 python3 "$rev/overlay272.py" "$base" "$w/dex/classes.dex" "$toolroot/smali" "$candidate" "$w/audit/verification.json"
 python3 .github/scripts/verify_android_mpp.py "$candidate" 2.3.3-dev.45

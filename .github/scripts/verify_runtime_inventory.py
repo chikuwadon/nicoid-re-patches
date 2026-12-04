@@ -33,6 +33,12 @@ EXECUTABLES_29 = dict(EXECUTABLES, **{
     'classes.dex': '18a44059ed27d09745e1a2bad3423493b8eff7e2f405b9dfb50844238a474d07',
     'app/nicoid/patches/LegacyOkHttpPrune262.class': '3a620143f5f18c1b5defcfa93a2f16fac4b80df0648b9703166782440874be8c',
 })
+# Independently computed from exact dev.45 host inputs and bounded branch edits.
+EXECUTABLES_46 = dict(EXECUTABLES_29, **{
+    'classes.dex': 'd0e16ad8fbd2d18757aad25f641f37eb0134cda8dba90be0b64be507a425c754',
+    'app/nicoid/patches/LegacyOkHttpPrune262.class': '4a0151ae41558016c571e7e65ce06e5e2345c367db46fe533acf175271ec5dac',
+})
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -85,13 +91,13 @@ def dex_inventory(data):
 
 
 def verify_payloads(read, version):
-    require(version in PROFILE_VERSIONS or version in {'2.3.3-dev.27','2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31','2.3.3-dev.32','2.3.3-dev.33','2.3.3-dev.34','2.3.3-dev.35','2.3.3-dev.36','2.3.3-dev.37','2.3.3-dev.38','2.3.3-dev.39','2.3.3-dev.40','2.3.3-dev.41','2.3.3-dev.42','2.3.3-dev.43','2.3.3-dev.44','2.3.3-dev.45'}, 'No reviewed dual-runtime inventory profile for '+version)
-    executables = EXECUTABLES_29 if version in {'2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31','2.3.3-dev.32','2.3.3-dev.33','2.3.3-dev.34','2.3.3-dev.35','2.3.3-dev.36','2.3.3-dev.37','2.3.3-dev.38','2.3.3-dev.39','2.3.3-dev.40','2.3.3-dev.41','2.3.3-dev.42','2.3.3-dev.43','2.3.3-dev.44','2.3.3-dev.45'} else EXECUTABLES_27 if version == '2.3.3-dev.27' else EXECUTABLES
+    require(version == '2.3.3-dev.46' or version in PROFILE_VERSIONS or version in {'2.3.3-dev.27','2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31','2.3.3-dev.32','2.3.3-dev.33','2.3.3-dev.34','2.3.3-dev.35','2.3.3-dev.36','2.3.3-dev.37','2.3.3-dev.38','2.3.3-dev.39','2.3.3-dev.40','2.3.3-dev.41','2.3.3-dev.42','2.3.3-dev.43','2.3.3-dev.44','2.3.3-dev.45'}, 'No reviewed dual-runtime inventory profile for '+version)
+    executables = EXECUTABLES_46 if version == '2.3.3-dev.46' else EXECUTABLES_29 if version in {'2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31','2.3.3-dev.32','2.3.3-dev.33','2.3.3-dev.34','2.3.3-dev.35','2.3.3-dev.36','2.3.3-dev.37','2.3.3-dev.38','2.3.3-dev.39','2.3.3-dev.40','2.3.3-dev.41','2.3.3-dev.42','2.3.3-dev.43','2.3.3-dev.44','2.3.3-dev.45'} else EXECUTABLES_27 if version == '2.3.3-dev.27' else EXECUTABLES
     for name, expected in executables.items():
         require(digest(read(name)) == expected, 'Unreviewed or stale executable: '+name)
     for name, expected in INVENTORIES.items():
         require(dex_inventory(read(name)) == expected, 'Unreviewed class inventory: '+name)
-    return {'profile': 'device-reviewed-dev.29' if version in {'2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31','2.3.3-dev.32','2.3.3-dev.33','2.3.3-dev.34','2.3.3-dev.35','2.3.3-dev.36','2.3.3-dev.37','2.3.3-dev.38','2.3.3-dev.39','2.3.3-dev.40','2.3.3-dev.41','2.3.3-dev.42','2.3.3-dev.43','2.3.3-dev.44','2.3.3-dev.45'} else 'device-reviewed-dev.27' if version == '2.3.3-dev.27' else 'device-reviewed-dev.13', 'executables': len(executables), 'inventories': len(INVENTORIES)}
+    return {'profile': 'metadata-compatible-dev.46' if version == '2.3.3-dev.46' else 'device-reviewed-dev.29' if version in {'2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31','2.3.3-dev.32','2.3.3-dev.33','2.3.3-dev.34','2.3.3-dev.35','2.3.3-dev.36','2.3.3-dev.37','2.3.3-dev.38','2.3.3-dev.39','2.3.3-dev.40','2.3.3-dev.41','2.3.3-dev.42','2.3.3-dev.43','2.3.3-dev.44','2.3.3-dev.45'} else 'device-reviewed-dev.27' if version == '2.3.3-dev.27' else 'device-reviewed-dev.13', 'executables': len(executables), 'inventories': len(INVENTORIES)}
 
 
 def verify_bundle(bundle, version):

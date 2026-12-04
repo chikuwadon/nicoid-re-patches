@@ -298,7 +298,7 @@ public final class LegacyOkHttpPrune262 {
    String modernVersion=null;
    if(modern){
     Properties props=new Properties();
-    try(InputStream in=config.getClass().getResourceAsStream("/app/morphe/patcher/version.properties")){if(in==null){log("skip: unverified modern patcher version");return;}props.load(in);}
+    try(InputStream in=config.getClass().getResourceAsStream("/app/morphe/patcher/version.properties")){if(in!=null)props.load(in);}
     modernVersion=props.getProperty("version");
     if(!supportedModernPatcher(modernVersion)){log("skip: unsupported modern patcher version "+modernVersion);return;}
    }

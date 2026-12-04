@@ -31,13 +31,13 @@ def scale(s):
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
     if-nez v0, :full277
-    const v0, 0x3f1eb852
+    const v0, 0x3f1eb852    # 0.62f
     return v0
     :full277
-    const/high16 v0, 0x3f800000
+    const/high16 v0, 0x3f800000    # 1.0f
     return v0
     :normal277
-    const v0, 0x3f51eb85
+    const v0, 0x3f51eb85    # 0.82f
     return v0
 .end method
 """

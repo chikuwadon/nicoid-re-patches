@@ -422,10 +422,16 @@ jobs:
           NODE
 
       - name: Generate and test isolated semantic-release 26 migration
-        if: github.ref == 'refs/heads/dev' && (github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'build: validate remaining toolchain updates'))
+        if: >-
+          github.ref == 'refs/heads/dev' &&
+          (github.event_name == 'workflow_dispatch' ||
+          startsWith(github.event.head_commit.message, 'build: validate remaining toolchain updates'))
         run: bash .github/scripts/validate-semantic-release-26.sh "$RUNNER_TEMP/semantic-release-26-candidate"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: github.ref == 'refs/heads/dev' && (github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'build: validate remaining toolchain updates'))
+        if: >-
+          github.ref == 'refs/heads/dev' &&
+          (github.event_name == 'workflow_dispatch' ||
+          startsWith(github.event.head_commit.message, 'build: validate remaining toolchain updates'))
         with:
           name: semantic-release-26-candidate
           path: ${{ runner.temp }}/semantic-release-26-candidate/

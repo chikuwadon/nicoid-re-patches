@@ -9,7 +9,7 @@ FALLBACK="lambda$0$e-e-a-PlayerStart215$Watch()V"
 CHANGED_TAB={"<clinit>()V","invalidate251()V","writePage251(Ljava/io/File;Ljava/lang/String;[BJJJ)Z","fetch251(Ljava/net/HttpURLConnection;Ljava/lang/String;J)[B"}
 ADDED_TAB={"rotatePageDirectory280(Ljava/io/File;)Z","sweepPageDirectories280(Ljava/io/File;)V","scheduleSweep280(Ljava/io/File;)Z","sweepOnce280(Ljava/io/File;)V","run()V"}
 ATTACH_BODY=""".method private attach(Landroid/view/View;Le/e/a/AmbientCard217$Card;)V
-    .locals 3
+    .registers 6
 
     invoke-static {p1, p2}, Le/e/a/AmbientCard217;->access$700(Landroid/view/View;Landroid/graphics/drawable/Drawable;)V
     iget-object v0, p2, Le/e/a/AmbientCard217$Card;->base:Landroid/graphics/drawable/Drawable;
@@ -38,7 +38,7 @@ ATTACH_BODY=""".method private attach(Landroid/view/View;Le/e/a/AmbientCard217$C
 # Mutate the live child, not a cloned LayerState with the former View background.
 CARD_MUTATE="""
 .method public mutate()Landroid/graphics/drawable/Drawable;
-    .locals 3
+    .registers 4
 
     iget-object v0, p0, Le/e/a/AmbientCard217$Card;->base:Landroid/graphics/drawable/Drawable;
     if-eqz v0, :done280
@@ -59,13 +59,13 @@ CARD_MUTATE="""
 .end method
 
 .method public getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;
-    .locals 1
+    .registers 2
     const/4 v0, 0x0
     return-object v0
 .end method
 """
 REVEAL_BODY=""".method reveal()V
-    .locals 1
+    .registers 2
     const/4 v0, 0x1
     invoke-direct {p0, v0}, Le/e/a/PlayerStart215$Watch;->reveal280(Z)V
     return-void
@@ -73,7 +73,7 @@ REVEAL_BODY=""".method reveal()V
 """
 REVEAL_HELPER="""
 .method private reveal280(Z)V
-    .locals 4
+    .registers 6
     iget-boolean v0, p0, Le/e/a/PlayerStart215$Watch;->pendingReveal:Z
     if-eqz v0, :done280
     iget-object v0, p0, Le/e/a/PlayerStart215$Watch;->root:Ljava/lang/ref/WeakReference;
@@ -121,7 +121,7 @@ REVEAL_HELPER="""
 .end method
 """
 FALLBACK_BODY=""".method synthetic lambda$0$e-e-a-PlayerStart215$Watch()V
-    .locals 2
+    .registers 3
     iget-boolean v0, p0, Le/e/a/PlayerStart215$Watch;->pendingReveal:Z
     if-eqz v0, :done280
     const/4 v0, 0x1

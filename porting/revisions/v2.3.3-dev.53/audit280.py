@@ -130,7 +130,7 @@ FALLBACK_BODY=""".method synthetic lambda$0$e-e-a-PlayerStart215$Watch()V
     move-result v0
     if-eqz v0, :native280
     invoke-virtual {p0}, Le/e/a/PlayerStart215$Watch;->reveal()V
-    goto :done280
+    return-void
     :native280
     const-string v0, "nicoid-start"
     const-string v1, "Queue controls not measurable; retaining native fallback"
@@ -192,6 +192,7 @@ def test():
     assert "->getDrawable(I)" in ATTACH_BODY and "->getCallback()" in ATTACH_BODY and "->setCallback(" in ATTACH_BODY
     assert "->getDrawable(I)" in CARD_MUTATE and "->mutate()" in CARD_MUTATE and "invoke-super" not in CARD_MUTATE
     assert "->separateQueueButtons(Z)Z" in FALLBACK_BODY and "->reveal280(Z)V" in FALLBACK_BODY
+    assert "goto :done280" not in FALLBACK_BODY, "Avoid mixed branch label aliases on the same return"
     assert "native fallback" in REVEAL_HELPER and "after queue geometry correction" not in REVEAL_HELPER
     print("PASS scoped ownership and queue fallback hooks")
 if __name__=="__main__":test()

@@ -25,6 +25,18 @@ PATCHES={
  P:{"initial(Ljava/lang/Object;Ljava/lang/Object;)V":h.initial},
  h.D:{h.SIG:h.video},
 }
+def normalize_accessor_comment(raw):
+    # baksmali emits this annotation only when the referenced accessor's
+    # owner is present in the same DEX. The donor is disassembled alone.
+    note="    # getter for: Le/e/a/Media3VideoPlayer;->player:Landroidx/media3/exoplayer/ExoPlayer;"
+    invoke="    invoke-static {p0}, Le/e/a/Media3VideoPlayer;->access$2(Le/e/a/Media3VideoPlayer;)Landroidx/media3/exoplayer/ExoPlayer;"
+    sig="player271(Ljava/lang/Object;)Landroidx/media3/exoplayer/ExoPlayer;"
+    body=prev.methods(raw).get(sig)
+    if body is None:return raw
+    if note not in body:return raw
+    m.require(body.count(note)==1 and body.count(invoke)==1 and note+"\n"+invoke in body,"Unexpected accessor annotation")
+    return raw.replace(body,body.replace(note+"\n","",1),1)
+
 def build(base,donor,tools,out,report):
     h.test()
     m.require(m.sha(base.read_bytes())==BASE,"Expected exact dev.43")
@@ -71,7 +83,11 @@ def build(base,donor,tools,out,report):
         for name,(_,actual) in sorted(emitted.items()):
             want=changed.get(name,old[name][1])
             if prev.norm(want)!=prev.norm(actual):
-                if name in changed:base269.compare(want,actual,name,relocations)
+                if name in changed:
+                    if name==P:
+                        want=normalize_accessor_comment(want)
+                        actual=normalize_accessor_comment(actual)
+                    base269.compare(want,actual,name,relocations)
                 else:p.compare_class(want,actual,name,relocations)
         manifest=a.read(prev.MANIFEST);needle=("Version: "+OLD+"\r\n").encode()
         m.require(manifest.count(needle)==1,"MPP manifest version")

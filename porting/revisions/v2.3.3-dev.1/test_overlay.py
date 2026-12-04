@@ -62,6 +62,17 @@ class MotionTest(unittest.TestCase):
             self.assertIn("porting/revisions/v2.3.3-dev.1/build_candidate.sh",stage)
             self.assertIn("2[.]3[.]3-dev[.]1",ql)
             return
+        if version=="2.4.0":
+            # Stable promotion uses the immutable release path, not the dev dispatcher.
+            import subprocess, sys
+            subprocess.run([sys.executable, str(ROOT/"porting/tests/VerifyV240ReleaseContract.py")], cwd=ROOT, check=True)
+            self.assertIn('"$version" == 2.4.0',stage)
+            self.assertIn('verify-release-mpp.py" check 2.4.0',stage)
+            patterns=re.findall(r"grep -Eq '([^']+)' gradle\.properties",ql)
+            self.assertTrue(any(re.fullmatch(p.replace("[[:space:]]",r"\s"),"version = "+version)
+                                for p in patterns if "[.]3[.]3-dev[.]" in p and "(" in p),
+                            "No cumulative CodeQL route for "+version)
+            return
         # A cumulative candidate uses the reviewed dispatcher, not dev.1.
         match=re.fullmatch(r"2\.3\.3-dev\.(\d+)",version)
         if version != "2.4.0-rc.1":

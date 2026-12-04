@@ -29,7 +29,16 @@ def change(body):
     if "const/4 p2, 0x3" not in segment or "const/4 p2, 0x4" not in segment:raise ValueError("Unexpected old menu values")
     # Original mapping has only local branches and no catch boundaries.
     if ":try_" in segment or ".catch" in segment:raise ValueError("Mapping crosses catch boundary")
-    return body[:m.start()]+"    invoke-static {p2}, "+P+"->menuMode270(I)I\n\n    move-result p2\n\n"+body[m.end()+end.start():]
+    # The old join is referenced only by the removed menu branches.
+    # Remove its declaration as well, but reject any surviving reference.
+    join=m.group(1)
+    split=m.end()+end.start()
+    decl=re.match(r"    "+re.escape(join)+r"[ \t]*\n",body[split:])
+    if not decl:raise ValueError("Missing exact mapping join declaration")
+    prefix,suffix=body[:m.start()],body[split+decl.end():]
+    token=r"(?<![\w$])"+re.escape(join)+r"(?![\w$])"
+    if re.search(token,prefix+suffix):raise ValueError("Menu join has an external reference")
+    return prefix+"    invoke-static {p2}, "+P+"->menuMode270(I)I\n\n    move-result p2\n\n"+suffix
 def pick(body):
     if body.count(C+"->fixed(")!=1 or body.count(P+"->pickVideo(")!=1 or body.count(P+"->choose(")!=1:raise ValueError("Unexpected Cast selection")
     return """.method public static pickVideo(Ljava/lang/Object;Lorg/json/JSONArray;I)Ljava/lang/String;
@@ -119,6 +128,15 @@ def test():
     choice="    if-nez p2, :cond_3c\n\n    const/4 p2, 0x0\n\n    goto :goto_41\n    :cond_3c\n    const/4 p2, 0x3\n    const/4 p2, 0x4\n    :goto_41\n    invoke-static {v9, v2}, "+Q+"->select(Ljava/lang/Object;Ljava/lang/Object;)Z"
     out=change(choice)
     assert "menuMode270(I)I" in out and "const/4 p2, 0x4" not in out
+    assert ":goto_41" not in out
+    try:change("    goto :goto_41\n"+choice)
+    except ValueError:pass
+    else:raise AssertionError("Accepted external reference to removed join")
+    # Preserve the following instruction and all remaining catch boundaries.
+    catch_choice="    :try_start\n"+choice+"\n    :try_end\n    .catch Ljava/lang/Exception; {:try_start .. :try_end} :handler\n    :handler\n    return-void"
+    patched=change(catch_choice)
+    assert patched.startswith("    :try_start\n") and patched.endswith(catch_choice[catch_choice.index("\n    :try_end"):])
+
     assert "clearOverridesOfType(I)" in RESET and "const/4 v1, 0x2" in RESET
     for popup,regs,operands,labels,index in ((True,14,"v0, v5, v7, v2","v5","v7"),(False,16,"v0, v7, v9, v1","v7","v9")):
         original=".registers "+str(regs)+"\n    invoke-virtual {"+operands+"}, Landroid/app/AlertDialog$Builder;->setSingleChoiceItems([Ljava/lang/CharSequence;ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;"

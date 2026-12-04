@@ -11,6 +11,7 @@ ADDED_TAB={"rotatePageDirectory280(Ljava/io/File;)Z","sweepPageDirectories280(Lj
 ATTACH_BODY=""".method private attach(Landroid/view/View;Le/e/a/AmbientCard217$Card;)V
     .registers 6
 
+    # invokes: Le/e/a/AmbientCard217;->setBackground(Landroid/view/View;Landroid/graphics/drawable/Drawable;)V
     invoke-static {p1, p2}, Le/e/a/AmbientCard217;->access$700(Landroid/view/View;Landroid/graphics/drawable/Drawable;)V
     iget-object v0, p2, Le/e/a/AmbientCard217$Card;->base:Landroid/graphics/drawable/Drawable;
     if-eqz v0, :put280
@@ -175,8 +176,15 @@ def tab(raw,donor,methods):
     for field in ("NATIVE_LISTS248","RESTORE_TOUCH249","PAGE_LOCK251","PAGE_TIME251","PAGE_WRITE_LOCK280","PAGE_SWEEP_LOCK280"):
         require(new["<clinit>()V"].count("->"+field+":")==1,"Missing cache initializer "+field)
     require(".implements Ljava/lang/Runnable;" not in raw and ".implements Ljava/lang/Runnable;" in donor,"Worker interface")
-    first=raw.index(".field ")
-    raw=raw[:first]+".implements Ljava/lang/Runnable;\n\n"+ "\n".join(sorted(added))+"\n\n"+raw[first:]
+    # Preserve all original class metadata, with the donor's canonical order.
+    first=re.search(r"(?m)^\.method ",raw).start()
+    donor_first=re.search(r"(?m)^\.method ",donor).start()
+    def header_lines(header):
+        return [line for line in header.splitlines() if line.strip() and not line.startswith("# ")]
+    original_header=header_lines(raw[:first])
+    donor_header=header_lines(donor[:donor_first])
+    require([line for line in donor_header if line not in added and line!=".implements Ljava/lang/Runnable;"]==original_header,"Unexpected class header change")
+    raw=donor[:donor_first]+raw[first:]
     for sig in sorted(CHANGED_TAB):
         raw=replace(raw,old[sig],new[sig])
     return raw.rstrip()+"\n\n"+"\n\n".join(new[sig] for sig in sorted(ADDED_TAB))+"\n"

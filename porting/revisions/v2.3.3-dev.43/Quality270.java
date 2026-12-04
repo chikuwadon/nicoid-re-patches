@@ -18,7 +18,7 @@ public final class Quality270 {
         catch(Exception e) { return false; }
     }
     public static String pick270(Object model,JSONArray videos,int oldTier) {
-        try { return Playback214.choose(videos,ceiling270(Playback214.number(model,"e"))); }
+        try { if(Boolean.TRUE.equals(Playback214.get(model,"r"))) return Playback214.pickVideo(videos,oldTier); return Playback214.choose(videos,ceiling270(Playback214.number(model,"e"))); }
         catch(Exception e) { return Playback214.pickVideo(videos,oldTier); }
     }
     public static CharSequence[] prepend270(CharSequence[] old,CharSequence value) {
@@ -27,15 +27,18 @@ public final class Quality270 {
         System.arraycopy(old,0,result,1,old.length);
         return result;
     }
+    public static int menuMode270(int choice) {
+        return choice==0?5:choice==1?0:choice==2?2:choice==3?3:4;
+    }
     public static String[] labels270(String[] old) {
-        String[] result=new String[old.length+1];
-        result[0]=UiStrings.translate("自動");
-        System.arraycopy(old,0,result,1,old.length);
-        return result;
+        return new String[]{UiStrings.translate("自動"),UiStrings.translate("最大画質"),
+            UiStrings.translate("高画質")+" (720p)",UiStrings.translate("標準画質")+" (480p)",
+            UiStrings.translate("低画質")+" (360p)"};
     }
     private static int index270(Object owner,int old,String field) {
-        try { return auto270(Playback214.get(owner,field))?0:old+1; }
-        catch(Exception e) { return old+1; }
+        try { int mode=Playback214.number(Playback214.get(owner,field),"e");
+            return mode==5?0:mode==2?2:mode==3?3:mode==4?4:1; }
+        catch(Exception e) { return old==0?1:old+2; }
     }
     public static int normalIndex270(Object owner,int old) { return index270(owner,old,"h1"); }
     public static int popupIndex270(Object owner,int old) { return index270(owner,old,"z"); }

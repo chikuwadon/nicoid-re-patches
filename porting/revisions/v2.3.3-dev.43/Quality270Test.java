@@ -15,7 +15,8 @@ public final class Quality270Test {
         n+=3;
         CharSequence[] old={"0","2","3","4"};
         if(!Arrays.equals(Quality270.prepend270(old,"5"),new CharSequence[]{"5","0","2","3","4"})||old.length!=4)throw new AssertionError("preference preservation");
-        if(!Arrays.equals(Quality270.labels270(new String[]{"High","Standard","Low"}),new String[]{"自動","High","Standard","Low"}))throw new AssertionError("dialog order");
+        if(!Arrays.equals(Quality270.labels270(new String[]{"High","Standard","Low"}),new String[]{"自動","最大画質","高画質 (720p)","標準画質 (480p)","低画質 (360p)"}))throw new AssertionError("dialog order");
+        int[] menu={5,0,2,3,4}; for(int i=0;i<menu.length;i++){if(Quality270.menuMode270(i)!=menu[i])throw new AssertionError("menu mapping"); n++;}
         System.out.println("PASS "+(n+2)+" quality mapping and ordering cases");
     }
 }

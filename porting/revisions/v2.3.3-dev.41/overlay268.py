@@ -29,7 +29,33 @@ BASE="4c3f0f3566d01b6a2581f8a508241e1a59dbe6bacf5934b157421e20acae5a4b"
 OLD="2.3.3-dev.40";NEW="2.3.3-dev.41"
 def compare(want,actual,name,relocations):
     st.compare_meter(want,actual,name,relocations,prev.methods,v11.v10.normalized_debug_positions,p.compare_class)
+def insert_path_field(raw):
+    fields=list(re.finditer(r"(?m)^\.field ([^\n]*?)\b([A-Za-z0-9_]+):([^\s=]+)[^\n]*$",raw))
+    instance=[f for f in fields if "static" not in f[1].split()]
+    names=[f[2] for f in instance]
+    m.require(names==sorted(names) and len(names)==len(set(names)),"Unexpected instance field order")
+    m.require("paint" in names and "name" in names and "linePath268" not in names,"Icon field inventory")
+    target=next(f for f in instance if f[2]>"linePath268")
+    pos=target.start()
+    result=raw[:pos]+NEW_FIELD+"\n\n"+raw[pos:]
+    m.require(result.replace(NEW_FIELD+"\n\n","",1)==raw,"Unrelated header changed")
+    return result
+
+def self_test():
+    fixture=".class final Le/e/a/PlayerIcons$Icon;\n.super Landroid/graphics/drawable/Drawable;\n\n.field alpha:I\n\n.field ink:I\n\n.field final name:Ljava/lang/String;\n\n.field owner:Ljava/lang/ref/WeakReference;\n    .annotation system Ldalvik/annotation/Signature;\n        value = { \"test\" }\n    .end annotation\n.end field\n\n.field final paint:Landroid/graphics/Paint;\n\n.field final surface:Z\n"
+    result=insert_path_field(fixture)
+    names=re.findall(r"(?m)^\.field [^\n]*?\b([A-Za-z0-9_]+):",result)
+    m.require(names==["alpha","ink","linePath268","name","owner","paint","surface"],"Field insertion regression")
+    try:
+        insert_path_field(result)
+    except ValueError:
+        pass
+    else:
+        raise ValueError("Duplicate field accepted")
+    print("PASS ordered icon field insertion and duplicate rejection",flush=True)
+
 def build(base,donor,tools,out,report):
+    self_test()
     m.require(m.sha(base.read_bytes())==BASE,"Not exact accepted dev.40")
     cp=":".join(str(f) for f in sorted(tools.rglob("*.jar")));m.require(cp,"Missing pinned tools")
 
@@ -63,10 +89,10 @@ def build(base,donor,tools,out,report):
                     m.require("->setDivider" in before and "->color(Landroid/content/Context;)I" in before,"Divider path drift")
                 expected=expected.replace(before,after,1)
             if owner==PATH:
-                # Insert in instance field table, preserving all existing field initializers.
-                f=re.search(r"(?m)^\.field [^\n]*\bpaint:Landroid/graphics/Paint;[^\n]*$",expected)
-                m.require(f is not None,"Icon paint field absent")
-                expected=expected[:f.start()]+NEW_FIELD+"\n\n"+expected[f.start():]
+                # DEX orders instance fields by field name, not insertion order.
+                # linePath268 sorts before name (and owner/paint). Retain every
+                # existing declaration, initializer and annotation unchanged.
+                expected=insert_path_field(expected)
             changed[owner]=expected
         m.require(not set(changed)&m.dex_inventory(a.read("nicoid/method-delta.dex"))["names"],"Helper overrides protected delta")
         for name in prev.VERSIONS:

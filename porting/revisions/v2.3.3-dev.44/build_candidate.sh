@@ -25,7 +25,7 @@ mapfile -t stubs < <(find "$rev/compile-only" -name '*.java' | sort)
 javac --release 8 -g:none -cp "$android" -d "$w/stubs" "${stubs[@]}"
 javac --release 8 -g:none -cp "$android:$w/stubs" -d "$w/classes" "$rev/Quality271.java" "$rev/Quality271Test.java"
 java -cp "$w/classes:$w/stubs:$android" e.e.a.Quality271Test
-java -Xmx1200m -cp "$d8" com.android.tools.r8.D8 --release --min-api 28 --no-desugaring --lib "$android" --classpath "$w/stubs" --output "$w/dex" "$w/classes/e/e/a/Quality271.class""
+java -Xmx1200m -cp "$d8" com.android.tools.r8.D8 --release --min-api 28 --no-desugaring --lib "$android" --classpath "$w/stubs" --output "$w/dex" "$w/classes/e/e/a/Quality271.class"
 
 base="$w/dev43.mpp"
 if [[ -n "${GH_TOKEN:-}" ]] && timeout 90 gh api repos/chikuwadon/nicoid-re-patches/actions/artifacts/15808198230/zip > "$w/dev43.zip";then

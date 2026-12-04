@@ -3,7 +3,7 @@ set -euo pipefail
 source_dir=$(realpath "$1"); out=$(realpath -m "$2"); work=$(realpath "$3")
 tmp=$(mktemp -d); trap 'rm -rf -- "$tmp"' EXIT
 version="${4:?patch version required}"
-if [[ "$version" == 2.3.2 || "$version" == 2.3.3-dev.11 || "$version" == 2.3.3-dev.12 || "$version" == 2.3.3-dev.13 || "$version" == 2.3.3-dev.14 || "$version" == 2.3.3-dev.15 || "$version" == 2.3.3-dev.16 || "$version" == 2.3.3-dev.17 || "$version" == 2.3.3-dev.18 || "$version" == 2.3.3-dev.19 || "$version" == 2.3.3-dev.20 || "$version" == 2.3.3-dev.21 || ( "$version" == 2.3.3-dev.22 || "$version" == 2.3.3-dev.23 || "$version" == 2.3.3-dev.24 || "$version" == 2.3.3-dev.25 || "$version" == 2.3.3-dev.26 || "$version" == 2.3.3-dev.27 || "$version" == 2.3.3-dev.28 || "$version" == 2.3.3-dev.29 || "$version" == 2.3.3-dev.30 || "$version" == 2.3.3-dev.31 || "$version" == 2.3.3-dev.32 ) ]]; then
+if [[ "$version" == 2.3.2 || "$version" == 2.3.3-dev.11 || "$version" == 2.3.3-dev.12 || "$version" == 2.3.3-dev.13 || "$version" == 2.3.3-dev.14 || "$version" == 2.3.3-dev.15 || "$version" == 2.3.3-dev.16 || "$version" == 2.3.3-dev.17 || "$version" == 2.3.3-dev.18 || "$version" == 2.3.3-dev.19 || "$version" == 2.3.3-dev.20 || "$version" == 2.3.3-dev.21 || ( "$version" == 2.3.3-dev.22 || "$version" == 2.3.3-dev.23 || "$version" == 2.3.3-dev.24 || "$version" == 2.3.3-dev.25 || "$version" == 2.3.3-dev.26 || "$version" == 2.3.3-dev.27 || "$version" == 2.3.3-dev.28 || "$version" == 2.3.3-dev.29 || "$version" == 2.3.3-dev.30 || "$version" == 2.3.3-dev.31 || "$version" == 2.3.3-dev.32 || "$version" == 2.3.3-dev.33 ) ]]; then
   repo=$(realpath "$source_dir/../../..")
   if [[ "$version" == 2.3.2 ]]; then
     bundle="$repo/patches/build/libs/patches-2.3.2.mpp"

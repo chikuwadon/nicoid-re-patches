@@ -9,10 +9,14 @@ def once(body,old,new):
     return body.replace(old,new,1)
 def outputs(body):
     anchor="    invoke-virtual {v0, p3}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z"
+    ctor="    invoke-direct {v0}, Ljava/util/LinkedHashSet;-><init>()V"
+    first=re.search(re.escape(ctor)+r"\n(?:\n|    \.line [0-9]+\n)*"+re.escape(anchor),body)
     matches=re.findall(r"(?m)^    if-nez p0, (:[a-zA-Z0-9_]+)$",body)
-    if len(matches)!=1 or body.count("->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;")!=1 or body.count(C+"->outputs(")!=1:
+    if not first or body.count(anchor)!=2 or body.count(ctor)!=1 or len(matches)!=1 or body.count("->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;")!=1 or body.count(C+"->outputs(")!=1:
         raise ValueError("Unexpected HLS variant inventory")
-    return once(body,anchor,anchor+"\n\n    invoke-static {p0}, "+P+"->auto270(Ljava/lang/Object;)Z\n\n    move-result v1\n\n    if-eqz v1, "+matches[0])
+    # The second identical add is inside the available-variant loop.
+    # Guard only the first add, while p0 still holds the original model.
+    return body[:first.end()]+"\n\n    invoke-static {p0}, "+P+"->auto270(Ljava/lang/Object;)Z\n\n    move-result v1\n\n    if-eqz v1, "+matches[0]+body[first.end():]
 def select(body):
     anchor="    invoke-static {p0}, "+P+"->manual(Ljava/lang/Object;)V"
     return once(body,anchor,"    invoke-static {p1}, "+P+"->auto270(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-eqz v0, :fixed270\n\n    const/4 v0, 0x0\n\n    sput-object v0, Le/e/a/ModernControls;->selectedVideo:Ljava/lang/String;\n\n    return v0\n\n    :fixed270\n"+anchor)
@@ -97,11 +101,16 @@ def restore_cache(body):
 """
     return once(body,anchor,guard+anchor)
 def test():
-    sample="    invoke-virtual {v0, p3}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z\n    if-nez p0, :done\n    invoke-virtual {p0, p1}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;\n    invoke-static {p0, p1, p2, p3}, "+C+"->outputs(Ljava/lang/Object;Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONArray;"
-    assert "if-eqz v1, :done" in outputs(sample)
-    try:outputs(sample.replace("if-nez p0","if-eqz p0"))
-    except ValueError:pass
-    else:raise AssertionError("Accepted unexpected HLS path")
+    add="    invoke-virtual {v0, p3}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z"
+    ctor="    invoke-direct {v0}, Ljava/util/LinkedHashSet;-><init>()V"
+    sample=ctor+"\n\n"+add+"\n    if-nez p0, :done\n    invoke-virtual {p0, p1}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;\n"+add+"\n    invoke-static {p0, p1, p2, p3}, "+C+"->outputs(Ljava/lang/Object;Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONArray;"
+    out=outputs(sample)
+    assert out.count(add)==2 and out.count("->auto270(")==1
+    assert out.index("if-eqz v1, :done")<out.rindex(add)
+    for bad in (sample.replace("if-nez p0","if-eqz p0"), sample.replace(ctor,""), sample+"\n"+add):
+        try:outputs(bad)
+        except ValueError:pass
+        else:raise AssertionError("Accepted unexpected HLS path")
     choice="    if-nez p2, :cond_3c\n\n    const/4 p2, 0x0\n\n    goto :goto_41\n    :cond_3c\n    const/4 p2, 0x3\n    const/4 p2, 0x4\n    :goto_41\n    invoke-static {v9, v2}, "+Q+"->select(Ljava/lang/Object;Ljava/lang/Object;)Z"
     out=change(choice)
     assert "menuMode270(I)I" in out and "const/4 p2, 0x4" not in out

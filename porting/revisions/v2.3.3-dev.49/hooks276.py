@@ -34,8 +34,10 @@ def stock(s):
     require(n==1,"Duplicate drawable lookup")
     return s
 def fetch(s):
-    a="    invoke-direct {v4}, Ljava/io/ByteArrayOutputStream;-><init>()V\n\n    const/16 v5, 0x2000"
-    require("Oversized list page" in s and "->disconnect()V" in s,"Page ABI")
+    # In the original method, labels/directives may mark try boundaries between
+    # allocation and buffer size initialization. Keep every existing directive.
+    a="    invoke-direct {v4}, Ljava/io/ByteArrayOutputStream;-><init>()V"
+    require("Oversized list page" in s and "->disconnect()V" in s and s.count("const/16 v5, 0x2000")==1,"Page ABI")
     return once(s,a,"    const/16 v5, 0x2000\n\n    invoke-direct {v4, v5}, Ljava/io/ByteArrayOutputStream;-><init>(I)V")
 def glyph(raw,methods,owner,sig):
     s=methods(raw)[sig]

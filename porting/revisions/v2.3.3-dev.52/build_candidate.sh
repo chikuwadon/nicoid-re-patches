@@ -5,6 +5,7 @@ w=$(realpath -m "$1"); toolroot=$(realpath -m "${2:-$w}")
 rev="$repo/porting/revisions/v2.3.3-dev.52"
 mkdir -p "$w/audit" "$w/delivery" "$w/classes" "$w/dex" "$toolroot/build/libs"
 python3 porting/tests/VerifyCanonicalHelpers.py
+python3 porting/revisions/v2.3.3-dev.1/test_overlay.py
 python3 "porting/revisions/v2.3.3-dev.24/test_page251.py"
 python3 .github/scripts/audit_predictive_back.py --self-test
 python3 .github/scripts/audit_back_abi.py --self-test

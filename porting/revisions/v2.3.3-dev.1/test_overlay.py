@@ -46,12 +46,40 @@ class MotionTest(unittest.TestCase):
     def test_label_canonicalization(self):
         self.assertEqual(o.normalize_body(FACTORY),o.normalize_body(FACTORY.replace(":cond_secondary",":cond_0").replace(":cond_fallback",":cond_1").replace(":goto_color",":goto_0")))
     def test_routes(self):
+        import re
         read=lambda p:(ROOT/p).read_text(encoding="utf-8")
         wf=read(".github/workflows/private-build.yml")
-        self.assertIn("v2.3.3-dev.1",wf)
-        self.assertIn("porting/revisions/v2.3.3-dev.1/build_candidate.sh",wf)
-        self.assertIn("porting/revisions/v2.3.3-dev.1/build_candidate.sh",read("porting/revisions/v2.3.0-release/gradle/stage.sh"))
-        self.assertIn("2[.]3[.]3-dev[.]1",read(".github/workflows/codeql-advanced.yml"))
-        self.assertIn("version = 2.3.3-dev.1",read("gradle.properties"))
+        stage=read("porting/revisions/v2.3.0-release/gradle/stage.sh")
+        ql=read(".github/workflows/codeql-advanced.yml")
+        props=read("gradle.properties")
+        versions=re.findall(r"(?m)^version\s*=\s*(\S+)\s*$",props)
+        self.assertEqual(len(versions),1)
+        version=versions[0]
+        if version=="2.3.3-dev.1":
+            # Original assertions remain active on the historical checkout.
+            self.assertIn("v2.3.3-dev.1",wf)
+            self.assertIn("porting/revisions/v2.3.3-dev.1/build_candidate.sh",wf)
+            self.assertIn("porting/revisions/v2.3.3-dev.1/build_candidate.sh",stage)
+            self.assertIn("2[.]3[.]3-dev[.]1",ql)
+            return
+        # A cumulative candidate uses the reviewed dispatcher, not dev.1.
+        match=re.fullmatch(r"2\.3\.3-dev\.(\d+)",version)
+        self.assertIsNotNone(match,"Review routes for the new version family")
+        self.assertGreaterEqual(int(match.group(1)),11)
+        dispatcher="porting/revisions/v2.3.3-dev.11/build_candidate.sh"
+        runner="porting/revisions/v"+version+"/build_candidate.sh"
+        gate='"$version" == "'+version+'"'
+        self.assertIn(gate,wf)
+        self.assertIn('echo "ui233=true"',wf)
+        self.assertIn("run: bash "+dispatcher,wf)
+        self.assertIn('"$version" == '+version,stage)
+        self.assertIn("bash \"$repo/"+dispatcher+"\"",stage)
+        self.assertTrue((ROOT/runner).is_file())
+        if int(match.group(1))>=24:
+            self.assertIn('exec bash "$repo/'+runner+'"',read(dispatcher))
+        patterns=re.findall(r"grep -Eq '([^']+)' gradle\.properties",ql)
+        self.assertTrue(any(re.fullmatch(p.replace("[[:space:]]",r"\s"),"version = "+version)
+                            for p in patterns if "[.]3[.]3-dev[.]" in p and "(" in p),
+                        "No CodeQL route for "+version)
 
 if __name__=="__main__":unittest.main()

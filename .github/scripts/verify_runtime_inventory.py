@@ -50,7 +50,7 @@ def digest(data):
 
 def requires_profile(version):
     m = re.fullmatch(r'2\.3\.3-dev\.(\d+)', version)
-    return (m is not None and int(m[1]) >= 13) or version == '2.3.3' or version.startswith('2.3.3-rc.')
+    return (m is not None and int(m[1]) >= 13) or version == '2.3.3' or version.startswith('2.3.3-rc.') or version.startswith('2.4.0-rc.') or version == '2.4.0'
 
 
 def dex_inventory(data):
@@ -91,13 +91,13 @@ def dex_inventory(data):
 
 
 def verify_payloads(read, version):
-    require(version in {'2.3.3-dev.46','2.3.3-dev.47','2.3.3-dev.48','2.3.3-dev.49','2.3.3-dev.50','2.3.3-dev.51','2.3.3-dev.52','2.3.3-dev.53'} or version in PROFILE_VERSIONS or version in {'2.3.3-dev.27','2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31','2.3.3-dev.32','2.3.3-dev.33','2.3.3-dev.34','2.3.3-dev.35','2.3.3-dev.36','2.3.3-dev.37','2.3.3-dev.38','2.3.3-dev.39','2.3.3-dev.40','2.3.3-dev.41','2.3.3-dev.42','2.3.3-dev.43','2.3.3-dev.44','2.3.3-dev.45'}, 'No reviewed dual-runtime inventory profile for '+version)
-    executables = EXECUTABLES_46 if version in {'2.3.3-dev.46','2.3.3-dev.47','2.3.3-dev.48','2.3.3-dev.49','2.3.3-dev.50','2.3.3-dev.51','2.3.3-dev.52','2.3.3-dev.53'} else EXECUTABLES_29 if version in {'2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31','2.3.3-dev.32','2.3.3-dev.33','2.3.3-dev.34','2.3.3-dev.35','2.3.3-dev.36','2.3.3-dev.37','2.3.3-dev.38','2.3.3-dev.39','2.3.3-dev.40','2.3.3-dev.41','2.3.3-dev.42','2.3.3-dev.43','2.3.3-dev.44','2.3.3-dev.45'} else EXECUTABLES_27 if version == '2.3.3-dev.27' else EXECUTABLES
+    require(version in {'2.3.3-dev.46','2.3.3-dev.47','2.3.3-dev.48','2.3.3-dev.49','2.3.3-dev.50','2.3.3-dev.51','2.3.3-dev.52','2.3.3-dev.53','2.4.0-rc.1'} or version in PROFILE_VERSIONS or version in {'2.3.3-dev.27','2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31','2.3.3-dev.32','2.3.3-dev.33','2.3.3-dev.34','2.3.3-dev.35','2.3.3-dev.36','2.3.3-dev.37','2.3.3-dev.38','2.3.3-dev.39','2.3.3-dev.40','2.3.3-dev.41','2.3.3-dev.42','2.3.3-dev.43','2.3.3-dev.44','2.3.3-dev.45'}, 'No reviewed dual-runtime inventory profile for '+version)
+    executables = EXECUTABLES_46 if version in {'2.3.3-dev.46','2.3.3-dev.47','2.3.3-dev.48','2.3.3-dev.49','2.3.3-dev.50','2.3.3-dev.51','2.3.3-dev.52','2.3.3-dev.53','2.4.0-rc.1'} else EXECUTABLES_29 if version in {'2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31','2.3.3-dev.32','2.3.3-dev.33','2.3.3-dev.34','2.3.3-dev.35','2.3.3-dev.36','2.3.3-dev.37','2.3.3-dev.38','2.3.3-dev.39','2.3.3-dev.40','2.3.3-dev.41','2.3.3-dev.42','2.3.3-dev.43','2.3.3-dev.44','2.3.3-dev.45'} else EXECUTABLES_27 if version == '2.3.3-dev.27' else EXECUTABLES
     for name, expected in executables.items():
         require(digest(read(name)) == expected, 'Unreviewed or stale executable: '+name)
     for name, expected in INVENTORIES.items():
         require(dex_inventory(read(name)) == expected, 'Unreviewed class inventory: '+name)
-    return {'profile': 'metadata-compatible-dev.46' if version in {'2.3.3-dev.46','2.3.3-dev.47','2.3.3-dev.48','2.3.3-dev.49','2.3.3-dev.50','2.3.3-dev.51','2.3.3-dev.52','2.3.3-dev.53'} else 'device-reviewed-dev.29' if version in {'2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31','2.3.3-dev.32','2.3.3-dev.33','2.3.3-dev.34','2.3.3-dev.35','2.3.3-dev.36','2.3.3-dev.37','2.3.3-dev.38','2.3.3-dev.39','2.3.3-dev.40','2.3.3-dev.41','2.3.3-dev.42','2.3.3-dev.43','2.3.3-dev.44','2.3.3-dev.45'} else 'device-reviewed-dev.27' if version == '2.3.3-dev.27' else 'device-reviewed-dev.13', 'executables': len(executables), 'inventories': len(INVENTORIES)}
+    return {'profile': 'metadata-compatible-dev.46' if version in {'2.3.3-dev.46','2.3.3-dev.47','2.3.3-dev.48','2.3.3-dev.49','2.3.3-dev.50','2.3.3-dev.51','2.3.3-dev.52','2.3.3-dev.53','2.4.0-rc.1'} else 'device-reviewed-dev.29' if version in {'2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31','2.3.3-dev.32','2.3.3-dev.33','2.3.3-dev.34','2.3.3-dev.35','2.3.3-dev.36','2.3.3-dev.37','2.3.3-dev.38','2.3.3-dev.39','2.3.3-dev.40','2.3.3-dev.41','2.3.3-dev.42','2.3.3-dev.43','2.3.3-dev.44','2.3.3-dev.45'} else 'device-reviewed-dev.27' if version == '2.3.3-dev.27' else 'device-reviewed-dev.13', 'executables': len(executables), 'inventories': len(INVENTORIES)}
 
 
 def verify_bundle(bundle, version):

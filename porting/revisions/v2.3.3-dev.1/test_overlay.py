@@ -64,8 +64,9 @@ class MotionTest(unittest.TestCase):
             return
         # A cumulative candidate uses the reviewed dispatcher, not dev.1.
         match=re.fullmatch(r"2\.3\.3-dev\.(\d+)",version)
-        self.assertIsNotNone(match,"Review routes for the new version family")
-        self.assertGreaterEqual(int(match.group(1)),11)
+        if version != "2.4.0-rc.1":
+            self.assertIsNotNone(match,"Review routes for the new version family")
+            self.assertGreaterEqual(int(match.group(1)),11)
         dispatcher="porting/revisions/v2.3.3-dev.11/build_candidate.sh"
         runner="porting/revisions/v"+version+"/build_candidate.sh"
         gate='"$version" == "'+version+'"'
@@ -75,7 +76,7 @@ class MotionTest(unittest.TestCase):
         self.assertIn('"$version" == '+version,stage)
         self.assertIn("bash \"$repo/"+dispatcher+"\"",stage)
         self.assertTrue((ROOT/runner).is_file())
-        if int(match.group(1))>=24:
+        if version=="2.4.0-rc.1" or int(match.group(1))>=24:
             self.assertIn('exec bash "$repo/'+runner+'"',read(dispatcher))
         patterns=re.findall(r"grep -Eq '([^']+)' gradle\.properties",ql)
         self.assertTrue(any(re.fullmatch(p.replace("[[:space:]]",r"\s"),"version = "+version)

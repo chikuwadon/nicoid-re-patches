@@ -46,11 +46,16 @@ def pick(body):
     return-object v0
 .end method"""
 def dialog(body,popup):
-    index="v5" if popup else "v9"
+    # Exact dev.42 DEX invoke operands: popup 0x2750 (v0,v5,v7,v2),
+    # normal 0x1970 (v0,v7,v9,v1). Each method has one choice call.
+    labels="v5" if popup else "v7"
+    index="v7" if popup else "v9"
     listener="v2" if popup else "v1"
-    anchor="    invoke-virtual {v0, v7, "+index+", "+listener+"}, Landroid/app/AlertDialog$Builder;->setSingleChoiceItems([Ljava/lang/CharSequence;ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;"
+    anchor="    invoke-virtual {v0, "+labels+", "+index+", "+listener+"}, Landroid/app/AlertDialog$Builder;->setSingleChoiceItems([Ljava/lang/CharSequence;ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;"
     helper="popupIndex270" if popup else "normalIndex270"
-    return once(body,anchor,"    if-nez p1, :nonquality270\n\n    invoke-static {v7}, "+P+"->labels270([Ljava/lang/String;)[Ljava/lang/String;\n\n    move-result-object v7\n\n    invoke-static {p0, "+index+"}, "+P+"->"+helper+"(Ljava/lang/Object;I)I\n\n    move-result "+index+"\n\n    :nonquality270\n"+anchor)
+    if body.count("->setSingleChoiceItems(")!=1 or (".registers 14" if popup else ".registers 16") not in body:
+        raise ValueError("Unexpected quality dialog ABI")
+    return once(body,anchor,"    if-nez p1, :nonquality270\n\n    invoke-static {"+labels+"}, "+P+"->labels270([Ljava/lang/String;)[Ljava/lang/String;\n\n    move-result-object "+labels+"\n\n    invoke-static {p0, "+index+"}, "+P+"->"+helper+"(Ljava/lang/Object;I)I\n\n    move-result "+index+"\n\n    :nonquality270\n"+anchor)
 def settings(body):
     return once(body,"    return-void","    invoke-static {p0}, "+P+"->installAuto270(Landroid/preference/PreferenceActivity;)V\n\n    return-void")
 def player(body):
@@ -115,5 +120,15 @@ def test():
     out=change(choice)
     assert "menuMode270(I)I" in out and "const/4 p2, 0x4" not in out
     assert "clearOverridesOfType(I)" in RESET and "const/4 v1, 0x2" in RESET
+    for popup,regs,operands,labels,index in ((True,14,"v0, v5, v7, v2","v5","v7"),(False,16,"v0, v7, v9, v1","v7","v9")):
+        original=".registers "+str(regs)+"\n    invoke-virtual {"+operands+"}, Landroid/app/AlertDialog$Builder;->setSingleChoiceItems([Ljava/lang/CharSequence;ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;"
+        patched=dialog(original,popup)
+        assert "invoke-static {"+labels+"}, "+P+"->labels270" in patched
+        assert "move-result-object "+labels in patched and "move-result "+index in patched
+        assert "if-nez p1, :nonquality270" in patched
+        assert original.splitlines()[1] in patched
+        try:dialog(original,not popup)
+        except ValueError:pass
+        else:raise AssertionError("Accepted swapped dialog ABI")
     print("PASS quality hook positive and negative controls")
 if __name__=="__main__":test()

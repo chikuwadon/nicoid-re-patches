@@ -14,7 +14,7 @@ REVISION = Path(__file__).resolve().parent
 promote = runpy.run_path(str(REVISION.parent / "v2.4.0-release/promote.py"))
 m, previous, compare = (promote[k] for k in ("m", "prev", "base269"))
 OLD = "2.4.0"
-VERSIONS = ("2.4.1-dev.1", "2.4.1-dev.2", "2.4.1-dev.3", "2.4.1-dev.4")
+VERSIONS = ("2.4.1-dev.1", "2.4.1-dev.2", "2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5")
 PLAYER_ACTION_CLASSES = {
     f"Le/e/a/PlayerActions281{suffix};" for suffix in ("", "$CastIcon", "$ControlRipple", "$OpenPicker")
 }
@@ -153,7 +153,7 @@ def helper_changes(classes, version):
          call("feedback(Landroid/view/View;)V", "v5")),
          "    :try_end_0\n    .catchall {:try_start_0 .. :try_end_0} :catchall_0\n\n    .line 75",
          call("feedback(Landroid/view/View;)V", "v2")))
-    if version == "2.4.1-dev.4":
+    if version in {"2.4.1-dev.4", "2.4.1-dev.5"}:
         for owner, declaration in (
             ("PlayerButtons193", ".method static orderKey(Landroid/content/SharedPreferences;Ljava/lang/String;)Ljava/util/List;"),
             ("PlayerControls194", ".method static order(Landroid/content/SharedPreferences;)Ljava/util/List;"),
@@ -161,6 +161,22 @@ def helper_changes(classes, version):
             edit(owner, lambda raw: method(raw, declaration, lambda body: before(
                 body, f"    sget-object p0, Le/e/a/{owner};->IDS:[Ljava/lang/String;",
                 call("placeNewCast(Ljava/util/List;)V", "v0"))))
+    if version == "2.4.1-dev.5":
+        edit("PlayerIcons$Icon", lambda raw: method(raw,
+             ".method public draw(Landroid/graphics/Canvas;)V", lambda body: before(body, ("    iget-object v2, p0, Le/e/a/PlayerIcons$Icon;->name:Ljava/lang/String;\n\n"
+                 "    invoke-virtual {v2}, Ljava/lang/String;->hashCode()I"), """
+    const-string v2, "cast"
+    iget-object v3, p0, Le/e/a/PlayerIcons$Icon;->name:Ljava/lang/String;
+    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v2
+    if-eqz v2, :other_glyph
+    iget-object v2, p0, Le/e/a/PlayerIcons$Icon;->paint:Landroid/graphics/Paint;
+    invoke-static {p1, v2}, Le/e/a/CastGlyph282;->draw(Landroid/graphics/Canvas;Landroid/graphics/Paint;)V
+    nop
+    invoke-virtual {p1, v10}, Landroid/graphics/Canvas;->restoreToCount(I)V
+    return-void
+    :other_glyph
+""")))
     for name in previous.VERSIONS:
         raw = classes[name][1]
         m.require(OLD in raw, "Version marker missing")
@@ -229,7 +245,7 @@ def normalize_cast_namespace(data, work, cp, late_helpers):
 
 
 def repair_cast(data, work, cp, late_helpers, version):
-    if version in {"2.4.1-dev.3", "2.4.1-dev.4"}:
+    if version in {"2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5"}:
         return normalize_cast_namespace(data, work, cp, late_helpers)
     changes = {
         "sdk-2.dex": {RELOCATED: 1},
@@ -251,6 +267,30 @@ def repair_cast(data, work, cp, late_helpers, version):
     return result.getvalue()
 
 
+def share_cast_glyph(added):
+    added.pop("Le/e/a/PlayerActions281$CastIcon;")
+    path, raw = added[ACTIONS]
+    raw = method(raw, ".method static castButton(Landroid/content/Context;)Landroid/view/View;", lambda body: replace(
+        body, """    new-instance v1, Le/e/a/PlayerActions281$CastIcon;
+
+    invoke-direct {v1}, Le/e/a/PlayerActions281$CastIcon;-><init>()V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageButton;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V""",
+        """    const-string v1, "cast"
+    invoke-static {v0, v1}, Le/e/a/PlayerIcons;->symbol(Landroid/view/View;Ljava/lang/String;)V"""))
+    raw = method(raw, ".method static castIcon()Landroid/graphics/drawable/Drawable;", lambda _: """
+.method static castIcon()Landroid/graphics/drawable/Drawable;
+    .registers 3
+    new-instance v0, Le/e/a/PlayerIcons$Icon;
+    const-string v1, "cast"
+    const/4 v2, 0x0
+    invoke-direct {v0, v1, v2}, Le/e/a/PlayerIcons$Icon;-><init>(Ljava/lang/String;Z)V
+    return-object v0""".lstrip())
+    raw = replace(raw, "        Le/e/a/PlayerActions281$CastIcon;,\n", "")
+    m.require("Le/e/a/PlayerActions281$CastIcon;" not in raw, "Residual standalone Cast icon reference")
+    added[ACTIONS] = path, raw
+
+
 def build(base, tools, new_helpers, output, version):
     m.require(m.sha(base.read_bytes()) == BASE, "Expected exact published v2.4.0 MPP")
     cp = ":".join(str(jar) for jar in sorted(tools.rglob("*.jar")))
@@ -262,7 +302,12 @@ def build(base, tools, new_helpers, output, version):
         changed = helper_changes(classes, version)
         added = m.disassemble(new_helpers.read_bytes(), work / "new-helpers", cp)
         m.require(not delta & (changed.keys() | added.keys()), "Protected delta overlap")
-        m.require(added.keys() == PLAYER_ACTION_CLASSES, "Unexpected player helper inventory")
+        expected = PLAYER_ACTION_CLASSES
+        if version == "2.4.1-dev.5":
+            m.require(added.keys() == expected | {"Le/e/a/CastGlyph282;"}, "Unexpected player helper inputs")
+            share_cast_glyph(added)
+            expected = expected - {"Le/e/a/PlayerActions281$CastIcon;"} | {"Le/e/a/CastGlyph282;"}
+        m.require(added.keys() == expected, "Unexpected player helper inventory")
         # Cast installation runs after audited pruning and safely registers late classes.
         early_helpers = added if version == "2.4.1-dev.1" else {}
         late_helpers = {} if early_helpers else added

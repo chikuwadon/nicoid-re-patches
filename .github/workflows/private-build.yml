@@ -1311,6 +1311,31 @@ jobs:
           if-no-files-found: error
           retention-days: 2
 
+  v241-candidate:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+          check-latest: true
+      - name: Verify patched Java 25 runtime
+        run: python3 .github/scripts/verify-java25-cspu.py
+      - name: Build and verify playback controls candidate
+        run: bash porting/revisions/v2.4.1-dev.1/build_candidate.sh "$RUNNER_TEMP/v241-inputs" "$RUNNER_TEMP/nicoid-re-v2.4.1-dev.1.mpp"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nicoid-re-v2.4.1-dev.1-mpp
+          path: ${{ runner.temp }}/nicoid-re-v2.4.1-dev.1.mpp
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
   v231-hotfix:
     name: Build cumulative hotfix candidate (no publication)
     if: github.ref == 'refs/heads/dev'

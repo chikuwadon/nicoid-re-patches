@@ -271,7 +271,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]4[.]0[[:space:]]*$' gradle.properties; then
+          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]4[.]1[[:space:]]*$' gradle.properties; then
+            bash .github/scripts/prepare-v2.4.1-mpp.sh
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]4[.]0[[:space:]]*$' gradle.properties; then
             bash .github/scripts/prepare-v2.4.0-mpp.sh
           elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]2[[:space:]]*$' gradle.properties; then
             bash .github/scripts/prepare-v2.3.2-mpp.sh
@@ -295,7 +297,9 @@ jobs:
           else
             ./gradlew :patches:buildAndroid --no-daemon
           fi
-          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]4[.]0[[:space:]]*$' gradle.properties; then
+          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]4[.]1[[:space:]]*$' gradle.properties; then
+            python3 .github/scripts/verify-v2.4.1-prepared-release.py 2.4.1
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]4[.]0[[:space:]]*$' gradle.properties; then
             python3 .github/scripts/verify-v2.4.0-prepared-release.py 2.4.0
           elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]2[[:space:]]*$' gradle.properties; then
             python3 .github/scripts/verify-v2.3.2-prepared-release.py 2.3.2
@@ -414,7 +418,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]4[.]0[[:space:]]*$' gradle.properties; then
+          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]4[.]1[[:space:]]*$' gradle.properties; then
+            python3 .github/scripts/verify-v2.4.1-prepared-release.py 2.4.1
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]4[.]0[[:space:]]*$' gradle.properties; then
             python3 .github/scripts/verify-v2.4.0-prepared-release.py 2.4.0
           elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]2[[:space:]]*$' gradle.properties; then
             python3 .github/scripts/verify-v2.3.2-prepared-release.py 2.3.2

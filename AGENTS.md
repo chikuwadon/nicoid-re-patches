@@ -16,7 +16,7 @@
 | ビルド、依存関係 | `gradle.properties`、`settings.gradle.kts`、`patches/build.gradle.kts`、`gradle/`、`.github/RELEASE_TOOLCHAIN_COMPATIBILITY.md` |
 | 累積実装の基底 | `porting/revisions/v2.3.0-release/README.md` → 同ディレクトリの `gradle/stage.sh`、`tools/stage.py`、固定入力・累積 ZIP |
 | v2.4.0 の追加実装・再現 | `porting/revisions/v2.4.0-release/README.md`、`.github/scripts/prepare-v2.4.0-mpp.sh`、`v2.4.0-rc.1` → `v2.3.3-dev.53/build_candidate.sh` → 必要な先行 overlay・テスト |
-| v2.4.1-dev の作業・検証 | `porting/revisions/v2.4.1-dev.1/README.md` → 同ディレクトリの候補ビルドと回帰テスト |
+| v2.4.1-dev の作業・検証 | `porting/revisions/v2.4.1-dev.4/README.md` → `v2.4.1-dev.1` の候補ビルドと回帰テスト |
 | 再生、コメント、一覧、UI、通信 | 対象版の stage/overlay とパッチの呼び出し経路を追い、最後に適用される実装を特定。例：v2.3.3-dev.24 は一覧復元、dev.38/40 は Back、dev.45 は品質監査、dev.52 は描画、dev.53 は最終調整の入口 |
 | 検証 | `porting/tests/`、対象 revision のテスト、`.github/scripts/verify_android_mpp.py`、`verify_runtime_inventory.py`、対象版の release contract、`.github/workflows/` |
 | 公開仕様・変更履歴 | README の関連節、対象版の `.github/release-notes/`、CHANGELOG の対象版、関連 Issue |

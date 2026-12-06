@@ -51,7 +51,7 @@ def digest(data):
 
 def requires_profile(version):
     m = re.fullmatch(r'2\.3\.3-dev\.(\d+)', version)
-    return version in {'2.4.1-dev.1', '2.4.1-dev.2', '2.4.1-dev.3'} or (m is not None and int(m[1]) >= 13) or version == '2.3.3' or version.startswith('2.3.3-rc.') or version.startswith('2.4.0-rc.') or version == '2.4.0'
+    return version in {'2.4.1-dev.1', '2.4.1-dev.2', '2.4.1-dev.3', '2.4.1-dev.4'} or (m is not None and int(m[1]) >= 13) or version == '2.3.3' or version.startswith('2.3.3-rc.') or version.startswith('2.4.0-rc.') or version == '2.4.0'
 
 
 def dex_inventory(data, *, forbid_unrelocated_cast_types=False):
@@ -108,7 +108,7 @@ LATE_CAST_241 = {
 
 
 def verify_payloads(read, version):
-    if version in {'2.4.1-dev.1', '2.4.1-dev.2', '2.4.1-dev.3'}:
+    if version in {'2.4.1-dev.1', '2.4.1-dev.2', '2.4.1-dev.3', '2.4.1-dev.4'}:
         inventories = dict(INVENTORIES)
         if version == '2.4.1-dev.1':
             inventories['nicoid/helpers.mpe'] = (8913, '3dc34c069356ed642e8eb5407c86592fcb29fbcac4b938a3ba497926e6257925')
@@ -117,11 +117,11 @@ def verify_payloads(read, version):
         for name, expected in inventories.items():
             require(dex_inventory(read(name)) == expected, 'Unreviewed class inventory: ' + name)
         late_parts = 0
-        if version in {'2.4.1-dev.2', '2.4.1-dev.3'}:
+        if version in {'2.4.1-dev.2', '2.4.1-dev.3', '2.4.1-dev.4'}:
             with ZipFile(BytesIO(read('nicoid/cast-sdk.zip'))) as late:
                 require(late.namelist() == list(LATE_CAST_241), 'Invalid late DEX layout')
                 for name, expected in LATE_CAST_241.items():
-                    check_types = version == '2.4.1-dev.3' and name != 'entrypoints.dex'
+                    check_types = version in {'2.4.1-dev.3', '2.4.1-dev.4'} and name != 'entrypoints.dex'
                     require(dex_inventory(late.read(name), forbid_unrelocated_cast_types=check_types) == expected,
                             'Unreviewed late class inventory: ' + name)
                 late_parts = len(LATE_CAST_241)

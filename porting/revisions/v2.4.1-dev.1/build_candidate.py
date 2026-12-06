@@ -14,7 +14,7 @@ REVISION = Path(__file__).resolve().parent
 promote = runpy.run_path(str(REVISION.parent / "v2.4.0-release/promote.py"))
 m, previous, compare = (promote[k] for k in ("m", "prev", "base269"))
 OLD = "2.4.0"
-VERSIONS = ("2.4.1-dev.1", "2.4.1-dev.2", "2.4.1-dev.3")
+VERSIONS = ("2.4.1-dev.1", "2.4.1-dev.2", "2.4.1-dev.3", "2.4.1-dev.4")
 PLAYER_ACTION_CLASSES = {
     f"Le/e/a/PlayerActions281{suffix};" for suffix in ("", "$CastIcon", "$ControlRipple", "$OpenPicker")
 }
@@ -153,6 +153,14 @@ def helper_changes(classes, version):
          call("feedback(Landroid/view/View;)V", "v5")),
          "    :try_end_0\n    .catchall {:try_start_0 .. :try_end_0} :catchall_0\n\n    .line 75",
          call("feedback(Landroid/view/View;)V", "v2")))
+    if version == "2.4.1-dev.4":
+        for owner, declaration in (
+            ("PlayerButtons193", ".method static orderKey(Landroid/content/SharedPreferences;Ljava/lang/String;)Ljava/util/List;"),
+            ("PlayerControls194", ".method static order(Landroid/content/SharedPreferences;)Ljava/util/List;"),
+        ):
+            edit(owner, lambda raw: method(raw, declaration, lambda body: before(
+                body, f"    sget-object p0, Le/e/a/{owner};->IDS:[Ljava/lang/String;",
+                call("placeNewCast(Ljava/util/List;)V", "v0"))))
     for name in previous.VERSIONS:
         raw = classes[name][1]
         m.require(OLD in raw, "Version marker missing")
@@ -221,7 +229,7 @@ def normalize_cast_namespace(data, work, cp, late_helpers):
 
 
 def repair_cast(data, work, cp, late_helpers, version):
-    if version == "2.4.1-dev.3":
+    if version in {"2.4.1-dev.3", "2.4.1-dev.4"}:
         return normalize_cast_namespace(data, work, cp, late_helpers)
     changes = {
         "sdk-2.dex": {RELOCATED: 1},

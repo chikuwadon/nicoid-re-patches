@@ -30,14 +30,25 @@ python3 "$revision/../v2.3.0-release/tools/prepare_ci.py" "$scratch" --smali-onl
 temp=$(mktemp -d "$scratch/compile.XXXXXX")
 trap 'rm -rf "$temp"' EXIT
 mkdir -p "$temp/classes"
+source="$revision/PlayerActions281.java"
+compile_only=()
+if [[ "$version" == 2.4.1-dev.4 ]]; then
+    source="$revision/../v2.4.1-dev.4/PlayerActions281.java"
+    compile_only=("$revision/../v2.4.1-dev.4/compile-only/"*.java)
+fi
 java -jar "$scratch/ecj.jar" -8 -g:none -proc:none -cp "$scratch/android.jar" \
-    -d "$temp/classes" "$revision/PlayerActions281.java"
+    -d "$temp/classes" "$source" "${compile_only[@]}"
 mkdir -p "$temp/tests"
 java -jar "$scratch/ecj.jar" -8 -proc:none -cp "$scratch/android.jar:$temp/classes" \
     -d "$temp/tests" "$revision/PlayerActions281Test.java"
 java -cp "$scratch/android.jar:$temp/classes:$temp/tests" e.e.a.PlayerActions281Test
+if [[ "$version" == 2.4.1-dev.4 ]]; then
+    java -jar "$scratch/ecj.jar" -8 -proc:none -cp "$scratch/android.jar:$temp/classes" \
+        -d "$temp/tests" "$revision/../v2.4.1-dev.4/PlayerCastOrderTest.java"
+    java -cp "$scratch/android.jar:$temp/classes:$temp/tests" e.e.a.PlayerCastOrderTest
+fi
 java -cp "$scratch/r8.jar" com.android.tools.r8.D8 --min-api 28 --no-desugaring \
-    --lib "$scratch/android.jar" --output "$temp" "$temp"/classes/e/e/a/*.class
+    --lib "$scratch/android.jar" --output "$temp" "$temp"/classes/e/e/a/PlayerActions281*.class
 python3 "$revision/build_candidate.py" "$scratch/patches-2.4.0.mpp" "$scratch/smali" "$temp/classes.dex" "$temp/candidate.mpp" --version "$version"
 mkdir -p "$(dirname "$output")"
 root=$(cd "$revision/../../.." && pwd -P)

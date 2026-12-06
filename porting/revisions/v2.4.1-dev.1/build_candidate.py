@@ -3,6 +3,7 @@
 import argparse
 import copy
 import io
+import re
 import runpy
 import subprocess
 import tempfile
@@ -13,7 +14,7 @@ REVISION = Path(__file__).resolve().parent
 promote = runpy.run_path(str(REVISION.parent / "v2.4.0-release/promote.py"))
 m, previous, compare = (promote[k] for k in ("m", "prev", "base269"))
 OLD = "2.4.0"
-VERSIONS = ("2.4.1-dev.1", "2.4.1-dev.2")
+VERSIONS = ("2.4.1-dev.1", "2.4.1-dev.2", "2.4.1-dev.3")
 PLAYER_ACTION_CLASSES = {
     f"Le/e/a/PlayerActions281{suffix};" for suffix in ("", "$CastIcon", "$ControlRipple", "$OpenPicker")
 }
@@ -182,7 +183,46 @@ def assemble(classes, directory, cp, changed, added=None):
     return data
 
 
-def repair_cast(data, work, cp, late_helpers):
+VENDOR = "Lapp/nicoid/castvendor/"
+PRIVATE_TYPES = ("Landroidx/", "Landroid/support/", "Lkotlin/", "Lkotlinx/")
+PRIVATE_DESCRIPTOR = re.compile(r'L(?:androidx|android/support|kotlin|kotlinx)/[^;\s"<>]+;')
+
+
+def normalize_cast_namespace(data, work, cp, late_helpers):
+    """Relocate missed type operands using the definitions in the exact SDK payload."""
+    output = io.BytesIO()
+    with ZipFile(io.BytesIO(data)) as before, ZipFile(output, "w") as after:
+        entries = {info.filename: before.read(info) for info in before.infolist()}
+        definitions = set.union(*(m.dex_inventory(dex)["names"] for dex in entries.values()))
+        relocated = {
+            "L" + name.removeprefix(VENDOR): name
+            for name in definitions if name.startswith(VENDOR)
+        }
+        for info in before.infolist():
+            name = info.filename
+            payload = entries[name]
+            if name != "entrypoints.dex":
+                path = work / name.removesuffix(".dex")
+                classes = m.disassemble(payload, path, cp)
+                changed = {}
+                for owner, (_, raw) in classes.items():
+                    new = PRIVATE_DESCRIPTOR.sub(lambda match: relocated.get(match[0], match[0]), raw)
+                    if new != raw:
+                        changed[owner] = new
+                payload = assemble(classes, path, cp, changed, late_helpers if name == "sdk-3.dex" else None)
+                types = {kind.lstrip("[") for kind in m.dex_inventory(payload)["types"]}
+                missed = sorted(kind for kind in types if kind.startswith(PRIVATE_TYPES))
+                missing = sorted(kind for kind in types if kind.startswith(VENDOR) and kind not in definitions)
+                m.require(not missed, f"Unrelocated SDK types in {name}: {missed}")
+                m.require(not missing, f"Undefined relocated types in {name}: {missing}")
+                print(f"PASS {name}: normalized type references in {len(changed)} classes", flush=True)
+            after.writestr(copy.copy(info), payload)
+    return output.getvalue()
+
+
+def repair_cast(data, work, cp, late_helpers, version):
+    if version == "2.4.1-dev.3":
+        return normalize_cast_namespace(data, work, cp, late_helpers)
     changes = {
         "sdk-2.dex": {RELOCATED: 1},
         "sdk-3.dex": {"Lcom/google/android/gms/internal/cast/zzbx;": 2},
@@ -221,7 +261,7 @@ def build(base, tools, new_helpers, output, version):
         manifest = original.read(previous.MANIFEST)
         updates = {
             previous.HELPERS: assemble(classes, work / "helpers", cp, changed, early_helpers),
-            "nicoid/cast-sdk.zip": repair_cast(original.read("nicoid/cast-sdk.zip"), work, cp, late_helpers),
+            "nicoid/cast-sdk.zip": repair_cast(original.read("nicoid/cast-sdk.zip"), work, cp, late_helpers, version),
             previous.MANIFEST: replace(manifest, b"Version: 2.4.0\r\n", f"Version: {version}\r\n".encode()),
         }
         with ZipFile(output, "x") as candidate:

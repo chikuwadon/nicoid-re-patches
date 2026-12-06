@@ -51,10 +51,10 @@ def digest(data):
 
 def requires_profile(version):
     m = re.fullmatch(r'2\.3\.3-dev\.(\d+)', version)
-    return version in {'2.4.1-dev.1', '2.4.1-dev.2'} or (m is not None and int(m[1]) >= 13) or version == '2.3.3' or version.startswith('2.3.3-rc.') or version.startswith('2.4.0-rc.') or version == '2.4.0'
+    return version in {'2.4.1-dev.1', '2.4.1-dev.2', '2.4.1-dev.3'} or (m is not None and int(m[1]) >= 13) or version == '2.3.3' or version.startswith('2.3.3-rc.') or version.startswith('2.4.0-rc.') or version == '2.4.0'
 
 
-def dex_inventory(data):
+def dex_inventory(data, *, forbid_unrelocated_cast_types=False):
     require(len(data) >= 112 and data[:4] == b'dex\n' and data[7] == 0, 'Invalid DEX')
     def u32(offset):
         require(0 <= offset <= len(data)-4, 'DEX offset outside file')
@@ -67,9 +67,7 @@ def dex_inventory(data):
     ns, strings = table(56, 4)
     nt, types = table(64, 4)
     nc, classes = table(96, 32)
-    names = []
-    for i in range(nc):
-        t = u32(classes+i*32)
+    def read_type(t):
         require(t < nt, 'Invalid DEX class type')
         s = u32(types+t*4)
         require(s < ns, 'Invalid DEX type string')
@@ -84,7 +82,16 @@ def dex_inventory(data):
             raise ValueError('Invalid DEX string length')
         end = data.find(b'\0', p)
         require(end >= p, 'Unterminated DEX string')
-        descriptor = data[p:end].decode('ascii')
+        return data[p:end].decode('ascii')
+
+    if forbid_unrelocated_cast_types:
+        prefixes = ('Landroidx/', 'Landroid/support/', 'Lkotlin/', 'Lkotlinx/')
+        for t in range(nt):
+            descriptor = read_type(t).lstrip('[')
+            require(not descriptor.startswith(prefixes), 'Unrelocated Cast SDK type: ' + descriptor)
+    names = []
+    for i in range(nc):
+        descriptor = read_type(u32(classes+i*32))
         require(descriptor.startswith('L') and descriptor.endswith(';'), 'Invalid class descriptor')
         names.append(descriptor)
     require(len(set(names)) == nc, 'Duplicate DEX class descriptor')
@@ -101,7 +108,7 @@ LATE_CAST_241 = {
 
 
 def verify_payloads(read, version):
-    if version in {'2.4.1-dev.1', '2.4.1-dev.2'}:
+    if version in {'2.4.1-dev.1', '2.4.1-dev.2', '2.4.1-dev.3'}:
         inventories = dict(INVENTORIES)
         if version == '2.4.1-dev.1':
             inventories['nicoid/helpers.mpe'] = (8913, '3dc34c069356ed642e8eb5407c86592fcb29fbcac4b938a3ba497926e6257925')
@@ -110,11 +117,13 @@ def verify_payloads(read, version):
         for name, expected in inventories.items():
             require(dex_inventory(read(name)) == expected, 'Unreviewed class inventory: ' + name)
         late_parts = 0
-        if version == '2.4.1-dev.2':
+        if version in {'2.4.1-dev.2', '2.4.1-dev.3'}:
             with ZipFile(BytesIO(read('nicoid/cast-sdk.zip'))) as late:
                 require(late.namelist() == list(LATE_CAST_241), 'Invalid late DEX layout')
                 for name, expected in LATE_CAST_241.items():
-                    require(dex_inventory(late.read(name)) == expected, 'Unreviewed late class inventory: ' + name)
+                    check_types = version == '2.4.1-dev.3' and name != 'entrypoints.dex'
+                    require(dex_inventory(late.read(name), forbid_unrelocated_cast_types=check_types) == expected,
+                            'Unreviewed late class inventory: ' + name)
                 late_parts = len(LATE_CAST_241)
         return {'profile': version, 'executables': len(EXECUTABLES_46), 'inventories': len(inventories) + late_parts}
     require(version in {'2.3.3-dev.46','2.3.3-dev.47','2.3.3-dev.48','2.3.3-dev.49','2.3.3-dev.50','2.3.3-dev.51','2.3.3-dev.52','2.3.3-dev.53','2.4.0-rc.1','2.4.0'} or version in PROFILE_VERSIONS or version in {'2.3.3-dev.27','2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31','2.3.3-dev.32','2.3.3-dev.33','2.3.3-dev.34','2.3.3-dev.35','2.3.3-dev.36','2.3.3-dev.37','2.3.3-dev.38','2.3.3-dev.39','2.3.3-dev.40','2.3.3-dev.41','2.3.3-dev.42','2.3.3-dev.43','2.3.3-dev.44','2.3.3-dev.45'}, 'No reviewed dual-runtime inventory profile for '+version)

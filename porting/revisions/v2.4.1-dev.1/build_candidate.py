@@ -14,7 +14,7 @@ REVISION = Path(__file__).resolve().parent
 promote = runpy.run_path(str(REVISION.parent / "v2.4.0-release/promote.py"))
 m, previous, compare = (promote[k] for k in ("m", "prev", "base269"))
 OLD = "2.4.0"
-VERSIONS = ("2.4.1-dev.1", "2.4.1-dev.2", "2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8")
+VERSIONS = ("2.4.1-dev.1", "2.4.1-dev.2", "2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8", "2.4.1-dev.9")
 PLAYER_ACTION_CLASSES = {
     f"Le/e/a/PlayerActions281{suffix};" for suffix in ("", "$CastIcon", "$ControlRipple", "$OpenPicker")
 }
@@ -153,7 +153,7 @@ def helper_changes(classes, version):
          call("feedback(Landroid/view/View;)V", "v5")),
          "    :try_end_0\n    .catchall {:try_start_0 .. :try_end_0} :catchall_0\n\n    .line 75",
          call("feedback(Landroid/view/View;)V", "v2")))
-    if version in {"2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8"}:
+    if version in {"2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8", "2.4.1-dev.9"}:
         for owner, declaration in (
             ("PlayerButtons193", ".method static orderKey(Landroid/content/SharedPreferences;Ljava/lang/String;)Ljava/util/List;"),
             ("PlayerControls194", ".method static order(Landroid/content/SharedPreferences;)Ljava/util/List;"),
@@ -161,7 +161,7 @@ def helper_changes(classes, version):
             edit(owner, lambda raw: method(raw, declaration, lambda body: before(
                 body, f"    sget-object p0, Le/e/a/{owner};->IDS:[Ljava/lang/String;",
                 call("placeNewCast(Ljava/util/List;)V", "v0"))))
-    if version in {"2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8"}:
+    if version in {"2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8", "2.4.1-dev.9"}:
         edit("PlayerIcons$Icon", lambda raw: method(raw,
              ".method public draw(Landroid/graphics/Canvas;)V", lambda body: before(body, ("    iget-object v2, p0, Le/e/a/PlayerIcons$Icon;->name:Ljava/lang/String;\n\n"
                  "    invoke-virtual {v2}, Ljava/lang/String;->hashCode()I"), """
@@ -177,7 +177,7 @@ def helper_changes(classes, version):
     return-void
     :other_glyph
 """)))
-    if version in {"2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8"}:
+    if version in {"2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8", "2.4.1-dev.9"}:
         def footer_ripple(body):
             # The viewport reconstructs these controls on fullscreen entry.
             # Scale the glyph inside a ripple whose mask keeps the button's bounds.
@@ -247,7 +247,7 @@ def helper_changes(classes, version):
 
         edit("FullscreenViewport209$Session", lambda raw:
              method(raw, ".method bottomIcons()V", footer_bind))
-    if version in {"2.4.1-dev.7", "2.4.1-dev.8"}:
+    if version in {"2.4.1-dev.7", "2.4.1-dev.8", "2.4.1-dev.9"}:
         def preserve_explicit_search(body):
             describe = ("    invoke-static {p1}, Le/e/a/MultiTabs227;->describe(Landroid/app/Activity;)Le/e/a/SavedTabs227$Tab;\n"
                         "\n    move-result-object v1")
@@ -272,7 +272,7 @@ def helper_changes(classes, version):
 
         edit("MultiTabs227$Host", lambda raw:
              method(raw, ".method constructor <init>(Landroid/app/Activity;)V", preserve_explicit_search))
-    if version == "2.4.1-dev.8":
+    if version in {"2.4.1-dev.8", "2.4.1-dev.9"}:
         for owner, target in (
             ("PopupPinchLayout", "    .line 31\n"),
             ("NicoliveFloatingMini206", "    .line 96\n"),
@@ -325,9 +325,10 @@ def helper_changes(classes, version):
         edit("NicoliveFloatingMini206", lambda raw: re.sub(
             r"invoke-direct (\{[^\n]+\}, Le/e/a/NicoliveFloatingMini206;->layoutAt\(IFF\)V)",
             r"invoke-virtual \1", raw))
-        edit("DetailSettings", lambda raw: method(raw, ".method public static install(Landroid/preference/PreferenceActivity;)V",
-            lambda body: before(body, "    return-void",
-                "    invoke-static {p0}, Le/e/a/FloatingInertia;->install(Landroid/preference/PreferenceActivity;)V\n")))
+        if version == "2.4.1-dev.8":
+            edit("DetailSettings", lambda raw: method(raw, ".method public static install(Landroid/preference/PreferenceActivity;)V",
+                lambda body: before(body, "    return-void",
+                    "    invoke-static {p0}, Le/e/a/FloatingInertia;->install(Landroid/preference/PreferenceActivity;)V\n")))
         edit("SettingsBackup", lambda raw: replace(raw, """    const-string v1, "popup_double_tap_seek"
 
     const-string v2, "boolean"
@@ -342,6 +343,49 @@ def helper_changes(classes, version):
     const-string v1, "floating_player_inertia"
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"""))
+    if version == "2.4.1-dev.9":
+        def floating_settings(raw):
+            # Stable keys determine placement even when titles use another language.
+            def locate(body):
+                lookup = """    invoke-virtual {p0}, Landroid/preference/Preference;->getKey()Ljava/lang/String;
+
+    move-result-object v0"""
+                return replace(body, lookup, lookup + """
+
+    const-string v1, "floating_player_inertia"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :other_setting
+
+    const/16 v1, 0x9
+    const/16 v2, 0xa
+    filled-new-array {v1, v2}, [I
+    move-result-object v1
+    return-object v1
+
+    :other_setting""")
+
+            raw = method(raw, ".method private static locate(Landroid/preference/Preference;)[I", locate)
+            install = "Le/e/a/FloatingInertia;->install(Landroid/preference/PreferenceActivity;)V"
+            raw = method(raw, ".method public static apply(Landroid/preference/PreferenceActivity;)V",
+                lambda body: before(body, "    new-instance v3, Ljava/util/ArrayList;",
+                    f"    invoke-static {{v0}}, {install}\n"))
+            raw = method(raw, ".method public static updateLanguage(Landroid/preference/PreferenceActivity;)V",
+                lambda body: before(body, "    invoke-static {p0}, Le/e/a/TemporaryCache221;->refreshLabels(Landroid/preference/PreferenceActivity;)V",
+                    f"    invoke-static {{p0}}, {install}\n"))
+            # Append the tag preference to the video-list row rather than the display row.
+            old_tag = ("    invoke-static {v9}, Le/e/a/VideoTags224;->categoryItems([Ljava/lang/String;)[Ljava/lang/String;\n"
+                       "\n    move-result-object v9\n\n")
+            raw = replace(raw, old_tag, "")
+            return replace(raw, "    move-result-object v16\n\n    .line 56", """    move-result-object v16
+
+    invoke-static/range {v16 .. v16}, Le/e/a/VideoTags224;->categoryItems([Ljava/lang/String;)[Ljava/lang/String;
+    move-result-object v16
+
+    .line 56""")
+
+        edit("SettingsCategories241", floating_settings)
     for name in previous.VERSIONS:
         raw = classes[name][1]
         m.require(OLD in raw, "Version marker missing")
@@ -410,7 +454,7 @@ def normalize_cast_namespace(data, work, cp, late_helpers):
 
 
 def repair_cast(data, work, cp, late_helpers, version):
-    if version in {"2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8"}:
+    if version in {"2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8", "2.4.1-dev.9"}:
         return normalize_cast_namespace(data, work, cp, late_helpers)
     changes = {
         "sdk-2.dex": {RELOCATED: 1},
@@ -468,11 +512,11 @@ def build(base, tools, new_helpers, output, version):
         added = m.disassemble(new_helpers.read_bytes(), work / "new-helpers", cp)
         m.require(not delta & (changed.keys() | added.keys()), "Protected delta overlap")
         expected = PLAYER_ACTION_CLASSES
-        if version in {"2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8"}:
+        if version in {"2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8", "2.4.1-dev.9"}:
             expected = expected | {"Le/e/a/PlayerActions281$DeviceRows;"}
-        if version == "2.4.1-dev.8":
+        if version in {"2.4.1-dev.8", "2.4.1-dev.9"}:
             expected = expected | {f"Le/e/a/FloatingInertia{suffix};" for suffix in ("", "$Gesture", "$Flight")}
-        if version in {"2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8"}:
+        if version in {"2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8", "2.4.1-dev.9"}:
             m.require(added.keys() == expected | {"Le/e/a/CastGlyph282;"}, "Unexpected player helper inputs")
             share_cast_glyph(added)
             expected = expected - {"Le/e/a/PlayerActions281$CastIcon;"} | {"Le/e/a/CastGlyph282;"}

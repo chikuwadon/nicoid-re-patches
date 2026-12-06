@@ -273,9 +273,13 @@ def helper_changes(classes, version):
         edit("MultiTabs227$Host", lambda raw:
              method(raw, ".method constructor <init>(Landroid/app/Activity;)V", preserve_explicit_search))
     if version == "2.4.1-dev.8":
-        for owner, line in (("PopupPinchLayout", 31), ("NicoliveFloatingMini206", 96), ("NicolivePlayerFrame", 94)):
+        for owner, target in (
+            ("PopupPinchLayout", "    .line 31\n"),
+            ("NicoliveFloatingMini206", "    .line 96\n"),
+            ("NicolivePlayerFrame", "    invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I"),
+        ):
             edit(owner, lambda raw: method(raw, ".method public dispatchTouchEvent(Landroid/view/MotionEvent;)Z",
-                lambda body: before(body, f"    .line {line}\n",
+                lambda body: before(body, target,
                     "    invoke-static/range {p0 .. p1}, Le/e/a/FloatingInertia;->observe(Landroid/view/View;Landroid/view/MotionEvent;)V\n")))
         edit("PopupTouch125", lambda raw: method(raw,
             ".method private static forward(Ljava/lang/Object;Landroid/view/View;Landroid/view/MotionEvent;)V",
@@ -285,8 +289,12 @@ def helper_changes(classes, version):
              ".method public dispatchTouchEvent(Landroid/view/MotionEvent;)Z", lambda body: before(body, "    .line 163",
                 "    invoke-static {p0, p1}, Le/e/a/FloatingInertia;->livePopup(Le/e/a/NicolivePlayerFrame;Landroid/view/MotionEvent;)V\n")))
         edit("NicoliveFloatingMini206", lambda raw: replace(method(raw,
-            ".method public onTouchEvent(Landroid/view/MotionEvent;)Z", lambda body: before(body, "    .line 159",
-                "    invoke-static {p0, p1}, Le/e/a/FloatingInertia;->liveMini(Le/e/a/NicoliveFloatingMini206;Landroid/view/MotionEvent;)V\n")),
+            ".method public onTouchEvent(Landroid/view/MotionEvent;)Z", lambda body: replace(body,
+                "    :cond_a\n    iget-boolean p1, p0, Le/e/a/NicoliveFloatingMini206;->dragged:Z",
+                """    :cond_a
+    invoke-static {p0, p1}, Le/e/a/FloatingInertia;->liveMini(Le/e/a/NicoliveFloatingMini206;Landroid/view/MotionEvent;)V
+
+    iget-boolean p1, p0, Le/e/a/NicoliveFloatingMini206;->dragged:Z""")),
             ".method private layoutAt(IFF)V", ".method layoutAt(IFF)V"))
 
         def video_mini(raw):

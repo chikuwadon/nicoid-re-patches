@@ -14,7 +14,7 @@ REVISION = Path(__file__).resolve().parent
 promote = runpy.run_path(str(REVISION.parent / "v2.4.0-release/promote.py"))
 m, previous, compare = (promote[k] for k in ("m", "prev", "base269"))
 OLD = "2.4.0"
-VERSIONS = ("2.4.1-dev.1", "2.4.1-dev.2", "2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5")
+VERSIONS = ("2.4.1-dev.1", "2.4.1-dev.2", "2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6")
 PLAYER_ACTION_CLASSES = {
     f"Le/e/a/PlayerActions281{suffix};" for suffix in ("", "$CastIcon", "$ControlRipple", "$OpenPicker")
 }
@@ -153,7 +153,7 @@ def helper_changes(classes, version):
          call("feedback(Landroid/view/View;)V", "v5")),
          "    :try_end_0\n    .catchall {:try_start_0 .. :try_end_0} :catchall_0\n\n    .line 75",
          call("feedback(Landroid/view/View;)V", "v2")))
-    if version in {"2.4.1-dev.4", "2.4.1-dev.5"}:
+    if version in {"2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6"}:
         for owner, declaration in (
             ("PlayerButtons193", ".method static orderKey(Landroid/content/SharedPreferences;Ljava/lang/String;)Ljava/util/List;"),
             ("PlayerControls194", ".method static order(Landroid/content/SharedPreferences;)Ljava/util/List;"),
@@ -161,7 +161,7 @@ def helper_changes(classes, version):
             edit(owner, lambda raw: method(raw, declaration, lambda body: before(
                 body, f"    sget-object p0, Le/e/a/{owner};->IDS:[Ljava/lang/String;",
                 call("placeNewCast(Ljava/util/List;)V", "v0"))))
-    if version == "2.4.1-dev.5":
+    if version in {"2.4.1-dev.5", "2.4.1-dev.6"}:
         edit("PlayerIcons$Icon", lambda raw: method(raw,
              ".method public draw(Landroid/graphics/Canvas;)V", lambda body: before(body, ("    iget-object v2, p0, Le/e/a/PlayerIcons$Icon;->name:Ljava/lang/String;\n\n"
                  "    invoke-virtual {v2}, Ljava/lang/String;->hashCode()I"), """
@@ -177,6 +177,76 @@ def helper_changes(classes, version):
     return-void
     :other_glyph
 """)))
+    if version == "2.4.1-dev.6":
+        def footer_ripple(body):
+            # The viewport reconstructs these controls on fullscreen entry.
+            # Scale the glyph inside a ripple whose mask keeps the button's bounds.
+            return """
+.method private static flatIcon(Landroid/view/View;Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
+    .registers 6
+    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+    move-result-object v1
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object v2
+    invoke-virtual {v2}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+    move-result-object v2
+    const-string v3, "id"
+    const-string v0, "infobutton"
+    invoke-virtual {v1, v0, v3, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    move-result v0
+    invoke-virtual {p0}, Landroid/view/View;->getId()I
+    move-result v2
+    const-string v1, "commentpost"
+    if-ne v0, v2, :glyph
+    const-string v1, "info"
+    :glyph
+    const/4 v2, 0x0
+    new-instance v3, Le/e/a/PlayerIcons$Icon;
+    invoke-direct {v3, v1, v2}, Le/e/a/PlayerIcons$Icon;-><init>(Ljava/lang/String;Z)V
+    new-instance v0, Le/e/a/FullscreenViewport209$Glyph;
+    invoke-direct {v0, v3}, Le/e/a/FullscreenViewport209$Glyph;-><init>(Landroid/graphics/drawable/Drawable;)V
+    invoke-static {p0, v0}, Le/e/a/PlayerActions281;->ripple(Landroid/view/View;Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
+    move-result-object v0
+    return-object v0""".lstrip()
+
+        edit("FullscreenViewport209", lambda raw: method(raw,
+             ".method private static flatIcon(Landroid/view/View;Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;",
+             footer_ripple) + """
+
+.method static isFooterRipple(Landroid/graphics/drawable/Drawable;)Z
+    .registers 3
+    instance-of v0, p0, Landroid/graphics/drawable/RippleDrawable;
+    if-eqz v0, :no
+    check-cast p0, Landroid/graphics/drawable/RippleDrawable;
+    invoke-virtual {p0}, Landroid/graphics/drawable/RippleDrawable;->getNumberOfLayers()I
+    move-result v0
+    if-eqz v0, :no
+    const/4 v1, 0x0
+    invoke-virtual {p0, v1}, Landroid/graphics/drawable/RippleDrawable;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v0
+    instance-of v0, v0, Le/e/a/FullscreenViewport209$Glyph;
+    return v0
+    :no
+    const/4 v0, 0x0
+    return v0
+.end method
+""")
+
+        def footer_bind(body):
+            start = body.index("    instance-of v7, v6, Le/e/a/FullscreenViewport209$Glyph;")
+            end = body.index("    :cond_b", start)
+            return body[:start] + """    invoke-static {v6}, Le/e/a/FullscreenViewport209;->isFooterRipple(Landroid/graphics/drawable/Drawable;)Z
+    move-result v7
+    if-nez v7, :cond_b
+    # invokes: Le/e/a/FullscreenViewport209;->flatIcon(Landroid/view/View;Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
+    invoke-static {v5, v6}, Le/e/a/FullscreenViewport209;->access$3(Landroid/view/View;Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
+    move-result-object v6
+    invoke-virtual {v5, v6}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+""" + body[end:]
+
+        edit("FullscreenViewport209$Session", lambda raw:
+             method(raw, ".method bottomIcons()V", footer_bind))
     for name in previous.VERSIONS:
         raw = classes[name][1]
         m.require(OLD in raw, "Version marker missing")
@@ -245,7 +315,7 @@ def normalize_cast_namespace(data, work, cp, late_helpers):
 
 
 def repair_cast(data, work, cp, late_helpers, version):
-    if version in {"2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5"}:
+    if version in {"2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6"}:
         return normalize_cast_namespace(data, work, cp, late_helpers)
     changes = {
         "sdk-2.dex": {RELOCATED: 1},
@@ -303,7 +373,9 @@ def build(base, tools, new_helpers, output, version):
         added = m.disassemble(new_helpers.read_bytes(), work / "new-helpers", cp)
         m.require(not delta & (changed.keys() | added.keys()), "Protected delta overlap")
         expected = PLAYER_ACTION_CLASSES
-        if version == "2.4.1-dev.5":
+        if version == "2.4.1-dev.6":
+            expected = expected | {"Le/e/a/PlayerActions281$DeviceRows;"}
+        if version in {"2.4.1-dev.5", "2.4.1-dev.6"}:
             m.require(added.keys() == expected | {"Le/e/a/CastGlyph282;"}, "Unexpected player helper inputs")
             share_cast_glyph(added)
             expected = expected - {"Le/e/a/PlayerActions281$CastIcon;"} | {"Le/e/a/CastGlyph282;"}

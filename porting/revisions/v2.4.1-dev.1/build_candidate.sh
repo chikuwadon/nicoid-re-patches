@@ -32,9 +32,12 @@ trap 'rm -rf "$temp"' EXIT
 mkdir -p "$temp/classes"
 source="$revision/PlayerActions281.java"
 compile_only=()
-if [[ "$version" == 2.4.1-dev.4 || "$version" == 2.4.1-dev.5 ]]; then
+if [[ "$version" == 2.4.1-dev.4 || "$version" == 2.4.1-dev.5 || "$version" == 2.4.1-dev.6 ]]; then
     source="$revision/../v2.4.1-dev.4/PlayerActions281.java"
     compile_only=("$revision/../v2.4.1-dev.4/compile-only/"*.java)
+fi
+if [[ "$version" == 2.4.1-dev.6 ]]; then
+    source="$revision/../v2.4.1-dev.6/PlayerActions281.java"
 fi
 java -jar "$scratch/ecj.jar" -8 -g:none -proc:none -cp "$scratch/android.jar" \
     -d "$temp/classes" "$source" "${compile_only[@]}"
@@ -42,13 +45,13 @@ mkdir -p "$temp/tests"
 java -jar "$scratch/ecj.jar" -8 -proc:none -cp "$scratch/android.jar:$temp/classes" \
     -d "$temp/tests" "$revision/PlayerActions281Test.java"
 java -cp "$scratch/android.jar:$temp/classes:$temp/tests" e.e.a.PlayerActions281Test
-if [[ "$version" == 2.4.1-dev.4 || "$version" == 2.4.1-dev.5 ]]; then
+if [[ "$version" == 2.4.1-dev.4 || "$version" == 2.4.1-dev.5 || "$version" == 2.4.1-dev.6 ]]; then
     java -jar "$scratch/ecj.jar" -8 -proc:none -cp "$scratch/android.jar:$temp/classes" \
         -d "$temp/tests" "$revision/../v2.4.1-dev.4/PlayerCastOrderTest.java"
     java -cp "$scratch/android.jar:$temp/classes:$temp/tests" e.e.a.PlayerCastOrderTest
 fi
 glyph_classes=()
-if [[ "$version" == 2.4.1-dev.5 ]]; then
+if [[ "$version" == 2.4.1-dev.5 || "$version" == 2.4.1-dev.6 ]]; then
     java -jar "$scratch/ecj.jar" -8 -g:none -proc:none -cp "$scratch/android.jar" \
         -d "$temp/classes" "$revision/../v2.4.1-dev.5/CastGlyph282.java"
     glyph_classes=("$temp/classes/e/e/a/CastGlyph282.class")

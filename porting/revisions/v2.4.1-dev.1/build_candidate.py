@@ -14,7 +14,7 @@ REVISION = Path(__file__).resolve().parent
 promote = runpy.run_path(str(REVISION.parent / "v2.4.0-release/promote.py"))
 m, previous, compare = (promote[k] for k in ("m", "prev", "base269"))
 OLD = "2.4.0"
-VERSIONS = ("2.4.1-dev.1", "2.4.1-dev.2", "2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7")
+VERSIONS = ("2.4.1-dev.1", "2.4.1-dev.2", "2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8")
 PLAYER_ACTION_CLASSES = {
     f"Le/e/a/PlayerActions281{suffix};" for suffix in ("", "$CastIcon", "$ControlRipple", "$OpenPicker")
 }
@@ -153,7 +153,7 @@ def helper_changes(classes, version):
          call("feedback(Landroid/view/View;)V", "v5")),
          "    :try_end_0\n    .catchall {:try_start_0 .. :try_end_0} :catchall_0\n\n    .line 75",
          call("feedback(Landroid/view/View;)V", "v2")))
-    if version in {"2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7"}:
+    if version in {"2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8"}:
         for owner, declaration in (
             ("PlayerButtons193", ".method static orderKey(Landroid/content/SharedPreferences;Ljava/lang/String;)Ljava/util/List;"),
             ("PlayerControls194", ".method static order(Landroid/content/SharedPreferences;)Ljava/util/List;"),
@@ -161,7 +161,7 @@ def helper_changes(classes, version):
             edit(owner, lambda raw: method(raw, declaration, lambda body: before(
                 body, f"    sget-object p0, Le/e/a/{owner};->IDS:[Ljava/lang/String;",
                 call("placeNewCast(Ljava/util/List;)V", "v0"))))
-    if version in {"2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7"}:
+    if version in {"2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8"}:
         edit("PlayerIcons$Icon", lambda raw: method(raw,
              ".method public draw(Landroid/graphics/Canvas;)V", lambda body: before(body, ("    iget-object v2, p0, Le/e/a/PlayerIcons$Icon;->name:Ljava/lang/String;\n\n"
                  "    invoke-virtual {v2}, Ljava/lang/String;->hashCode()I"), """
@@ -177,7 +177,7 @@ def helper_changes(classes, version):
     return-void
     :other_glyph
 """)))
-    if version in {"2.4.1-dev.6", "2.4.1-dev.7"}:
+    if version in {"2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8"}:
         def footer_ripple(body):
             # The viewport reconstructs these controls on fullscreen entry.
             # Scale the glyph inside a ripple whose mask keeps the button's bounds.
@@ -247,7 +247,7 @@ def helper_changes(classes, version):
 
         edit("FullscreenViewport209$Session", lambda raw:
              method(raw, ".method bottomIcons()V", footer_bind))
-    if version == "2.4.1-dev.7":
+    if version in {"2.4.1-dev.7", "2.4.1-dev.8"}:
         def preserve_explicit_search(body):
             describe = ("    invoke-static {p1}, Le/e/a/MultiTabs227;->describe(Landroid/app/Activity;)Le/e/a/SavedTabs227$Tab;\n"
                         "\n    move-result-object v1")
@@ -272,6 +272,68 @@ def helper_changes(classes, version):
 
         edit("MultiTabs227$Host", lambda raw:
              method(raw, ".method constructor <init>(Landroid/app/Activity;)V", preserve_explicit_search))
+    if version == "2.4.1-dev.8":
+        for owner, line in (("PopupPinchLayout", 31), ("NicoliveFloatingMini206", 96), ("NicolivePlayerFrame", 94)):
+            edit(owner, lambda raw: method(raw, ".method public dispatchTouchEvent(Landroid/view/MotionEvent;)Z",
+                lambda body: before(body, f"    .line {line}\n",
+                    "    invoke-static/range {p0 .. p1}, Le/e/a/FloatingInertia;->observe(Landroid/view/View;Landroid/view/MotionEvent;)V\n")))
+        edit("PopupTouch125", lambda raw: method(raw,
+            ".method private static forward(Ljava/lang/Object;Landroid/view/View;Landroid/view/MotionEvent;)V",
+            lambda body: before(body, "    invoke-interface {v0, p1, p2}, Landroid/view/View$OnTouchListener;->onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z",
+                "    invoke-static {p0, p1, p2}, Le/e/a/FloatingInertia;->videoPopup(Ljava/lang/Object;Landroid/view/View;Landroid/view/MotionEvent;)V\n")))
+        edit("NicolivePlayerFrame", lambda raw: method(raw,
+             ".method public dispatchTouchEvent(Landroid/view/MotionEvent;)Z", lambda body: before(body, "    .line 163",
+                "    invoke-static {p0, p1}, Le/e/a/FloatingInertia;->livePopup(Le/e/a/NicolivePlayerFrame;Landroid/view/MotionEvent;)V\n")))
+        edit("NicoliveFloatingMini206", lambda raw: replace(method(raw,
+            ".method public onTouchEvent(Landroid/view/MotionEvent;)Z", lambda body: before(body, "    .line 159",
+                "    invoke-static {p0, p1}, Le/e/a/FloatingInertia;->liveMini(Le/e/a/NicoliveFloatingMini206;Landroid/view/MotionEvent;)V\n")),
+            ".method private layoutAt(IFF)V", ".method layoutAt(IFF)V"))
+
+        def video_mini(raw):
+            for field in ("final panel:Landroid/widget/FrameLayout;", "initialLeft:I", "initialTop:I",
+                          "width:I", "downX:F", "downY:F"):
+                raw = replace(raw, ".field private " + field, ".field " + field)
+            raw = replace(raw, ".method private commitTranslation()V", ".method commitTranslation()V")
+
+            def touch(body):
+                body = before(body, "    .line 374", """    move-object v8, p2
+    invoke-static {p0, p2}, Le/e/a/FloatingInertia;->videoMiniInput(Le/e/a/VideoMiniPlayer$Gestures;Landroid/view/MotionEvent;)V
+""")
+                return replace(body, """    invoke-direct {p0}, Le/e/a/VideoMiniPlayer$Gestures;->commitTranslation()V
+
+    .line 436""", """    invoke-static {p0, v8}, Le/e/a/FloatingInertia;->videoMiniRelease(Le/e/a/VideoMiniPlayer$Gestures;Landroid/view/MotionEvent;)Z
+    move-result v0
+    if-nez v0, :cond_12
+    invoke-virtual {p0}, Le/e/a/VideoMiniPlayer$Gestures;->commitTranslation()V
+
+    .line 436""")
+
+            raw = method(raw, ".method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z", touch)
+            return raw.replace("invoke-direct {p0}, Le/e/a/VideoMiniPlayer$Gestures;->commitTranslation()V",
+                               "invoke-virtual {p0}, Le/e/a/VideoMiniPlayer$Gestures;->commitTranslation()V")
+
+        edit("VideoMiniPlayer$Gestures", video_mini)
+        # Package-visible methods are virtual in DEX. Rewrite every call inside the original owner.
+        edit("NicoliveFloatingMini206", lambda raw: re.sub(
+            r"invoke-direct (\{[^\n]+\}, Le/e/a/NicoliveFloatingMini206;->layoutAt\(IFF\)V)",
+            r"invoke-virtual \1", raw))
+        edit("DetailSettings", lambda raw: method(raw, ".method public static install(Landroid/preference/PreferenceActivity;)V",
+            lambda body: before(body, "    return-void",
+                "    invoke-static {p0}, Le/e/a/FloatingInertia;->install(Landroid/preference/PreferenceActivity;)V\n")))
+        edit("SettingsBackup", lambda raw: replace(raw, """    const-string v1, "popup_double_tap_seek"
+
+    const-string v2, "boolean"
+
+    invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;""",
+            """    const-string v1, "popup_double_tap_seek"
+
+    const-string v2, "boolean"
+
+    invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const-string v1, "floating_player_inertia"
+
+    invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"""))
     for name in previous.VERSIONS:
         raw = classes[name][1]
         m.require(OLD in raw, "Version marker missing")
@@ -340,7 +402,7 @@ def normalize_cast_namespace(data, work, cp, late_helpers):
 
 
 def repair_cast(data, work, cp, late_helpers, version):
-    if version in {"2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7"}:
+    if version in {"2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8"}:
         return normalize_cast_namespace(data, work, cp, late_helpers)
     changes = {
         "sdk-2.dex": {RELOCATED: 1},
@@ -398,9 +460,11 @@ def build(base, tools, new_helpers, output, version):
         added = m.disassemble(new_helpers.read_bytes(), work / "new-helpers", cp)
         m.require(not delta & (changed.keys() | added.keys()), "Protected delta overlap")
         expected = PLAYER_ACTION_CLASSES
-        if version in {"2.4.1-dev.6", "2.4.1-dev.7"}:
+        if version in {"2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8"}:
             expected = expected | {"Le/e/a/PlayerActions281$DeviceRows;"}
-        if version in {"2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7"}:
+        if version == "2.4.1-dev.8":
+            expected = expected | {f"Le/e/a/FloatingInertia{suffix};" for suffix in ("", "$Gesture", "$Flight")}
+        if version in {"2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7", "2.4.1-dev.8"}:
             m.require(added.keys() == expected | {"Le/e/a/CastGlyph282;"}, "Unexpected player helper inputs")
             share_cast_glyph(added)
             expected = expected - {"Le/e/a/PlayerActions281$CastIcon;"} | {"Le/e/a/CastGlyph282;"}

@@ -32,14 +32,14 @@ trap 'rm -rf "$temp"' EXIT
 mkdir -p "$temp/classes"
 source="$revision/PlayerActions281.java"
 compile_only=()
-if [[ "$version" == 2.4.1-dev.4 || "$version" == 2.4.1-dev.5 || "$version" == 2.4.1-dev.6 || "$version" == 2.4.1-dev.7 ]]; then
+if [[ "$version" == 2.4.1-dev.4 || "$version" == 2.4.1-dev.5 || "$version" == 2.4.1-dev.6 || "$version" == 2.4.1-dev.7 || "$version" == 2.4.1-dev.8 ]]; then
     source="$revision/../v2.4.1-dev.4/PlayerActions281.java"
     compile_only=("$revision/../v2.4.1-dev.4/compile-only/"*.java)
 fi
 if [[ "$version" == 2.4.1-dev.6 ]]; then
     source="$revision/../v2.4.1-dev.6/PlayerActions281.java"
 fi
-if [[ "$version" == 2.4.1-dev.7 ]]; then
+if [[ "$version" == 2.4.1-dev.7 || "$version" == 2.4.1-dev.8 ]]; then
     source="$revision/../v2.4.1-dev.7/PlayerActions281.java"
     compile_only=(
         "$revision/../v2.4.1-dev.4/compile-only/"{NicoidCastRoutes,PanelUi,UiDialogs}.java
@@ -52,19 +52,28 @@ mkdir -p "$temp/tests"
 java -jar "$scratch/ecj.jar" -8 -proc:none -cp "$scratch/android.jar:$temp/classes" \
     -d "$temp/tests" "$revision/PlayerActions281Test.java"
 java -cp "$scratch/android.jar:$temp/classes:$temp/tests" e.e.a.PlayerActions281Test
-if [[ "$version" == 2.4.1-dev.4 || "$version" == 2.4.1-dev.5 || "$version" == 2.4.1-dev.6 || "$version" == 2.4.1-dev.7 ]]; then
+if [[ "$version" == 2.4.1-dev.4 || "$version" == 2.4.1-dev.5 || "$version" == 2.4.1-dev.6 || "$version" == 2.4.1-dev.7 || "$version" == 2.4.1-dev.8 ]]; then
     java -jar "$scratch/ecj.jar" -8 -proc:none -cp "$scratch/android.jar:$temp/classes" \
         -d "$temp/tests" "$revision/../v2.4.1-dev.4/PlayerCastOrderTest.java"
     java -cp "$scratch/android.jar:$temp/classes:$temp/tests" e.e.a.PlayerCastOrderTest
 fi
 glyph_classes=()
-if [[ "$version" == 2.4.1-dev.5 || "$version" == 2.4.1-dev.6 || "$version" == 2.4.1-dev.7 ]]; then
+if [[ "$version" == 2.4.1-dev.5 || "$version" == 2.4.1-dev.6 || "$version" == 2.4.1-dev.7 || "$version" == 2.4.1-dev.8 ]]; then
     java -jar "$scratch/ecj.jar" -8 -g:none -proc:none -cp "$scratch/android.jar" \
         -d "$temp/classes" "$revision/../v2.4.1-dev.5/CastGlyph282.java"
     glyph_classes=("$temp/classes/e/e/a/CastGlyph282.class")
 fi
+motion_classes=()
+if [[ "$version" == 2.4.1-dev.8 ]]; then
+    java -jar "$scratch/ecj.jar" -8 -g:none -proc:none -cp "$scratch/android.jar:$temp/classes" \
+        -d "$temp/classes" "$revision/../v2.4.1-dev.8/FloatingInertia.java" "$revision/../v2.4.1-dev.8/compile-only/"*.java
+    java -jar "$scratch/ecj.jar" -8 -proc:none -cp "$scratch/android.jar:$temp/classes" \
+        -d "$temp/tests" "$revision/../v2.4.1-dev.8/FloatingInertiaTest.java"
+    java -cp "$scratch/android.jar:$temp/classes:$temp/tests" e.e.a.FloatingInertiaTest
+    motion_classes=("$temp"/classes/e/e/a/FloatingInertia*.class)
+fi
 java -cp "$scratch/r8.jar" com.android.tools.r8.D8 --min-api 28 --no-desugaring \
-    --lib "$scratch/android.jar" --output "$temp" "$temp"/classes/e/e/a/PlayerActions281*.class "${glyph_classes[@]}"
+    --lib "$scratch/android.jar" --output "$temp" "$temp"/classes/e/e/a/PlayerActions281*.class "${glyph_classes[@]}" "${motion_classes[@]}"
 python3 "$revision/build_candidate.py" "$scratch/patches-2.4.0.mpp" "$scratch/smali" "$temp/classes.dex" "$temp/candidate.mpp" --version "$version"
 mkdir -p "$(dirname "$output")"
 root=$(cd "$revision/../../.." && pwd -P)

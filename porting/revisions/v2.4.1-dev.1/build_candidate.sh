@@ -5,6 +5,7 @@ revision=$(cd "$(dirname "$0")" && pwd -P)
 scratch=$(realpath -m "$1")
 mkdir -p "$scratch"
 output=$(realpath -m "$2")
+version=${3:-2.4.1-dev.1}
 
 get_input() {
     local url=$1 digest=$2 file=$3
@@ -37,10 +38,10 @@ java -jar "$scratch/ecj.jar" -8 -proc:none -cp "$scratch/android.jar:$temp/class
 java -cp "$scratch/android.jar:$temp/classes:$temp/tests" e.e.a.PlayerActions281Test
 java -cp "$scratch/r8.jar" com.android.tools.r8.D8 --min-api 28 --no-desugaring \
     --lib "$scratch/android.jar" --output "$temp" "$temp"/classes/e/e/a/*.class
-python3 "$revision/build_candidate.py" "$scratch/patches-2.4.0.mpp" "$scratch/smali" "$temp/classes.dex" "$temp/candidate.mpp"
+python3 "$revision/build_candidate.py" "$scratch/patches-2.4.0.mpp" "$scratch/smali" "$temp/classes.dex" "$temp/candidate.mpp" --version "$version"
 mkdir -p "$(dirname "$output")"
 root=$(cd "$revision/../../.." && pwd -P)
-python3 "$root/.github/scripts/verify_android_mpp.py" "$temp/candidate.mpp" 2.4.1-dev.1
-python3 "$root/.github/scripts/verify_runtime_inventory.py" "$temp/candidate.mpp" 2.4.1-dev.1
+python3 "$root/.github/scripts/verify_android_mpp.py" "$temp/candidate.mpp" "$version"
+python3 "$root/.github/scripts/verify_runtime_inventory.py" "$temp/candidate.mpp" "$version"
 test ! -e "$output"
 mv "$temp/candidate.mpp" "$output"

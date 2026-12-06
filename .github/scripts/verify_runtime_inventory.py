@@ -4,6 +4,7 @@ A changed class inventory or executable requires an explicit new review profile.
 Do not infer the expected values from the candidate being checked.
 """
 from hashlib import sha256
+from io import BytesIO
 from struct import unpack_from
 from zipfile import ZipFile
 import re
@@ -50,7 +51,7 @@ def digest(data):
 
 def requires_profile(version):
     m = re.fullmatch(r'2\.3\.3-dev\.(\d+)', version)
-    return version == '2.4.1-dev.1' or (m is not None and int(m[1]) >= 13) or version == '2.3.3' or version.startswith('2.3.3-rc.') or version.startswith('2.4.0-rc.') or version == '2.4.0'
+    return version in {'2.4.1-dev.1', '2.4.1-dev.2'} or (m is not None and int(m[1]) >= 13) or version == '2.3.3' or version.startswith('2.3.3-rc.') or version.startswith('2.4.0-rc.') or version == '2.4.0'
 
 
 def dex_inventory(data):
@@ -90,16 +91,32 @@ def dex_inventory(data):
     return nc, digest(('\n'.join(sorted(names))+'\n').encode('ascii'))
 
 
+# Derived from the published 2.4.0 Cast parts and the four reviewed player helpers.
+LATE_CAST_241 = {
+    'entrypoints.dex': (3, '7b89910a5f7f93dc247ac8b529d59c621370cd2f656ec6161305f897732add7a'),
+    'sdk-1.dex': (2430, '8347c18cfcc7f13b2d8198125750b87163f3423a1d7dfec66e1c011cab5e2433'),
+    'sdk-2.dex': (2451, '5634bca406e77bdfa6967816e1d903d069f16262bc80a543ea0a5c402c01b287'),
+    'sdk-3.dex': (2433, 'b44ee77446d5889f78e52db3025d6d9d8ffa840f02946c0c764cd47298f6017c'),
+}
+
+
 def verify_payloads(read, version):
-    if version == '2.4.1-dev.1':
-        inventories = dict(INVENTORIES, **{
-            'nicoid/helpers.mpe': (8913, '3dc34c069356ed642e8eb5407c86592fcb29fbcac4b938a3ba497926e6257925'),
-        })
+    if version in {'2.4.1-dev.1', '2.4.1-dev.2'}:
+        inventories = dict(INVENTORIES)
+        if version == '2.4.1-dev.1':
+            inventories['nicoid/helpers.mpe'] = (8913, '3dc34c069356ed642e8eb5407c86592fcb29fbcac4b938a3ba497926e6257925')
         for name, expected in EXECUTABLES_46.items():
             require(digest(read(name)) == expected, 'Unreviewed or stale executable: ' + name)
         for name, expected in inventories.items():
             require(dex_inventory(read(name)) == expected, 'Unreviewed class inventory: ' + name)
-        return {'profile': '2.4.1-dev.1', 'executables': len(EXECUTABLES_46), 'inventories': len(inventories)}
+        late_parts = 0
+        if version == '2.4.1-dev.2':
+            with ZipFile(BytesIO(read('nicoid/cast-sdk.zip'))) as late:
+                require(late.namelist() == list(LATE_CAST_241), 'Invalid late DEX layout')
+                for name, expected in LATE_CAST_241.items():
+                    require(dex_inventory(late.read(name)) == expected, 'Unreviewed late class inventory: ' + name)
+                late_parts = len(LATE_CAST_241)
+        return {'profile': version, 'executables': len(EXECUTABLES_46), 'inventories': len(inventories) + late_parts}
     require(version in {'2.3.3-dev.46','2.3.3-dev.47','2.3.3-dev.48','2.3.3-dev.49','2.3.3-dev.50','2.3.3-dev.51','2.3.3-dev.52','2.3.3-dev.53','2.4.0-rc.1','2.4.0'} or version in PROFILE_VERSIONS or version in {'2.3.3-dev.27','2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31','2.3.3-dev.32','2.3.3-dev.33','2.3.3-dev.34','2.3.3-dev.35','2.3.3-dev.36','2.3.3-dev.37','2.3.3-dev.38','2.3.3-dev.39','2.3.3-dev.40','2.3.3-dev.41','2.3.3-dev.42','2.3.3-dev.43','2.3.3-dev.44','2.3.3-dev.45'}, 'No reviewed dual-runtime inventory profile for '+version)
     executables = EXECUTABLES_46 if version in {'2.3.3-dev.46','2.3.3-dev.47','2.3.3-dev.48','2.3.3-dev.49','2.3.3-dev.50','2.3.3-dev.51','2.3.3-dev.52','2.3.3-dev.53','2.4.0-rc.1','2.4.0'} else EXECUTABLES_29 if version in {'2.3.3-dev.29','2.3.3-dev.30','2.3.3-dev.31','2.3.3-dev.32','2.3.3-dev.33','2.3.3-dev.34','2.3.3-dev.35','2.3.3-dev.36','2.3.3-dev.37','2.3.3-dev.38','2.3.3-dev.39','2.3.3-dev.40','2.3.3-dev.41','2.3.3-dev.42','2.3.3-dev.43','2.3.3-dev.44','2.3.3-dev.45'} else EXECUTABLES_27 if version == '2.3.3-dev.27' else EXECUTABLES
     for name, expected in executables.items():

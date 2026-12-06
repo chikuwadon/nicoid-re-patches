@@ -13,7 +13,10 @@ REVISION = Path(__file__).resolve().parent
 promote = runpy.run_path(str(REVISION.parent / "v2.4.0-release/promote.py"))
 m, previous, compare = (promote[k] for k in ("m", "prev", "base269"))
 OLD = "2.4.0"
-VERSION = "2.4.1-dev.1"
+VERSIONS = ("2.4.1-dev.1", "2.4.1-dev.2")
+PLAYER_ACTION_CLASSES = {
+    f"Le/e/a/PlayerActions281{suffix};" for suffix in ("", "$CastIcon", "$ControlRipple", "$OpenPicker")
+}
 BASE = "1a7522b45ca9a7007cd7409d9d926a08b88a85202e0b834a767c78507ebdb639"
 ACTIONS = "Le/e/a/PlayerActions281;"
 LEGACY = "Landroidx/mediarouter/media/MediaRouterParams$Builder;"
@@ -39,7 +42,7 @@ def method(raw, signature, transform):
     return raw[:start] + transform(raw[start:end]) + raw[end:]
 
 
-def helper_changes(classes):
+def helper_changes(classes, version):
     changed = {}
 
     def edit(name, transform):
@@ -152,7 +155,7 @@ def helper_changes(classes):
     for name in previous.VERSIONS:
         raw = classes[name][1]
         m.require(OLD in raw, "Version marker missing")
-        changed[name] = raw.replace(OLD, VERSION)
+        changed[name] = raw.replace(OLD, version)
     return changed
 
 
@@ -179,7 +182,7 @@ def assemble(classes, directory, cp, changed, added=None):
     return data
 
 
-def repair_cast(data, work, cp):
+def repair_cast(data, work, cp, late_helpers):
     changes = {
         "sdk-2.dex": {RELOCATED: 1},
         "sdk-3.dex": {"Lcom/google/android/gms/internal/cast/zzbx;": 2},
@@ -194,13 +197,13 @@ def repair_cast(data, work, cp):
                 payload = assemble(classes, dir_name, cp, {
                     name: replace(classes[name][1], LEGACY, RELOCATED, count)
                     for name, count in changes[info.filename].items()
-                })
+                }, late_helpers if info.filename == "sdk-3.dex" else None)
             m.require(LEGACY not in m.dex_inventory(payload)["types"], "Stale MediaRouter ABI")
             output.writestr(copy.copy(info), payload)
     return result.getvalue()
 
 
-def build(base, tools, new_helpers, output):
+def build(base, tools, new_helpers, output, version):
     m.require(m.sha(base.read_bytes()) == BASE, "Expected exact published v2.4.0 MPP")
     cp = ":".join(str(jar) for jar in sorted(tools.rglob("*.jar")))
     with tempfile.TemporaryDirectory() as tmp, ZipFile(base) as original:
@@ -208,14 +211,18 @@ def build(base, tools, new_helpers, output):
         promote["verify_bundle"](original, OLD)
         classes = m.disassemble(original.read(previous.HELPERS), work / "helpers", cp)
         delta = m.dex_inventory(original.read("nicoid/method-delta.dex"))["names"]
-        changed = helper_changes(classes)
+        changed = helper_changes(classes, version)
         added = m.disassemble(new_helpers.read_bytes(), work / "new-helpers", cp)
         m.require(not delta & (changed.keys() | added.keys()), "Protected delta overlap")
+        m.require(added.keys() == PLAYER_ACTION_CLASSES, "Unexpected player helper inventory")
+        # Cast installation runs after audited pruning and safely registers late classes.
+        early_helpers = added if version == "2.4.1-dev.1" else {}
+        late_helpers = {} if early_helpers else added
         manifest = original.read(previous.MANIFEST)
         updates = {
-            previous.HELPERS: assemble(classes, work / "helpers", cp, changed, added),
-            "nicoid/cast-sdk.zip": repair_cast(original.read("nicoid/cast-sdk.zip"), work, cp),
-            previous.MANIFEST: replace(manifest, b"Version: 2.4.0\r\n", f"Version: {VERSION}\r\n".encode()),
+            previous.HELPERS: assemble(classes, work / "helpers", cp, changed, early_helpers),
+            "nicoid/cast-sdk.zip": repair_cast(original.read("nicoid/cast-sdk.zip"), work, cp, late_helpers),
+            previous.MANIFEST: replace(manifest, b"Version: 2.4.0\r\n", f"Version: {version}\r\n".encode()),
         }
         with ZipFile(output, "x") as candidate:
             for info in original.infolist():
@@ -225,11 +232,13 @@ def build(base, tools, new_helpers, output):
                       "Candidate archive changed")
             for name in original.namelist():
                 m.require(candidate.read(name) == updates.get(name, original.read(name)), f"Unexpected change: {name}")
-    print(f"PASS {VERSION} source overlay and Cast ABI round trip: {m.sha(output.read_bytes())}")
+    print(f"PASS {version} source overlay and Cast ABI round trip: {m.sha(output.read_bytes())}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     for name in ("baseline", "smali_tools", "helper_dex", "output"):
         parser.add_argument(name, type=Path)
-    build(*vars(parser.parse_args()).values())
+    parser.add_argument("--version", choices=VERSIONS, default=VERSIONS[0])
+    args = parser.parse_args()
+    build(args.baseline, args.smali_tools, args.helper_dex, args.output, args.version)

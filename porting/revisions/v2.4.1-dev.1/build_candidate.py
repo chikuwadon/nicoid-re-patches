@@ -14,7 +14,7 @@ REVISION = Path(__file__).resolve().parent
 promote = runpy.run_path(str(REVISION.parent / "v2.4.0-release/promote.py"))
 m, previous, compare = (promote[k] for k in ("m", "prev", "base269"))
 OLD = "2.4.0"
-VERSIONS = ("2.4.1-dev.1", "2.4.1-dev.2", "2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6")
+VERSIONS = ("2.4.1-dev.1", "2.4.1-dev.2", "2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7")
 PLAYER_ACTION_CLASSES = {
     f"Le/e/a/PlayerActions281{suffix};" for suffix in ("", "$CastIcon", "$ControlRipple", "$OpenPicker")
 }
@@ -153,7 +153,7 @@ def helper_changes(classes, version):
          call("feedback(Landroid/view/View;)V", "v5")),
          "    :try_end_0\n    .catchall {:try_start_0 .. :try_end_0} :catchall_0\n\n    .line 75",
          call("feedback(Landroid/view/View;)V", "v2")))
-    if version in {"2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6"}:
+    if version in {"2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7"}:
         for owner, declaration in (
             ("PlayerButtons193", ".method static orderKey(Landroid/content/SharedPreferences;Ljava/lang/String;)Ljava/util/List;"),
             ("PlayerControls194", ".method static order(Landroid/content/SharedPreferences;)Ljava/util/List;"),
@@ -161,7 +161,7 @@ def helper_changes(classes, version):
             edit(owner, lambda raw: method(raw, declaration, lambda body: before(
                 body, f"    sget-object p0, Le/e/a/{owner};->IDS:[Ljava/lang/String;",
                 call("placeNewCast(Ljava/util/List;)V", "v0"))))
-    if version in {"2.4.1-dev.5", "2.4.1-dev.6"}:
+    if version in {"2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7"}:
         edit("PlayerIcons$Icon", lambda raw: method(raw,
              ".method public draw(Landroid/graphics/Canvas;)V", lambda body: before(body, ("    iget-object v2, p0, Le/e/a/PlayerIcons$Icon;->name:Ljava/lang/String;\n\n"
                  "    invoke-virtual {v2}, Ljava/lang/String;->hashCode()I"), """
@@ -177,7 +177,7 @@ def helper_changes(classes, version):
     return-void
     :other_glyph
 """)))
-    if version == "2.4.1-dev.6":
+    if version in {"2.4.1-dev.6", "2.4.1-dev.7"}:
         def footer_ripple(body):
             # The viewport reconstructs these controls on fullscreen entry.
             # Scale the glyph inside a ripple whose mask keeps the button's bounds.
@@ -247,6 +247,31 @@ def helper_changes(classes, version):
 
         edit("FullscreenViewport209$Session", lambda raw:
              method(raw, ".method bottomIcons()V", footer_bind))
+    if version == "2.4.1-dev.7":
+        def preserve_explicit_search(body):
+            describe = ("    invoke-static {p1}, Le/e/a/MultiTabs227;->describe(Landroid/app/Activity;)Le/e/a/SavedTabs227$Tab;\n"
+                        "\n    move-result-object v1")
+            body = replace(body, describe, "    move-object v1, v5")
+            # describe() classifies the native keyword and tag routes as kind 0.
+            # Keep the existing first-host restore for ordinary list launches.
+            restore = ("""    sget-boolean v2, Le/e/a/MultiTabs227;->restoreFirstHost:Z
+
+    const-string v4, "nicoid_saved_tab_id"
+
+    if-eqz v2, :cond_5""")
+            return replace(body, restore, """    const-string v4, "nicoid_saved_tab_id"
+
+    invoke-static {p1}, Le/e/a/MultiTabs227;->describe(Landroid/app/Activity;)Le/e/a/SavedTabs227$Tab;
+    move-result-object v5
+    iget v2, v5, Le/e/a/SavedTabs227$Tab;->kind:I
+    if-eqz v2, :cond_5
+
+    sget-boolean v2, Le/e/a/MultiTabs227;->restoreFirstHost:Z
+
+    if-eqz v2, :cond_5""")
+
+        edit("MultiTabs227$Host", lambda raw:
+             method(raw, ".method constructor <init>(Landroid/app/Activity;)V", preserve_explicit_search))
     for name in previous.VERSIONS:
         raw = classes[name][1]
         m.require(OLD in raw, "Version marker missing")
@@ -315,7 +340,7 @@ def normalize_cast_namespace(data, work, cp, late_helpers):
 
 
 def repair_cast(data, work, cp, late_helpers, version):
-    if version in {"2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6"}:
+    if version in {"2.4.1-dev.3", "2.4.1-dev.4", "2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7"}:
         return normalize_cast_namespace(data, work, cp, late_helpers)
     changes = {
         "sdk-2.dex": {RELOCATED: 1},
@@ -373,9 +398,9 @@ def build(base, tools, new_helpers, output, version):
         added = m.disassemble(new_helpers.read_bytes(), work / "new-helpers", cp)
         m.require(not delta & (changed.keys() | added.keys()), "Protected delta overlap")
         expected = PLAYER_ACTION_CLASSES
-        if version == "2.4.1-dev.6":
+        if version in {"2.4.1-dev.6", "2.4.1-dev.7"}:
             expected = expected | {"Le/e/a/PlayerActions281$DeviceRows;"}
-        if version in {"2.4.1-dev.5", "2.4.1-dev.6"}:
+        if version in {"2.4.1-dev.5", "2.4.1-dev.6", "2.4.1-dev.7"}:
             m.require(added.keys() == expected | {"Le/e/a/CastGlyph282;"}, "Unexpected player helper inputs")
             share_cast_glyph(added)
             expected = expected - {"Le/e/a/PlayerActions281$CastIcon;"} | {"Le/e/a/CastGlyph282;"}

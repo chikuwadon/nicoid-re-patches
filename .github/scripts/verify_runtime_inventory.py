@@ -155,7 +155,7 @@ def verify_payloads(read, version):
             require(digest(read('nicoid/helpers.mpe')) == helper_hash, f'Unreviewed {version} helper code')
             require(digest(read('nicoid/method-delta.dex')) == 'bf3e54780409006830f0d7025843ef600bf2f11fc8528e5004841dc9dfc1d1d1', 'Unreviewed dev.7 patched methods')
         if version == '2.4.2-dev.9':
-            require(digest(read('nicoid/helpers.mpe')) == 'a7427c5e05a4bcb53d324933cb64ada6805d930cd412b291ce3087c21fb09b8a', 'Unreviewed dev.9 helper code')
+            require(digest(read('nicoid/helpers.mpe')) == 'a7adacf48559a07b459542a1c4afe88320a9a4bf316db22a943a501c73c58dbf', 'Unreviewed dev.9 helper code')
             require(digest(read('nicoid/method-delta.dex')) == '38a9a0fb89f67f7234a5e856e0d0416df29440a1dce3d45eb39619958b63a91b', 'Unreviewed dev.9 patched methods')
         late_parts = 0
         if version in {'2.4.1-dev.2', '2.4.1-dev.3', '2.4.1-dev.4', '2.4.1-dev.5', '2.4.1-dev.6', '2.4.1-dev.7', '2.4.1-dev.8', '2.4.1-dev.9', '2.4.1-dev.10', '2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8', '2.4.2-dev.9'}:

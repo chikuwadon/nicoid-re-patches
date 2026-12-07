@@ -120,19 +120,15 @@ def edit_helpers(classes):
 
     owner = "Le/e/a/ShortImages$Job;"
     def thumbnail(body):
-        done = re.search(r"    if-eqz v2, (:cond_\w+)", body).group(1)
         first = body.index("    iget-object v3, v1, Le/e/a/ShortImages$Subscription;->placeholder")
         end = body.index("    .line 120", first)
         body = body[:first] + body[end:]
         mark = "    iput-object v1, v4, Le/e/a/ShortImages$Binding;->subscription:Le/e/a/ShortImages$Subscription;"
-        return replace(body, mark, mark + f"""
+        return replace(body, mark, mark + """
     iget-object v3, v4, Le/e/a/ShortImages$Binding;->placeholder:Ljava/lang/ref/WeakReference;
-    invoke-virtual {{v3}}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+    invoke-virtual {v3}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
     move-result-object v3
     check-cast v3, Landroid/widget/TextView;
-    invoke-virtual {{v2}}, Landroid/widget/ImageView;->isAttachedToWindow()Z
-    move-result v1
-    if-eqz v1, {done}
 """)
     changes[owner] = edit_method(classes[owner][1],
         "lambda$0$e-e-a-ShortImages$Job(Landroid/graphics/Bitmap;)V", thumbnail)

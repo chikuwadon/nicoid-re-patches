@@ -54,6 +54,13 @@ EXECUTABLES_242_DEV5 = {
     'app/nicoid/patches/LateCastIntegrationKt.class': 'c4a05aad0d29c8cf7b4b1e7ce34c598326ee6a592045d888b43811265e63254b',
 }
 
+EXECUTABLES_242_DEV9 = {
+    'classes.dex': '1e39771dbb85a68cfbc706c3e0d546380d5d56e77948cc1938afcfc802ceaa6d',
+    'app/nicoid/patches/LegacyOkHttpPrune262.class': 'eb9d2079cd85fe716f186ea488a5b1a3feefe479178ba3c12088cec041ba3ecd',
+    'app/nicoid/patches/LateCastIntegrationKt.class': 'c3d2b09f34e0d84f6b845b795dabd0eace697ee0bb20fafce9f612d4caa8864e',
+}
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -65,7 +72,7 @@ def digest(data):
 
 def requires_profile(version):
     m = re.fullmatch(r'2\.3\.3-dev\.(\d+)', version)
-    return version in {'2.4.1-dev.1', '2.4.1-dev.2', '2.4.1-dev.3', '2.4.1-dev.4', '2.4.1-dev.5', '2.4.1-dev.6', '2.4.1-dev.7', '2.4.1-dev.8', '2.4.1-dev.9', '2.4.1-dev.10', '2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8'} or (m is not None and int(m[1]) >= 13) or version == '2.3.3' or version.startswith('2.3.3-rc.') or version.startswith('2.4.0-rc.') or version == '2.4.0'
+    return version in {'2.4.1-dev.1', '2.4.1-dev.2', '2.4.1-dev.3', '2.4.1-dev.4', '2.4.1-dev.5', '2.4.1-dev.6', '2.4.1-dev.7', '2.4.1-dev.8', '2.4.1-dev.9', '2.4.1-dev.10', '2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8', '2.4.2-dev.9'} or (m is not None and int(m[1]) >= 13) or version == '2.3.3' or version.startswith('2.3.3-rc.') or version.startswith('2.4.0-rc.') or version == '2.4.0'
 
 
 def dex_inventory(data, *, forbid_unrelocated_cast_types=False):
@@ -122,7 +129,7 @@ LATE_CAST_241 = {
 
 
 def verify_payloads(read, version):
-    if version in {'2.4.1-dev.1', '2.4.1-dev.2', '2.4.1-dev.3', '2.4.1-dev.4', '2.4.1-dev.5', '2.4.1-dev.6', '2.4.1-dev.7', '2.4.1-dev.8', '2.4.1-dev.9', '2.4.1-dev.10', '2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8'}:
+    if version in {'2.4.1-dev.1', '2.4.1-dev.2', '2.4.1-dev.3', '2.4.1-dev.4', '2.4.1-dev.5', '2.4.1-dev.6', '2.4.1-dev.7', '2.4.1-dev.8', '2.4.1-dev.9', '2.4.1-dev.10', '2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8', '2.4.2-dev.9'}:
         inventories = dict(INVENTORIES)
         if version == '2.4.1-dev.1':
             inventories['nicoid/helpers.mpe'] = (8913, '3dc34c069356ed642e8eb5407c86592fcb29fbcac4b938a3ba497926e6257925')
@@ -132,6 +139,7 @@ def verify_payloads(read, version):
             "2.4.2-dev.6": EXECUTABLES_242_DEV5,
             "2.4.2-dev.7": EXECUTABLES_242_DEV5,
             "2.4.2-dev.8": EXECUTABLES_242_DEV5,
+            "2.4.2-dev.9": EXECUTABLES_242_DEV9,
         }.get(version, EXECUTABLES_46)
         for name, expected in executables.items():
             require(digest(read(name)) == expected, 'Unreviewed or stale executable: ' + name)
@@ -146,18 +154,21 @@ def verify_payloads(read, version):
         if helper_hash:
             require(digest(read('nicoid/helpers.mpe')) == helper_hash, f'Unreviewed {version} helper code')
             require(digest(read('nicoid/method-delta.dex')) == 'bf3e54780409006830f0d7025843ef600bf2f11fc8528e5004841dc9dfc1d1d1', 'Unreviewed dev.7 patched methods')
+        if version == '2.4.2-dev.9':
+            require(digest(read('nicoid/helpers.mpe')) == 'a7427c5e05a4bcb53d324933cb64ada6805d930cd412b291ce3087c21fb09b8a', 'Unreviewed dev.9 helper code')
+            require(digest(read('nicoid/method-delta.dex')) == '38a9a0fb89f67f7234a5e856e0d0416df29440a1dce3d45eb39619958b63a91b', 'Unreviewed dev.9 patched methods')
         late_parts = 0
-        if version in {'2.4.1-dev.2', '2.4.1-dev.3', '2.4.1-dev.4', '2.4.1-dev.5', '2.4.1-dev.6', '2.4.1-dev.7', '2.4.1-dev.8', '2.4.1-dev.9', '2.4.1-dev.10', '2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8'}:
+        if version in {'2.4.1-dev.2', '2.4.1-dev.3', '2.4.1-dev.4', '2.4.1-dev.5', '2.4.1-dev.6', '2.4.1-dev.7', '2.4.1-dev.8', '2.4.1-dev.9', '2.4.1-dev.10', '2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8', '2.4.2-dev.9'}:
             with ZipFile(BytesIO(read('nicoid/cast-sdk.zip'))) as late:
                 require(late.namelist() == list(LATE_CAST_241), 'Invalid late DEX layout')
                 for name, expected in LATE_CAST_241.items():
                     if version == '2.4.1-dev.5' and name == 'sdk-3.dex':
                         expected = (2433, '60c6a4e372cc91a0be24b2a2b2c5e4e9a94608253c30c19c95890d29d0f75885')
-                    if version in {'2.4.1-dev.6', '2.4.1-dev.7', '2.4.1-dev.8', '2.4.1-dev.9', '2.4.1-dev.10', '2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8'} and name == 'sdk-3.dex':
+                    if version in {'2.4.1-dev.6', '2.4.1-dev.7', '2.4.1-dev.8', '2.4.1-dev.9', '2.4.1-dev.10', '2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8', '2.4.2-dev.9'} and name == 'sdk-3.dex':
                         expected = (2434, '058be9e2bf94cf256049b2e3620cc271ef088ac1044150a8f5b84b98b837f6a5')
-                    if version in {'2.4.1-dev.8', '2.4.1-dev.9', '2.4.1-dev.10', '2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8'} and name == 'sdk-3.dex':
+                    if version in {'2.4.1-dev.8', '2.4.1-dev.9', '2.4.1-dev.10', '2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8', '2.4.2-dev.9'} and name == 'sdk-3.dex':
                         expected = (2437, '273053584042d4f1238a1e5561c91eb3f9a3bab5e55158ac21be947c4dd79455')
-                    if version in {'2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8'} and name == 'sdk-3.dex':
+                    if version in {'2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8', '2.4.2-dev.9'} and name == 'sdk-3.dex':
                         expected = (2439, '6fe75e77d9ef3bba3d3df51eefe5c8a90423585e0f6ce8e349dd6d1729ffe11d')
                     if version == '2.4.2-dev.6' and name == 'sdk-3.dex':
                         expected = (2442, '9b15203ae534e77f57242580c746b77b075e96ef14597a96e1be13dc329afc89')
@@ -172,7 +183,13 @@ def verify_payloads(read, version):
                                 '2.4.2-dev.8': '72a6eba176c420ebc49626bc14b729b89ae7f17dbc67cca1f66531f1023c1edd',
                             }[version]
                             require(digest(late.read(name)) == sdk_hash, f'Unreviewed {version} Cast code')
-                    check_types = version in {'2.4.1-dev.3', '2.4.1-dev.4', '2.4.1-dev.5', '2.4.1-dev.6', '2.4.1-dev.7', '2.4.1-dev.8', '2.4.1-dev.9', '2.4.1-dev.10', '2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8'} and name != 'entrypoints.dex'
+                    if version == '2.4.2-dev.9':
+                        if name == 'entrypoints.dex':
+                            require(digest(late.read(name)) == '47b20dccb15d9ab3237ba33d3eb6a6d3f2e71ad804c56b064c51231e30ad509e', 'Unreviewed dev.9 Cast entrypoints')
+                        if name == 'sdk-3.dex':
+                            expected = (2446, '34418656680fec23127bf9bde4b9f0b0f2cdac4bfbfc17e21b703ffab1eea290')
+                            require(digest(late.read(name)) == '59ffbc569c20b450ebfc1588f3349dbec7501df813709fd43ca597f35b42442e', 'Unreviewed dev.9 Cast code')
+                    check_types = version in {'2.4.1-dev.3', '2.4.1-dev.4', '2.4.1-dev.5', '2.4.1-dev.6', '2.4.1-dev.7', '2.4.1-dev.8', '2.4.1-dev.9', '2.4.1-dev.10', '2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8', '2.4.2-dev.9'} and name != 'entrypoints.dex'
                     require(dex_inventory(late.read(name), forbid_unrelocated_cast_types=check_types) == expected,
                             'Unreviewed late class inventory: ' + name)
                 late_parts = len(LATE_CAST_241)

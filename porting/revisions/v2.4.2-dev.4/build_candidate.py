@@ -39,7 +39,7 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def compile_host(work, ecj, morphe, gradle, java_source):
+def compile_host(work, ecj, morphe, gradle, java_source, cast_source=None):
     libs = work / "libs"
     libs.mkdir()
     with ZipFile(gradle) as archive:
@@ -53,7 +53,7 @@ def compile_host(work, ecj, morphe, gradle, java_source):
                     "-d", str(work / "java"), str(java_source)], check=True)
     subprocess.run(["java", "-cp", str(libs / "*"), "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
                     "-no-stdlib", "-no-reflect", "-Xstring-concat=inline", "-jvm-target", "1.8", "-classpath", f"{morphe}:{annotations}:{work / 'java'}",
-                    "-d", str(work / "kotlin"), str(SOURCE / "kotlin" / PACKAGE / "LateCastIntegration.kt")],
+                    "-d", str(work / "kotlin"), str(cast_source or SOURCE / "kotlin" / PACKAGE / "LateCastIntegration.kt")],
                    check=True)
     return {path.as_posix(): work / language / path for language, path in HOST_CLASSES.items()}
 

@@ -254,8 +254,16 @@ public final class LegacyOkHttpPrune262 {
   }catch(Exception|LinkageError incompatible){return false;}
  }
  // Keep the Kotlin call site on its original source line; do not shift unrelated debug tables.
+ private static final String OPTIMIZED="c742b7dcfcf77adc9ebb807dd810cdab8bf2533e88369879e20caf539646cba9";
+ private static final String CAST_ONLY="f4ddb33f03c23388121e06c5e198fc0c7afc048bc51a42ccfa53d6a9c33b7350";
+
  public static void runAudited(Object context)throws Exception{
   run(context);
+  Map<?,?> map=(Map<?,?>)call(call(context,"getPatchClasses$morphe_patcher"),"getClassMap$morphe_patcher");
+  if(map.size()==16925){
+   log("Retrying with only the required Cast migration cleanup");
+   run(context,true);
+  }
   requireAuditedCastInventory(context);
  }
  public static void requireAuditedCastInventory(Object context)throws Exception{
@@ -268,9 +276,8 @@ public final class LegacyOkHttpPrune262 {
    String name=(String)key;names.add(name);
    if(name.startsWith("Le/d/b/b/")||name.startsWith("Lcom/google/android/gms/"))sdk++;
   }
-  if(names.size()!=11425||sdk!=527||baseCount(names)!=11414||
-      !"c742b7dcfcf77adc9ebb807dd810cdab8bf2533e88369879e20caf539646cba9".equals(baseHash(names)))
-   throw new IllegalStateException("Cast migration requires audited pruning before SDK migration: classes="+names.size()+", expected=11425, sdk="+sdk+", expectedSdk=527; inspect LegacyOkHttpPrune262 log for skip or rollback");
+  if(sdk!=527||(!isCastInventory(names,false)&&!isCastInventory(names,true)))
+   throw new IllegalStateException("Cast migration cleanup did not produce a verified class inventory: classes="+names.size()+", sdk="+sdk);
   Object config=access270(context,"config").get(context);
   java.lang.reflect.Method modeGetter=null;
   try{modeGetter=config.getClass().getMethod("getBytecodeMode$morphe_patcher");}catch(NoSuchMethodException absent){}
@@ -287,7 +294,15 @@ public final class LegacyOkHttpPrune262 {
   }
   log("Cast post-prune inventory and compiler state verified: "+names.size()+" classes, "+sdk+" SDK classes");
  }
- @SuppressWarnings("unchecked") public static void run(Object context){
+ private static boolean isCastInventory(Collection<String> names,boolean castOnly)throws Exception{
+  return baseCount(names)==(castOnly?12546:11414)&&(castOnly?CAST_ONLY:OPTIMIZED).equals(baseHash(names));
+ }
+
+ public static void run(Object context){
+  run(context,false);
+ }
+
+ @SuppressWarnings("unchecked") private static void run(Object context,boolean castOnly){
   try{
    java.lang.reflect.Field f=context.getClass().getDeclaredField("config");f.setAccessible(true);Object config=f.get(context);
    if(!"app.morphe.patcher.PatcherConfig".equals(config.getClass().getName())||!"app.morphe.patcher.patch.BytecodePatchContext".equals(context.getClass().getName())){log("skip: unknown context ABI");return;}
@@ -315,70 +330,90 @@ public final class LegacyOkHttpPrune262 {
    if(raw.getClass()!=HashMap.class&&raw.getClass()!=LinkedHashMap.class){log("skip: unknown class map");return;}
    Map<String,Object> map=(Map<String,Object>)raw;
    if(baseCount(map.keySet())!=16914||!ALL.equals(baseHash(map.keySet()))){log("skip: unverified merged class set");return;}
-   TreeSet<String> target=new TreeSet<String>();for(String n:map.keySet())if(n.startsWith("Lokhttp3/"))target.add(n);
-   if(target.size()!=264||!OLD.equals(namesHash(target))){log("skip: unverified legacy set");return;}
    java.lang.reflect.Method getter=map.values().iterator().next().getClass().getMethod("getClassDef");
-   final Object[] plan270=modern?prepare270(context,config,pc,map,getter):null;
-   final Set<String> original112=!modern&&safeOnly?safeLayout112(context,pc,map,getter):null;
-   // Prepare the Okio replacement before auditing, but do not mutate the map.
-   Object[] ioPlan=null;
-   try{ioPlan=prepareIo(map,getter);}catch(Exception|LinkageError e){log("skip legacy Okio: preparation error ("+e.getClass().getSimpleName()+")");}
-   long auditStart=System.nanoTime();
-   IdentityHashMap<DexBackedDexFile,Integer> memo=new IdentityHashMap<>();int certified=0,scanned=0;
-   for(Map.Entry<String,Object> e:map.entrySet())if(!target.contains(e.getKey())){
-    String name=e.getKey();ClassDef c=(ClassDef)getter.invoke(e.getValue());
-    if(!name.equals(c.getType())){log("skip: class mismatch in "+name);return;}
-    if(certifiedClean(c,name,memo)){certified++;continue;}
-    scanned++;int mask=HTTP;
-    if(ioPlan!=null&&!((Set<?>)ioPlan[0]).contains(name)&&!OWNER.equals(name))mask|=IO;
-    int hit=refers(c,mask);
-    if((hit&HTTP)!=0){log("skip: external reference in "+name);return;}
-    if(ioPlan!=null&&((hit&IO)!=0||(OWNER.equals(name)&&refers((ClassDef)ioPlan[3],IO)!=0))){log("skip legacy Okio: external reference in "+name);ioPlan=null;}
-   }
-   log("legacy dependency audit: certified DEX, skipped "+certified+", scanned "+scanned+", "+((System.nanoTime()-auditStart)/1000000)+" ms");
-   // No changes until every guard has passed. Known mutable map, no callbacks.
-   // A SAFE run is transactional across every deletion stage and compiler-layout check.
-   Map<String,Object> allWrappers=safeOnly?new LinkedHashMap<>(map):null;
-   Map<String,ClassDef> allDefs=safeOnly?new LinkedHashMap<String,ClassDef>():null;
-   if(safeOnly)for(Map.Entry<String,Object> e:map.entrySet())allDefs.put(e.getKey(),(ClassDef)getter.invoke(e.getValue()));
-   Map<String,Object> backup=new LinkedHashMap<String,Object>();for(String n:target)backup.put(n,map.get(n));
-   // STRIP_FAST only strips modified originals; removing a map entry alone is insufficient.
-   // Use the patcher's complete compiler for this exact verified input, without user settings.
+   TreeSet<String> target=new TreeSet<>();
+   for(String name:map.keySet())if(name.startsWith("Lokhttp3/"))target.add(name);
+   if(target.size()!=264||!OLD.equals(namesHash(target))){log("skip: unverified legacy set");return;}
+   // The old network code invokes methods in the SDK being replaced.
+   Object[] ioPlan=auditLegacyNetwork(map,getter,target);
+   if(ioPlan==null)return;
+   Object[] plan270=modern?prepare270(context,config,pc,map,getter):null;
+   Set<String> original112=!modern&&safeOnly?safeLayout112(context,pc,map,getter):null;
+   Map<String,Object> originalWrappers=new LinkedHashMap<>(map);
+   Map<String,ClassDef> originalDefinitions=new LinkedHashMap<>();
+   for(Map.Entry<String,Object> entry:map.entrySet())
+    originalDefinitions.put(entry.getKey(),(ClassDef)getter.invoke(entry.getValue()));
    try{
-    if(!modern&&mode!=rebuild){setter.invoke(config,rebuild);if(call(config,"getBytecodeMode$morphe_patcher")!=rebuild)throw new IllegalStateException("mode not applied");}
-    for(String n:target)map.remove(n);if(baseCount(map.keySet())!=16650)throw new IllegalStateException("unexpected prune size");
-   }catch(Exception|LinkageError e){
-    map.putAll(backup);
-    if(!modern&&call(config,"getBytecodeMode$morphe_patcher")!=mode)setter.invoke(config,mode);
-    if(!modern&&call(config,"getBytecodeMode$morphe_patcher")!=mode)throw new IllegalStateException("rollback mode failed",e);
-    throw e;
-   }
-   try {
-   log("removed 264 legacy OkHttp classes ("+initial+" -> "+(modern?"complete rebuild":((Enum<?>)rebuild).name())+")");
-   if(ioPlan!=null){pruneIo(map,getter,ioPlan);pruneMutations(map,getter);pruneAds(map,getter);// The separate Google fallback is valid only after the original 608-class ad stage.
-    // Every successful combined stage (including future optional prunes) bypasses it.
-    if(baseCount(map.keySet())==16004)pruneGoogle91(map,getter);}
-   pruneResidual111(map,getter);
-   if(safeOnly){
-    if(baseCount(map.keySet())!=11414||!"c742b7dcfcf77adc9ebb807dd810cdab8bf2533e88369879e20caf539646cba9".equals(baseHash(map.keySet())))throw new IllegalStateException("incomplete audited removal set");
-    if(modern){commit270(context,map,getter,plan270);log("2.2.1 complete rebuild verified: "+(map.size()+5500)+" -> "+map.size()+", 5500 removed; Patcher "+modernVersion);}
-    else{
-     ensureSafe112(context,map,getter,original112);
-     if(call(config,"getBytecodeMode$morphe_patcher")!=rebuild)throw new IllegalStateException("compiler mode changed");
-     log("2.2.1 STRIP_SAFE verified: "+(map.size()+5500)+" -> "+map.size()+", 5500 removed; original DEX rebuild required; extension copy disabled by SAFE compiler");
+    // Removed definitions must be absent from the compiler's inputs as well as the live map.
+    if(!modern&&mode!=rebuild){
+     setter.invoke(config,rebuild);
+     if(call(config,"getBytecodeMode$morphe_patcher")!=rebuild)
+      throw new IllegalStateException("rebuild mode was not applied");
     }
-   }
-   }catch(Exception|LinkageError e){
-    if(!safeOnly)throw e;
+    for(String name:target)map.remove(name);
+    if(baseCount(map.keySet())!=16650)throw new IllegalStateException("unexpected legacy OkHttp inventory");
+    pruneIo(map,getter,ioPlan);
+    pruneMutations(map,getter);
+    pruneAds(map,getter,castOnly);
+    if(!castOnly){
+     if(baseCount(map.keySet())==16004)pruneGoogle91(map,getter);
+     pruneResidual111(map,getter);
+    }
+    if(!isCastInventory(map.keySet(),castOnly))throw new IllegalStateException("incomplete audited removal set");
+    if(modern)commit270(context,map,getter,plan270);
+    else{
+     if(safeOnly)ensureSafe112(context,map,getter,original112);
+     if(call(config,"getBytecodeMode$morphe_patcher")!=rebuild)
+      throw new IllegalStateException("compiler mode changed during cleanup");
+    }
+    int removed=originalWrappers.size()-map.size();
+    log((castOnly?"Required Cast cleanup":"Optimized cleanup")+" verified: "+originalWrappers.size()+
+        " -> "+map.size()+", "+removed+" removed; Patcher "+initial);
+   }catch(Exception|LinkageError error){
     try{
-     map.clear();map.putAll(allWrappers);
-     for(Map.Entry<String,Object> en:map.entrySet()){Object w=en.getValue();ClassDef old=allDefs.get(en.getKey());if(getter.invoke(w)!=old)w.getClass().getMethod("setClassDef",ClassDef.class).invoke(w,old);if(getter.invoke(w)!=old)throw new IllegalStateException("definition rollback");}
-     if(modern)restore270(context,plan270);else setter.invoke(config,mode);
-     if((!modern&&call(config,"getBytecodeMode$morphe_patcher")!=mode)||baseCount(map.keySet())!=16914||!ALL.equals(baseHash(map.keySet())))throw new IllegalStateException("rollback check");
-    }catch(Exception|LinkageError fatal){throw new AssertionError("2.2.0 rollback failed; do not emit APK",fatal);}
-    log((modern?"2.2.1 complete rebuild rolled back: ":"2.2.0 SAFE deletion rolled back: ")+e.getClass().getSimpleName()+" "+e.getMessage());
+     map.clear();
+     map.putAll(originalWrappers);
+     for(Map.Entry<String,Object> entry:map.entrySet()){
+      Object wrapper=entry.getValue();
+      ClassDef original=originalDefinitions.get(entry.getKey());
+      if(getter.invoke(wrapper)!=original)wrapper.getClass().getMethod("setClassDef",ClassDef.class).invoke(wrapper,original);
+      if(getter.invoke(wrapper)!=original)throw new IllegalStateException("definition rollback");
+     }
+     if(modern)restore270(context,plan270);
+     else{
+      setter.invoke(config,mode);
+      if(call(config,"getBytecodeMode$morphe_patcher")!=mode)
+       throw new IllegalStateException("compiler rollback");
+     }
+     if(!ALL.equals(baseHash(map.keySet())))throw new IllegalStateException("rollback inventory");
+    }catch(Exception|LinkageError fatal){throw new AssertionError("Cleanup rollback failed; do not emit APK",fatal);}
+    log((castOnly?"Cast cleanup":"Optimized cleanup")+" rolled back: "+error.getClass().getSimpleName()+" "+error.getMessage());
    }
   }catch(Exception|LinkageError e){log("skip: unsupported context or audit error ("+e.getClass().getSimpleName()+": "+e.getMessage()+")");}
+ }
+
+ private static Object[] auditLegacyNetwork(Map<String,Object> map,java.lang.reflect.Method getter,Set<String> target)throws Exception{
+  Object[] ioPlan;
+  try{ioPlan=prepareIo(map,getter);}
+  catch(Exception|LinkageError e){log("skip legacy network cleanup: Okio preparation failed ("+e.getClass().getSimpleName()+")");return null;}
+  if(ioPlan==null)return null;
+  long auditStart=System.nanoTime();
+  IdentityHashMap<DexBackedDexFile,Integer> memo=new IdentityHashMap<>();
+  int certified=0,scanned=0;
+  for(Map.Entry<String,Object> entry:map.entrySet())if(!target.contains(entry.getKey())){
+   String name=entry.getKey();
+   ClassDef definition=(ClassDef)getter.invoke(entry.getValue());
+   if(!name.equals(definition.getType())){log("skip: class mismatch in "+name);return null;}
+   if(certifiedClean(definition,name,memo)){certified++;continue;}
+   scanned++;
+   int mask=((Set<?>)ioPlan[0]).contains(name)||OWNER.equals(name)?HTTP:HTTP|IO;
+   if(refers(definition,mask)!=0||(OWNER.equals(name)&&refers((ClassDef)ioPlan[3],IO)!=0)){
+    log("skip legacy network cleanup: external reference in "+name);
+    return null;
+   }
+  }
+  log("legacy dependency audit: certified DEX, skipped "+certified+", scanned "+scanned+", "+((System.nanoTime()-auditStart)/1000000)+" ms");
+  return ioPlan;
  }
 
  // Compatible modern Patcher ABI: the reviewed FAST compiler can emit a complete replacement when
@@ -899,9 +934,10 @@ public final class LegacyOkHttpPrune262 {
   if(!foundM.equals(methods.keySet())||!foundF.equals(fields))throw new IllegalStateException("app ad inventory mismatch");
  }
 
- private static void pruneAds(Map<String,Object> map,java.lang.reflect.Method getter){
+ private static void pruneAds(Map<String,Object> map,java.lang.reflect.Method getter,boolean castOnly){
   try{
-   long start=System.nanoTime();if(baseCount(map.keySet())!=16612||!"e768fe480512e492a3743270a73e09f5e83d39a96024f566da14c5b708234f5b".equals(baseHash(map.keySet()))){log("skip obsolete ads: unverified merged class set");return;}
+   long start=System.nanoTime();
+   if(baseCount(map.keySet())!=16612||!"e768fe480512e492a3743270a73e09f5e83d39a96024f566da14c5b708234f5b".equals(baseHash(map.keySet()))){log("skip obsolete ads: unverified merged class set");return;}
    Set<String> targets=new TreeSet<String>(Arrays.asList(AD_TARGETS.split(" "))),dead=adDead(),found=new HashSet<>();
    if(targets.size()!=608||!"bcd302dd5b8153c430b4b19654bfa1577eaf917550d1e4f4fb19cfdb0c7900ee".equals(namesHash(targets))||!map.keySet().containsAll(targets)){log("skip obsolete ads: unverified target set");return;}
    Map<String,ClassDef> originals=new LinkedHashMap<>(),replacements=new LinkedHashMap<>();
@@ -914,6 +950,10 @@ public final class LegacyOkHttpPrune262 {
    boolean detached=false;Map<String,ClassDef> appOld=new LinkedHashMap<>(),appNew=new LinkedHashMap<>();Set<String> auditDead=new HashSet<>(dead);
    try{detachApp90(map,getter,appOld,appNew);originals.putAll(appOld);replacements.putAll(appNew);detached=true;for(String f:APP90_FIELDS)auditDead.add(f);for(String row:APP90_ROWS){String sig=row.substring(0,row.indexOf('\t'));if(sig.endsWith(ADVIEW90))auditDead.add(sig);}}
    catch(Exception|LinkageError e){log("skip app ad detachment: "+e.getMessage());targets.remove(NATIVE90);if(targets.size()!=607||!"1bfe21a5d38c42f883744c10f7c14e8e931919a0e07671910de8ca0643f7a890".equals(namesHash(targets)))throw new IllegalStateException("baseline ad target set");}
+   if(castOnly){
+    if(detached)pruneCombined92(map,getter,targets,auditDead,originals,replacements,start,false,false,false);
+    return;
+   }
    if(detached&&(pruneCombined92(map,getter,targets,auditDead,originals,replacements,start,true,true,true)||pruneCombined92(map,getter,targets,auditDead,originals,replacements,start,true,true,false)||pruneCombined92(map,getter,targets,auditDead,originals,replacements,start,true,false,false)||pruneCombined92(map,getter,targets,auditDead,originals,replacements,start,false,false,false)))return;
    IdentityHashMap<DexBackedDexFile,Integer> memo=new IdentityHashMap<>();int skipped=0;for(Map.Entry<String,Object> e:map.entrySet())if(!targets.contains(e.getKey())){ClassDef c=replacements.containsKey(e.getKey())?replacements.get(e.getKey()):(ClassDef)getter.invoke(e.getValue());if(c.getClass()==DexBackedClassDef.class&&((DexBackedClassDef)c).dexFile.getFileSize()==9851140&&certifiedClean(c,e.getKey(),memo)){skipped++;continue;}String hit=adExternal(c,targets,auditDead);if(hit!=null){log("skip obsolete ads: external reference in "+hit);return;}}
    Map<String,Object> backup=new LinkedHashMap<>();for(String n:targets)backup.put(n,map.get(n));

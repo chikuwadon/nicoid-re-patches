@@ -34,7 +34,7 @@ private fun readCastClasses(data: InputStream): Map<String, ClassDef> {
     return classes
 }
 
-/** Run after the established stock-APK pruning and its class inventory checks. */
+/** Run after the verified Cast cleanup, with or without optional pruning. */
 internal fun BytecodePatchContext.installCastSdk(data: InputStream) {
     val payload = readCastClasses(data)
     val patchClasses = javaClass.getMethod("getPatchClasses\$morphe_patcher").invoke(this)
@@ -44,7 +44,8 @@ internal fun BytecodePatchContext.installCastSdk(data: InputStream) {
     val sdk = classMap.keys.filterTo(mutableSetOf()) {
         it.startsWith("Le/d/b/b/") || it.startsWith("Lcom/google/android/gms/")
     }
-    check(classMap.size == 11425 && sdk.size == 527) { "Cast migration requires the audited post-prune inventory" }
+    val previousSize = classMap.size
+    check(sdk.size == 527) { "Unexpected legacy Cast SDK inventory" }
     check(classMap.keys.containsAll(retiredCallbacks + replacedEntrypoints))
     check(retiredCallbacks.none(payload::containsKey))
     check(payload.keys.none { it.startsWith("Le/d/b/b/") })
@@ -67,6 +68,6 @@ internal fun BytecodePatchContext.installCastSdk(data: InputStream) {
             changed.invoke(existing, MutableClass(definition))
         }
     }
-    check(classMap.size == 11425 - remove.size + payload.size - replacing.size)
+    check(classMap.size == previousSize - remove.size + payload.size - replacing.size)
     check(classMap.keys.containsAll(payload.keys)) { "Cast classes were not installed" }
 }

@@ -1320,6 +1320,9 @@ jobs:
     if: github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -1331,8 +1334,12 @@ jobs:
           check-latest: true
       - name: Verify patched Java 25 runtime
         run: python3 .github/scripts/verify-java25-cspu.py
+      - name: Verify performance report parsing
+        run: python3 porting/quality-audit/test_device_metrics.py
       - name: Build and verify development candidate
         id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/build-dev-mpp.sh "$RUNNER_TEMP/dev-mpp-inputs" "$RUNNER_TEMP/dev-mpp-output"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

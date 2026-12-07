@@ -13,6 +13,11 @@
         "releaseRules": [
           {
             "type": "feat",
+            "subject": "integrate playback handoff and lifecycle improvements",
+            "release": "patch"
+          },
+          {
+            "type": "feat",
             "subject": "stage cache tab badge beside title and preserve native tab behavior",
             "release": "patch"
           },

@@ -6,10 +6,12 @@ inputs=$(realpath "$2")
 output=$(realpath -m "$3")
 version=${4:-2.4.2-dev.1}
 case "$version" in
-    2.4.2-dev.1|2.4.2-dev.2) ;;
+    2.4.2-dev.1|2.4.2-dev.2|2.4.2-dev.3) ;;
     *) exit 2 ;;
 esac
-source_dir="$revision/../v$version"
+source_version="$version"
+if [[ "$version" == 2.4.2-dev.3 ]]; then source_version=2.4.2-dev.2; fi
+source_dir="$revision/../v$source_version"
 temp=$(mktemp -d)
 trap 'rm -rf "$temp"' EXIT
 mkdir -p "$temp/classes"

@@ -59,7 +59,7 @@ def folded_actions(helpers):
 
 
 def build(base, tools, compiled, output, version):
-    api.require(version in {BASE_VERSION, "2.4.2-dev.2"}, "Unexpected candidate version")
+    api.require(version in {BASE_VERSION, "2.4.2-dev.2", "2.4.2-dev.3"}, "Unexpected candidate version")
     api.require(api.sha(base.read_bytes()) == BASE_SHA256, "Unexpected v2.4.1 MPP")
     cp = ":".join(str(jar.resolve()) for jar in sorted(tools.rglob("*.jar")))
     with tempfile.TemporaryDirectory() as tmp, ZipFile(base) as original:
@@ -84,7 +84,7 @@ def build(base, tools, compiled, output, version):
         logout = "    invoke-static {p0}, Le/e/a/LoginSupport;->logout(Landroid/app/Activity;)V"
         helper_changes.update(edit(helpers, "Le/e/a/LoginSupport;", logout, logout +
             f"\n    invoke-static {{p0}}, {ACTIONS}->refreshLogout(Landroid/preference/PreferenceActivity;)V"))
-        if version == "2.4.2-dev.2":
+        if version != BASE_VERSION:
             helper_changes.update(folded_actions(helpers))
         for owner in base_tools["previous"].VERSIONS:
             raw = helpers[owner][1]
@@ -110,6 +110,15 @@ def build(base, tools, compiled, output, version):
                     raw = replace(raw,
                         "    invoke-virtual {p1, p0}, Landroid/widget/ProgressBar;->removeCallbacks(Ljava/lang/Runnable;)Z",
                         f"    invoke-static {{p0}}, {ACTIONS}->cancelSearchTimeout(Ljava/lang/Runnable;)V")
+                    if version == "2.4.2-dev.3":
+                        raw = replace(raw, "    const/16 v4, 0x34", "    const/16 v4, 0x38")
+                        row = "Le/e/a/PlayerActions281$DeviceRows;"
+                        row_code = classes[row][1]
+                        # A single-line TextView resets line-based height constraints.
+                        row_code = replace(row_code, "    const/16 v0, 0x34", "    const/16 v0, 0x38")
+                        row_code = replace(row_code, "->setMinHeight(I)V", "->setMinimumHeight(I)V")
+                        row_code = replace(row_code, "    const/4 v0, 0x4", "    const/16 v0, 0xc")
+                        active[row] = row_code
                     active[picker] = raw
                     data = assemble(classes, path, cp, active, added)
                 rebuilt.writestr(copy.copy(info), data, compresslevel=9)

@@ -52,14 +52,19 @@ def compile_host(work, ecj, morphe, gradle, java_source):
     subprocess.run(["java", "-jar", str(ecj), "-nowarn", "-proc:none", "-8", "-cp", str(morphe),
                     "-d", str(work / "java"), str(java_source)], check=True)
     subprocess.run(["java", "-cp", str(libs / "*"), "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
-                    "-no-stdlib", "-no-reflect", "-Xstring-concat=inline", "-jvm-target", "1.8", "-classpath", f"{morphe}:{annotations}",
+                    "-no-stdlib", "-no-reflect", "-Xstring-concat=inline", "-jvm-target", "1.8", "-classpath", f"{morphe}:{annotations}:{work / 'java'}",
                     "-d", str(work / "kotlin"), str(SOURCE / "kotlin" / PACKAGE / "LateCastIntegration.kt")],
                    check=True)
     return {path.as_posix(): work / language / path for language, path in HOST_CLASSES.items()}
 
 
-def build(base, inputs, gradle, output, exercise_rollback=False):
-    version = VERSION + "-fallback-test" if exercise_rollback else VERSION
+def build(base, inputs, gradle, output, exercise_rollback=False, *, candidate_version=VERSION,
+          exercise_partial=False):
+    version = candidate_version
+    if exercise_rollback:
+        version += "-fallback-test"
+    if exercise_partial:
+        version += "-partial-test"
     ecj = inputs / "ecj.jar"
     morphe = inputs / "morphe-desktop-2.6.3-all.jar"
     android = inputs / "android.jar"
@@ -75,11 +80,18 @@ def build(base, inputs, gradle, output, exercise_rollback=False):
         java_source = SOURCE / "java" / PRUNER
         if exercise_rollback:
             api.require(output.name.endswith("-fallback-test.mpp"), "Use a test-only output filename")
-            needle = '    if(!isCastInventory(map.keySet(),castOnly))'
+            needle = ('    if(!isCastInventory(map.keySet(),castOnly))' if candidate_version == VERSION
+                      else '    if(!isCastInventory(map.keySet()))')
             synthetic_source = tools["replace"](java_source.read_text(), needle,
                 '    if(!castOnly)throw new IllegalStateException("injected optimized cleanup failure");\n' + needle)
             java_source = work / PRUNER.name
             java_source.write_text(synthetic_source)
+        if exercise_partial:
+            api.require(output.name.endswith("-partial-test.mpp"), "Use a test-only output filename")
+            source = tools["replace"](java_source.read_text(), "     pruneResidual111(map,getter);",
+                                      '     log("Injected optional residual cleanup skip");')
+            java_source = work / PRUNER.name
+            java_source.write_text(source)
         compiled = compile_host(work, ecj, morphe, gradle, java_source)
         updates = {name: path.read_bytes() for name, path in compiled.items()}
         dex = work / "android-donor"
@@ -111,7 +123,7 @@ def build(base, inputs, gradle, output, exercise_rollback=False):
                 candidate.writestr(copy.copy(info), data, compresslevel=9)
     subprocess.run([sys.executable, str(ROOT / ".github/scripts/verify_android_mpp.py"), str(output), version],
                    check=True)
-    if not exercise_rollback:
+    if not (exercise_rollback or exercise_partial):
         subprocess.run([sys.executable, str(ROOT / ".github/scripts/verify_runtime_inventory.py"), str(output), version],
                        check=True)
     print(f"{output.name} {sha(output)}")

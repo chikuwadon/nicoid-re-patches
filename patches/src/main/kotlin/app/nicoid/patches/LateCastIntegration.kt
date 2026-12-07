@@ -37,9 +37,9 @@ private fun readCastClasses(data: InputStream): Map<String, ClassDef> {
 /** Run after the verified Cast cleanup, with or without optional pruning. */
 internal fun BytecodePatchContext.installCastSdk(data: InputStream) {
     val payload = readCastClasses(data)
-    val patchClasses = javaClass.getMethod("getPatchClasses\$morphe_patcher").invoke(this)
+    val patchClasses = LegacyOkHttpPrune262.patcherMethod(javaClass,"getPatchClasses\$morphe_patcher").invoke(this)
     @Suppress("UNCHECKED_CAST")
-    val classMap = patchClasses.javaClass.getMethod("getClassMap\$morphe_patcher")
+    val classMap = LegacyOkHttpPrune262.patcherMethod(patchClasses.javaClass,"getClassMap\$morphe_patcher")
         .invoke(patchClasses) as MutableMap<String, Any>
     val sdk = classMap.keys.filterTo(mutableSetOf()) {
         it.startsWith("Le/d/b/b/") || it.startsWith("Lcom/google/android/gms/")
@@ -52,7 +52,7 @@ internal fun BytecodePatchContext.installCastSdk(data: InputStream) {
     check(payload.keys.none { it in classMap && it !in sdk && it !in replacedEntrypoints }) {
         "Cast DEX payload collides with an app class"
     }
-    val add = patchClasses.javaClass.getMethod("addClass\$morphe_patcher", ClassDef::class.java)
+    val add = LegacyOkHttpPrune262.patcherMethod(patchClasses.javaClass,"addClass\$morphe_patcher", ClassDef::class.java)
     val remove = (sdk + retiredCallbacks) - payload.keys
     val replacing = payload.keys intersect classMap.keys
     val changed = classMap.getValue(replacedEntrypoints.first()).javaClass

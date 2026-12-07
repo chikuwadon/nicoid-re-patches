@@ -53,8 +53,9 @@ class MotionContract(unittest.TestCase):
         cast=(source/"kotlin/app/nicoid/patches/LateCastIntegration.kt").read_text()
         self.assertEqual(legacy.count('"Le/e/a/TabMotion241;"'),1)
         self.assertIn("baseCount(map.keySet())!=16914||!ALL.equals(baseHash(map.keySet()))",legacy)
-        self.assertIn("baseCount(names)==(castOnly?12546:11414)",legacy)
-        self.assertIn("sdk!=527||(!isCastInventory(names,false)&&!isCastInventory(names,true))",legacy)
+        for size in (11414,11496,11808,12490,12546):
+            self.assertIn(f"case {size}: expected=",legacy)
+        self.assertIn("sdk!=527||!isCastInventory(names)",legacy)
         self.assertIn("check(sdk.size == 527)",cast)
         self.assertIn("classMap.size == previousSize - remove.size + payload.size - replacing.size",cast)
 

@@ -18,6 +18,7 @@
 | v2.4.0 の追加実装・再現 | `porting/revisions/v2.4.0-release/README.md`、`.github/scripts/prepare-v2.4.0-mpp.sh`、`v2.4.0-rc.1` → `v2.3.3-dev.53/build_candidate.sh` → 必要な先行 overlay・テスト |
 | v2.4.1-dev の過去の作業・検証 | `porting/revisions/v2.4.1-dev.10/README.md` → `v2.4.1-dev.1` の候補ビルドと回帰テスト |
 | v2.4.2 の変更・検証 | `v2.4.2` タグの設定・workflow・対象版の release contract と stage/overlay、対象版 CHANGELOG。旧 revision の結果を最新版の検証結果として扱わない |
+| v2.4.3-dev の検証候補 | `porting/revisions/v2.4.3-dev.2/README.md` → 戻る操作・再生状態・設定の候補。dev.1 の #191 は利用者から改善報告を受領。Cast 検出の実機確認は継続 |
 | 再生、コメント、一覧、UI、通信 | 対象版の stage/overlay とパッチの呼び出し経路を追い、最後に適用される実装を特定。例：v2.3.3-dev.24 は一覧復元、dev.38/40 は Back、dev.45 は品質監査、dev.52 は描画、dev.53 は最終調整の入口 |
 | 検証 | `porting/tests/`、対象 revision のテスト、`.github/scripts/verify_android_mpp.py`、`verify_runtime_inventory.py`、対象版の release contract、`.github/workflows/` |
 | 公開仕様・変更履歴 | README の関連節、対象版の `.github/release-notes/`、CHANGELOG の対象版、関連 Issue |

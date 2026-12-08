@@ -32,7 +32,7 @@ GESTURES = "Le/e/a/PlayerGestures219;"
 CAST_OPTIONS = "Lapp/nicoid/castmigration/NicoidCastOptionsProvider;"
 
 
-def patch_swipe(stock, data, work, cp):
+def swipe_source(stock, work, cp):
     stock_class = work / "new-helpers"
     subprocess.run(
         ["java", "-cp", cp, "org.jf.baksmali.Main", "disassemble", "--sequential-labels",
@@ -59,10 +59,17 @@ def patch_swipe(stock, data, work, cp):
     if-eqz v1, :cond_18
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F"""
-    patched = fields + "\n" + replace(touch, start_seek, gate)
+    return fields + "\n" + replace(touch, start_seek, gate)
+
+
+def patch_swipe(stock, data, work, cp):
+    snapshot = (REVISION / "SwipeSeekListener.smali").read_text(encoding="utf-8")
+    if stock is not None:
+        api.require(swipe_source(stock, work, cp) == snapshot, "Swipe listener source differs from snapshot")
+    path = work / "new-helpers/e/e/a/d1.smali"
     directory = work / "delta"
     delta = api.disassemble(data, directory, cp)
-    return assemble(delta, directory, cp, {}, {TOUCH_LISTENER: (path, patched)})
+    return assemble(delta, directory, cp, {}, {TOUCH_LISTENER: (path, snapshot)})
 
 
 def patch_helpers(data, work, cp):
@@ -112,7 +119,8 @@ def patch_cast(data, work, cp):
 
 def build(baseline, stock, smali, output):
     api.require(api.sha(baseline.read_bytes()) == BASE_SHA, "Expected published v2.4.2 MPP")
-    api.require(api.sha(stock.read_bytes()) == STOCK_SHA, "Expected original nicoid 6.49 APK")
+    if stock is not None:
+        api.require(api.sha(stock.read_bytes()) == STOCK_SHA, "Expected original nicoid 6.49 APK")
     cp = ":".join(str(jar.resolve()) for jar in sorted(smali.rglob("*.jar")))
     api.require(bool(cp), "Missing pinned smali tools")
     with TemporaryDirectory() as temporary, ZipFile(baseline) as original:

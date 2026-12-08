@@ -1599,3 +1599,41 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
+  verify-v243-candidate:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reproduce and verify the approved development artifact
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/v243"
+          mkdir -p "$w"
+          curl -fLsS --retry 3 https://github.com/chikuwadon/nicoid-re-patches/releases/download/v2.4.2/patches-2.4.2.mpp -o "$w/base.mpp"
+          python3 porting/revisions/v2.3.0-release/tools/prepare_ci.py "$w" --smali-only
+          python3 - "$w" <<'PY'
+          import runpy
+          import sys
+          from pathlib import Path
+
+          work = Path(sys.argv[1])
+          revisions = Path("porting/revisions")
+          dev1 = work / "dev1.mpp"
+          runpy.run_path(str(revisions / "v2.4.3-dev.1/build_candidate.py"))["build"](
+              work / "base.mpp", None, work / "smali", dev1
+          )
+          runpy.run_path(str(revisions / "v2.4.3-dev.2/build_candidate.py"))["build"](
+              dev1, work / "smali", work / "nicoid-re-v2.4.3-dev.2.mpp"
+          )
+          PY
+          echo "21909c0d45fa8bcc1de50c61dc55179185dbca5eb5a4a743e26451a201643449  $w/nicoid-re-v2.4.3-dev.2.mpp" | sha256sum -c -
+          python3 .github/scripts/verify_android_mpp.py "$w/nicoid-re-v2.4.3-dev.2.mpp" 2.4.3-dev.2
+          python3 .github/scripts/verify_runtime_inventory.py "$w/nicoid-re-v2.4.3-dev.2.mpp" 2.4.3-dev.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nicoid-re-v2.4.3-dev.2-mpp
+          path: ${{ runner.temp }}/v243/nicoid-re-v2.4.3-dev.2.mpp
+          if-no-files-found: error

@@ -1,3 +1,16 @@
+## 2.4.3 (2026-12-08)
+
+## 🐛 Bug Fixes
+
+* **nicoid:** Fix unintended horizontal swipe seeking in normal and fullscreen playback when the setting is disabled ([#191](https://github.com/chikuwadon/nicoid-re-patches/issues/191))
+* **nicoid:** Improve discovery compatibility for Cast devices that do not appear in the device picker
+
+## 🔧 Improvements
+
+* **nicoid:** Improve Predictive Back handling in video screens on Android 13 and later
+* **nicoid:** Centralize playback position and play state used when switching playback modes
+* **nicoid:** Improve gesture compatibility with settings saved by older versions
+
 ## 2.4.2 (2026-12-08)
 
 ## 🐛 Bug Fixes

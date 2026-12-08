@@ -71,7 +71,7 @@ def digest(data):
 
 
 def requires_profile(version):
-    if version in {'2.4.3-dev.1', '2.4.3-dev.2'}:
+    if version in {'2.4.3-dev.1', '2.4.3-dev.2', '2.4.3'}:
         return True
     m = re.fullmatch(r'2\.3\.3-dev\.(\d+)', version)
     return version in {'2.4.1-dev.1', '2.4.1-dev.2', '2.4.1-dev.3', '2.4.1-dev.4', '2.4.1-dev.5', '2.4.1-dev.6', '2.4.1-dev.7', '2.4.1-dev.8', '2.4.1-dev.9', '2.4.1-dev.10', '2.4.1', '2.4.2-dev.1', '2.4.2-dev.2', '2.4.2-dev.3', '2.4.2-dev.4', '2.4.2-dev.5', '2.4.2-dev.6', '2.4.2-dev.7', '2.4.2-dev.8', '2.4.2-dev.9', '2.4.2'} or (m is not None and int(m[1]) >= 13) or version == '2.3.3' or version.startswith('2.3.3-rc.') or version.startswith('2.4.0-rc.') or version == '2.4.0'
@@ -131,7 +131,7 @@ LATE_CAST_241 = {
 
 
 def verify_payloads(read, version):
-    candidate = version if version in {'2.4.3-dev.1', '2.4.3-dev.2'} else None
+    candidate = version if version in {'2.4.3-dev.1', '2.4.3-dev.2', '2.4.3'} else None
     swipe_cast_candidate = candidate is not None
     if swipe_cast_candidate:
         version = '2.4.2'
@@ -169,10 +169,12 @@ def verify_payloads(read, version):
             if swipe_cast_candidate:
                 helpers_hash = 'd08a311c55db9164d429b1184ed70a5c8d80376ecc958adce5bb0ba335df56dd'
                 delta_hash = '6dc723d1e0453d5e801e92260b9fd5f38d63de3a82f8e859d6a1ccdb5a963e6e'
-            if candidate == '2.4.3-dev.2':
+            if candidate in {'2.4.3-dev.2', '2.4.3'}:
                 helpers_hash = '3ca69e84ff6aa9806f2866d5a35f2df0a2e17a2cac04bdf890b3fd308a013d52'
                 delta_hash = '55b5d86a5456d2c6350b6c3d9afc42be2eac6dab56c9acc4b1894f6cc91bda2e'
                 require(digest(read('nicoid/resources.zip')) == '85ba6eff1d11d447251a7a783e763f9cb4370913628106cbeaf678e3c8357dc7', 'Unreviewed player Back manifest')
+            if candidate == '2.4.3':
+                helpers_hash = '27f8c65471c13f9a1913e969d7e85fd7a5c983d02f1e369900c47bf21400c9a3'
             require(digest(read('nicoid/helpers.mpe')) == helpers_hash, 'Unreviewed helper code')
             require(digest(read('nicoid/method-delta.dex')) == delta_hash, 'Unreviewed patched methods')
         late_parts = 0
@@ -209,7 +211,7 @@ def verify_payloads(read, version):
                         if name == 'sdk-3.dex':
                             expected = (2446, '34418656680fec23127bf9bde4b9f0b0f2cdac4bfbfc17e21b703ffab1eea290')
                             expected_hash = '59ffbc569c20b450ebfc1588f3349dbec7501df813709fd43ca597f35b42442e'
-                            if candidate == '2.4.3-dev.2':
+                            if candidate in {'2.4.3-dev.2', '2.4.3'}:
                                 expected = (2447, 'e379f50f68d33a387b0712fa8b3e32cce47aaf96caa6ba49ecaef26cf92359f0')
                                 expected_hash = 'af5a0f225c23407a48e59231acbde279459076de89c487f00311f9de28810627'
                             require(digest(late.read(name)) == expected_hash, 'Unreviewed SDK payload')

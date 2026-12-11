@@ -30,6 +30,23 @@ class DiagnosticsTest(unittest.TestCase):
             path.write_bytes(raw + b"warning\n")
             self.assertFalse(cache.report(path, sha)[1])
 
+    def test_metrics_integration(self):
+        import subprocess
+        import sys
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "log"
+            path.write_text('Source: version="2.4.5"\n(patch=1.2s compile=2.3s\nPatching succeeded: elapsed=3500ms\nHeap after patching: max=512MB\nwarning\n')
+            cmd = [sys.executable, str(Path(__file__).with_name("device_metrics.py")), "patch"]
+            plain = json.loads(subprocess.check_output(cmd + [str(path)], text=True))
+            enriched = json.loads(subprocess.check_output(cmd + ["--diagnostics", str(path)], text=True))
+            self.assertEqual(enriched.pop("diagnostics"), [summarize(path)])
+            self.assertEqual(plain, enriched)
+            path.write_text("warning\n")
+            for flags in ([], ["--diagnostics"]):
+                result = subprocess.run(cmd + flags + [str(path)], capture_output=True)
+                self.assertNotEqual(result.returncode, 0)
+
     def test_ci(self):
         sha = "a" * 40
         self.assertFalse(ci_summary([], sha)["all_returned_success"])

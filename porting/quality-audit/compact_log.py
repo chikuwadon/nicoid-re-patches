@@ -6,11 +6,14 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import sys
 
 PATTERN = re.compile(r"\b(?:fatal|exception|error|failed|failure|warning|warn|anr)\b|\b[EW]/|\s[EW]\s", re.I)
 
+TIMESTAMP = re.compile(r'^(?:\d{4}-)?\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\.\d+\s+')
+
 def summarize(path, limit=20):
+    if limit < 0:
+        raise ValueError('limit must be nonnegative')
     counts = Counter()
     examples = {}
     digest = hashlib.sha256()
@@ -22,7 +25,7 @@ def summarize(path, limit=20):
             lines += 1
             line = raw.decode("utf-8", errors="replace").rstrip()
             if PATTERN.search(line):
-                key = line
+                key = TIMESTAMP.sub('', line)
                 counts[key] += 1
                 if len(examples) < limit and key not in examples:
                     examples[key] = lines

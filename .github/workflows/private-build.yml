@@ -1353,20 +1353,20 @@ jobs:
       - name: Verify development runtime and regression models
         run: |
           set -euo pipefail
-          dir=porting/revisions/v2.4.6-dev.5
-          file="$RUNNER_TEMP/nicoid-re-v2.4.6-dev.5.mpp"
+          dir=porting/revisions/v2.4.6-dev.6
+          file="$RUNNER_TEMP/nicoid-re-v2.4.6-dev.6.mpp"
           inputs="$RUNNER_TEMP/dev-mpp-inputs"
           python3 "$dir/build.py" "$inputs/smali/tools" "$file" "$inputs"
           python3 "$dir/check_ui.py" "$file" "$inputs/smali/tools"
-          echo "f9a90b19715653af41fbd9c58860f73c2ea18868137487a19f92f90ca38963e5  $file" | sha256sum -c -
+          echo "821fcc694cf00e5547e6627f3b396d0e5640bf6e78821386c229756ae5d32d78  $file" | sha256sum -c -
           for test in platform246 frames livedraw split live; do
             python3 "$dir/../v2.4.6-dev.3/$test.py"
           done
-          bash "$dir/../v2.4.6-dev.1/check.sh" "$file" 2.4.6-dev.5
+          bash "$dir/../v2.4.6-dev.1/check.sh" "$file" 2.4.6-dev.6
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: nicoid-re-v2.4.6-dev.5-mpp
-          path: ${{ runner.temp }}/nicoid-re-v2.4.6-dev.5.mpp
+          name: nicoid-re-v2.4.6-dev.6-mpp
+          path: ${{ runner.temp }}/nicoid-re-v2.4.6-dev.6.mpp
           if-no-files-found: error
           compression-level: 0
           retention-days: 7

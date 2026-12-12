@@ -22,5 +22,10 @@ dev.9 の設定・メニュー変更と、Android 17 実機で確認済みのパ
 
 - 比較の基準は Android 17（SC-52D）で動作確認済みの dev.9。dev.4 で解消した Morphe の警告も同端末のログで確認済み。
 - 最初の dev.10 ビルド（48986706677）は Smali の分岐ラベル定義で失敗した。ラベル定義を修正し、回帰テストでは定義と分岐の双方を検査する。生成した DEX の検査は逆アセンブル時に付け直されるラベル名から独立させる。
-- コミット 2c7bd61 の CodeQL（48986930677）は成功。dev.10 の MPP 生成と統合回帰は更新後の Private patch build で確認する。
+- 対象実装はコミット `d42f7c16322cc0fb79339dbf0efeed81928bb5c1`。ローカル再構築と [Actions の dev-mpp](https://github.com/chikuwadon/nicoid-re-patches/actions/runs/48997461512/job/150706019351) はバイト単位で一致した。MPP の SHA-256 は `8c9b721e814ab512d0779ce42ceaaf95992079bdfbae4ecfd217f37f4476b15a`。
+- dev.9 の実機合格済み MPP と静的比較。アプリ用ヘルパーの変更はログイン、ニコニ広告、版表示の4クラスで、共通ポリシー1クラスを追加した。パッチャーの DEX は29クラスを維持し監査対象一覧だけを変更した。Cast SDK とリソースはバイト単位で一致した。
+- 設定 UI の既定値登録30クラス、言語と動画メニュー、バックアップの JSON 往復と破損時のロールバック、HLS、コメント描画モデル（動画46,656 / 生放送5,832）、画面分割440ケース、メモリ通知36ケース、ニコ生の配送モデル250位相が合格した。モデル結果は端末の FPS や総遅延の実測値と区別する。
+- [Private patch build](https://github.com/chikuwadon/nicoid-re-patches/actions/runs/48997461512) と [CodeQL](https://github.com/chikuwadon/nicoid-re-patches/actions/runs/48997461548) は成功した。正式公開は未実施。
 - Android 17 の実機確認では、上書き後にログイン・再ログイン、保存セッションでの再起動と再生、ニコニ広告画面、設定とバックアップの復元を確認する。Cast は検出・接続・再生を個別に確認する。コメント FPS、ライブ遅延、消費電力の定量比較は実機測定が必要である。ログ共有時は Cookie や認証情報を除く。
+
+適用済み APK の minSdk 14 / targetSdk 29 は [dev.3 の確認結果](../v2.4.6-dev.3/README.md#android-17) を参照する。この候補は Manifest とリソースに差分がない。dev.10 の実 APK への適用と端末上の操作は未検証である。

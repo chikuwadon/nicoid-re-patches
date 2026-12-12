@@ -30,7 +30,7 @@ def classpath(tools):
     return ':'.join(jars)
 
 
-def build(tools, output, *, version=VERSION, extra=()):
+def build(tools, output, *, version=VERSION, extra=(), bundle_step=None):
     if sha256(BASE.read_bytes()).hexdigest() != 'de797b43c5bf5d5b15a71e4df3bdf11577925e194bc4f68556d44a4edb3cf37d':
         raise ValueError('Unexpected 2.4.5 input')
     java = ['java', '-Xmx1500m', '-cp', classpath(tools)]
@@ -65,6 +65,8 @@ def build(tools, output, *, version=VERSION, extra=()):
             raise ValueError('Unexpected round-trip changes')
         manifest = draw.once(old.read(MANIFEST).decode(), 'Version: 2.4.5\r\n', f'Version: {version}\r\n')
         updates = {MANIFEST:manifest.encode(), HELPERS:result.read_bytes()}
+        if bundle_step is not None:
+            updates.update(bundle_step(old, root, java))
         with ZipFile(output,'x') as out:
             for item in old.infolist():
                 out.writestr(copy(item), updates.get(item.filename,old.read(item)), compresslevel=9)

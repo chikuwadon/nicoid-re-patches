@@ -1353,20 +1353,26 @@ jobs:
       - name: Verify development runtime and regression models
         run: |
           set -euo pipefail
-          dir=porting/revisions/v2.4.6-dev.8
-          file="$RUNNER_TEMP/nicoid-re-v2.4.6-dev.8.mpp"
+          dir=porting/revisions/v2.4.6-dev.9
+          file="$RUNNER_TEMP/nicoid-re-v2.4.6-dev.9.mpp"
           inputs="$RUNNER_TEMP/dev-mpp-inputs"
           python3 "$dir/build.py" "$inputs/smali/tools" "$file" "$inputs"
           python3 "$dir/check_ui.py" "$file" "$inputs/smali/tools"
-          echo "66c7b0abcbf6e39c51c7911db414a1ea154ce5d42ddef6c6e40f09cfa71be22c  $file" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/dev9-menu-test"
+          javac --release 8 -cp "$inputs/android.jar" -d "$RUNNER_TEMP/dev9-menu-test" \
+            "$dir/UploaderMenu277.java" "$dir/RuntimeSymbols.java" "$dir/UploaderOrderTest.java"
+          java -cp "$RUNNER_TEMP/dev9-menu-test:$inputs/android.jar" e.e.a.UploaderOrderTest
+          NICOID_BACKUP_JSON_JAR="$inputs/android.jar" \
+            python3 "$dir/../v2.1.2-dev.14/tests/test_backup_runtime.py"
+          echo "cef9f95c674d49c0b86322597c536d14b8364fb59046fef1b2512df87ebab663  $file" | sha256sum -c -
           for test in platform246 frames livedraw split live; do
             python3 "$dir/../v2.4.6-dev.3/$test.py"
           done
-          bash "$dir/../v2.4.6-dev.1/check.sh" "$file" 2.4.6-dev.8
+          bash "$dir/../v2.4.6-dev.1/check.sh" "$file" 2.4.6-dev.9
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: nicoid-re-v2.4.6-dev.8-mpp
-          path: ${{ runner.temp }}/nicoid-re-v2.4.6-dev.8.mpp
+          name: nicoid-re-v2.4.6-dev.9-mpp
+          path: ${{ runner.temp }}/nicoid-re-v2.4.6-dev.9.mpp
           if-no-files-found: error
           compression-level: 0
           retention-days: 7

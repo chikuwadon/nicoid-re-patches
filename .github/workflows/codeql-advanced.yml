@@ -232,6 +232,19 @@ jobs:
               "${build[@]}" --refresh-dependencies
             fi
           fi
+      - name: Trace development settings and video menu helpers
+        if: github.ref == 'refs/heads/dev'
+        run: |
+          set -euo pipefail
+          android="$RUNNER_TEMP/dev-settings-android.jar"
+          curl --proto '=https' --proto-redir '=https' -fLsS --retry 2 --max-time 180 \
+            https://repo.maven.apache.org/maven2/org/robolectric/android-all/9-robolectric-4913185-2/android-all-9-robolectric-4913185-2.jar \
+            -o "$android"
+          echo "cf4aed5e458deb48ddc0ca92fc25156e6f478d9d5c1d948cdd1817a67ee11b32  $android" | sha256sum -c -
+          dir=porting/revisions/v2.4.6-dev.9
+          mkdir -p "$RUNNER_TEMP/dev-settings-codeql"
+          javac --release 8 -cp "$android" -d "$RUNNER_TEMP/dev-settings-codeql" \
+            "$dir/SettingsValueStyle246.java" "$dir/UploaderMenu277.java" "$dir/RuntimeSymbols.java"
       - name: Verify XXE and URL denial-of-service security regressions
         shell: bash
         run: |

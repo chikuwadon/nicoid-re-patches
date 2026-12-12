@@ -1335,7 +1335,9 @@ jobs:
       - name: Verify patched Java 25 runtime
         run: python3 .github/scripts/verify-java25-cspu.py
       - name: Verify performance report parsing
-        run: python3 porting/quality-audit/test_device_metrics.py
+        run: |
+          python3 porting/quality-audit/test_device_metrics.py
+          python3 -m unittest discover -s porting/quality-audit -p test_diagnostics.py -v
       - name: Build and verify development candidate
         id: candidate
         env:

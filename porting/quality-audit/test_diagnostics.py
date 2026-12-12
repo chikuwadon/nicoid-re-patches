@@ -47,6 +47,18 @@ class DiagnosticsTest(unittest.TestCase):
             self.assertFalse(cache.report(path, "a" * 40)[1])
             self.assertEqual(len(cache.entries), 1)
 
+    def test_distinct_overflow(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "log"
+            path.write_text("error a\nerror b\nerror c\nerror c\nerror a\n")
+            report = summarize(path, limit=1, max_distinct=2)
+            self.assertEqual(report["matched_lines"], 5)
+            self.assertIsNone(report["distinct_matches"])
+            self.assertEqual(report["distinct_matches_lower_bound"], 3)
+            self.assertEqual(report["untracked_matched_lines"], 2)
+            self.assertEqual(report["examples"][0]["count"], 2)
+            self.assertIsNone(report["omitted_distinct_matches"])
+
     def test_metrics_integration(self):
         import subprocess
         import sys

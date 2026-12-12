@@ -19,7 +19,7 @@
 | v2.4.1-dev の過去の作業・検証 | `porting/revisions/v2.4.1-dev.10/README.md` → `v2.4.1-dev.1` の候補ビルドと回帰テスト |
 | v2.4.3～v2.4.4 の変更・検証 | 対象タグ・CHANGELOG・stage/overlay。スワイプシーク、Predictive Back、Cast 検出・再生クラッシュ、横画面分割幅・履歴保持とスクロール復元の回帰を確認 |
 | v2.4.5 の現行配布経路 | `.github/scripts/prepare-v2.4.5-mpp.sh` → `porting/revisions/v2.4.5-release/inputs/patches-2.4.5.mpp`、`.github/scripts/verify-v2.4.5-prepared-release.py`、`.github/workflows/release.yml`、`verify-main.yml`、`verify-release-mpp.yml`。固定 MPP の検証とソースからの再構築を区別する |
-| v2.4.6-dev.9 検証用 | `porting/revisions/v2.4.6-dev.9/README.md` → `build.py`、`check_ui.py`。設定表示、言語の全般への移動、動画メニューの並び・翻訳。dev.4 の適用時警告解消は Android 17 実機確認済み |
+| v2.4.6-dev.9～dev.10 | 各 revision README → `build.py`、`check_ui.py`。設定・言語・動画メニューとバックアップ互換性を維持し、dev.10 はログイン WebView の最小権限ポリシーを追加。dev.4 の適用時警告解消は Android 17 実機確認済み |
 | 再生、コメント、一覧、UI、通信 | 対象版の stage/overlay とパッチの呼び出し経路を追い、最後に適用される実装を特定。例：v2.3.3-dev.24 は一覧復元、dev.38/40 は Back、dev.45 は品質監査、dev.52 は描画、dev.53 は最終調整の入口 |
 | 検証 | `porting/tests/`、対象 revision のテスト、`.github/scripts/verify_android_mpp.py`、`verify_runtime_inventory.py`、対象版の release contract、`.github/workflows/` |
 | 公開仕様・変更履歴 | README の関連節、対象版の `.github/release-notes/`、CHANGELOG の対象版、関連 Issue |
@@ -93,6 +93,11 @@
 - 取得できる統計は再生・コメント・いいね・マイリストの順。キャッシュ状態、視聴回数、マイリストのメモなどの固有情報を共通化によって削除しない。
 
 - 順位は従来の大きなオーバーレイ表示を維持する。順位用の独立した横幅を確保せず、テキスト列の右端には4dpだけ余白を付ける。
+
+# WebView セキュリティ
+
+- WebView は file / content URL アクセスを無効にし、file URL の同一・異なるオリジンアクセスも無効にする。混在コンテンツを禁止し、API 26 以上では Safe Browsing を有効にする。API レベルごとの呼び出しをガードする。
+- TLS 証明書エラーを許可する実装、任意の JavaScript bridge、固定された用途を超える URL 読み込みを追加しない。ログインの JavaScript とサードパーティ Cookie は認証に必要な範囲でのみ維持し、既存の Niconico 認証動作を回帰検証する。
 
 # リリース運用
 

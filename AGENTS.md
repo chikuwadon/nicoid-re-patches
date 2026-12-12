@@ -19,7 +19,7 @@
 | v2.4.1-dev の過去の作業・検証 | `porting/revisions/v2.4.1-dev.10/README.md` → `v2.4.1-dev.1` の候補ビルドと回帰テスト |
 | v2.4.3～v2.4.4 の変更・検証 | 対象タグ・CHANGELOG・stage/overlay。スワイプシーク、Predictive Back、Cast 検出・再生クラッシュ、横画面分割幅・履歴保持とスクロール復元の回帰を確認 |
 | v2.4.5 の現行配布経路 | `.github/scripts/prepare-v2.4.5-mpp.sh` → `porting/revisions/v2.4.5-release/inputs/patches-2.4.5.mpp`、`.github/scripts/verify-v2.4.5-prepared-release.py`、`.github/workflows/release.yml`、`verify-main.yml`、`verify-release-mpp.yml`。固定 MPP の検証とソースからの再構築を区別する |
-| v2.4.6-dev.7 検証用 | `porting/revisions/v2.4.6-dev.7/README.md` → `build.py`、`check_ui.py`。設定表示と動画メニューの投稿者情報。dev.4 の適用時警告解消は Android 17 実機確認済み |
+| v2.4.6-dev.8 検証用 | `porting/revisions/v2.4.6-dev.8/README.md` → `build.py`、`check_ui.py`。設定表示と動画メニューの投稿者情報。dev.4 の適用時警告解消は Android 17 実機確認済み |
 | 再生、コメント、一覧、UI、通信 | 対象版の stage/overlay とパッチの呼び出し経路を追い、最後に適用される実装を特定。例：v2.3.3-dev.24 は一覧復元、dev.38/40 は Back、dev.45 は品質監査、dev.52 は描画、dev.53 は最終調整の入口 |
 | 検証 | `porting/tests/`、対象 revision のテスト、`.github/scripts/verify_android_mpp.py`、`verify_runtime_inventory.py`、対象版の release contract、`.github/workflows/` |
 | 公開仕様・変更履歴 | README の関連節、対象版の `.github/release-notes/`、CHANGELOG の対象版、関連 Issue |
@@ -65,7 +65,7 @@
 - 設定値は説明文と同じテキスト欄の先頭に Medium（500）で置き、説明文は Regular（400）とする。両方あるときは控えめな「 │ 」で区切る。説明文のみの項目は通常の要約欄を使う。
 - 表示する設定値には既存テーマのアクセントカラーを一律に使う。チェックボックスは従来のチェック状態とテーマの配色を使う。保存先行は「保存先:」と補足文の配色を維持し、保存先の値だけにアクセントカラーを使う。
 - 設定変更、個別・一括リセット、テーマ切替、設定階層の切替で共通処理を再評価する。既存のサイズ、余白、行間、操作と読み上げを維持し、自然な折り返しを許容する。
-- 設定項目の追加・変更、新しい設定画面、画面再構成では dev.7 の `SettingsValueStyle246` と共通バインドを使う。表示データを共通処理へ渡し、独自の配色や装飾を追加しない。実際に組み込まれる DEX の `check_ui.py` と明暗・リセットの実機確認を維持する。
+- 設定項目の追加・変更、新しい設定画面、画面再構成では dev.8 の `SettingsValueStyle246` と共通バインドを使う。表示データを共通処理へ渡し、独自の配色や装飾を追加しない。実際に組み込まれる DEX の `check_ui.py` と明暗・リセットの実機確認を維持する。
 
 # 更新内容の記載
 

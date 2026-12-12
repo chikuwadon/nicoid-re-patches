@@ -30,6 +30,23 @@ class DiagnosticsTest(unittest.TestCase):
             path.write_bytes(raw + b"warning\n")
             self.assertFalse(cache.report(path, sha)[1])
 
+    def test_bounded_cache_and_threadtime(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "log"
+            path.write_text("12-12 01:00:00.001 123 456 E Tag: error\n" +
+                            "".join("12-12 01:00:00.002 123 456 E Tag:     at example.method(File.java:1)\n" for _ in range(10)) +
+                            "12-12 01:00:00.003 789 101 E Tag: error\n")
+            report = summarize(path)
+            example = report["examples"][0]
+            self.assertEqual(example["count"], 2)
+            self.assertEqual(example["trace_lines"], 10)
+            self.assertEqual(example["omitted_trace_lines"], 2)
+            cache = DiagnosticCache(max_entries=1)
+            self.assertFalse(cache.report(path, "a" * 40)[1])
+            self.assertFalse(cache.report(path, "b" * 40)[1])
+            self.assertFalse(cache.report(path, "a" * 40)[1])
+            self.assertEqual(len(cache.entries), 1)
+
     def test_metrics_integration(self):
         import subprocess
         import sys

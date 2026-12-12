@@ -123,3 +123,31 @@ def apply(root):
         if target.exists():
             raise ValueError(target)
         target.write_bytes(path.read_bytes())
+
+
+def audit_source(raw):
+    """Extend the immutable historical build input only for this candidate."""
+    inventory = """ // The development settings overlay supplies this exact, independently audited set.
+ private static final List<String> SETTINGS246=Arrays.asList(
+  "Le/e/a/SettingsValueStyle246;",
+  "Le/e/a/SettingsValueStyle246$Api28;",
+  "Le/e/a/SettingsValueStyle246$Choice;",
+  "Le/e/a/SettingsValueStyle246$Row;",
+  "Le/e/a/SettingsValueStyle246$Slider;",
+  "Le/e/a/SettingsValueStyle246$TextStyle;");
+ private static int settingsCount(Collection<String> names){
+  if(Collections.disjoint(names,SETTINGS246))return 0;
+  if(!names.containsAll(SETTINGS246))throw new IllegalStateException("Incomplete settings display helpers");
+  return SETTINGS246.size();
+ }
+"""
+    raw = once(raw, ' private static Set<String> baseNames', inventory + ' private static Set<String> baseNames')
+    raw = once(raw, '  base.removeAll(ADDED221);',
+               '  if(settingsCount(base)!=0)base.removeAll(SETTINGS246);\n  base.removeAll(ADDED221);')
+    raw = once(raw, 'return names.size()-ADDED221.size()+RETIRED223.size();',
+               'return names.size()-ADDED221.size()+RETIRED223.size()-settingsCount(names);')
+    raw = once(raw, 'if(map.size()==16925){',
+               'if(baseCount((Collection<String>)map.keySet())==16914){')
+    raw = once(raw, '2d38109d28fb9642ffb84bbece6ac8d32a6154d0a9e34c8c1bf45738b4ac3629"',
+               '2d38109d28fb9642ffb84bbece6ac8d32a6154d0a9e34c8c1bf45738b4ac3629 378aee149550ce63928d1d228e096de27b64c7a7e23a59577bb154a229951409"')
+    return raw

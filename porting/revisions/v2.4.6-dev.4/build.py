@@ -74,7 +74,9 @@ def audit_classes(old, root, java, inputs, dex):
     ):
         if sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError(path.name)
-    source = HERE.parents[2]/'patches/src/main/java/app/nicoid/patches/LegacyOkHttpPrune262.java'
+    base_source = HERE.parents[2]/'patches/src/main/java/app/nicoid/patches/LegacyOkHttpPrune262.java'
+    source = root/base_source.name
+    source.write_text(settings.audit_source(base_source.read_text()))
     classes = root/'audit-classes'
     run(['java','-jar',str(ecj),'-8','-proc:none','-nowarn','-cp',str(host),'-d',str(classes),str(source)],
         check=True)

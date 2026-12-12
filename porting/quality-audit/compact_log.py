@@ -38,6 +38,7 @@ def summarize(path, limit=20):
                 trace_counts[active] += 1
                 if len(traces[active]) < 8:
                     traces[active].append({'line': lines, 'text': trace_text[:500], 'truncated': len(trace_text)>500})
+                continue
             else:
                 active = None
             if PATTERN.search(line):

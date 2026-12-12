@@ -55,7 +55,7 @@ def patch_nicoad(method):
         f'{call.group("indent")}const/16 {level}, 0x15\n'
         f'{call.group("indent")}if-lt {api}, {level}, {SKIP_LABEL}\n'
         f'{call.group("indent")}invoke-virtual {{{call.group("settings")}, {call.group("mode")}}}, {MIXED_CALL}\n'
-        f'{call.group("indent")}{SKIP_LABEL[1:]}'
+        f'{call.group("indent")}{SKIP_LABEL}'
     )
     return method[:call.start()] + guarded_call + method[call.end():]
 

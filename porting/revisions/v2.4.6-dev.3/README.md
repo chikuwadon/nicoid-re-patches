@@ -50,3 +50,7 @@ adb shell dumpsys activity exit-info com.sauzask.nicoid.hls
 adb shell dumpsys media_session
 adb logcat -d -v threadtime AndroidRuntime:E ActivityManager:W Choreographer:W '*:S'
 ```
+
+## 実機確認追記
+
+SC-52D の Android 17（API 37）で動作に問題なしと報告を受けた。Morphe Manager 2.11.0 / Patcher 2.9.0 で純正 6.49 への適用・署名が成功した。成功時の Cast 検証メッセージが標準出力由来の WARN として表示された。原因と対応は [dev.4 の検証記録](../v2.4.6-dev.4/README.md) を参照する。FPS や遅延の実機計測値は未取得である。

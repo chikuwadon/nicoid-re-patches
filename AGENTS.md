@@ -19,7 +19,7 @@
 | v2.4.1-dev の過去の作業・検証 | `porting/revisions/v2.4.1-dev.10/README.md` → `v2.4.1-dev.1` の候補ビルドと回帰テスト |
 | v2.4.3～v2.4.4 の変更・検証 | 対象タグ・CHANGELOG・stage/overlay。スワイプシーク、Predictive Back、Cast 検出・再生クラッシュ、横画面分割幅・履歴保持とスクロール復元の回帰を確認 |
 | v2.4.5 の現行配布経路 | `.github/scripts/prepare-v2.4.5-mpp.sh` → `porting/revisions/v2.4.5-release/inputs/patches-2.4.5.mpp`、`.github/scripts/verify-v2.4.5-prepared-release.py`、`.github/workflows/release.yml`、`verify-main.yml`、`verify-release-mpp.yml`。固定 MPP の検証とソースからの再構築を区別する |
-| v2.4.6-dev.3 検証用 | `porting/revisions/v2.4.6-dev.3/README.md` → `build.py`、`verify.py` と dev.2・dev.1 の共通処理。Android 17、コメント描画と生放送の配送、横画面分割。Manager 適用・実機計測は別途確認する |
+| v2.4.6-dev.4 検証用 | `porting/revisions/v2.4.6-dev.4/README.md` → `build.py`、`check_ui.py`。設定値の共通スタイルとパッチ適用時の警告修正。dev.3 は Android 17 実機確認済み |
 | 再生、コメント、一覧、UI、通信 | 対象版の stage/overlay とパッチの呼び出し経路を追い、最後に適用される実装を特定。例：v2.3.3-dev.24 は一覧復元、dev.38/40 は Back、dev.45 は品質監査、dev.52 は描画、dev.53 は最終調整の入口 |
 | 検証 | `porting/tests/`、対象 revision のテスト、`.github/scripts/verify_android_mpp.py`、`verify_runtime_inventory.py`、対象版の release contract、`.github/workflows/` |
 | 公開仕様・変更履歴 | README の関連節、対象版の `.github/release-notes/`、CHANGELOG の対象版、関連 Issue |
@@ -37,7 +37,7 @@
 ## 状態管理と引き継ぎ
 
 - 状態は既存の対象 revision README、関連 Issue、ツール互換性資料、CI と Git 履歴で管理する。この入口には最新基準・参照マップ・重要な未解決条件だけを残し、変更のたびに該当行を置換する。履歴一覧やログ全文を追記しない（目安はこの入口全体で 120 行以内、必要な規則は削らない）。
-- 最新基準の確認事項：v2.4.5 の公開 Release 資産と CI、Morphe Manager 2.11.0 / Patcher 2.9.0 で報告された警告の内容・影響・再現性（警告だけで失敗と断定しない）。Cast は検出・接続・再生を別々に検証する。semantic-release 26 は互換性資料に従い、未承認候補を有効化しない。公開残件は最新 Issue 一覧と対象版の実装・検証を照合する。
+- 最新基準の確認事項：v2.4.5 の公開 Release 資産と CI、dev.4 の Morphe Manager 2.11.0 / Patcher 2.9.0 での再適用と設定画面の表示確認。Cast は検出・接続・再生を別々に検証する。semantic-release 26 は互換性資料に従い、未承認候補を有効化しない。公開残件は最新 Issue 一覧と対象版の実装・検証を照合する。
 - 作業終了時は変更した仕様・実装の正本、対象版/コミット、実行した検証と結果、未実施の検証、残件と次の作業を既存資料へ反映する。公開資料に記載できない内部情報は公開リポジトリ外で管理する。CI・静的検証・実機結果を混同しない。
 - 新規チャットではこの入口と現在の HEAD を確認し、引き継ぐ作業に関連した資料だけ追加で読む。根拠が不足する場合は必要な範囲の旧記録を参照する。
 
@@ -59,6 +59,13 @@
 
 - ダイアログは `UiDialogs.builder(context)` で生成し、ポップアップには `UiTheme191.context(context)` を使う。独自入力部品は `nicoid-managed-input` として既定の下線・余白の上書きを避ける。
 - ダイアログ・入力フォーム・操作一覧は `UiDialogs` の共通配色を使う。標準テーマ由来の紫・ピンク・マゼンタ色を入力文字・ヒント・下線・カーソル・ボタン・スライダーに残さず、実際の Activity のテーマ色を適用する。
+
+# 設定画面の標準表示
+
+- 設定値は説明文と同じテキスト欄の先頭に Medium（500）で置き、説明文は Regular（400）とする。両方あるときは控えめな「 │ 」で区切る。説明文のみの項目は通常の要約欄を使う。
+- 既定値と一致する値には説明文より明瞭なテーマ文字色を使う。異なる値だけを既存のアクセントカラーで表示する。既定値比較には設定の保存型と実効値を使い、翻訳・表示文字列や選択肢の順序を比較しない。
+- 設定変更、個別・一括リセット、テーマ切替、設定階層の切替で共通処理を再評価する。既存のサイズ、余白、行間、操作と読み上げを維持し、自然な折り返しを許容する。
+- 設定項目の追加・変更、新しい設定画面、画面再構成では dev.4 の `SettingsValueStyle246` と共通バインドを使う。既定値と表示データを共通処理へ渡し、独自の配色や装飾を追加しない。実際に組み込まれる DEX の `check_ui.py` と明暗・リセットの実機確認を維持する。
 
 # 更新内容の記載
 

@@ -30,7 +30,7 @@ def classpath(tools):
     return ':'.join(jars)
 
 
-def build(tools, output, *, version=VERSION, extra=(), bundle_step=None):
+def build(tools, output, *, version=VERSION, extra=(), bundle_step=None, additions=frozenset(), equivalent=None):
     if sha256(BASE.read_bytes()).hexdigest() != 'de797b43c5bf5d5b15a71e4df3bdf11577925e194bc4f68556d44a4edb3cf37d':
         raise ValueError('Unexpected 2.4.5 input')
     java = ['java', '-Xmx1500m', '-cp', classpath(tools)]
@@ -54,15 +54,21 @@ def build(tools, output, *, version=VERSION, extra=(), bundle_step=None):
         after = inventory(src)
         changed = sorted(str(p) for p in before if before[p] != after[p])
         print('Changed', len(changed), changed, flush=True)
-        if before.keys() != after.keys():
+        if after.keys() != before.keys() | additions:
             raise ValueError('Class inventory changed')
         result = root / 'new.dex'
         run(java + ['org.jf.smali.Main','a','-a','28','-j','1','-o',str(result),str(src)],check=True)
         decoded = root / 'check'
         run(java + ['org.jf.baksmali.Main','d','-a','28','-j','3','-o',str(decoded),str(result)],check=True)
         final = inventory(decoded)
-        if final.keys() != before.keys() or any((before[p] != final[p]) != (before[p] != after[p]) for p in before):
-            raise ValueError('Unexpected round-trip changes')
+        if final.keys() != after.keys():
+            raise ValueError('Unexpected round-trip inventory')
+        for p in after:
+            if equivalent is None:
+                if p in before and ((before[p] != final[p]) != (before[p] != after[p])):
+                    raise ValueError(f'Unexpected round-trip changes: {p}')
+            elif before.get(p) == after[p] and after[p] != final[p] and not equivalent((src/p).read_text(), (decoded/p).read_text()):
+                raise ValueError(f'Unexpected round-trip changes: {p}')
         manifest = draw.once(old.read(MANIFEST).decode(), 'Version: 2.4.5\r\n', f'Version: {version}\r\n')
         updates = {MANIFEST:manifest.encode(), HELPERS:result.read_bytes()}
         if bundle_step is not None:

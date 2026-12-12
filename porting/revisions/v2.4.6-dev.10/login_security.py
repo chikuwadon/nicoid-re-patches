@@ -1,6 +1,5 @@
 """Harden the existing login WebView without changing its cookie or JS flow."""
 from pathlib import Path
-import re
 
 
 POLICY = 'Le/e/a/WebViewSecurityPolicy;->apply(Landroid/webkit/WebView;)V'
@@ -13,23 +12,18 @@ def once(text, old, new):
 
 
 def apply(root):
-    path = root / 'helpers.mpe.src/e/e/a/LoginSupport.smali'
+    path = root / 'helpers.mpe.src/com/sauzask/nicoid/ModernLoginActivity.smali'
     text = path.read_text()
-    start = '.method public static loadLogin(Landroid/webkit/WebView;Ljava/lang/String;)V'
+    start = '.method protected onCreate(Landroid/os/Bundle;)V'
     begin = text.index(start)
     end = text.index('.end method', begin)
     method = text[begin:end]
-    if POLICY in method:
+    old = 'Le/e/a/LoginWeb240;->harden(Landroid/webkit/WebView;)V'
+    if POLICY in text:
         raise ValueError('Login WebView policy already applied')
-    register_line = re.search(r'(?m)^    \.(?:locals|registers) \d+$', method)
-    if register_line is None:
-        raise ValueError('Unexpected LoginSupport.loadLogin registers')
-    insert = register_line.end()
-    method = method[:insert] + '\n    invoke-static {p0}, ' + POLICY + method[insert:]
-    text = text[:begin] + method + text[end:]
-    if text.count(POLICY) != 1:
-        raise ValueError('Login WebView policy call count changed')
-    path.write_text(text)
+    if method.index(old) >= method.index('->loadUrl('):
+        raise ValueError('Unexpected login WebView policy order')
+    path.write_text(text[:begin] + once(method, old, POLICY) + text[end:])
 
 
 def allow_audited_classes(raw):

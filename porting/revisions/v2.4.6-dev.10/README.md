@@ -4,7 +4,7 @@ dev.9 の設定・メニュー変更と、Android 17 実機で確認済みのパ
 
 ## WebView ポリシー
 
-- ログイン WebView の最初の URL 読み込みと Cookie リセットより前にポリシーを適用する。ニコニ広告 WebView でもページ表示前に同じポリシーを使う。
+- 通常ログイン画面の既存ポリシーを、同じ WebView 初期化箇所で共通ポリシーに置き換える。ニコニ広告 WebView でもページ表示前に同じポリシーを使う。
 - file / content URL のアクセスを禁止し、file URL からのアクセスも禁止する。
 - API 21 以上は混在コンテンツを禁止し、API 26 以上は Safe Browsing を有効にする。
 - TLS 証明書検証、ログイン先 URL、JavaScript、DOM Storage、サードパーティ Cookie の動作を変更しない。

@@ -31,11 +31,12 @@ with TemporaryDirectory() as tmp, ZipFile(bundle) as mpp:
         '->setSafeBrowsingEnabled(Z)V',
     )
     assert all(item in policy for item in required)
-    login = (pkg/'LoginSupport.smali').read_text()
-    method = login.split('.method public static loadLogin(', 1)[1].split('.end method', 1)[0]
+    login = (source/'com/sauzask/nicoid/ModernLoginActivity.smali').read_text()
+    method = login.split('.method protected onCreate(', 1)[1].split('.end method', 1)[0]
     call = 'WebViewSecurityPolicy;->apply(Landroid/webkit/WebView;)V'
     assert method.count(call) == 1
-    assert method.index(call) < method.index('->loadUrl(')
+    assert method.index(call) < method.index('->setJavaScriptEnabled(') < method.index('->loadUrl(')
+    assert 'LoginWeb240;->harden(' not in method
     nicoad = (pkg/'Nicoad190.smali').read_text()
     open_method = nicoad.split('.method static open(', 1)[1].split('.end method', 1)[0]
     assert open_method.count(call) == 1

@@ -30,6 +30,7 @@ class NicoadSecurityWiringTest(unittest.TestCase):
         self.assertLess(result.index(webview_security.POLICY), result.index('->setJavaScriptEnabled('))
         self.assertLess(result.index('const/16 v13, 0x15'), result.index(webview_security.MIXED_CALL))
         self.assertIn('if-lt v12, v13, :nicoid_webview_api21_skip', result)
+        self.assertIn('\n    :nicoid_webview_api21_skip\n', result)
         self.assertIn('const/16 v13, 0x1a', result)
         with self.assertRaisesRegex(ValueError, 'already applied'):
             webview_security.patch_nicoad(result)

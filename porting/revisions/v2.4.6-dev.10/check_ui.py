@@ -1,6 +1,7 @@
 """Check the cumulative settings/menu UI and the login WebView policy in dev.10."""
 from pathlib import Path
 from subprocess import run
+import re
 import runpy
 import sys
 from tempfile import TemporaryDirectory
@@ -40,8 +41,10 @@ with TemporaryDirectory() as tmp, ZipFile(bundle) as mpp:
     assert open_method.count(call) == 1
     assert open_method.index(call) < open_method.index('->setJavaScriptEnabled(')
     assert re.search(
-        r'sget v\d+, Landroid/os/Build\$VERSION;->SDK_INT:I\s+'
-        r'const/16 v\d+, 0x15\s+if-lt v\d+, v\d+, :nicoid_webview_api21_skip\s+'
-        r'invoke-virtual \{v\d+, v\d+\}, Landroid/webkit/WebSettings;->setMixedContentMode\(I\)V',
+        r'sget (?P<api>v\d+), Landroid/os/Build\$VERSION;->SDK_INT:I\s+'
+        r'const/16 (?P<level>v\d+), 0x15\s+'
+        r'if-lt (?P=api), (?P=level), (?P<target>:[\w]+)\s+'
+        r'invoke-virtual \{v\d+, v\d+\}, Landroid/webkit/WebSettings;->setMixedContentMode\(I\)V\s+'
+        r'(?P=target)(?=\s)',
         open_method)
 print('PASS: both app WebViews use shared policy; API-21 mixed-content call is guarded')

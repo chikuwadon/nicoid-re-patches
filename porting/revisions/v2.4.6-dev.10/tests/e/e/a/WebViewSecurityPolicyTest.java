@@ -16,8 +16,9 @@ public final class WebViewSecurityPolicyTest {
 
         check(!settings.allowFileAccess, "file access API " + api);
         check(!settings.allowContentAccess, "content access API " + api);
-        check(settings.fileAccessFromFileUrlsCalls == 1 && !settings.allowFileAccessFromFileUrls,
+        check(settings.fileAccessFromFileUrlsCalls == (api >= 16 ? 1 : 0),
               "file URL access API " + api);
+        if (api >= 16) check(!settings.allowFileAccessFromFileUrls, "file URL access API " + api);
         check(settings.universalAccessFromFileUrlsCalls == (api >= 16 ? 1 : 0),
               "universal file URL call guard API " + api);
         if (api >= 16) check(!settings.allowUniversalAccessFromFileUrls, "universal file URL access API " + api);

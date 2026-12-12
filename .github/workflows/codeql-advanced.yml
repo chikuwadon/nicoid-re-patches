@@ -232,7 +232,7 @@ jobs:
               "${build[@]}" --refresh-dependencies
             fi
           fi
-      - name: Trace development settings and video menu helpers
+      - name: Trace development settings, video menu, and WebView helpers
         if: github.ref == 'refs/heads/dev'
         run: |
           set -euo pipefail
@@ -244,7 +244,8 @@ jobs:
           dir=porting/revisions/v2.4.6-dev.9
           mkdir -p "$RUNNER_TEMP/dev-settings-codeql"
           javac --release 8 -cp "$android" -d "$RUNNER_TEMP/dev-settings-codeql" \
-            "$dir/SettingsValueStyle246.java" "$dir/UploaderMenu277.java" "$dir/RuntimeSymbols.java"
+            "$dir/SettingsValueStyle246.java" "$dir/UploaderMenu277.java" "$dir/RuntimeSymbols.java" \
+            "$dir/../v2.4.6-dev.10/WebViewSecurityPolicy.java"
       - name: Verify XXE and URL denial-of-service security regressions
         shell: bash
         run: |

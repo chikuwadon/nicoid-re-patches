@@ -15,10 +15,8 @@ public final class WebViewSecurityPolicy {
 
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
-        if (Build.VERSION.SDK_INT >= 11) {
-            settings.setAllowFileAccessFromFileURLs(false);
-        }
         if (Build.VERSION.SDK_INT >= 16) {
+            settings.setAllowFileAccessFromFileURLs(false);
             settings.setAllowUniversalAccessFromFileURLs(false);
         }
         if (Build.VERSION.SDK_INT >= 21) {

@@ -8,7 +8,7 @@ dev.9 の設定・メニュー変更と、Android 17 実機で確認済みのパ
 - file / content URL のアクセスを禁止し、file URL からのアクセスも禁止する。
 - API 21 以上は混在コンテンツを禁止し、API 26 以上は Safe Browsing を有効にする。
 - TLS 証明書検証、ログイン先 URL、JavaScript、DOM Storage、サードパーティ Cookie の動作を変更しない。
-- API ごとの呼び出しをガードし、API 14 以上で既存互換性を維持する。ニコニ広告 WebView の混在コンテンツ設定は API 21 以上に限定する。
+- file URL のクロスオリジン設定は両メソッドとも API 16 以上で呼ぶ。API 14 / 15 ではローカルファイルと Content Provider へのアクセスを禁止する。ニコニ広告 WebView の混在コンテンツ設定は API 21 以上に限定する。
 
 ## 回帰検証
 

@@ -41,3 +41,5 @@ Keep the verified 25.0.9 lockfile; decline this particular incompatible version 
 ## Follow-up — 2026-12-12
 
 - Stage Patcher 2.9.0, Gradle Actions 6.5.0 and CodeQL Action 4.39.6 for CI verification. Revalidate isolated semantic-release 26.0.2 before changing the active lock. Desktop 2.7.0 and runtime dependency migration require separate candidate verification; historical pins remain intact.
+
+- Update active Gradle distribution to 9.9.4 with the official gradle-distributions release asset SHA-256; retain historical reconstruction pins. CI and wrapper regeneration verification pending.

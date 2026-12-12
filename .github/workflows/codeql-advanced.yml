@@ -216,7 +216,21 @@ jobs:
             python3 .github/scripts/verify-v2.2.0-prepared-release.py 2.2.0
             # Smali payloads require separate bytecode security and reference audits.
           else
-            ./gradlew clean :patches:buildAndroid :patches:generatePatchesList --no-daemon --no-build-cache --rerun-tasks
+            # Retry the same pinned registry miss as in the earlier source route.
+            # Keep the full clean build, and propagate all other failures.
+            set -o pipefail
+            gradle_log="$RUNNER_TEMP/codeql-canonical.log"
+            build=(./gradlew clean :patches:buildAndroid :patches:generatePatchesList --no-daemon --no-build-cache --rerun-tasks)
+            if "${build[@]}" 2>&1 | tee "$gradle_log"; then
+              :
+            else
+              result=$?
+              if ! grep -Fq "Plugin [id: 'app.morphe.patches', version: '2.1.2'] was not found" "$gradle_log"; then
+                exit "$result"
+              fi
+              sleep 10
+              "${build[@]}" --refresh-dependencies
+            fi
           fi
       - name: Verify XXE and URL denial-of-service security regressions
         shell: bash

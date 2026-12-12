@@ -40,7 +40,7 @@ def inventory(root):
     return files
 
 
-def verify_apks(base, candidate):
+def verify_apks(base, candidate, *, extra=frozenset()):
     manifest = (base/'AndroidManifest.xml').read_bytes()
     if manifest != (candidate/'AndroidManifest.xml').read_bytes() or not verify(manifest):
         raise ValueError('Manifest changed')
@@ -49,7 +49,7 @@ def verify_apks(base, candidate):
     if old.keys()!=new.keys() or len(old)!=18228:
         raise ValueError('Unexpected class inventory')
     changed = {p for p in old if old[p]!=new[p]}
-    if changed != {f'e/e/a/{name}.smali' for name in CHANGES}:
+    if changed != {f'e/e/a/{name}.smali' for name in CHANGES} | extra:
         raise ValueError(changed)
     def read(name):
         key = name if '/' in name else 'e/e/a/' + name
@@ -74,7 +74,7 @@ def verify_apks(base, candidate):
             raise ValueError(name)
     if read('AmbientLight$Layer').count('LandscapeDivider;->split(')!=3:
         raise ValueError('v2.4.5 ambient wiring')
-    print('PASS: full class set, 31 expected changes, manifest, cache, WebView and divider wiring')
+    print('PASS: full class set, expected changes, manifest, cache, WebView and divider wiring')
 
 
 if __name__ == '__main__':

@@ -30,7 +30,7 @@ def classpath(tools):
     return ':'.join(jars)
 
 
-def build(tools, output):
+def build(tools, output, *, version=VERSION, extra=()):
     if sha256(BASE.read_bytes()).hexdigest() != 'de797b43c5bf5d5b15a71e4df3bdf11577925e194bc4f68556d44a4edb3cf37d':
         raise ValueError('Unexpected 2.4.5 input')
     java = ['java', '-Xmx1500m', '-cp', classpath(tools)]
@@ -43,14 +43,14 @@ def build(tools, output):
         def inventory(folder):
             return {p.relative_to(folder): sha256(p.read_bytes()).digest() for p in folder.rglob('*.smali')}
         before = inventory(src)
-        for step in (draw, rows, runtime):
+        for step in (draw, rows, runtime, *extra):
             step.apply(root)
         for name in ('PatchVersion237', 'ModernShorts'):
             path = src / f'e/e/a/{name}.smali'
             raw = path.read_text()
             if '2.4.5' not in raw:
                 raise ValueError(name)
-            path.write_text(raw.replace('2.4.5', VERSION))
+            path.write_text(raw.replace('2.4.5', version))
         after = inventory(src)
         changed = sorted(str(p) for p in before if before[p] != after[p])
         print('Changed', len(changed), changed, flush=True)
@@ -63,7 +63,7 @@ def build(tools, output):
         final = inventory(decoded)
         if final.keys() != before.keys() or any((before[p] != final[p]) != (before[p] != after[p]) for p in before):
             raise ValueError('Unexpected round-trip changes')
-        manifest = draw.once(old.read(MANIFEST).decode(), 'Version: 2.4.5\r\n', f'Version: {VERSION}\r\n')
+        manifest = draw.once(old.read(MANIFEST).decode(), 'Version: 2.4.5\r\n', f'Version: {version}\r\n')
         updates = {MANIFEST:manifest.encode(), HELPERS:result.read_bytes()}
         with ZipFile(output,'x') as out:
             for item in old.infolist():
@@ -71,7 +71,7 @@ def build(tools, output):
         with ZipFile(output) as out:
             if out.testzip() or out.namelist()!=old.namelist() or any(out.read(n)!=old.read(n) for n in old.namelist() if n not in updates):
                 raise ValueError('Packaging failed')
-        print(VERSION, len(final), sha256(output.read_bytes()).hexdigest())
+        print(version, len(final), sha256(output.read_bytes()).hexdigest())
 
 
 if __name__ == '__main__':

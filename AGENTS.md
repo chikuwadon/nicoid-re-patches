@@ -19,7 +19,7 @@
 | v2.4.1-dev の過去の作業・検証 | `porting/revisions/v2.4.1-dev.10/README.md` → `v2.4.1-dev.1` の候補ビルドと回帰テスト |
 | v2.4.3～v2.4.4 の変更・検証 | 対象タグ・CHANGELOG・stage/overlay。スワイプシーク、Predictive Back、Cast 検出・再生クラッシュ、横画面分割幅・履歴保持とスクロール復元の回帰を確認 |
 | v2.4.5 の現行配布経路 | `.github/scripts/prepare-v2.4.5-mpp.sh` → `porting/revisions/v2.4.5-release/inputs/patches-2.4.5.mpp`、`.github/scripts/verify-v2.4.5-prepared-release.py`、`.github/workflows/release.yml`、`verify-main.yml`、`verify-release-mpp.yml`。固定 MPP の検証とソースからの再構築を区別する |
-| v2.4.6-dev.1 検証用 | `porting/revisions/v2.4.6-dev.1/README.md` → 同ディレクトリの `build_candidate.py`、`check.sh`、`audit.py`。v2.4.5 固定 MPP からの差分。実機計測と Manager 適用は別途確認する |
+| v2.4.6-dev.2 検証用 | `porting/revisions/v2.4.6-dev.2/README.md` → `build_login.py` と `verify.py`、dev.1 の共通ビルド・検証処理。v2.4.5 固定 MPP からの差分。実機計測と Manager 適用は別途確認する |
 | 再生、コメント、一覧、UI、通信 | 対象版の stage/overlay とパッチの呼び出し経路を追い、最後に適用される実装を特定。例：v2.3.3-dev.24 は一覧復元、dev.38/40 は Back、dev.45 は品質監査、dev.52 は描画、dev.53 は最終調整の入口 |
 | 検証 | `porting/tests/`、対象 revision のテスト、`.github/scripts/verify_android_mpp.py`、`verify_runtime_inventory.py`、対象版の release contract、`.github/workflows/` |
 | 公開仕様・変更履歴 | README の関連節、対象版の `.github/release-notes/`、CHANGELOG の対象版、関連 Issue |

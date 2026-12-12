@@ -11,6 +11,8 @@ PATTERN = re.compile(r"\b(?:fatal|exception|error|failed|failure|warning|warn|an
 
 TIMESTAMP = re.compile(r'^(?:\d{4}-)?\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\.\d+\s+')
 
+THREADTIME = re.compile(r'^\d+\s+\d+\s+([VDIWEFAS])\s+([^:]+):\s?')
+
 def summarize(path, limit=20):
     if limit < 0:
         raise ValueError('limit must be nonnegative')
@@ -28,14 +30,18 @@ def summarize(path, limit=20):
             lines += 1
             line = raw.decode("utf-8", errors="replace").rstrip()
             normalized = TIMESTAMP.sub('', line)
-            if active is not None and re.match(r'^\s*(?:at\s+|Caused by:|Suppressed:|\.\.\. \d+ more)', normalized):
+            thread = THREADTIME.match(normalized)
+            trace_text = normalized[thread.end():] if thread else normalized
+            if thread:
+                normalized = f'{thread[1]}/{thread[2].strip()}: {trace_text}'
+            if active is not None and re.match(r'^\s*(?:at\s+|Caused by:|Suppressed:|\.\.\. \d+ more)', trace_text):
                 trace_counts[active] += 1
                 if len(traces[active]) < 8:
-                    traces[active].append({'line': lines, 'text': normalized[:500]})
+                    traces[active].append({'line': lines, 'text': trace_text[:500], 'truncated': len(trace_text)>500})
             else:
                 active = None
             if PATTERN.search(line):
-                key = TIMESTAMP.sub('', line)
+                key = normalized
                 counts[key] += 1
                 if len(examples) < limit and key not in examples:
                     examples[key] = lines
@@ -46,7 +52,7 @@ def summarize(path, limit=20):
             "matched_lines": sum(counts.values()), "distinct_matches": len(counts),
             "omitted_distinct_matches": len(counts)-len(examples),
             "examples": [{"line": n, "count": counts[k], "text": k[:500],
-                          "truncated": len(k)>500, "trace": traces[k], "trace_lines": trace_counts[k]} for k,n in examples.items()],
+                          "truncated": len(k)>500, "trace": traces[k], "trace_lines": trace_counts[k], "omitted_trace_lines": trace_counts[k]-len(traces[k])} for k,n in examples.items()],
             "diagnostic_only": True}
 
 def main():

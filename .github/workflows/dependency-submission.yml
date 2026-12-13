@@ -97,7 +97,7 @@ jobs:
           p.write_text(s)
           PY
           cat > "$candidate/junit-audit.init.gradle" <<'GRADLE'
-          def seen = [] as Set
+          def seen = java.util.concurrent.ConcurrentHashMap.newKeySet()
           gradle.beforeProject { p ->
               [p.configurations, p.buildscript.configurations].each { configs ->
                   configs.configureEach { c ->
@@ -112,17 +112,20 @@ jobs:
                       }
                   }
               }
-          }
-          gradle.projectsEvaluated {
-              rootProject.tasks.register('auditJUnitCandidate') {
+              p.tasks.register('auditJUnitCandidate') {
                   doLast {
-                      rootProject.allprojects.each { p ->
-                          [p.configurations, p.buildscript.configurations].each { configs ->
-                              configs.findAll { it.canBeResolved }.each { c ->
-                                  c.incoming.resolutionResult.allComponents
-                              }
+                      [p.configurations, p.buildscript.configurations].each { configs ->
+                          configs.findAll { it.canBeResolved }.each { c ->
+                              c.incoming.resolutionResult.allComponents
                           }
                       }
+                  }
+              }
+          }
+          gradle.projectsEvaluated {
+              rootProject.tasks.register('verifyJUnitCandidate') {
+                  dependsOn(rootProject.allprojects.collect { it.tasks.named('auditJUnitCandidate') })
+                  doLast {
                       println("Verified JUnit candidate: " + seen)
                       ['commons','engine','launcher'].each { n ->
                           if (!seen.contains("org.junit.platform:junit-platform-" + n + ":6.1.3")) throw new GradleException("Missing JUnit module: " + n)
@@ -131,4 +134,4 @@ jobs:
               }
           }
           GRADLE
-          ./gradlew --no-daemon -I "$candidate/junit-audit.init.gradle" auditJUnitCandidate :patches:compileJava :patches:compileKotlin
+          ./gradlew --no-daemon -I "$candidate/junit-audit.init.gradle" verifyJUnitCandidate :patches:compileJava :patches:compileKotlin

@@ -1408,6 +1408,8 @@ jobs:
               if changed != {"META-INF/MANIFEST.MF", "nicoid/helpers.mpe"}:
                   raise ValueError(f"Unexpected stable candidate differences: {changed}")
           PY
+          python3 "$dir/update_description.py" "$file" "$inputs/smali/tools"
+          python3 .github/scripts/verify_android_mpp.py "$file" 2.4.7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: nicoid-re-v2.4.7-candidate-mpp

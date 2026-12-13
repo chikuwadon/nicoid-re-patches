@@ -47,6 +47,15 @@ class DiagnosticsTest(unittest.TestCase):
             self.assertFalse(cache.report(path, "a" * 40)[1])
             self.assertEqual(len(cache.entries), 1)
 
+    def test_stream_equivalence(self):
+        import io
+        from compact_log import summarize_stream
+        raw = b"error\r\nwarning\ninvalid \xff\nerror"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "log"
+            path.write_bytes(raw)
+            self.assertEqual(summarize(path), summarize_stream(io.BytesIO(raw)))
+
     def test_distinct_overflow(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "log"

@@ -91,17 +91,44 @@ jobs:
           assert s.count(anchor) == 1
           modules = ["org.junit:junit-bom", "org.junit.platform:junit-platform-commons", "org.junit.platform:junit-platform-engine", "org.junit.platform:junit-platform-launcher"]
           s = s.replace(anchor, anchor + "".join('\n            classpath("' + m + ':6.1.3")' for m in modules))
-          s += """
-          gradle.settingsEvaluated {
-              val selected = buildscript.configurations.getByName("classpath").resolvedConfiguration.resolvedArtifacts
-                  .map { it.moduleVersion.id }
-                  .filter { it.group == "org.junit.platform" }
-              val required = setOf("junit-platform-commons", "junit-platform-engine", "junit-platform-launcher")
-              check(selected.map { it.name }.containsAll(required)) { "Missing JUnit platform modules: $selected" }
-              check(selected.all { it.version == "6.1.3" }) { "Unexpected JUnit platform versions: $selected" }
-              println("Verified JUnit candidate: $selected")
-          }
-          """
+          anchor = '"org.jdom:jdom2" to "2.0.6.1"'
+          assert s.count(anchor) == 1
+          s = s.replace(anchor, anchor + "".join(',\n    "' + m + '" to "6.1.3"' for m in modules))
           p.write_text(s)
           PY
-          ./gradlew --no-daemon buildEnvironment :patches:buildEnvironment :patches:compileJava :patches:compileKotlin
+          cat > "$candidate/junit-audit.init.gradle" <<'GRADLE'
+          def seen = [] as Set
+          gradle.beforeProject { p ->
+              [p.configurations, p.buildscript.configurations].each { configs ->
+                  configs.configureEach { c ->
+                      c.incoming.afterResolve {
+                          c.incoming.resolutionResult.allComponents.each { component ->
+                              def m = component.moduleVersion
+                              if (m?.group == 'org.junit.platform') {
+                                  seen.add(m.toString())
+                                  if (m.version != '6.1.3') throw new GradleException("Unexpected JUnit: " + m)
+                              }
+                          }
+                      }
+                  }
+              }
+          }
+          gradle.projectsEvaluated {
+              rootProject.tasks.register('auditJUnitCandidate') {
+                  doLast {
+                      rootProject.allprojects.each { p ->
+                          [p.configurations, p.buildscript.configurations].each { configs ->
+                              configs.findAll { it.canBeResolved }.each { c ->
+                                  c.incoming.resolutionResult.allComponents
+                              }
+                          }
+                      }
+                      println("Verified JUnit candidate: " + seen)
+                      ['commons','engine','launcher'].each { n ->
+                          if (!seen.contains("org.junit.platform:junit-platform-" + n + ":6.1.3")) throw new GradleException("Missing JUnit module: " + n)
+                      }
+                  }
+              }
+          }
+          GRADLE
+          ./gradlew --no-daemon -I "$candidate/junit-audit.init.gradle" auditJUnitCandidate :patches:compileJava :patches:compileKotlin

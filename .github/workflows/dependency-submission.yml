@@ -56,7 +56,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sed -i 's#https\\://services.gradle.org/distributions/gradle-9.9.3-bin.zip#https\\://downloads.gradle.org/distributions/gradle-9.9.3-bin.zip#' gradle/wrapper/gradle-wrapper.properties
+          sed -i 's#https\\://services.gradle.org/distributions/gradle-9.9.4-bin.zip#https\\://downloads.gradle.org/distributions/gradle-9.9.4-bin.zip#' gradle/wrapper/gradle-wrapper.properties
       - name: Generate and submit dependency graph
         uses: gradle/actions/dependency-submission@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
@@ -74,3 +74,23 @@ jobs:
           path: dependency-graph-reports/*.json
           if-no-files-found: error
           retention-days: 3
+
+      - name: Validate JUnit 6 candidate in isolated checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate="$(mktemp -d)"
+          trap 'rm -rf "$candidate"' EXIT
+          git archive HEAD | tar -x -C "$candidate"
+          cd "$candidate"
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("settings.gradle.kts")
+          s = p.read_text()
+          anchor = 'classpath("org.jdom:jdom2:2.0.6.1")'
+          assert s.count(anchor) == 1
+          modules = ["org.junit:junit-bom", "org.junit.platform:junit-platform-commons", "org.junit.platform:junit-platform-engine", "org.junit.platform:junit-platform-launcher"]
+          s = s.replace(anchor, anchor + "".join('\n            classpath("' + m + ':6.1.3")' for m in modules))
+          p.write_text(s)
+          PY
+          ./gradlew --no-daemon buildEnvironment :patches:buildEnvironment :patches:compileJava :patches:compileKotlin

@@ -1338,6 +1338,7 @@ jobs:
         run: |
           python3 porting/quality-audit/test_device_metrics.py
           python3 -m unittest discover -s porting/quality-audit -p test_diagnostics.py -v
+          python3 porting/quality-audit/benchmark_diagnostics.py
       - name: Build and verify development candidate
         id: candidate
         env:

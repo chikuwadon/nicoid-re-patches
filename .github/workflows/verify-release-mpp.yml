@@ -222,7 +222,10 @@ jobs:
         run: python3 porting/tests/VerifyCanonicalHelpers.py
       - name: Check the approved stable staging contract and release notes
         run: |
-          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]4[.]6[[:space:]]*$' gradle.properties; then
+          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]4[.]7[[:space:]]*$' gradle.properties; then
+            bash -n .github/scripts/prepare-v2.4.7-mpp.sh
+            python3 -m py_compile .github/scripts/verify-v2.4.7-prepared-release.py
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]4[.]6[[:space:]]*$' gradle.properties; then
             bash -n .github/scripts/prepare-v2.4.6-mpp.sh
             bash -n .github/scripts/stage-v2.4.6-mpp.sh
             python3 -m py_compile .github/scripts/verify-v2.4.6-prepared-release.py

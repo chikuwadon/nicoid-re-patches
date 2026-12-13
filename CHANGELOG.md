@@ -1,3 +1,9 @@
+## 2.4.7 (2026-12-13)
+
+## 🐛 Bug Fixes
+
+* **nicoid:** Fix patching failures caused by Morphe Manager using a cached version of the previous patch bundle
+
 ## 2.4.6 (2026-12-13)
 
 ## ✨ New Features

@@ -48,6 +48,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if grep -Fxq 'version = 2.4.7' gradle.properties; then
+            echo 'Use the device-verified v2.4.7 publication workflow' >&2
+            exit 1
+          fi
           if grep -Eq '^version[[:space:]]*=[[:space:]]*(2[.]3[.]2|2[.]4[.]0|2[.]4[.]2|2[.]4[.]3|2[.]4[.]4|2[.]4[.]5|2[.]4[.]6)[[:space:]]*$' gradle.properties; then
             for workflow in verify-main.yml verify-release-mpp.yml codeql-advanced.yml; do
               gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$GITHUB_SHA&status=success&per_page=20" --jq '.workflow_runs | length' | grep -Eq '^[1-9][0-9]*$'

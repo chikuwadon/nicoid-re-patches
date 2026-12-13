@@ -13,6 +13,8 @@ TIMESTAMP = re.compile(r'^(?:\d{4}-)?\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\.\d+\s+')
 
 THREADTIME = re.compile(r'^\d+\s+\d+\s+([VDIWEFAS])\s+([^:]+):\s?')
 
+TRACE = re.compile(r'^\s*(?:at\s+|Caused by:|Suppressed:|\.\.\. \d+ more)')
+
 def summarize(path, limit=20, max_distinct=10000):
     with path.open('rb') as stream:
         return summarize_stream(stream, limit, max_distinct)
@@ -41,7 +43,7 @@ def summarize_stream(stream, limit=20, max_distinct=10000):
         trace_text = normalized[thread.end():] if thread else normalized
         if thread:
             normalized = f'{thread[1]}/{thread[2].strip()}: {trace_text}'
-        if active is not None and re.match(r'^\s*(?:at\s+|Caused by:|Suppressed:|\.\.\. \d+ more)', trace_text):
+        if active is not None and TRACE.match(trace_text):
             trace_counts[active] += 1
             if len(traces[active]) < 8:
                 traces[active].append({'line': lines, 'text': trace_text[:500], 'truncated': len(trace_text)>500})

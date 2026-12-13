@@ -76,6 +76,27 @@ class DiagnosticsTest(unittest.TestCase):
                 result = subprocess.run(cmd + flags + [str(path)], capture_output=True)
                 self.assertNotEqual(result.returncode, 0)
 
+    def test_ci_snapshot_cli(self):
+        import json
+        import subprocess
+        import sys
+        sha = "a" * 40
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "runs.json"
+            cmd = [sys.executable, str(Path(__file__).with_name("ci_summary.py")), sha, "--input-json", str(path)]
+            path.write_text(json.dumps([{"headSha": sha, "status": "completed", "conclusion": "success"}]))
+            result = subprocess.run(cmd, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1)
+            report = json.loads(result.stdout)
+            self.assertTrue(report["historical_snapshot"])
+            self.assertTrue(report["all_returned_success"])
+            self.assertFalse(report["required_checks_verified"])
+            for invalid in ("{}", "[1]", "not json", '[{"headSha":"wrong"}]'):
+                path.write_text(invalid)
+                result = subprocess.run(cmd, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("CI summary unavailable", result.stderr)
+
     def test_ci(self):
         sha = "a" * 40
         self.assertFalse(ci_summary([], sha)["all_returned_success"])

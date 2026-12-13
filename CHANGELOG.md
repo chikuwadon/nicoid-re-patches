@@ -1,3 +1,25 @@
+## 2.4.6 (2026-12-13)
+
+## ✨ New Features
+
+* **nicoid:** Add configurable uploader information to video menus
+
+## 🐛 Bug Fixes
+
+* **nicoid:** Apply the shared accent-colored setting value style across settings, including content filters and double-tap seek
+* **nicoid:** Keep the save destination label visible and show setting values with the popup video information control
+* **nicoid:** Open the uploader page from video menus and place uploader information below video information
+* **nicoid:** Localize the next-play and add-to-queue actions
+* **nicoid:** Remove the nonfunctional comment and video information language option while preserving other language settings and backup data
+
+## 🔧 Improvements
+
+* **nicoid:** Improve live comment delivery, synchronization, and rendering stability
+* **nicoid:** Improve comment frame pacing, memory handling, and live playback behavior
+* **nicoid:** Improve landscape split-screen resizing and reduce unnecessary view work
+* **nicoid:** Strengthen Android 17 compatibility and secure app-owned login and advertising WebViews
+* **nicoid:** Keep login, logout, saved sessions, and Nico Nico Advertising compatible with the WebView security policy
+
 ## 2.4.5 (2026-12-11)
 
 ## ✨ New Features

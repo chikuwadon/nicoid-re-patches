@@ -18,7 +18,7 @@ import webview_security
 
 
 def main(tools, output, inputs, version='2.4.6-dev.10'):
-    if version not in ('2.4.6-dev.10', '2.4.6'):
+    if version not in ('2.4.6-dev.10', '2.4.6', '2.4.7'):
         raise ValueError('Unsupported candidate version')
     pins = {
         'android.jar': 'cf4aed5e458deb48ddc0ca92fc25156e6f478d9d5c1d948cdd1817a67ee11b32',

@@ -1,6 +1,6 @@
 ## 2.4.6 (2026-12-13)
 
-## ✨ Features
+## ✨ New Features
 
 * **nicoid:** Add an uploader information option to video context menus
 * **nicoid:** Redesign settings summaries to distinguish setting values from descriptions using accent colors and typography

@@ -91,6 +91,17 @@ jobs:
           assert s.count(anchor) == 1
           modules = ["org.junit:junit-bom", "org.junit.platform:junit-platform-commons", "org.junit.platform:junit-platform-engine", "org.junit.platform:junit-platform-launcher"]
           s = s.replace(anchor, anchor + "".join('\n            classpath("' + m + ':6.1.3")' for m in modules))
+          s += """
+          gradle.settingsEvaluated {
+              val selected = buildscript.configurations.getByName("classpath").resolvedConfiguration.resolvedArtifacts
+                  .map { it.moduleVersion.id }
+                  .filter { it.group == "org.junit.platform" }
+              val required = setOf("junit-platform-commons", "junit-platform-engine", "junit-platform-launcher")
+              check(selected.map { it.name }.containsAll(required)) { "Missing JUnit platform modules: $selected" }
+              check(selected.all { it.version == "6.1.3" }) { "Unexpected JUnit platform versions: $selected" }
+              println("Verified JUnit candidate: $selected")
+          }
+          """
           p.write_text(s)
           PY
           ./gradlew --no-daemon buildEnvironment :patches:buildEnvironment :patches:compileJava :patches:compileKotlin

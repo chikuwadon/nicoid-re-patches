@@ -23,8 +23,7 @@ def summarize(values):
 def patch_metrics(paths, diagnostics=False):
     reports = []
     if diagnostics:
-        from compact_log import summarize as summarize_log
-        import hashlib
+        from compact_log import summarize_stream
         import io
     samples = {}
     version = None
@@ -41,10 +40,8 @@ def patch_metrics(paths, diagnostics=False):
         if diagnostics:
             raw = path.read_bytes()
             log = io.TextIOWrapper(io.BytesIO(raw)).read()
-            report = summarize_log(path)
-            if report['sha256'] != hashlib.sha256(raw).hexdigest():
-                raise ValueError(f'Input changed during measurement: {path.name}')
-            reports.append(report)
+            reports.append(summarize_stream(io.BytesIO(raw)))
+            del raw
         else:
             log = path.read_text()
         current = re.findall(r'Source:.*?version="([^"]+)"', log)

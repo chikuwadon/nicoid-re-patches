@@ -29,3 +29,10 @@ dev.9 の設定・メニュー変更と、Android 17 実機で確認済みのパ
 - Android 17 実機で Morphe の適用、ログイン・ログアウト、セッション維持、ニコニ広告の動作を確認済み。これらはユーザーによる実機確認であり、CI の結果とは区別する。Cast は検出・接続・再生を個別に確認する。コメント FPS、ライブ遅延、消費電力の定量比較は実機測定が必要である。ログ共有時は Cookie や認証情報を除く。
 
 適用済み APK の minSdk 14 / targetSdk 29 は [dev.3 の確認結果](../v2.4.6-dev.3/README.md#android-17) を参照する。この候補は Manifest とリソースに差分がない。上記以外の復元、Cast、描画 FPS、ライブ遅延、消費電力は確認対象として残る。
+
+## v2.4.6 再公開の実機確認
+
+- 回帰原因は旧公開物を素の Gradle 出力から生成したことにあり、監査済みの累積 overlay を含む dev.10 の生成経路を正式版番号でも使用する。Cast のクラス監査と異常時停止を維持した。
+- [再生成 CI](https://github.com/chikuwadon/nicoid-re-patches/actions/runs/49053048356) と [CodeQL](https://github.com/chikuwadon/nicoid-re-patches/actions/runs/49053048348) は成功。dev.10 との差分はマニフェストとヘルパーのみ。
+- 2026-12-13、SC-52D / Android 17 / Morphe Manager 2.11.0 / Patcher 2.9.0 で修正版 v2.4.6 の適用と署名が成功。監査で 16,934 → 11,434 クラス、Cast SDK 527 クラスを確認。パッチ処理は 7.572 秒、全体は 12.259 秒。
+- 再公開用 MPP の SHA-256 は `c1b5d107e27b49cf63c39b8d13d882ab8ca9b52bd59741a7d818785f745b2d41`。配布時は `patches-2.4.6.mpp` として同一バイト列を使用する。

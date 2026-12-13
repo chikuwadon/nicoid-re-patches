@@ -8,7 +8,7 @@
 
 ## 現在の開発基準と参照マップ
 
-- v2.4.6 の旧公開物は実機パッチ適用失敗のため公開ページ削除済み。旧タグは実機合格まで維持する。再公開候補は dev.10 の監査済み生成経路から正式版番号で構築し、実機合格した同一 MPP の SHA-256 を固定する。Gradle 再構築物への差し替えは禁止。再公開前に正式版生成経路と承認済み16項目の一致を確認する。
+- v2.4.6 の旧公開物は実機パッチ適用失敗のため公開ページ削除済み。修正版は Android 17 実機で適用合格済み。旧タグの更新は同一 main SHA の verify-main、verify-release-mpp、CodeQL 成功後に限定する。再公開候補は dev.10 の監査済み生成経路から正式版番号で構築し、実機合格した同一 MPP の SHA-256 を固定する。Gradle 再構築物への差し替えは禁止。再公開前に正式版生成経路と承認済み16項目の一致を確認する。
 
 2026-12-13 に v2.4.6 を正式公開済み。基準候補は実機動作確認済みの v2.4.6-dev.10（dev HEAD `0efea35ed0aae607391ec809de11a69d964f221d`）。公開タグ `v2.4.6` は main commit `db64f25676c4512b3a6adffd6cfd7f924f766ed4`、MPP `patches-2.4.6.mpp` の SHA-256 は `0948192ace0d5dc61dd96418ef1595b507644ba09e07153464c5ed9658b2eb75`。Release Actions run `49049906351`、main の verify-main / verify-release-mpp / CodeQL はすべて成功。公開後の dev 同期は履歴分岐により自動 fast-forward が停止したため、履歴を書き換えず通常のマージで統合する。次回リリースでは同一 main SHA の必須検証、固定 MPP、公開タグ・資産ハッシュを個別に照合する。
 
@@ -21,7 +21,7 @@
 | v2.4.1-dev の過去の作業・検証 | `porting/revisions/v2.4.1-dev.10/README.md` → `v2.4.1-dev.1` の候補ビルドと回帰テスト |
 | v2.4.3～v2.4.4 の変更・検証 | 対象タグ・CHANGELOG・stage/overlay。スワイプシーク、Predictive Back、Cast 検出・再生クラッシュ、横画面分割幅・履歴保持とスクロール復元の回帰を確認 |
 | v2.4.5 の現行配布経路 | `.github/scripts/prepare-v2.4.5-mpp.sh` → `porting/revisions/v2.4.5-release/inputs/patches-2.4.5.mpp` と版固有の検証。固定 MPP の検証とソースからの再構築を区別する |
-| v2.4.6 の正式版候補 | `.github/scripts/prepare-v2.4.6-mpp.sh` → `.github/scripts/stage-v2.4.6-mpp.sh` → `.github/scripts/verify-v2.4.6-prepared-release.py`。main の同一 SHA から再構築し、MPP をハッシュ固定した後にのみ semantic-release が公開する |
+| v2.4.6 の正式版候補 | `.github/scripts/prepare-v2.4.6-mpp.sh` → `.github/scripts/stage-v2.4.6-mpp.sh` → `.github/scripts/verify-v2.4.6-prepared-release.py`。実機合格済み MPP を固定ハッシュで検証し、一度限りの再公開ワークフローで公開する |
 | v2.4.6-dev.9～dev.10 | 各 revision README → `build.py`、`check_ui.py`。設定・言語・動画メニューとバックアップ互換性を維持し、dev.10 はログインとニコニ広告の WebView を強化。dev.9 と dev.4 の適用時警告解消は Android 17 実機確認済み。dev.10 は Morphe 適用、ログイン・ログアウト、セッション維持、ニコニ広告の実機動作確認済み。Cast とコメント FPS・ライブ遅延・消費電力の定量測定は別途扱う |
 | 再生、コメント、一覧、UI、通信 | 対象版の stage/overlay とパッチの呼び出し経路を追い、最後に適用される実装を特定。例：v2.3.3-dev.24 は一覧復元、dev.38/40 は Back、dev.45 は品質監査、dev.52 は描画、dev.53 は最終調整の入口 |
 | 検証 | `porting/tests/`、対象 revision のテスト、`.github/scripts/verify_android_mpp.py`、`verify_runtime_inventory.py`、対象版の release contract、`.github/workflows/` |
@@ -33,7 +33,7 @@
 ## ビルド入力と履歴の区別
 
 - 現行 Gradle は累積ペイロード経路を使用する。ベース→順序付き overlay→DEX/リソース→MPP→対象 APK へのパッチ適用→実機確認を区別する。元 APK やテスト用 stub、JVM メタデータ JAR は配布 MPP と同一ではない。
-- v2.4.0 は承認済み RC の固定ハッシュによる昇格。v2.4.5 は prepare スクリプトが固定入力 MPP の SHA-256、版番号、構造、release contract を検証する。v2.4.6 は安定版 version の main ソースから MPP を再構築し、`RUNNER_TEMP` のロックで公開物とのバイト一致を検査する。固定 MPP の検証だけで現行ソースからの再構築成功を断定しない。artifact 消失時は承認・検証を迂回せず、対象版の固定入力と手順を確認する。
+- v2.4.0 は承認済み RC の固定ハッシュによる昇格。v2.4.5 は prepare スクリプトが固定入力 MPP の SHA-256、版番号、構造、release contract を検証する。v2.4.6 は監査済みの実機合格 MPP を昇格し、`RUNNER_TEMP` のロックで公開物とのバイト一致を検査する。固定 MPP の検証だけで現行ソースからの再構築成功を断定しない。artifact 消失時は承認・検証を迂回せず、対象版の固定入力と手順を確認する。
 - `porting/revisions/` は履歴専用ではない。旧版名でも累積入力、復元用の固定資材、recovery Gradle、回帰テスト、再現性の基礎を含む。版名・重複・古さだけで削除・移動・検索対象から永久除外しない。現在のビルドで使用しないと確認しても、過去版再現用に維持する。
 - `porting/original-to-mod.patch`、古い Java/Smali スナップショット、`porting/quality-audit/README.md` 等は起点または当時の資料。参照先が現在の出力に結び付くかは対象版の設定で確認する。ファイル名が同じでも最終 overlay を確認する。
 

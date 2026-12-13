@@ -34,7 +34,7 @@ jobs:
           from pathlib import Path
 
           notes = Path(".github/release-notes/v2.4.7.md").read_bytes()
-                    assert notes.count(b"* **nicoid:**") == 1
+          assert notes.count(b"* **nicoid:**") == 1
           assert notes.decode().strip() == json.loads(Path("patches-bundle.json").read_text())["description"]
           PY
       - name: Verify draft and publish

@@ -17,7 +17,9 @@ import login_security
 import webview_security
 
 
-def main(tools, output, inputs):
+def main(tools, output, inputs, version='2.4.6-dev.10'):
+    if version not in ('2.4.6-dev.10', '2.4.6'):
+        raise ValueError('Unsupported candidate version')
     pins = {
         'android.jar': 'cf4aed5e458deb48ddc0ca92fc25156e6f478d9d5c1d948cdd1817a67ee11b32',
         'ecj.jar': '01f5a92ac19bb2b3bf85e295a68f2c73c264369109158b566ce9b490af982948',
@@ -74,11 +76,11 @@ def main(tools, output, inputs):
         prior['settings'].audit_source = audit_source
         steps = tuple(prior[name] for name in (
             'build_login', 'frames', 'livedraw', 'platform246', 'live', 'jumbo'))
-        build(tools, output, version='2.4.6-dev.10',
+        build(tools, output, version=version,
               extra=(*steps, SimpleNamespace(apply=apply)),
               bundle_step=lambda old, root, java: prior['checked_bundle'](old, root, java, inputs),
               additions=additions, equivalent=prior['equivalent'])
 
 
 if __name__ == '__main__':
-    main(*(Path(arg).resolve() for arg in sys.argv[1:]))
+    main(*(Path(arg).resolve() for arg in sys.argv[1:4]), *sys.argv[4:])

@@ -24,6 +24,7 @@ v2.4.7 の実機合格済み MPP は Actions run 49057099610 の候補で、SHA-
 | v2.4.3～v2.4.4 の変更・検証 | 対象タグ・CHANGELOG・stage/overlay。スワイプシーク、Predictive Back、Cast 検出・再生クラッシュ、横画面分割幅・履歴保持とスクロール復元の回帰を確認 |
 | v2.4.5 の現行配布経路 | `.github/scripts/prepare-v2.4.5-mpp.sh` → `porting/revisions/v2.4.5-release/inputs/patches-2.4.5.mpp` と版固有の検証。固定 MPP の検証とソースからの再構築を区別する |
 | v2.4.6 の正式版候補 | `.github/scripts/prepare-v2.4.6-mpp.sh` → `.github/scripts/stage-v2.4.6-mpp.sh` → `.github/scripts/verify-v2.4.6-prepared-release.py`。実機合格済み MPP を固定ハッシュで検証し、一度限りの再公開ワークフローで公開する |
+| v2.5.0 の正式版候補 | `porting/revisions/v2.5.0-release/README.md` → 旧公開 MPP から固定候補を復元し、同一 main SHA の必須 CI 後に専用の手動公開処理を使用 |
 | v2.5.0-rc.1 の検証候補 | `porting/revisions/v2.5.0-rc.1/README.md` → dev.11 を基にする累積 overlay と固定 MPP の照合。Patcher 2.8.2 / 2.9.0 適用済み。RC 固有の実機確認後に正式版準備へ進む |
 | v2.4.8-dev.11 の動画タブ | `porting/revisions/v2.4.8-dev.11/README.md` → 固定 v2.4.7 を基準に差分を組み立てる `build.py`。Morphe Patcher 2.8.2 / 2.9.0 で適用を確認、実機検証は未実施。正式版のビルド・公開経路とは分離する |
 | v2.4.6-dev.9～dev.10 | 各 revision README → `build.py`、`check_ui.py`。設定・言語・動画メニューとバックアップ互換性を維持し、dev.10 はログインとニコニ広告の WebView を強化。dev.9 と dev.4 の適用時警告解消は Android 17 実機確認済み。dev.10 は Morphe 適用、ログイン・ログアウト、セッション維持、ニコニ広告の実機動作確認済み。Cast とコメント FPS・ライブ遅延・消費電力の定量測定は別途扱う |

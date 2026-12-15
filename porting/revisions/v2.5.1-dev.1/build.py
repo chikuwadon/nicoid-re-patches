@@ -37,7 +37,7 @@ def inventory(tree):
             for path in tree.rglob('*.smali')}
 
 
-def build(*, base_version, baseline_hash, version, patch, changed_class):
+def build(*, base_version, baseline_hash, version, patch, changed_classes):
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--baseline', required=True, type=Path)
     parser.add_argument('--tools', required=True, type=Path)
@@ -60,8 +60,9 @@ def build(*, base_version, baseline_hash, version, patch, changed_class):
         decode = java + ['org.jf.baksmali.Main', 'd', '-a', '28', '-j', '3', '--sequential-labels']
         run(decode + ['-o', source, base_dex], check=True)
         before = inventory(source)
-        run(['patch', '-d', source, '-p1', '--batch', '--forward', '--fuzz=0',
-             '-i', patch], check=True)
+        if patch is not None:
+            run(['patch', '-d', source, '-p1', '--batch', '--forward', '--fuzz=0',
+                 '-i', patch], check=True)
         for name, occurrences in VERSION_FILES.items():
             path = source / name
             content = path.read_text()
@@ -71,7 +72,7 @@ def build(*, base_version, baseline_hash, version, patch, changed_class):
         expected = inventory(source)
         require(before.keys() == expected.keys(), 'Runtime class inventory changed')
         require({name for name in before if before[name] != expected[name]}
-                == {changed_class, *VERSION_FILES}, 'Unexpected changed classes')
+                == {*changed_classes, *VERSION_FILES}, 'Unexpected changed classes')
 
         new_dex = work / 'candidate.dex'
         run(java + ['org.jf.smali.Main', 'a', '-a', '28', '-j', '1',
@@ -83,7 +84,7 @@ def build(*, base_version, baseline_hash, version, patch, changed_class):
         after = inventory(rebuilt)
         require(before.keys() == after.keys(), 'Assembled class inventory changed')
         changed = {name for name in before if before[name] != after[name]}
-        require(changed == {changed_class, *VERSION_FILES}, f'Unexpected changes after assembly: {sorted(changed)}')
+        require(changed == {*changed_classes, *VERSION_FILES}, f'Unexpected changes after assembly: {sorted(changed)}')
         roundtrip = work / 'round-trip.dex'
         run(java + ['org.jf.smali.Main', 'a', '-a', '28', '-j', '1',
                     '-o', roundtrip, rebuilt], check=True)
@@ -112,4 +113,4 @@ def build(*, base_version, baseline_hash, version, patch, changed_class):
 
 if __name__ == '__main__':
     build(base_version='2.5.0', baseline_hash=BASELINE_HASH, version=VERSION,
-          patch=HERE / 'player-gesture.patch', changed_class='e/e/a/TabPager233.smali')
+          patch=HERE / 'player-gesture.patch', changed_classes={'e/e/a/TabPager233.smali'})

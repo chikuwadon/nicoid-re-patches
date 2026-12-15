@@ -15,7 +15,6 @@ VERSION = '2.5.1-dev.1'
 BASELINE_HASH = 'e5626378a0bc642f9579a0c3dde413ccb72f2d9918bda5f78f82125ecf2e97a8'
 HELPERS = 'nicoid/helpers.mpe'
 MANIFEST = 'META-INF/MANIFEST.MF'
-PAGER = 'e/e/a/TabPager233.smali'
 VERSION_FILES = {
     'e/e/a/PatchVersion237.smali': 1,
     'e/e/a/ModernShorts.smali': 2,
@@ -38,14 +37,14 @@ def inventory(tree):
             for path in tree.rglob('*.smali')}
 
 
-def main():
+def build(*, base_version, baseline_hash, version, patch, changed_class):
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--baseline', required=True, type=Path)
     parser.add_argument('--tools', required=True, type=Path)
     parser.add_argument('--out', required=True, type=Path)
     args = parser.parse_args()
     require(not args.out.exists() and not args.out.is_symlink(), 'Output already exists')
-    require(digest(args.baseline.read_bytes()) == BASELINE_HASH, 'Wrong v2.5.0 MPP')
+    require(digest(args.baseline.read_bytes()) == baseline_hash, f'Wrong {base_version} MPP')
 
     pins = json.loads((HERE.parent / 'v2.5.0-rc.1' / 'assemble-tools.json').read_text())
     jars = [args.tools / name for name in sorted(pins)]
@@ -62,17 +61,17 @@ def main():
         run(decode + ['-o', source, base_dex], check=True)
         before = inventory(source)
         run(['patch', '-d', source, '-p1', '--batch', '--forward', '--fuzz=0',
-             '-i', HERE / 'player-gesture.patch'], check=True)
+             '-i', patch], check=True)
         for name, occurrences in VERSION_FILES.items():
             path = source / name
             content = path.read_text()
-            require(content.count('2.5.0') == occurrences, f'Unexpected version in {name}')
-            path.write_text(content.replace('2.5.0', VERSION))
+            require(content.count(base_version) == occurrences, f'Unexpected version in {name}')
+            path.write_text(content.replace(base_version, version))
 
         expected = inventory(source)
         require(before.keys() == expected.keys(), 'Runtime class inventory changed')
         require({name for name in before if before[name] != expected[name]}
-                == {PAGER, *VERSION_FILES}, 'Unexpected changed classes')
+                == {changed_class, *VERSION_FILES}, 'Unexpected changed classes')
 
         new_dex = work / 'candidate.dex'
         run(java + ['org.jf.smali.Main', 'a', '-a', '28', '-j', '1',
@@ -84,17 +83,17 @@ def main():
         after = inventory(rebuilt)
         require(before.keys() == after.keys(), 'Assembled class inventory changed')
         changed = {name for name in before if before[name] != after[name]}
-        require(changed == {PAGER, *VERSION_FILES}, f'Unexpected changes after assembly: {sorted(changed)}')
+        require(changed == {changed_class, *VERSION_FILES}, f'Unexpected changes after assembly: {sorted(changed)}')
         roundtrip = work / 'round-trip.dex'
         run(java + ['org.jf.smali.Main', 'a', '-a', '28', '-j', '1',
                     '-o', roundtrip, rebuilt], check=True)
         require(roundtrip.read_bytes() == new_dex.read_bytes(), 'Helper DEX round-trip drift')
 
         manifest = baseline.read(MANIFEST)
-        old_version = b'\r\nVersion: 2.5.0\r\n'
+        old_version = f'\r\nVersion: {base_version}\r\n'.encode()
         require(manifest.count(old_version) == 1, 'Unexpected manifest version')
         updates = {HELPERS: new_dex.read_bytes(),
-                   MANIFEST: manifest.replace(old_version, f'\r\nVersion: {VERSION}\r\n'.encode())}
+                   MANIFEST: manifest.replace(old_version, f'\r\nVersion: {version}\r\n'.encode())}
         staged = work / 'candidate.mpp'
         with ZipFile(staged, 'x', compresslevel=9) as candidate:
             for member in baseline.infolist():
@@ -112,4 +111,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    build(base_version='2.5.0', baseline_hash=BASELINE_HASH, version=VERSION,
+          patch=HERE / 'player-gesture.patch', changed_class='e/e/a/TabPager233.smali')

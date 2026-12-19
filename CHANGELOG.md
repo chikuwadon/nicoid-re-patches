@@ -18,7 +18,7 @@
 * nicoid: Reduce memory allocations during image cache key generation
 * nicoid: Improve overall performance and stability
 
-## v2.5.3
+## v2.5.3 (2026-12-19)
 
 ### ✨ New Features
 * nicoid: Add a separate glass-style controls setting for normal playback, off by default
@@ -42,7 +42,7 @@
 * nicoid: Reduce per-row processing while scrolling video lists such as search results, watch history, and rankings
 * nicoid: Remove the shadow from the Niconico Ad button to match the neighboring controls
 
-## v2.5.2
+## v2.5.2 (2026-12-16)
 
 ### 🐛 Bug Fixes
 
@@ -63,7 +63,7 @@
 - **nicoid:** Reduce repeated font and text size updates when drawing Niconico Live comments with different colors or opacity
 - **nicoid:** Avoid unnecessary reads during out-of-range or cancelled seeks when the video server ignores byte-range requests
 
-## v2.5.1
+## v2.5.1 (2026-12-15)
 
 ### 🐛 Bug Fixes
 
@@ -75,7 +75,7 @@
 
 - **nicoid:** Reduce memory allocations when loading cached Shorts thumbnails
 
-## 2.5.0
+## 2.5.0 (2026-12-14)
 
 ## ✨ New Features
 

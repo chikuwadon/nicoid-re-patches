@@ -228,8 +228,6 @@ nicoid-re_log_yyyyMMddHHmmss.txt
 | 元のパッケージ名 | `com.sauzask.nicoid` |
 | 適用後のアプリ名 | **nicoid Re** |
 | 適用後のパッケージ名 | `com.sauzask.nicoid.hls` |
-| 実機での動作確認 | Android 17（Galaxy S23 Ultra、SC-52D） |
-| パッチ適用確認（ホスト） | Morphe Patcher 2.8.2、2.9.0 |
 
 元APKは、次のSHA-256に一致するものを使用してください。
 

@@ -256,7 +256,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]5[.]3[[:space:]]*$' gradle.properties; then
+          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]5[.]4[[:space:]]*$' gradle.properties; then
+            bash -n .github/scripts/prepare-v2.5.4-mpp.sh
+            python3 -m py_compile porting/revisions/v2.5.4-release/build.py porting/revisions/v2.5.4-release/online-metadata.py
+            if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+              NICOID_OFFICIAL_RELEASE_APPROVED=VERIFY bash .github/scripts/prepare-v2.5.4-mpp.sh
+            fi
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]5[.]3[[:space:]]*$' gradle.properties; then
             bash -n .github/scripts/prepare-v2.5.3-mpp.sh
             python3 -m py_compile porting/revisions/v2.5.3-release/restore.py porting/revisions/v2.5.3-release/online-metadata.py
             if [[ "$GITHUB_REF" == refs/heads/main ]]; then

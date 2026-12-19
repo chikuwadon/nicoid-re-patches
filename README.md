@@ -27,7 +27,7 @@ nicoid Reは、nicoidを現在のニコニコ動画の再生形式に対応さ�
 
 ## 導入・更新
 
-nicoid **v6.49**の未改変APKと、Android端末にインストールした**Morphe Manager**を使用します。元APKのSHA-256と動作確認環境は[対応APK](#supported-apk)を参照してください。
+nicoid **v6.49**の元APKと、Android端末にインストールした**Morphe Manager**を使用します。
 
 ### 初めて利用する
 
@@ -40,7 +40,7 @@ nicoid **v6.49**の未改変APKと、Android端末にインストールした**M
 
 「Sources」でnicoid Reの更新ボタン（↻）をタップします。ホーム画面のカードに「Update」が表示されたら、案内に沿って再パッチしてください。
 
-ソースの更新だけでは、インストール済みのアプリには反映されません。元のnicoid **v6.49** APKに新しいパッチを適用し、生成されたアプリで更新してください。
+ソースの更新だけでは、インストール済みのアプリには反映されません。アプリにも新しいパッチを適用する必要があります。
 
 ### 手動でソースを追加する
 
@@ -164,6 +164,7 @@ https://github.com/chikuwadon/nicoid-re-patches
 - **履歴・起動**：ローカル視聴履歴の保存件数と、起動時に前回のタブを開くかを設定可能。
 - **ログイン**：Cookie手動入力によるログインと、設定からのログアウトに対応。
 - **補助機能**：メニューからのアプリ再起動と、設定からのデバッグログ保存に対応。
+- **対応環境**：Android 17に対応。
 - **言語**：日本語・英語・繁體中文に対応。
 - **広告**：広告バナーと広告リクエストを削除。
 
@@ -245,7 +246,7 @@ nicoid-re_log_yyyyMMddHHmmss.txt
 ./gradlew :patches:buildAndroid --no-daemon
 ```
 
-生成されるパッチファイルは`patches/build/libs/*.mpp`です。ビルドには、MorpheのGitHub Packagesを読み取るための認証が必要です。正式配布用MPPの再構築・検証手順は[AGENTS.md](AGENTS.md)を参照してください。
+生成されるパッチファイルは`patches/build/libs/*.mpp`です。ビルドには、MorpheのGitHub Packagesを読み取るための認証が必要です。
 
 ### 配布情報
 

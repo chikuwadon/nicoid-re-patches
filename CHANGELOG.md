@@ -1,4 +1,12 @@
-## v2.5.4
+## v2.5.5 (2026-12-20)
+
+### 🐛 Bug Fixes
+* nicoid: Apply glass styling to the Content Filter and playback button customization dialogs
+* nicoid: Keep the underlying dialog visible and blurred when glass dialogs overlap
+* nicoid: Respect saved NG command filters, including color commands, in videos and live streams
+* nicoid: Prevent newly loaded video comments from disappearing when NG settings change during loading
+
+## v2.5.4 (2026-12-20)
 
 ### 🐛 Bug Fixes
 * nicoid: Fix stale rendering callbacks after video player release

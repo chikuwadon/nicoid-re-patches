@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-20T05:17:28",
-  "description": "## v2.5.5 (2026-12-20)\n\n### 🐛 Bug Fixes\n* nicoid: Apply glass styling to the Content Filter and playback button customization dialogs\n* nicoid: Keep the underlying dialog visible and blurred when glass dialogs overlap\n* nicoid: Respect saved NG command filters, including color commands, in videos and live streams\n* nicoid: Prevent newly loaded video comments from disappearing when NG settings change during loading",
-  "download_url": "https://github.com/chikuwadon/nicoid-re-patches/releases/download/v2.5.5/patches-2.5.5.mpp",
+  "created_at": "2026-12-20T14:13:24",
+  "description": "## v2.5.6 (2026-12-20)\n\n### ✨ New Features\n* nicoid: Add the current video to a local playlist directly from the playback menu\n\n### 🐛 Bug Fixes\n* nicoid: Apply video menu visibility and order settings correctly to popup and background playback\n* nicoid: Show Add to Mylist and Add to Temporary Mylist in watch history when available",
+  "download_url": "https://github.com/chikuwadon/nicoid-re-patches/releases/download/v2.5.6/patches-2.5.6.mpp",
   "signature_download_url": "",
-  "version": "2.5.5"
+  "version": "2.5.6"
 }

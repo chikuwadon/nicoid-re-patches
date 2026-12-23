@@ -7,6 +7,11 @@ case "${NICOID_OFFICIAL_RELEASE_APPROVED:-}:${GITHUB_REF:-}" in
   *) exit 1 ;;
 esac
 grep -Fxq 'version = 2.6.2' gradle.properties
+# ECJ 3.38 and the reviewed ASM transformation use Java 21.
+# Preserve the workflow's separate Java 25 verification environment.
+export JAVA_HOME="${JAVA_HOME_21_X64:?Java 21 toolchain required}"
+export PATH="$JAVA_HOME/bin:$PATH"
+java -version
 w=$(mktemp -d)
 trap 'rm -rf "$w"' EXIT
 export GH_TOKEN="${GH_TOKEN:-${GITHUB_TOKEN:-}}"

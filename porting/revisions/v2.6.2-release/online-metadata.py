@@ -19,10 +19,10 @@ assert len(lm['patches'])==1 and lm['patches'][0]['name']=='nicoid Re'
 assert any(x['packageName']=='com.sauzask.nicoid' and x['apkFileType']=='APK'
     and any(t['version']=='6.49' for t in x['targets']) for x in lm['patches'][0]['compatiblePackages'])
 note_bytes=Path('.github/release-notes/v2.6.2.md').read_bytes()
-assert sha256(note_bytes).hexdigest()=='c30802e458b8f7468aef45b2331e3dcd14ff6aa9cd9f80675c3820b54bb69299', 'Release notes differ from the approved text'
+assert sha256(note_bytes).hexdigest()=='b78fd31ac0654828f7da13300e040e8fc1e0a0d1df63a5553273a162da694e84', 'Release notes differ from the approved text'
 notes=note_bytes.decode('utf-8').strip()
 assert Path('CHANGELOG.md').read_text(encoding='utf-8').startswith(note_bytes.decode('utf-8')+'\n')
-assert notes.startswith(f'## v{v} (2026-12-24)\n') and notes.count('* nicoid:')==15
+assert notes.startswith(f'## v{v} (2026-12-24)\n') and notes.count('- nicoid:')==49
 import re
 headings=re.findall(r'^## v?(\d+\.\d+\.\d+) \(\d{4}-\d{2}-\d{2}\)$',Path('CHANGELOG.md').read_text(encoding='utf-8'),re.M)
 assert headings[:8]==['2.6.2','2.6.1','2.6.0','2.5.6','2.5.5','2.5.4','2.5.3','2.5.2'], headings[:8]

@@ -4,7 +4,12 @@ P = pathlib.Path
 here = P(__file__).resolve().parent
 base, tools, out = [P(x).resolve() for x in sys.argv[1:]]
 sha = lambda b: hashlib.sha256(b).hexdigest()
-assert sha(base.read_bytes()) == '02298fa4348e7ea55a16bd778394ed6527fbcf6e240a1f4802ece2593fa2cbd5'
+# The original private dev.3 and the source replay differ only in DEX item layout.
+# Both inputs reproduce the same byte-pinned dev.4 MPP.
+assert sha(base.read_bytes()) in {
+    '02298fa4348e7ea55a16bd778394ed6527fbcf6e240a1f4802ece2593fa2cbd5',
+    'cd9c8e8758cbab713288fc44290adfc80133c9ff072dbeacc27c5c5a783c8949',
+}
 pins = json.loads((here/'inputs.json').read_text())
 for name, pin in pins.items():
     assert sha((tools/name).read_bytes()) == pin['sha256'], name

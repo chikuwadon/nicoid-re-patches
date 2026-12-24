@@ -1,0 +1,2 @@
+package android.view;
+public class ViewPropertyAnimator {public void cancel(){}public ViewPropertyAnimator alpha(float a){return this;}public ViewPropertyAnimator setDuration(long d){return this;}public void start(){}}

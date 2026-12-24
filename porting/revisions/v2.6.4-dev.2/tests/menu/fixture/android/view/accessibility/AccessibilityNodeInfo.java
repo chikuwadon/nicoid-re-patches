@@ -1,0 +1,2 @@
+package android.view.accessibility;
+public class AccessibilityNodeInfo {public static class AccessibilityAction {public final int id;public AccessibilityAction(int a,CharSequence s){id=a;}}public int last;public void addAction(AccessibilityAction a){last=a.id;}}

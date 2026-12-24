@@ -1,0 +1,2 @@
+package android.graphics.drawable;
+public abstract class Drawable {final android.graphics.Rect r=new android.graphics.Rect();public abstract void draw(android.graphics.Canvas c);public android.graphics.Rect getBounds(){return r;}public void setBounds(int l,int t,int x,int y){r.l=l;r.t=t;r.r=x;r.b=y;}public void invalidateSelf(){} }

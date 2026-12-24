@@ -1,0 +1,2 @@
+package android.view;
+public class WindowInsets {public int getSystemWindowInsetLeft(){return 10;}public int getSystemWindowInsetTop(){return 25;}public int getSystemWindowInsetRight(){return 7;}public int getSystemWindowInsetBottom(){return 11;}public DisplayCutout getDisplayCutout(){if(android.os.Build.VERSION.SDK_INT<28)throw new AssertionError("unsupported cutout");return new DisplayCutout();}}

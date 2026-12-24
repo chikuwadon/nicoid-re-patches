@@ -1,0 +1,3 @@
+package android.view;
+
+public class ViewGroup extends View {public final java.util.List<View> children=new java.util.ArrayList<>();public ViewGroup(android.content.Context c){super(c);}public void addView(View v){children.add(v);}public void addView(View v,LayoutParams p){v.setLayoutParams(p);children.add(v);}public void removeView(View v){children.remove(v);}public void removeAllViews(){children.clear();}public static class LayoutParams {public int topMargin,gravity,width,height;public LayoutParams(int w,int h){width=w;height=h;}public LayoutParams(int w,int h,int z){width=w;height=h;gravity=z;}public LayoutParams(int w,int h,float z){}}}

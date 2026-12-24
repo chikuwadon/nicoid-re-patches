@@ -1,0 +1,2 @@
+package android.graphics;
+public class Rect {public int l,t,r,b;public int width(){return r-l;}public int height(){return b-t;}public float exactCenterX(){return (l+r)*.5f;}public float exactCenterY(){return (t+b)*.5f;}}

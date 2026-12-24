@@ -1,0 +1,2 @@
+package android.text;
+public class SpannableString implements CharSequence {final String s;public SpannableString(String s){this.s=s;}public int length(){return s.length();}public char charAt(int n){return s.charAt(n);}public CharSequence subSequence(int a,int b){return s.subSequence(a,b);}public String toString(){return s;}public void setSpan(Object o,int a,int b,int f){if(a<0||b<a||b>s.length())throw new AssertionError();}}

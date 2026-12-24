@@ -1,0 +1,2 @@
+package e.e.a;
+public final class BikeRunSelector {public static android.view.View anchor;public static void showFor(android.view.View v){if(!(v.getContext() instanceof android.app.Activity)||!(v.getTag() instanceof android.app.AlertDialog))throw new AssertionError(); anchor=v;}}

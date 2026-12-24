@@ -1,0 +1,3 @@
+package android.view;
+
+public class Choreographer {public interface FrameCallback{void doFrame(long t);}public static final Choreographer c=new Choreographer();public static Choreographer getInstance(){return c;}public java.util.Set<FrameCallback> pending=new java.util.HashSet<>();public void postFrameCallback(FrameCallback x){if(!pending.add(x))throw new AssertionError("duplicate frame");}public void removeFrameCallback(FrameCallback x){pending.remove(x);}public void frame(long n){for(FrameCallback x:new java.util.ArrayList<>(pending)){pending.remove(x);x.doFrame(n);}}}

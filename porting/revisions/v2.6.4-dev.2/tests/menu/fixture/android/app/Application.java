@@ -1,0 +1,3 @@
+package android.app;
+
+public class Application extends android.content.Context {public final java.util.Set<ActivityLifecycleCallbacks> callbacks=new java.util.HashSet<>();public void registerActivityLifecycleCallbacks(ActivityLifecycleCallbacks l){callbacks.add(l);}public void unregisterActivityLifecycleCallbacks(ActivityLifecycleCallbacks l){callbacks.remove(l);}public interface ActivityLifecycleCallbacks{void onActivityPaused(Activity a);void onActivityResumed(Activity a);void onActivityStopped(Activity a);void onActivityDestroyed(Activity a);void onActivityCreated(Activity a,android.os.Bundle b); void onActivityStarted(Activity a);void onActivitySaveInstanceState(Activity a,android.os.Bundle b);}}

@@ -1,0 +1,144 @@
+weapon	0	shot	前方ショット	攻撃速度	ハイパーレーザー
+weapon	1	rear	後方ショット	弾速	リアバラージ
+weapon	2	spread	拡散弾	発射数	メガスプレッド
+weapon	3	pierce	貫通弾	貫通力	レールガン
+weapon	4	missile	誘導ミサイル	ボス特効	ミサイルスウォーム
+weapon	5	blade	回転ブレード	発射数	サイクロン
+weapon	6	hammer	回転ハンマー	攻撃力	タイタンハンマー
+weapon	7	chain	回転チェーン	攻撃範囲	チェーンテンペスト
+weapon	8	satellite	衛星ビット	攻撃速度	オービタルアレイ
+weapon	9	saw	回転ノコギリ	持続時間	デスソー
+weapon	10	trail	火炎トレイル	加速性能	ヘルロード
+weapon	11	mine	地雷	攻撃範囲	クラスター地雷
+weapon	12	spike	スパイク	貫通力	スパイクフィールド
+weapon	13	poison	毒沼	状態異常強化	ヴェノムフィールド
+weapon	14	turret	設置タレット	持続時間	フォートレス
+weapon	15	lightning	落雷	攻撃範囲	サンダーストーム
+weapon	16	fireball	火球	攻撃力	メテオ
+weapon	17	ice	氷結弾	持続時間	アブソリュートゼロ
+weapon	18	tornado	竜巻	攻撃範囲	テンペスト
+weapon	19	plasma	プラズマ	弾速	プラズマキャノン
+weapon	20	land	着地衝撃波	強化サスペンション	アースクエイク
+weapon	21	wheelie	ウィリー衝撃波	高性能タイヤ	ホイールストーム
+weapon	22	stomp	踏みつけ爆発	連続撃破強化	チェインバースト
+weapon	23	jump	ジャンプ斬撃	軽量フレーム	スカイカッター
+weapon	24	boost	加速ソニックブーム	加速性能	マッハウェーブ
+weapon	25	laser	レーザー	クリティカル率	プリズムレーザー
+weapon	26	boomerang	ブーメラン	弾速	クロスブーメラン
+weapon	27	blackhole	ブラックホール	マグネット	シンギュラリティ
+weapon	28	barrier	反射バリア	アーマー	ミラーフォート
+weapon	29	drone	ドローン	クリティカル率	スウォーム
+passive	0	攻撃力
+passive	1	攻撃速度
+passive	2	攻撃範囲
+passive	3	発射数
+passive	4	貫通力
+passive	5	弾速
+passive	6	持続時間
+passive	7	クリティカル率
+passive	8	軽量フレーム
+passive	9	高性能タイヤ
+passive	10	強化サスペンション
+passive	11	空中制御
+passive	12	加速性能
+passive	13	ブレーキ性能
+passive	14	最大ライフ
+passive	15	アーマー
+passive	16	ライフ回復
+passive	17	回避率
+passive	18	無敵時間延長
+passive	19	ダメージ反射
+passive	20	マグネット
+passive	21	経験値増加
+passive	22	幸運
+passive	23	再抽選
+passive	24	強化候補追加
+passive	25	レア報酬率上昇
+passive	26	敵出現数増加
+passive	27	ボス特効
+passive	28	状態異常強化
+passive	29	連続撃破強化
+ultimate	0	メイルストローム	サイクロン	デスソー
+ultimate	1	オーバードライブ	ハイパーレーザー	プリズムレーザー
+ultimate	2	ストームゼロ	サンダーストーム	アブソリュートゼロ
+ultimate	3	インフェルノ	ヘルロード	メテオ
+ultimate	4	カタクリズム	アースクエイク	チェインバースト
+ultimate	5	アルマダ	スウォーム	オービタルアレイ
+ultimate	6	イベントホライズン	シンギュラリティ	テンペスト
+ultimate	7	アイアンシタデル	ミラーフォート	フォートレス
+enemy	0	E01	スライム
+enemy	1	E02	ランナー
+enemy	2	E03	ホッパー
+enemy	3	E04	モグラ
+enemy	4	E05	カニ
+enemy	5	E06	イノシシ
+enemy	6	E07	クローラー
+enemy	7	E08	ローラー
+enemy	8	E09	スネーク
+enemy	9	E10	ゴーレム幼体
+enemy	10	E11	スプリンター
+enemy	11	E12	スパイダー
+enemy	12	E13	コウモリ
+enemy	13	E14	カラス
+enemy	14	E15	ハチ
+enemy	15	E16	フクロウ
+enemy	16	E17	トンボ
+enemy	17	E18	ワスプ
+enemy	18	E19	クラゲ
+enemy	19	E20	飛行ドローン
+enemy	20	E21	編隊鳥
+enemy	21	E22	グライダー
+enemy	22	E23	アーチャー
+enemy	23	E24	砲台
+enemy	24	E25	ボマー
+enemy	25	E26	レーザー機
+enemy	26	E27	毒吐き
+enemy	27	E28	氷術師
+enemy	28	E29	雷術師
+enemy	29	E30	スナイパー
+enemy	30	E31	シールド兵
+enemy	31	E32	タートル
+enemy	32	E33	重戦車
+enemy	33	E34	装甲鳥
+enemy	34	E35	岩石獣
+enemy	35	E36	バリア機
+enemy	36	E37	分裂スライム
+enemy	37	E38	召喚師
+enemy	38	E39	ゴースト
+enemy	39	E40	ヒーラー
+enemy	40	E41	吸引機
+enemy	41	E42	ミミック
+enemy	42	E43	自爆機
+enemy	43	E44	ワープ獣
+enemy	44	E45	赤いランナー
+enemy	45	E46	巨大ホッパー
+enemy	46	E47	装甲ワスプ
+enemy	47	E48	重砲機
+enemy	48	E49	大召喚師
+enemy	49	E50	嵐の精霊
+enemy	50	E51	草原の巨獣
+enemy	51	E52	森の守護者
+enemy	52	E53	都市の重機
+enemy	53	E54	工場の巨兵
+enemy	54	E55	山岳の岩竜
+enemy	55	E56	砂漠の巨虫
+enemy	56	E57	氷の巨人
+enemy	57	E58	火山竜
+enemy	58	E59	天空の王
+enemy	59	E60	異次元の核
+area	0	草原	草原の巨獣
+area	1	森林	森の守護者
+area	2	市街地	都市の重機
+area	3	工業地帯	工場の巨兵
+area	4	山岳	山岳の岩竜
+area	5	砂漠	砂漠の巨虫
+area	6	雪原	氷の巨人
+area	7	洞窟	山岳の岩竜
+area	8	火山	火山竜
+area	9	海岸	草原の巨獣（変種）
+area	10	湿地	森の守護者
+area	11	廃墟	都市の重機
+area	12	地下研究所	工場の巨兵
+area	13	天空	天空の王
+area	14	宇宙	異次元の核
+area	15	異次元	異次元の核

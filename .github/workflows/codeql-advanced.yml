@@ -2,7 +2,7 @@ name: CodeQL (Java/Kotlin, Python, JavaScript, Actions)
 
 on:
   push:
-    branches: [main, dev, audit/v263-ui-tools, release/v2.2.0-prep, release/v2.6.2-prep]
+    branches: [main, dev, work/candidate-264-1, audit/v263-ui-tools, release/v2.2.0-prep, release/v2.6.2-prep]
   pull_request:
     branches: [main, dev]
   schedule:
@@ -261,6 +261,15 @@ jobs:
       - name: Trace audit-candidate runtime and tool sources
         if: github.ref == 'refs/heads/audit/v263-ui-tools' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/release/v2.6.3-prep'
         run: python3 porting/revisions/v2.6.3-dev.9/trace_sources.py "$RUNNER_TEMP/v263-source-inputs" "$RUNNER_TEMP/v263-traced-source" --javac "$JAVA_HOME_21_X64/bin/javac" --java21-home "$JAVA_HOME_21_X64"
+      - name: Trace and verify private candidate sources
+        if: github.ref == 'refs/heads/work/candidate-264-1'
+        run: |
+          set -euo pipefail
+          sdk="$RUNNER_TEMP/candidate-android.jar"
+          curl --proto '=https' --proto-redir '=https' -fLsS --retry 2 --max-time 180 \
+            https://repo.maven.apache.org/maven2/org/robolectric/android-all/9-robolectric-4913185-2/android-all-9-robolectric-4913185-2.jar -o "$sdk"
+          echo "cf4aed5e458deb48ddc0ca92fc25156e6f478d9d5c1d948cdd1817a67ee11b32  $sdk" | sha256sum -c -
+          python3 porting/revisions/v2.6.4-dev.1/host_tests.py --sdk "$sdk"
       - name: Analyze CodeQL Java/Kotlin
         uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:

@@ -330,7 +330,7 @@ jobs:
         run: |
           export JAVA_HOME="${JAVA_HOME_21_X64:?Java 21 toolchain required}"
           export PATH="$JAVA_HOME/bin:$PATH"
-          python3 porting/revisions/v2.6.3-dev.8/reproduce.py --cache "$RUNNER_TEMP/v263-inputs" --output "$RUNNER_TEMP/v263-private/candidate.mpp"
+          python3 porting/revisions/v2.6.3-dev.9/reproduce.py --cache "$RUNNER_TEMP/v263-inputs" --output "$RUNNER_TEMP/v263-private/candidate.mpp"
       - name: Inventory selected dependency graphs without modifying the lockfiles
         if: github.ref == 'refs/heads/audit/v263-ui-tools'
         env:

@@ -327,7 +327,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # This audit build must verify the currently generated version rather
       # than assuming an archived development version.
-      - name: Verify Gradle MPP identity and staged cumulative payload
+      - name: Verify final distributed MPP identity and staged cumulative payload
         id: candidate
         shell: bash
         run: |
@@ -743,6 +743,7 @@ jobs:
         run: |
           set -euo pipefail
           revision=porting/revisions/v2.0.0-dev.1
+          python3 .github/scripts/prefetch_live_tools.py "$revision"
           python3 "$revision/bootstrap_tools.py"
           python3 "$revision/bootstrap_live.py"
           curl -fLs --retry 2 https://github.com/chikuwadon/nicoid-re-patches/releases/download/v1.11.1/patches-1.11.1.mpp -o /tmp/stable-nicoid.mpp

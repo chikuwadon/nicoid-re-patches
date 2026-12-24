@@ -2,7 +2,7 @@ rootProject.name = "nicoid-re-patches"
 
 pluginManagement {
     providers.gradleProperty("nicoidUpstreamRoot").orNull?.let {
-        includeBuild(file("$it/morphe-patches-gradle-plugin-2.1.2"))
+        includeBuild(file("$it/morphe-patches-gradle-plugin-2.3.1"))
     }
     repositories {
         mavenCentral()
@@ -28,6 +28,7 @@ buildscript {
     dependencies {
         // Latest stable Android Gradle plugin compatible with the Gradle 9.9.x series.
         classpath("com.android.tools.build:gradle:9.5.3")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
 
         // Security updates for AGP / Morphe buildscript transitive dependencies.
         // Constrain resolved versions instead of adding unused buildscript APIs.
@@ -50,7 +51,7 @@ buildscript {
 }
 
 plugins {
-    id("app.morphe.patches") version "2.1.2"
+    id("software.morphe.patches") version "2.3.1"
 }
 
 // Apply dependency security upgrades to all project and plugin classpaths,
@@ -59,7 +60,6 @@ plugins {
 val securityBuildDeps = mapOf(
     "org.antlr:antlr" to "3.5.3",
     "org.antlr:antlr-runtime" to "3.5.3",
-    "app.morphe:morphe-patcher" to "2.9.1",
     "org.bouncycastle:bcprov-jdk18on" to "1.87",
     "org.bouncycastle:bcpkix-jdk18on" to "1.87",
     "org.bouncycastle:bcutil-jdk18on" to "1.87",
@@ -89,6 +89,6 @@ gradle.beforeProject {
 
 providers.gradleProperty("nicoidUpstreamRoot").orNull?.let {
     includeBuild(file("$it/morphe-patcher-2.9.1")) {
-        dependencySubstitution { substitute(module("app.morphe:morphe-patcher")).using(project(":")) }
+        dependencySubstitution { substitute(module("io.github.morpheapp:morphe-patcher")).using(project(":")) }
     }
 }

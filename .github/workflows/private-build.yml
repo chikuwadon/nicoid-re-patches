@@ -338,7 +338,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NICOID_GRAPH_OUTPUT: ${{ runner.temp }}/toolchain-audit/gradle-graph.json
         run: |
-          ./gradlew --no-daemon --no-configuration-cache -I .github/scripts/toolchain-graph.init.gradle v263DependencyAudit
+          ./gradlew --no-daemon --no-parallel --no-configuration-cache -I .github/scripts/toolchain-graph.init.gradle v263DependencyAudit
       - name: Compare selected versions with official metadata
         if: github.ref == 'refs/heads/audit/v263-ui-tools'
         run: |

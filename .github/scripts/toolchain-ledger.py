@@ -5,6 +5,7 @@ import concurrent.futures
 import csv
 import json
 import re
+import subprocess
 import time
 import urllib.error
 import urllib.parse
@@ -49,15 +50,43 @@ def module_versions(ga):
     g, a = ga
     if g in ("software.morphe.patches", "software.morphe", "app.morphe", "io.github.morpheapp") and ("patch" in a):
         repo = "morphe-patches-gradle-plugin" if "plugin" in a else "morphe-patcher"
-        url = GITHUB + repo + "/releases/latest"
-        if repo.endswith("-plugin"):
-            # The plugin publishes tags and Maven packages, not GitHub Releases.
-            url = GITHUB + repo + "/tags?per_page=100"
-            data, error = fetch(url)
-            return [r["name"].lstrip("v") for r in json.loads(data)] if data else [], url, error
+        url = GITHUB + repo + ("/tags?per_page=100" if repo.endswith("-plugin") else "/releases/latest")
         data, error = fetch(url)
-        tag = json.loads(data)["tag_name"].lstrip("v") if data else ""
-        return [tag] if tag else [], url, error
+        if data:
+            resp = json.loads(data)
+            tags = [r["name"] for r in resp] if isinstance(resp, list) else [resp["tag_name"]]
+            return [x.lstrip("v") for x in tags], url, ""
+        # Ordinary public Git refs are an independent official route when the
+        # anonymous GitHub API rate limit is reached. No pushes/credentials.
+        git_url = "https://github.com/MorpheApp/" + repo + ".git"
+        try:
+            proc = subprocess.run(["git", "-c", "credential.helper=", "-c", "http.extraHeader=",
+                                   "ls-remote", "--refs", "--tags", git_url],
+                                  capture_output=True, text=True, timeout=35, check=True)
+            tags = [line.split("refs/tags/", 1)[1].strip().lstrip("v")
+                    for line in proc.stdout.splitlines() if "refs/tags/" in line]
+            if tags: return tags, git_url, ""
+        except (OSError, subprocess.SubprocessError):
+            pass
+        return [], url, error or "empty Git refs"
+    if ga == ("antlr", "antlr"):
+        # Maven also indexes old date-stamped development drops as integers.
+        url = "https://www.antlr2.org/"
+        data, error = fetch(url)
+        m = re.search(rb"Latest version is\s*(?:<[^>]+>\s*)*([0-9]+(?:\.[0-9]+)+)", data, re.I)
+        if m: return [m[1].decode()], url, ""
+        # Fall back to semantic releases from the actual ANTLR 2 coordinate.
+        url = CENTRAL + "antlr/antlr/maven-metadata.xml"
+        data, error = fetch(url)
+        vs = [x.text for x in ET.fromstring(data).findall("versioning/versions/version")
+              if x.text and re.fullmatch(r"2[.][0-9.]+", x.text)] if data else []
+        return vs, url, "" if vs else error or "no ANTLR 2 releases"
+    if ga == ("net.sf.kxml", "kxml2"):
+        # Its old XML omits 2.3.0, but the primary directory lists all shipped versions.
+        url = CENTRAL + "net/sf/kxml/kxml2/"
+        data, error = fetch(url)
+        vs = [v.decode() for v in re.findall(rb'href="([0-9]+(?:[.][0-9]+)+)/"', data)]
+        return vs, url, "" if vs else error or "no listed kxml releases"
     if g.startswith("com.github.MorpheApp"):
         owner_repo = "smali" if g == "com.github.MorpheApp.smali" else urllib.parse.quote(a, safe="")
         return [], "https://github.com/MorpheApp/" + owner_repo, "retain the commit selected by Patcher; refresh with its owning release"
@@ -101,10 +130,24 @@ def maven(a):
         lane = st[2] if st else ""
         candidates = [(stable(w),w) for w in vs if stable(w) and stable(w)[2] == lane]
         latest = max(candidates)[1] if candidates else ""
-        if error or not latest: decision = "retain: upstream pin/metadata unresolved; review upstream"
+        fork_pins = {
+            ("com.github.MorpheApp", "ARSCLib"): ("ARSCLib", "07bc67108bf417ee768a0cb0ecc5eae3217d5dab"),
+            ("com.github.MorpheApp.smali", "smali"): ("smali", "a68ae1212f05b36b47c7dd6c2deac2afe55a0958"),
+            ("com.github.MorpheApp.smali", "smali-util"): ("smali", "a68ae1212f05b36b47c7dd6c2deac2afe55a0958"),
+            ("com.github.MorpheApp.smali", "smali-dexlib2"): ("smali", "a68ae1212f05b36b47c7dd6c2deac2afe55a0958"),
+        }
+        pin = fork_pins.get((g,n))
+        if pin and len(v) >= 10 and pin[1].startswith(v):
+            url, error, latest = "https://github.com/MorpheApp/" + pin[0] + "/commit/" + pin[1], "", ""
+            decision = "retain Patcher-owned immutable fork commit; not a semver release"
+        elif (g,n,v) == ("com.google.guava","listenablefuture","9999.0-empty-to-avoid-conflict-with-guava"):
+            url, latest = CENTRAL+"com/google/guava/listenablefuture/"+v+"/listenablefuture-"+v+".pom", ""
+            decision = "retain Guava-owned empty conflict sentinel; do not replace with the standalone API"
+        elif error or not latest: decision = "retain: upstream pin/metadata unresolved; review upstream"
         elif v == latest or (st and st == stable(latest)): decision = "retain: latest stable on this distribution track"
         elif st and stable(latest)<st: decision = "retain: published metadata does not establish a newer stable version"
         elif g == "org.jetbrains.kotlin": decision = "hold Kotlin family together until CodeQL and Morphe support the newer compiler"
+        elif g == "org.jetbrains.kotlinx": decision = "keep compiler/plugin parent's coroutines or serialization family; independent kotlinx release track, not the Kotlin compiler"
         elif g.startswith(("com.android", "androidx.databinding")): decision = "retain AGP graph; update the owning plugin first and rebuild"
         else: decision = "retain resolved version; test an owning dependency upgrade before overriding transitive ABI"
         rows.append([g,n,v,latest,len(parents),decision,url,error])

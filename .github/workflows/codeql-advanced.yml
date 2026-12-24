@@ -57,7 +57,7 @@ jobs:
           dependency-graph: disabled
       - name: Use the validated Gradle download source
         run: |
-          sed -i 's#https\\://services.gradle.org/distributions/gradle-9.9.4-bin.zip#https\\://downloads.gradle.org/distributions/gradle-9.9.4-bin.zip#' gradle/wrapper/gradle-wrapper.properties
+          sed -i '/^distributionUrl=/s#services\.gradle\.org/distributions/#downloads.gradle.org/distributions/#' gradle/wrapper/gradle-wrapper.properties
           sed -i 's/^networkTimeout=.*/networkTimeout=180000/' gradle/wrapper/gradle-wrapper.properties
           sed -i 's/^retries=.*/retries=2/' gradle/wrapper/gradle-wrapper.properties
           printf '\nsystemProp.org.gradle.internal.http.connectionTimeout=180000\nsystemProp.org.gradle.internal.http.socketTimeout=180000\n' >> gradle.properties

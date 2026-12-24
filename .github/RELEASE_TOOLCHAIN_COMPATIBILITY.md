@@ -1,3 +1,7 @@
+# Private dev.2 compatibility update — 2026-12-24
+
+Node 26.15.1 passed strict installation and release-tool checks with semantic-release 26.0.3. The unused Gradle release plugin was removed because of peer incompatibility. The local npm publication stub remains disabled. Earlier notes below describe previous configurations.
+
 # Release toolchain compatibility notes — 2026-11-16
 
 Scope: **build and GitHub Release tooling only**, no Android application logic or settings changes.

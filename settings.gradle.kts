@@ -57,6 +57,9 @@ plugins {
 // not only the settings script and the :patches project. The Gradle graph
 // submission resolves extension and tooling configurations independently.
 val securityBuildDeps = mapOf(
+    "org.antlr:antlr" to "3.5.3",
+    "org.antlr:antlr-runtime" to "3.5.3",
+    "app.morphe:morphe-patcher" to "2.9.1",
     "org.bouncycastle:bcprov-jdk18on" to "1.87",
     "org.bouncycastle:bcpkix-jdk18on" to "1.87",
     "org.bouncycastle:bcutil-jdk18on" to "1.87",
@@ -85,7 +88,7 @@ gradle.beforeProject {
 }
 
 providers.gradleProperty("nicoidUpstreamRoot").orNull?.let {
-    includeBuild(file("$it/morphe-patcher-2.9.0")) {
+    includeBuild(file("$it/morphe-patcher-2.9.1")) {
         dependencySubstitution { substitute(module("app.morphe:morphe-patcher")).using(project(":")) }
     }
 }

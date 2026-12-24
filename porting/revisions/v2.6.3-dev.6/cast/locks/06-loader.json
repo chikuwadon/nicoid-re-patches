@@ -44,6 +44,20 @@
       "Lapp/nicoid/castvendor/androidx/core/os/CancellationSignal$OnCancelListener;"
     ],
     "input_cast_sha256": "3604194e431077f000237e8247c469ca7626cf3a24b038f5601fc34e39d38cc1",
-    "output_cast_sha256": "783acf96d1e9304e2f48be28d381616d741054864c9921b40034a5962c662f61"
+    "output_cast_sha256": "783acf96d1e9304e2f48be28d381616d741054864c9921b40034a5962c662f61",
+    "reviewed": {
+      "removed_types": [
+        "Lapp/nicoid/castvendor/androidx/loader/content/ModernAsyncTask$4;",
+        "Lapp/nicoid/castvendor/androidx/loader/content/ModernAsyncTask$AsyncTaskResult;",
+        "Lapp/nicoid/castvendor/androidx/loader/content/ModernAsyncTask$InternalHandler;",
+        "Lapp/nicoid/castvendor/androidx/loader/content/ModernAsyncTask$WorkerRunnable;"
+      ],
+      "restored_types": [
+        "Lapp/nicoid/castvendor/androidx/loader/content/CursorLoader;"
+      ],
+      "donor_types": 27,
+      "old_ownership": 22,
+      "component_count": 1
+    }
   }
 ]

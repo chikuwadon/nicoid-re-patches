@@ -29,7 +29,14 @@
     "resource_plan": "vector-plan/resource-plan.json",
     "resource_plan_sha256": "eb262d530396e2239c35154e7c1e0926119aa709aab39d404493cbef28035132",
     "input_cast_sha256": "cd85580539c33052c1d41199378bb9145f430a9db9d86c483f1fa837327870fb",
-    "output_cast_sha256": "3604194e431077f000237e8247c469ca7626cf3a24b038f5601fc34e39d38cc1"
+    "output_cast_sha256": "3604194e431077f000237e8247c469ca7626cf3a24b038f5601fc34e39d38cc1",
+    "reviewed": {
+      "removed_types": [],
+      "restored_types": [],
+      "donor_types": 26,
+      "old_ownership": 25,
+      "component_count": 2
+    }
   },
   {
     "g": "androidx.vectordrawable",

@@ -28,7 +28,8 @@ buildscript {
     dependencies {
         // Latest stable Android Gradle plugin compatible with the Gradle 9.9.x series.
         classpath("com.android.tools.build:gradle:9.5.3")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
+        // CodeQL 2.27.7 rejects Kotlin >= 2.4.30. Match the Morphe plugin.
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")
 
         // Security updates for AGP / Morphe buildscript transitive dependencies.
         // Constrain resolved versions instead of adding unused buildscript APIs.

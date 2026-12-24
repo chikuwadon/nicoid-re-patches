@@ -327,7 +327,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # This audit build must verify the currently generated version rather
       # than assuming an archived development version.
-      - name: Verify final distributed MPP identity and checked-in payload
+      - name: Verify Gradle MPP identity and staged cumulative payload
         id: candidate
         shell: bash
         run: |
@@ -347,7 +347,8 @@ jobs:
               manifest = archive.read("META-INF/MANIFEST.MF").decode()
               assert f"Version: {version}" in manifest, "MPP manifest version mismatch"
               for name in ("nicoid/helpers.mpe", "nicoid/method-delta.dex"):
-                  expected = Path("patches/src/main/resources") / name
+                  # Gradle sourceSets.main uses stageCumulativePayload, not the legacy resources.
+                  expected = Path("patches/build/nicoid/cumulative-resources") / name
                   assert archive.read(name) == expected.read_bytes(), f"Stale packaged payload: {name}"
           print(f"PASS: MPP {version} ZIP, manifest and packaged helper resources")
           PY

@@ -1,0 +1,66 @@
+name: Dependency full audit (manual source push)
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/dependency-full-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve Gradle graphs and npm inventory
+        shell: bash
+        run: |
+          mkdir -p audit
+          chmod +x ./gradlew
+          ./gradlew --version > audit/gradle-version.txt 2>&1 || true
+          ./gradlew :patches:dependencies --console=plain > audit/gradle-patches.txt 2>&1 || true
+          ./gradlew buildEnvironment --console=plain > audit/gradle-buildscript.txt 2>&1 || true
+          ./gradlew :patches:buildEnvironment --console=plain > audit/gradle-patches-buildscript.txt 2>&1 || true
+          ./gradlew :patches:resolvableConfigurations --console=plain > audit/gradle-configurations.txt 2>&1 || true
+          npm ci --ignore-scripts --no-audit > audit/npm-ci.txt 2>&1 || true
+          npm ls --all --json > audit/npm-tree.json 2> audit/npm-tree-errors.txt || true
+          npm outdated --all --json > audit/npm-outdated.json 2> audit/npm-outdated-errors.txt || true
+          python3 - <<'PY'
+          import json,re,urllib.request,xml.etree.ElementTree as ET,csv,pathlib
+          p=pathlib.Path('audit')
+          s=(p/'gradle-patches.txt').read_text(errors='replace')+'\n'+(p/'gradle-buildscript.txt').read_text(errors='replace')+'\n'+(p/'gradle-patches-buildscript.txt').read_text(errors='replace')
+          found={}
+          for g,a,v in re.findall(r'([\w.\-]+):([\w.\-]+):([\w.\-]+)',s):
+              if g in ('project','org.gradle'):continue
+              found.setdefault((g,a),set()).add(v)
+          rows=[]
+          for (g,a),versions in sorted(found.items()):
+              urls=[f'https://repo.maven.apache.org/maven2/{g.replace(".","/")}/{a}/maven-metadata.xml',f'https://dl.google.com/dl/android/maven2/{g.replace(".","/")}/{a}/maven-metadata.xml']
+              latest='';source='';error=''
+              for url in urls:
+                  try:
+                      req=urllib.request.Request(url,headers={'User-Agent':'nicoid-dependency-audit'})
+                      with urllib.request.urlopen(req,timeout=9) as r: root=ET.fromstring(r.read())
+                      releases=[e.text for e in root.findall('./versioning/versions/version') if e.text and not re.search(r'(?i)(alpha|beta|rc|snapshot|dev|preview|milestone)',e.text)]
+                      latest=(root.findtext('./versioning/release') or (releases[-1] if releases else ''))
+                      if re.search(r'(?i)(alpha|beta|rc|snapshot|dev|preview|milestone)',latest):latest=releases[-1] if releases else ''
+                      if latest:source=url;break
+                  except Exception as e:error=str(e)[:160]
+              rows.append((g,a,';'.join(sorted(versions)),latest,source,error))
+          with (p/'gradle-versions.csv').open('w',newline='') as f:
+              w=csv.writer(f);w.writerow(['group','artifact','resolved_versions','latest_stable_candidate','metadata_url','error']);w.writerows(rows)
+          (p/'summary.json').write_text(json.dumps({'gradle_coordinates':len(rows),'latest_found':sum(bool(r[3]) for r in rows),'npm_outdated_file':(p/'npm-outdated.json').exists()},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nicoid-dependency-full-audit
+          path: audit/
+          retention-days: 3

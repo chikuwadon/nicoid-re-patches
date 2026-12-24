@@ -80,3 +80,9 @@ Keep the verified 25.0.9 lockfile; decline this particular incompatible version 
 - Update active Gradle distribution to 9.9.4 with the official gradle-distributions release asset SHA-256; retain historical reconstruction pins. CI and wrapper regeneration verification pending.
 
 - JUnit Platform 6.1.3 candidate resolved all three required modules and compiled successfully in run 49087669169. Apply the validated buildscript and project constraints; verify the actual submitted graph on subsequent CI. No runtime JUnit dependency added.
+
+## Follow-up — 2026-12-24 (v2.6.3-dev.8 private audit)
+
+- In the separate AGP-owned `androidLintTool` JRE configuration, use ordinary non-forcing constraints for 14 ABI/CLI-tested host-tool groups. Apply the tested Jimfs 1.3.2 update to the settings classpath as well. Do not add or force application/Patcher runtime libraries; keep AGP as the lint owner.
+- The candidate lint host classpath was assembled from 65 checksum-verified official JARs; positive and negative lint fixtures passed. Audit CI now tests the actual Gradle-selected lint classpath (preserving artifact order) and requires the normal build, dependency graph, exact MPP reconstruction and CodeQL. This distinguishes the real resolved graph from the local compatibility fixture.
+- Kotlin compiler stays within CodeQL-supported versions. Keep the npm strict/root-only supply-chain policy and the verified lock; official dedupe did not change resolved package entries. No release or dev publication is enabled by these changes.

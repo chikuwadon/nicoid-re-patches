@@ -154,6 +154,6 @@ v2.4.7 の実機合格済み MPP は Actions run 49057099610 の候補で、SHA-
 
 ## v2.6.2
 
-- 非公開 v2.6.3 検証の正本は `porting/revisions/v2.6.3-dev.7/`。同版の `reproduce.py` で公開 v2.6.2 の固定 MPP からバイト一致した dev.6 を経て段階的に構築する。通常 Gradle 成果物とは異なる。監査ブランチの CI は候補を公開せず、専用経路と SHA-256 を検査する。
+- 非公開 v2.6.3 検証の正本は `porting/revisions/v2.6.3-dev.8/`。同版の `reproduce.py` で公開 v2.6.2 の固定 MPP からバイト一致した dev.7 を経て段階的に構築する。通常 Gradle 成果物とは異なる。監査ブランチの CI は候補を公開せず、専用経路と SHA-256 を検査する。
 - 生成経路は porting/revisions/v2.6.2-release と .github/scripts/prepare-v2.6.2-mpp.sh。Morphe がロードする外側 classes.dex は API 26 / DEX 038 とする。内包データ DEX は維持する。後続版も外側 DEX の形式と整合性検査を維持する。
 - dev.10 は Android 17 で適用・動作確認済み。Android 8 / Fire OS / Fold7 での実機確認は未実施。正式公開前に同一 main SHA の必須3ワークフローを確認する。

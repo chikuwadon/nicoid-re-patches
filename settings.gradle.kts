@@ -46,6 +46,7 @@ buildscript {
             classpath("com.google.auto.value:auto-value-annotations:1.11.1")
             classpath("com.google.code.gson:gson:2.15.0")
             classpath("com.google.errorprone:error_prone_annotations:2.54.0")
+            classpath("com.google.jimfs:jimfs:1.3.2")
             classpath("com.google.protobuf:protobuf-java:3.25.9")
             classpath("com.google.protobuf:protobuf-java-util:3.25.9")
             classpath("com.squareup:javawriter:2.5.1")

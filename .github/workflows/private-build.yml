@@ -330,15 +330,17 @@ jobs:
         run: |
           export JAVA_HOME="${JAVA_HOME_21_X64:?Java 21 toolchain required}"
           export PATH="$JAVA_HOME/bin:$PATH"
-          python3 porting/revisions/v2.6.3-dev.7/reproduce.py --cache "$RUNNER_TEMP/v263-inputs" --output "$RUNNER_TEMP/v263-private/candidate.mpp"
+          python3 porting/revisions/v2.6.3-dev.8/reproduce.py --cache "$RUNNER_TEMP/v263-inputs" --output "$RUNNER_TEMP/v263-private/candidate.mpp"
       - name: Inventory selected dependency graphs without modifying the lockfiles
         if: github.ref == 'refs/heads/audit/v263-ui-tools'
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NICOID_GRAPH_OUTPUT: ${{ runner.temp }}/toolchain-audit/gradle-graph.json
+          NICOID_LINT_CLASSPATH_OUTPUT: ${{ runner.temp }}/toolchain-lint-classpath.json
         run: |
           ./gradlew --no-daemon --no-parallel --no-configuration-cache -I .github/scripts/toolchain-graph.init.gradle v263DependencyAudit
+          python3 .github/scripts/test-lint-toolchain.py "$RUNNER_TEMP/toolchain-lint-classpath.json"
       - name: Compare selected versions with official metadata
         if: github.ref == 'refs/heads/audit/v263-ui-tools'
         run: |

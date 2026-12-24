@@ -44,6 +44,16 @@ gradle.projectsEvaluated {
             output.text = JsonOutput.toJson([gradle: gradle.gradleVersion, configurations: groups.sort(), failures: failures.sort()]) + '\n'
             println "Resolved graph: ${groups.size()} configuration records, ${failures.size()} unresolved entries"
             if (failures) throw new GradleException('Dependency audit incomplete; inspect the graph: ' + failures.take(4))
+            // Optional audit-only host-tool linkage test. Resolve the exact artifact
+            // classpath of the real AGP lint owner, not a manually substituted graph.
+            def lintOutput = System.getenv('NICOID_LINT_CLASSPATH_OUTPUT')
+            if (lintOutput) {
+                def lintTool = gradle.rootProject.project(':extensions:extension')
+                    .configurations.getByName('androidLintTool')
+                def lintFile = new File(lintOutput)
+                lintFile.parentFile?.mkdirs()
+                lintFile.text = JsonOutput.toJson(lintTool.files.collect { it.absolutePath }) + '\n'
+            }
         }
     }
 }

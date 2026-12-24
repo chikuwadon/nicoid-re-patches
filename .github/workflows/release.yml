@@ -83,8 +83,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '26'
+          node-version: '26.15.1'
           package-manager-cache: false
+      - name: Install verified npm 12 release toolchain
+        run: bash .github/scripts/setup-release-npm.sh
 
       - name: Validate workflow action pinning and release safeguards
         run: python3 porting/tests/VerifyGithubActionsSecurity.py
@@ -253,7 +255,7 @@ jobs:
       - name: Validate helper source precedence
         run: python3 porting/tests/VerifyCanonicalHelpers.py
       - name: Install lockfile-pinned release dependencies without lifecycle scripts
-        run: npm ci --ignore-scripts
+        run: npm ci --ignore-scripts --strict-peer-deps --allow-git=root --allow-file=root --allow-remote=none
 
       - name: Verify locked release-tool dependencies and release metadata compatibility
         run: |

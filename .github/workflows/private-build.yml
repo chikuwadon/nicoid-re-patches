@@ -330,7 +330,7 @@ jobs:
         run: |
           export JAVA_HOME="${JAVA_HOME_21_X64:?Java 21 toolchain required}"
           export PATH="$JAVA_HOME/bin:$PATH"
-          python3 porting/revisions/v2.6.3-dev.5/reproduce.py --cache "$RUNNER_TEMP/v263-inputs" --output "$RUNNER_TEMP/v263-private/candidate.mpp"
+          python3 porting/revisions/v2.6.3-dev.6/reproduce.py --cache "$RUNNER_TEMP/v263-inputs" --output "$RUNNER_TEMP/v263-private/candidate.mpp"
       - name: Inventory selected dependency graphs without modifying the lockfiles
         if: github.ref == 'refs/heads/audit/v263-ui-tools'
         env:
@@ -439,12 +439,14 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '26'
+          node-version: '26.15.1'
           package-manager-cache: false
+      - name: Install verified npm 12 release toolchain
+        run: bash .github/scripts/setup-release-npm.sh
       - name: Validate locked release tooling without npm-registry publishing
         run: |
           set -euo pipefail
-          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --strict-peer-deps --allow-git=root --allow-file=root --allow-remote=none --no-audit --no-fund
           node .github/scripts/verify-release-npm.cjs
           node .github/scripts/test-release-toolchain.cjs
           node --input-type=module <<'NODE'

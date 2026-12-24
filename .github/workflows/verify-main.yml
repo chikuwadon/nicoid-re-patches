@@ -418,13 +418,15 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '26'
+          node-version: '26.15.1'
           cache: npm
+      - name: Install verified npm 12 release toolchain
+        run: bash .github/scripts/setup-release-npm.sh
       - name: Audit locked build-tool dependencies
         shell: bash
         run: |
           set -euo pipefail
-          npm ci --ignore-scripts
+          npm ci --ignore-scripts --strict-peer-deps --allow-git=root --allow-file=root --allow-remote=none
           node .github/scripts/verify-release-npm.cjs
           node .github/scripts/test-release-toolchain.cjs
           node --input-type=module -e "await import('semantic-release'); console.log('Release CLI import successful')"

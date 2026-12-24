@@ -3,13 +3,14 @@
     "name": "aapt2",
     "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2/9.5.3-16666295/aapt2-9.5.3-16666295-linux.jar",
     "bytes": 2451278,
-    "sha256": "fa1014cb1431622d292ef55ba870e75882ea19987bec541698b912f446a2d06f",
+    "sha256": "fa1014cb1431622d292ef55ba870e75882ea19987bec541698b912f446a2d08f",
     "entry": "aapt2",
     "output": "aapt2",
     "extracted": {
       "bytes": 6489808,
       "sha256": "d0c30c343c61bfdc837abd02e195741dba7407bcb61ca34e037bcc1dc26ea06c"
-    }
+    },
+    "publisher_sha1": "85f5b91e2900e470aeb0c4d19786bd82146c2f0a"
   },
   {
     "name": "android-platform",

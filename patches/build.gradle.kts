@@ -47,6 +47,17 @@ dependencies {
     add(nicoidD8.name, "com.android.tools:r8:9.6.3")
     add(nicoidSmali.name, "com.android.tools.smali:smali:3.0.10")
     add(nicoidBaksmali.name, "com.android.tools.smali:smali-baksmali:3.0.10")
+
+    // Scope compatible upgrades to the explicitly owned host tools and compile-only
+    // Gson API annotations. Do not alter Morphe Patcher's supplied runtime graph.
+    constraints {
+        add(nicoidSmali.name, "org.antlr:ST4:4.3.4")
+        add(nicoidBaksmali.name, "org.antlr:ST4:4.3.4")
+        add(nicoidSmali.name, "com.google.errorprone:error_prone_annotations:2.54.0")
+        add(nicoidBaksmali.name, "com.google.errorprone:error_prone_annotations:2.54.0")
+        add("compileOnly", "com.google.errorprone:error_prone_annotations:2.54.0")
+        add(patchListGeneratorClasspath.name, "com.google.errorprone:error_prone_annotations:2.54.0")
+    }
 }
 
 val androidJar = providers.provider {

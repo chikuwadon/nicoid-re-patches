@@ -1,5 +1,11 @@
 # Toolchain audit (2026-12-24)
 
+## Scoped same-major toolchain updates (v2.6.3-dev.7)
+
+Use normal Gradle dependency constraints for the settings/plugin classpath and explicitly owned host Smali/Baksmali and compile-only annotation configurations. The Morphe Patcher-provided runtime and test-runtime graphs are intentionally unchanged. The candidate was screened against actual official JAR linkage descriptors (including inherited API), and the real 180-configuration graph resolved without failures: 22 configuration-module version selections changed across 18 module names. An increased number of selected GAVs can mean independent configurations still retain their parent-selected older versions; it is not an increase in distinct library names.
+
+Align the ASM family; keep protobuf on the compatible 3.25 patch line and SLF4J on 1.7. Do not add force/strict overrides for plugin internals or alter Kotlin/CodeQL analysis compatibility. The standard buildAndroid, dependency inventory, CodeQL and private candidate reproduction are required acceptance gates.
+
 ## npm CLI 12.2.3
 
 Node 26.15.1 supports npm 12.2.3. All three release-tool workflows use an isolated installation from the official registry tarball, checked against its fixed SHA-512 digest by `.github/scripts/setup-release-npm.sh` before extraction. This does not add a bundled npm package to the project lock or enable the disabled publishing plugin.

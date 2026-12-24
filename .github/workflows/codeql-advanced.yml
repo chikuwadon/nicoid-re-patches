@@ -259,7 +259,7 @@ jobs:
             porting/tests/CodeqlSecurityTest.java
           java -cp /tmp/nicoid-codeql-security-tests:/tmp/nicoid-codeql-orgjson.jar e.e.a.CodeqlSecurityTest
       - name: Trace audit-candidate runtime and tool sources
-        if: github.ref == 'refs/heads/audit/v263-ui-tools'
+        if: github.ref == 'refs/heads/audit/v263-ui-tools' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/release/v2.6.3-prep'
         run: python3 porting/revisions/v2.6.3-dev.9/trace_sources.py "$RUNNER_TEMP/v263-source-inputs" "$RUNNER_TEMP/v263-traced-source" --javac "$JAVA_HOME_21_X64/bin/javac" --java21-home "$JAVA_HOME_21_X64"
       - name: Analyze CodeQL Java/Kotlin
         uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7

@@ -508,7 +508,8 @@ abstract class PrivateCandidateExec {
 }
 
 tasks.named("buildAndroid") { dependsOn(prepareNicoidHelpers) }
-if (project.version.toString() == "2.6.4-dev.3") {
+val privateCandidateVersion = project.version.toString()
+if (privateCandidateVersion in setOf("2.6.4-dev.3", "2.6.4-dev.4")) {
     // The plugin first compiles the normal host JAR/D8. Its legacy cumulative
     // resources are not the Android runtime candidate. Use one canonical builder
     // in both the CLI and CI, and never allow a mutable external tool/cache to
@@ -522,7 +523,7 @@ if (project.version.toString() == "2.6.4-dev.3") {
         outputs.doNotCacheIf("Private cumulative candidate must be checked on each build") { true }
         doLast {
             runner.exec {
-                commandLine("python3", finalizeScript, output.get().asFile, cache.get().asFile)
+                commandLine("python3", finalizeScript, output.get().asFile, cache.get().asFile, privateCandidateVersion)
             }
         }
     }

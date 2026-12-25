@@ -8,11 +8,14 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = "2.6.4-dev.3"
+BASE_FILE = {"2.6.4-dev.3": "official-v263.mpp",
+             "2.6.4-dev.4": "verified-2.6.4-dev.3.mpp"}
 
 
-def finish(raw_output, cache):
-    revision = ROOT / "porting" / "revisions" / ("v" + VERSION)
+def finish(raw_output, cache, version="2.6.4-dev.3"):
+    if version not in BASE_FILE:
+        raise ValueError("unknown private candidate version")
+    revision = ROOT / "porting" / "revisions" / ("v" + version)
     if not raw_output.is_file():
         raise ValueError("Morphe source compilation/D8 output missing")
     # Do not expose a JVM/legacy payload as the final candidate when reproduction fails.
@@ -35,14 +38,14 @@ def finish(raw_output, cache):
         if hashlib.sha256(candidate.read_bytes()).hexdigest() != expected:
             raise ValueError("private candidate differs from reviewed digest")
         subprocess.run([sys.executable, str(ROOT / ".github/scripts/verify_android_mpp.py"),
-                        str(candidate), VERSION], check=True)
+                        str(candidate), version], check=True)
         subprocess.run([sys.executable, str(revision / "qa/verify.py"),
-                        str(cache / "official-v263.mpp"), str(candidate)], check=True)
+                        str(cache / BASE_FILE[version]), str(candidate)], check=True)
         candidate.replace(raw_output)
-    print(f"PASS: private build {VERSION} SHA-256 {expected}", flush=True)
+    print(f"PASS: private build {version} SHA-256 {expected}", flush=True)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("Usage: finalize-private-mpp.py <compiled-mpp> <input-cache>")
-    finish(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())
+    if len(sys.argv) not in (3, 4):
+        raise SystemExit("Usage: finalize-private-mpp.py <compiled-mpp> <input-cache> [version]")
+    finish(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), *sys.argv[3:])

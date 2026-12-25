@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Read-only, single observation. Only an explicit live project gate can exit zero."""
 import argparse
+import hashlib
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -125,12 +127,52 @@ def live(api, sha, dependencies=True):
             'runs': summary}
 
 
+def brief(report, digest):
+    """Project only. Derive display from the full gate result, never a separate verdict."""
+    rows = []
+    for r in report['runs']:
+        row = {k: r[k] for k in ('id', 'run_attempt', 'workflow_id', 'status', 'conclusion')}
+        if 'jobs' in r:
+            jobs = r['jobs']
+            row['jobs_ok'] = sum(green(j) for j in jobs.values())
+            row['jobs_expected'] = len(jobs) + len(r['missing_jobs'])
+            inherited = sum(j['run_attempt'] != r['run_attempt'] for j in jobs.values())
+            if inherited:
+                row['jobs_inherited'] = inherited
+            problems = {name: j for name, j in jobs.items() if not green(j)}
+            if problems:
+                row['jobs_not_green'] = problems
+            if r['missing_jobs']:
+                row['missing_jobs'] = r['missing_jobs']
+        rows.append(row)
+    return {**{k: report[k] for k in ('sha', 'branch', 'event', 'historical_snapshot',
+                'project_checks_verified', 'required_checks_verified',
+                'required_project_workflows', 'missing_workflows')},
+            'receipt_sha256': digest, 'runs': rows}
+
+
+def output(report, receipt):
+    full = json.dumps(report, indent=2)
+    if receipt is None:
+        return full
+    data = (full + '\n').encode('utf-8')
+    # Exclusive creation: never overwrite an old receipt or the target of a symlink.
+    # The path is local and private; the brief appears only after a successful close.
+    fd = os.open(receipt, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_BINARY', 0), 0o600)
+    with os.fdopen(fd, 'wb') as stream:
+        stream.write(data)
+    return json.dumps(brief(report, hashlib.sha256(data).hexdigest()), separators=(',', ':'))
+
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('sha')
     p.add_argument('--repo', default=REPO)
     p.add_argument('--input-json', type=Path, help='historical gh run list JSON; never a gate')
     p.add_argument('--project-gate', action='store_true', help='exit zero only for complete live dev policy')
+    p.add_argument('--brief-receipt', metavar='NEW_FILE', type=Path,
+                   help='live project gate only: save full result once and print compact verdict/evidence')
     dep = p.add_mutually_exclusive_group()
     dep.add_argument('--require-dependency-submission', dest='dependencies', action='store_true',
                      help='require the path-filtered Gradle job (safe default)')
@@ -141,7 +183,11 @@ def main():
     a = p.parse_args()
     if not re.fullmatch(r'[0-9a-f]{40}', a.sha):
         p.error('full SHA required')
+    if a.brief_receipt and (not a.project_gate or a.input_json):
+        p.error('--brief-receipt requires a live --project-gate')
     try:
+        if a.brief_receipt and os.path.lexists(a.brief_receipt):
+            raise FileExistsError('receipt already exists; choose a new path')
         if a.input_json:
             report = summarize(json.loads(a.input_json.read_text(encoding='utf-8')), a.sha)
         else:
@@ -168,9 +214,10 @@ def main():
                           'required_checks_verified': False, 'all_returned_success': bool(runs) and all(map(green, runs)),
                           'runs': [{k:r[k] for k in ('id', 'workflow_id', 'name', 'run_attempt',
                               'head_branch', 'event', 'status', 'conclusion', 'html_url')} for r in runs]}
+        rendered = output(report, a.brief_receipt)
     except (KeyError, TypeError, OSError, ValueError, subprocess.SubprocessError) as exc:
         p.exit(2, f'CI summary unavailable: {exc}\n')
-    print(json.dumps(report, indent=2))
+    print(rendered)
     return 0 if a.project_gate and report['project_checks_verified'] else 1
 
 

@@ -1,7 +1,14 @@
 import copy
+import hashlib
+import io
+import json
+import tempfile
+from contextlib import redirect_stdout, redirect_stderr
+from pathlib import Path
+from unittest.mock import patch
 import unittest
 from urllib.parse import parse_qs, urlsplit
-from ci_summary import CODEQL, DEPENDENCIES, DEV, PRIVATE, items, live
+from ci_summary import CODEQL, DEPENDENCIES, DEV, PRIVATE, items, live, main
 
 SHA = 'b' * 40
 
@@ -107,6 +114,79 @@ class Status(unittest.TestCase):
             return result
         with self.assertRaisesRegex(ValueError, 'changed'):
             live(moving, SHA)
+
+
+class BriefReceipt(unittest.TestCase):
+    def invoke(self, api, *opts):
+        calls, stdout, stderr = [], io.StringIO(), io.StringIO()
+        def gh(args, **kwargs):
+            self.assertEqual(args[:6], ['gh', 'api', '--hostname', 'github.com', '--method', 'GET'])
+            endpoint = args[6].split('/nicoid-re-patches/', 1)[1]
+            calls.append(endpoint)
+            return json.dumps(api(endpoint))
+        with patch('sys.argv', ['ci_summary.py', SHA, *opts]), patch('subprocess.check_output', gh), \
+             redirect_stdout(stdout), redirect_stderr(stderr):
+            try:
+                rc = main()
+            except SystemExit as exc:
+                rc = exc.code
+        return rc, stdout.getvalue(), calls
+
+    def test_exact_receipt_same_fetches_and_exit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for case in ('ok', 'missing_flow', 'missing_job', 'fail', 'queued', 'inherited', 'unknown'):
+                with self.subTest(case=case):
+                    api = Api()
+                    if case != 'missing_flow':
+                        api.add(3, DEPENDENCIES)
+                    if case == 'missing_job':
+                        api.jobs[1, 1].pop()
+                    if case == 'fail':
+                        api.jobs[1, 1][0]['conclusion'] = 'failure'
+                    if case == 'queued':
+                        api.runs[0].update(status='in_progress', conclusion=None)
+                    if case == 'inherited':
+                        api.runs[0]['run_attempt'] = 2
+                        api.jobs[1, 2] = [dict(api.jobs[1, 1][0], run_attempt=2, id=42)]
+                    if case == 'unknown':
+                        api.runs.append(dict(api.runs[0], id=23, workflow_id=777, conclusion='failure'))
+                    a, detail, calls = self.invoke(api, '--project-gate')
+                    dest = Path(tmp)/case
+                    b, display, news = self.invoke(api, '--project-gate', '--brief-receipt', str(dest))
+                    self.assertEqual(a, int(case not in ('ok', 'inherited')))
+                    self.assertEqual((a, calls, detail.encode()), (b, news, dest.read_bytes()))
+                    short, full = json.loads(display), json.loads(detail)
+                    self.assertFalse(short['required_checks_verified'])
+                    self.assertEqual(short['project_checks_verified'], full['project_checks_verified'])
+                    self.assertEqual(short['receipt_sha256'], hashlib.sha256(detail.encode()).hexdigest())
+                    self.assertEqual(short['missing_workflows'], full['missing_workflows'])
+                    self.assertEqual(len(short['runs']), len(full['runs']))
+                    for x, y in zip(short['runs'], full['runs']):
+                        for k in ('id', 'run_attempt', 'workflow_id', 'status', 'conclusion'):
+                            self.assertEqual(x[k], y[k])
+                        if 'jobs' not in y:
+                            self.assertNotIn('jobs_ok', x)
+                            continue
+                        bad = {k:j for k,j in y['jobs'].items() if j['conclusion'] != 'success'}
+                        self.assertEqual(x.get('jobs_not_green', {}), bad)
+                        self.assertEqual(x.get('missing_jobs', []), y['missing_jobs'])
+                        self.assertEqual(x['jobs_expected'], len(DEV[x['workflow_id']][1]))
+                        self.assertEqual(x['jobs_ok'], len(y['jobs']) - len(bad))
+                    if case == 'inherited':
+                        self.assertEqual(short['runs'][0]['jobs_inherited'], 5)
+
+    def test_no_historical_or_incomplete_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)/'one.json'
+            for opts in ((), ('--input-json', 'unused', '--project-gate')):
+                self.assertEqual(self.invoke(Api(), '--brief-receipt', str(dest), *opts), (2, '', []))
+            api = Api()
+            api.jobs[1, 1] = []
+            rc, msg, _ = self.invoke(api, '--project-gate', '--brief-receipt', str(dest))
+            self.assertEqual((rc, msg, dest.exists()), (2, '', False))
+            dest.write_bytes(b'existing')
+            self.assertEqual(self.invoke(Api(), '--project-gate', '--brief-receipt', str(dest)), (2, '', []))
+            self.assertEqual(dest.read_bytes(), b'existing')
 
 
 if __name__ == '__main__':

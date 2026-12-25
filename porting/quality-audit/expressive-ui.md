@@ -40,6 +40,10 @@
 | 日付/時刻/scroll picker、ページ/ペイン固有の遷移 | `SearchRange` 等の入力は対象値に合う場合のみ。動画やコメントの連続位置指定は時計入力と異なる | 選択肢が少ない既存メニューを wheel picker にしない。順位/履歴の閲覧中にシート・サイドパネルを追加しない。数値範囲の誤選択、片手操作、キーボードの到達性に問題が再現した時に再評価 |
 | 形状 morph、focus ring、押下・hover・無効 | stateful な MaterialButton / ShapeAppearanceModel の部分実装、platform RippleDrawable、個別描画 | 優先：状態に意味がある1部品から、外側のGlassとは独立した角や表示マークの遷移。半径補間は polygon morph ではない。形ごとの Path 再生成や35形状の新規同梱は不採用。DPAD/キーボードには背景色だけでなく視認できるフォーカス |
 
+## 動画シークの不変条件
+
+シークバーの丸型つまみと直線バーは仕様として固定する。縦棒型つまみや波形は採用しない。ドラッグ中は指に直接追従し、位置更新にSpringを適用しない。実際のシーク、ライブ/シーク不可判定、バッファ範囲、アクセシビリティ、通常/小窓/全画面の契約を変更しない。形状・色・強調・再生/一時停止の表現は既存内容の状態に従う。
+
 ## 動きの契約
 
 [MDC の設計解説](https://github.com/material-components/material-components-android/blob/1.14.0/docs/theming/Motion.md) と [Expressive の固定トークン](https://github.com/material-components/material-components-android/blob/1.14.0/lib/java/com/google/android/material/motion/res/values/tokens.xml) が基準。設計解説中の既定表には Standard の値がある。プロジェクトが軽量に近似した動きは公式 widget/AndroidX `SpringAnimation` の採用と呼ばない。
@@ -53,6 +57,7 @@
 - spatial は位置・拡縮・回転等。effects は alpha・色で、値域を越えず反転しない。開閉・切替は共通の所有者が現在値から反転/再目標化し、入力結果はアニメ終了を待たずに確定する。効果値や制約のある半径・サイズを負や範囲外にしない。
 - 要素の置き換えには必要な側だけのフェード、同一階層の切替には短い fade-through、階層移動は共有軸、同じ要素の拡大表示は container transform が候補。単純な popup を大画面遷移にせず、予測型 Back の進行中/取消では OS と競合する独立アニメーションを起動しない。
 - 連打・反転は古い完了処理を無効化。detach、無効化、回転、別 window、recycle 時に listener/予約を解除する。アニメ倍率0・省電力・非表示では不要な運動を停止して最終状態を反映。読み上げやクリックを装飾の終了条件にしない。
+- 実効の共通 `ExpressiveMotion264` のSpatial/Effectsを優先する。手動時間補正はlegacy View Animationだけに `duration(View,long)` を用い、ValueAnimatorの自動補正と重ねない。省電力判定は開始時に限定し、毎フレームのIPCを避ける。
 - システムが刻むフレームの経過時間を使い、固定16msやフレーム数で進行させない。動画再生・画面外で強制的に高リフレッシュレートを要求しない。Glass採取をアニメごとに増やさない。セキュア面/他window/別paneを撮らず、API・性能で適切な既存背景へ落とす。
 
 ## 採用判定

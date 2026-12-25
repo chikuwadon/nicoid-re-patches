@@ -895,7 +895,7 @@ jobs:
               builder=""
             fi
           fi
-          if [[ "$GITHUB_REF" == "refs/heads/dev" && ( "$version" == "2.6.4-dev.3" || "$version" == "2.6.4-dev.4" || "$version" == "2.6.4-dev.5" || "$version" == "2.6.4-dev.6" || "$version" == "2.6.4-dev.7" ) ]]; then
+          if [[ "$GITHUB_REF" == "refs/heads/dev" && ( "$version" == "2.6.4-dev.3" || "$version" == "2.6.4-dev.4" || "$version" == "2.6.4-dev.5" || "$version" == "2.6.4-dev.6" || "$version" == "2.6.4-dev.7" || "$version" == "2.6.4-dev.8" ) ]]; then
             # buildAndroid ran the version-owned private builder, including its full Android gate.
             file="patches/build/libs/patches-$version.mpp"
             python3 porting/tests/test_mpp_archive_checks.py "$file" "$version"

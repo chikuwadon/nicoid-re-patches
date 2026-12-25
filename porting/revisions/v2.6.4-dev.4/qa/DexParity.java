@@ -15,6 +15,20 @@ import java.util.zip.ZipFile;
 /** Canonical class hash including all members, code, annotations and debug info,
  * with independent string-index range checks for complete applied APKs. */
 final class DexParity {
+    // Applied DEX re-pooling can legally move a string above/below index 65535.
+    // Normalize only the opcode width, not literal, register, labels or other opcodes.
+    private static String appliedStringWidth(String text) {
+        return text.replaceAll("(?m)^([ \t]+const-string)/jumbo(?= [vp][0-9]+, )", "$1");
+    }
+    private static void probeWidth() {
+        String low="    const-string p1, \"xor(...)\"\n    return-void";
+        String high=low.replace("const-string ", "const-string/jumbo ");
+        if(!appliedStringWidth(high).equals(low) ||
+           appliedStringWidth(high.replace("xor", "and")).equals(low) ||
+           appliedStringWidth(high.replace("p1", "p0")).equals(low) ||
+           appliedStringWidth(high.replace("return-void", "nop")).equals(low))
+            throw new AssertionError("applied width normalization changed semantics");
+    }
     public static void main(String[] args) throws Exception {
         if (args.length != 2 || !Set.of("mpp", "root", "apk").contains(args[1])) throw new IllegalArgumentException("file mpp|root|apk");
         var options = new BaksmaliOptions();
@@ -24,6 +38,7 @@ final class DexParity {
         var result = new TreeMap<String,String>();
         var digest = MessageDigest.getInstance("SHA-256");
         boolean apk = args[1].equals("apk");
+        if(apk)probeWidth();
         String target = args[1].equals("root") ? "classes.dex" : "nicoid/helpers.mpe";
         int files = 0;
         try (var zip = new ZipFile(args[0])) {
@@ -40,7 +55,9 @@ final class DexParity {
                     var definition = new ClassDefinition(options, type);
                     definition.writeTo(new BaksmaliWriter(text));
                     if (definition.hadValidationErrors()) throw new IllegalStateException("Invalid class structure");
-                    String hash = HexFormat.of().formatHex(digest.digest(text.toString().getBytes(StandardCharsets.UTF_8)));
+                    String canonical=text.toString();
+                    if(apk)canonical=appliedStringWidth(canonical);
+                    String hash = HexFormat.of().formatHex(digest.digest(canonical.getBytes(StandardCharsets.UTF_8)));
                     if (result.put(type.getType(), hash) != null) throw new IllegalStateException("Duplicate descriptor");
                     for(var m:type.getMethods()) {
                         var body=m.getImplementation(); if(body==null)continue;

@@ -13,7 +13,8 @@ BASE_FILE = {"2.6.4-dev.3": "official-v263.mpp",
              "2.6.4-dev.5": "verified-2.6.4-dev.4.mpp",
              "2.6.4-dev.6": "verified-2.6.4-dev.5.mpp",
              "2.6.4-dev.7": "verified-2.6.4-dev.6.mpp",
-             "2.6.4-dev.8": "verified-2.6.4-dev.7.mpp"}
+             "2.6.4-dev.8": "verified-2.6.4-dev.7.mpp",
+             "2.6.4-dev.9": "verified-2.6.4-dev.8.mpp"}
 
 
 def finish(raw_output, cache, version="2.6.4-dev.3"):

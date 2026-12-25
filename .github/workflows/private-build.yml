@@ -895,7 +895,7 @@ jobs:
               builder=""
             fi
           fi
-          if [[ "$GITHUB_REF" == "refs/heads/dev" && ( "$version" == "2.6.4-dev.3" || "$version" == "2.6.4-dev.4" ) ]]; then
+          if [[ "$GITHUB_REF" == "refs/heads/dev" && ( "$version" == "2.6.4-dev.3" || "$version" == "2.6.4-dev.4" || "$version" == "2.6.4-dev.5" ) ]]; then
             # buildAndroid ran the version-owned private builder, including its full Android gate.
             file="patches/build/libs/patches-$version.mpp"
             python3 porting/tests/test_mpp_archive_checks.py "$file" "$version"
@@ -1430,7 +1430,7 @@ jobs:
       - name: Identify private verification-only builds
         id: distribution
         run: |
-          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]4-dev[.](3|4)[[:space:]]*$' gradle.properties; then
+          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]4-dev[.](3|4|5)[[:space:]]*$' gradle.properties; then
             echo "private_only=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -16,7 +16,7 @@
 | 検証 | `porting/tests/`、対象 revision のテスト、`.github/scripts/verify_android_mpp.py`、`verify_runtime_inventory.py`、対象版の release contract、`.github/workflows/` |
 | 公開仕様・変更履歴 | README の関連節、対象版の `.github/release-notes/`、CHANGELOG の対象版、関連 Issue |
 | セキュリティ・リリース | `.github/ACTIONS_SECURITY.md`、`.github/DEPENDENCY_SECURITY.md`、`.github/RELEASE_TOOLCHAIN_COMPATIBILITY.md`、`.releaserc`、対象 workflow |
-| UI/設定/動画行 | [UI編集の必須規則](porting/quality-audit/ui-rules.md)。該当変更前に読み、既存のテーマ・保存・読み上げ・順位・画像形式の条件を維持する |
+| UI/設定/動画行 | [UI編集の必須規則](porting/quality-audit/ui-rules.md)。該当変更前に読み、[Expressive UI の適用基準](porting/quality-audit/expressive-ui.md)に沿って有用な部品・状態・動きを実装する。テーマ・保存・読み上げ・順位・画像形式を維持する |
 | 旧版の再現・監査履歴 | [版別入力・旧検証の索引](porting/quality-audit/history-through-v2.6.3.md)。旧版を扱うときに参照し、最新の合格や公開許可には流用しない |
 
 ## v2.6.3

@@ -1,5 +1,5 @@
 """Finish the ordinary buildAndroid route with the private, byte-pinned cumulative candidate."""
-import hashlib
+from ci_file_hash import sha256_path
 import os
 from pathlib import Path
 import re
@@ -23,7 +23,8 @@ BASE_FILE = {"2.6.4-dev.3": "official-v263.mpp",
              "2.6.4-dev.15": "verified-2.6.4-dev.14.mpp",
              "2.6.4-dev.16": "verified-2.6.4-dev.15.mpp",
              "2.6.4-dev.17": "verified-2.6.4-dev.16.mpp",
-             "2.6.4-dev.18": "verified-2.6.4-dev.17.mpp"}
+             "2.6.4-dev.18": "verified-2.6.4-dev.17.mpp",
+             "2.6.4-dev.19": "verified-2.6.4-dev.18.mpp"}
 
 
 def finish(raw_output, cache, version="2.6.4-dev.3"):
@@ -49,7 +50,7 @@ def finish(raw_output, cache, version="2.6.4-dev.3"):
         candidate = Path(tmp) / "candidate.mpp"
         subprocess.run([sys.executable, str(revision / "reproduce.py"), "--cache", str(cache),
                         "--output", str(candidate)], check=True, env=env)
-        if hashlib.sha256(candidate.read_bytes()).hexdigest() != expected:
+        if sha256_path(candidate) != expected:
             raise ValueError("private candidate differs from reviewed digest")
         subprocess.run([sys.executable, str(ROOT / ".github/scripts/verify_android_mpp.py"),
                         str(candidate), version], check=True)

@@ -16,6 +16,7 @@ on:
       - '.github/scripts/report-junit-dependencies.py'
       - '.github/scripts/audit_maven_versions.py'
       - '.github/scripts/test_audit_maven_versions.py'
+      - '.github/scripts/host-jna/**'
   schedule:
     - cron: '17 20 * * 0' # Monday 05:17 JST
   workflow_dispatch:
@@ -38,6 +39,8 @@ jobs:
     name: Generate and submit Gradle dependency graph
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    outputs:
+      jna_changed: ${{ steps.jna.outputs.changed }}
     env:
       GITHUB_ACTOR: ${{ github.actor }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -46,6 +49,31 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
+      - name: Select native host checks only for JNA changes
+        id: jna
+        if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+        shell: bash
+        env:
+          PREVIOUS_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          changed=false
+          if [[ ! "$PREVIOUS_SHA" =~ ^[a-f0-9]{40}$ || "$PREVIOUS_SHA" =~ ^0+$ ]]; then
+            changed=true
+          elif ! git cat-file -e "$PREVIOUS_SHA^{commit}" 2>/dev/null &&
+               ! git fetch --no-tags --depth=1 origin "$PREVIOUS_SHA"; then
+            changed=true
+          else
+            # Avoid paid matrix time for unrelated Gradle, docs or version changes.
+            if ! git diff --quiet "$PREVIOUS_SHA" "$GITHUB_SHA" -- .github/scripts/host-jna; then
+              changed=true
+            else
+              settings=$(git diff --no-ext-diff --unified=0 "$PREVIOUS_SHA" "$GITHUB_SHA" -- settings.gradle.kts)
+              if grep -Eq '^[-+][^+-].*net[.]java[.]dev[.]jna:' <<< "$settings"; then changed=true; fi
+            fi
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
       - name: Set up Java 25
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -106,3 +134,36 @@ jobs:
           path: dependency-graph-reports/maven-version-audit.csv
           if-no-files-found: error
           retention-days: 3
+
+  host-jna:
+    name: Verify AGP native host compatibility (${{ matrix.os }})
+    needs: submit
+    if: github.ref == 'refs/heads/dev' && needs.submit.outputs.jna_changed == 'true'
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    env:
+      JAVA_TOOL_OPTIONS: '-XX:-UseBASE64Intrinsics'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+          check-latest: true
+      - name: Compare old and candidate with actual AGP consumers
+        shell: bash
+        run: |
+          set -euo pipefail
+          py=python3
+          if [[ "$RUNNER_OS" = Windows ]]; then py=python; fi
+          "$py" .github/scripts/verify-java25-cspu.py
+          "$py" .github/scripts/host-jna/verify.py --cache "${RUNNER_TEMP}/jna-host-pair" --prepare
+          "$py" .github/scripts/host-jna/verify.py --cache "${RUNNER_TEMP}/jna-host-pair"

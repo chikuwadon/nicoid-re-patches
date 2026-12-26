@@ -520,6 +520,8 @@ jobs:
           check-latest: true
       - name: Verify patched Java 25 runtime
         run: python3 .github/scripts/verify-java25-cspu.py
+      - name: Verify pinned CI inputs and streaming hashes
+        run: python3 -B .github/scripts/test_ci_file_inputs.py
       - name: Check canonical helper ownership before development validation
         run: python3 porting/tests/VerifyCanonicalHelpers.py
       - name: Check source-only v2 live regression contracts
@@ -895,7 +897,7 @@ jobs:
               builder=""
             fi
           fi
-          if [[ "$GITHUB_REF" == "refs/heads/dev" && ( "$version" == "2.6.4-dev.3" || "$version" == "2.6.4-dev.4" || "$version" == "2.6.4-dev.5" || "$version" == "2.6.4-dev.6" || "$version" == "2.6.4-dev.7" || "$version" == "2.6.4-dev.8" || "$version" == "2.6.4-dev.9" || "$version" == "2.6.4-dev.10" || "$version" == "2.6.4-dev.11" || "$version" == "2.6.4-dev.12" || "$version" == "2.6.4-dev.13" || "$version" == "2.6.4-dev.14" || "$version" == "2.6.4-dev.15" || "$version" == "2.6.4-dev.16" || "$version" == "2.6.4-dev.17" || "$version" == "2.6.4-dev.18" ) ]]; then
+          if [[ "$GITHUB_REF" == "refs/heads/dev" && ( "$version" == "2.6.4-dev.3" || "$version" == "2.6.4-dev.4" || "$version" == "2.6.4-dev.5" || "$version" == "2.6.4-dev.6" || "$version" == "2.6.4-dev.7" || "$version" == "2.6.4-dev.8" || "$version" == "2.6.4-dev.9" || "$version" == "2.6.4-dev.10" || "$version" == "2.6.4-dev.11" || "$version" == "2.6.4-dev.12" || "$version" == "2.6.4-dev.13" || "$version" == "2.6.4-dev.14" || "$version" == "2.6.4-dev.15" || "$version" == "2.6.4-dev.16" || "$version" == "2.6.4-dev.17" || "$version" == "2.6.4-dev.18" || "$version" == "2.6.4-dev.19" ) ]]; then
             # buildAndroid ran the version-owned private builder, including its full Android gate.
             file="patches/build/libs/patches-$version.mpp"
             python3 porting/tests/test_mpp_archive_checks.py "$file" "$version"

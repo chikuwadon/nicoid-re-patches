@@ -509,7 +509,7 @@ abstract class PrivateCandidateExec {
 
 tasks.named("buildAndroid") { dependsOn(prepareNicoidHelpers) }
 val privateCandidateVersion = project.version.toString()
-if (privateCandidateVersion in setOf("2.6.4-dev.3", "2.6.4-dev.4", "2.6.4-dev.5", "2.6.4-dev.6", "2.6.4-dev.7", "2.6.4-dev.8", "2.6.4-dev.9", "2.6.4-dev.10", "2.6.4-dev.11", "2.6.4-dev.12", "2.6.4-dev.13", "2.6.4-dev.14", "2.6.4-dev.15", "2.6.4-dev.16", "2.6.4-dev.17", "2.6.4-dev.18")) {
+if (privateCandidateVersion in setOf("2.6.4-dev.3", "2.6.4-dev.4", "2.6.4-dev.5", "2.6.4-dev.6", "2.6.4-dev.7", "2.6.4-dev.8", "2.6.4-dev.9", "2.6.4-dev.10", "2.6.4-dev.11", "2.6.4-dev.12", "2.6.4-dev.13", "2.6.4-dev.14", "2.6.4-dev.15", "2.6.4-dev.16", "2.6.4-dev.17", "2.6.4-dev.18", "2.6.4-dev.19")) {
     // The plugin first compiles the normal host JAR/D8. Its legacy cumulative
     // resources are not the Android runtime candidate. Use one canonical builder
     // in both the CLI and CI, and never allow a mutable external tool/cache to

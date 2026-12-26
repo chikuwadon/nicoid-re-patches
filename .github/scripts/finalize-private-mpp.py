@@ -3,34 +3,50 @@ from ci_file_hash import sha256_path
 import os
 from pathlib import Path
 import re
+import shutil
+import time
 import subprocess
 import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE_FILE = {"2.6.4-dev.3": "official-v263.mpp",
-             "2.6.4-dev.4": "verified-2.6.4-dev.3.mpp",
-             "2.6.4-dev.5": "verified-2.6.4-dev.4.mpp",
-             "2.6.4-dev.6": "verified-2.6.4-dev.5.mpp",
-             "2.6.4-dev.7": "verified-2.6.4-dev.6.mpp",
-             "2.6.4-dev.8": "verified-2.6.4-dev.7.mpp",
-             "2.6.4-dev.9": "verified-2.6.4-dev.8.mpp",
-             "2.6.4-dev.10": "verified-2.6.4-dev.9.mpp",
-             "2.6.4-dev.11": "verified-2.6.4-dev.10.mpp",
-             "2.6.4-dev.12": "verified-2.6.4-dev.11.mpp",
-             "2.6.4-dev.13": "verified-2.6.4-dev.12.mpp",
-             "2.6.4-dev.14": "verified-2.6.4-dev.13.mpp",
-             "2.6.4-dev.15": "verified-2.6.4-dev.14.mpp",
-             "2.6.4-dev.16": "verified-2.6.4-dev.15.mpp",
-             "2.6.4-dev.17": "verified-2.6.4-dev.16.mpp",
-             "2.6.4-dev.18": "verified-2.6.4-dev.17.mpp",
-             "2.6.4-dev.19": "verified-2.6.4-dev.18.mpp",
-             "2.6.4-dev.20": "verified-2.6.4-dev.19.mpp"}
+PRIVATE_VERSION = re.compile(r"2\.6\.4-dev\.([3-9]|[1-9][0-9]+)")
+
+def parent_file(version):
+    match = PRIVATE_VERSION.fullmatch(version)
+    if not match:
+        raise ValueError("unknown private candidate version")
+    index = int(match.group(1))
+    return "official-v263.mpp" if index == 3 else f"verified-2.6.4-dev.{index - 1}.mpp"
+
+def import_verified_parent(cache, version, source):
+    """Optional private local cache; never upload these files to Actions."""
+    filename = parent_file(version)
+    candidate = source / filename
+    if not candidate.is_file():
+        return False
+    index = int(PRIVATE_VERSION.fullmatch(version).group(1))
+    if index == 3:
+        expected = "1483abb8db01e9bd3f6eb45b4a0722ecb2379659855be1d5312ed8dd5027ea69"
+    else:
+        expected = (ROOT / "porting/revisions" / f"v2.6.4-dev.{index - 1}" /
+                    "candidate.sha256").read_text(encoding="ascii").split()[0]
+    if not re.fullmatch("[a-f0-9]{64}", expected) or sha256_path(candidate) != expected:
+        raise ValueError("external private parent digest mismatch")
+    cache.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=cache) as tmp:
+        output = Path(tmp) / filename
+        shutil.copyfile(candidate, output)
+        if sha256_path(output) != expected:
+            raise ValueError("copied private parent digest mismatch")
+        output.replace(cache / filename)
+    print(f"Verified local parent {filename} SHA-256 {expected}", flush=True)
+    return True
 
 
 def finish(raw_output, cache, version="2.6.4-dev.3"):
-    if version not in BASE_FILE:
-        raise ValueError("unknown private candidate version")
+    started = time.monotonic()
+    baseline = parent_file(version)
     revision = ROOT / "porting" / "revisions" / ("v" + version)
     if not raw_output.is_file():
         raise ValueError("Morphe source compilation/D8 output missing")
@@ -47,6 +63,9 @@ def finish(raw_output, cache, version="2.6.4-dev.3"):
                                    stderr=subprocess.STDOUT, text=True, env=env)
     if not re.search(r"(?m)^\s*java\.specification\.version\s*=\s*21\s*$", java):
         raise ValueError("private reproduction requires JDK 21; set JAVA_HOME_21_X64")
+    private_store = env.get("NICOID_VERIFIED_PARENT_DIR")
+    if private_store:
+        import_verified_parent(cache, version, Path(private_store).resolve())
     with tempfile.TemporaryDirectory(dir=raw_output.parent) as tmp:
         candidate = Path(tmp) / "candidate.mpp"
         subprocess.run([sys.executable, str(revision / "reproduce.py"), "--cache", str(cache),
@@ -56,9 +75,11 @@ def finish(raw_output, cache, version="2.6.4-dev.3"):
         subprocess.run([sys.executable, str(ROOT / ".github/scripts/verify_android_mpp.py"),
                         str(candidate), version], check=True)
         subprocess.run([sys.executable, str(revision / "qa/verify.py"),
-                        str(cache / BASE_FILE[version]), str(candidate)], check=True)
+                        str(cache / baseline), str(candidate)], check=True)
         candidate.replace(raw_output)
+    elapsed = time.monotonic() - started
     print(f"PASS: private build {version} SHA-256 {expected}", flush=True)
+    print(f"Private candidate production and verification: {elapsed:.3f}s", flush=True)
 
 
 if __name__ == "__main__":

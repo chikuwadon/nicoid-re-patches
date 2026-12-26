@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -220,7 +220,14 @@ jobs:
             # Keep the full clean build, and propagate all other failures.
             set -o pipefail
             gradle_log="$RUNNER_TEMP/codeql-canonical.log"
-            build=(./gradlew clean :patches:buildAndroid :patches:generatePatchesList --no-daemon --no-build-cache --rerun-tasks)
+            if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]4-dev[.]([3-9]|[1-9][0-9]+)[[:space:]]*$' gradle.properties; then
+              # Trace the same real compilation and metadata tasks, not the private
+              # cumulative packaging (independently checked in Private patch build).
+              # Never use compiled-output caches for a CodeQL manual trace.
+              build=(./gradlew :patches:compileJava :patches:compileKotlin :patches:compileNicoidHelpers :patches:generatePatchesList --no-daemon --no-build-cache --rerun-tasks)
+            else
+              build=(./gradlew clean :patches:buildAndroid :patches:generatePatchesList --no-daemon --no-build-cache --rerun-tasks)
+            fi
             if "${build[@]}" 2>&1 | tee "$gradle_log"; then
               :
             else
@@ -230,6 +237,9 @@ jobs:
               fi
               sleep 10
               "${build[@]}" --refresh-dependencies
+            fi
+            if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]4-dev[.]([3-9]|[1-9][0-9]+)[[:space:]]*$' gradle.properties; then
+              python3 .github/scripts/trace-private-build-tools.py "$RUNNER_TEMP/private-codeql-tools"
             fi
           fi
       - name: Trace development settings, video menu, and WebView helpers

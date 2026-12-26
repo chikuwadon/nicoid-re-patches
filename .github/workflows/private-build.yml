@@ -15,8 +15,7 @@ permissions:
   packages: read
 
 concurrency:
-  # Separate the v2.0.3-dev.7 validation queue from a stale uncancellable dev run.
-  group: private-build-v215-bulk14-${{ github.ref }}
+  group: private-build-${{ github.ref }}
   cancel-in-progress: true
 
 # Interim mitigation for CVE-2026-114938 until patched Temurin 25 is verified.
@@ -521,9 +520,57 @@ jobs:
       - name: Verify patched Java 25 runtime
         run: python3 .github/scripts/verify-java25-cspu.py
       - name: Verify pinned CI inputs and streaming hashes
-        run: python3 -B .github/scripts/test_ci_file_inputs.py
+        run: |
+          python3 -B .github/scripts/test_ci_file_inputs.py
+          python3 -B .github/scripts/test_ci_architecture.py
       - name: Check canonical helper ownership before development validation
         run: python3 porting/tests/VerifyCanonicalHelpers.py
+      - name: Restore Gradle dependencies (no private candidate cache)
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-provider: basic
+          cache-read-only: true
+          dependency-graph: disabled
+      - name: Build current Morphe Kotlin patch classes
+        if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/feature/bulk-video-list-actions'
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if grep -Eq '^version[[:space:]]*=[[:space:]]*(2[.]3[.]3-dev[.](1[123456789]|2[0123456789]|3[0123456789]|4[0123456789]|5[0123])|2[.]4[.]0-rc[.]1)[[:space:]]*$' gradle.properties; then
+            python3 porting/revisions/v2.3.3-dev.11/test_motion241.py
+            ./gradlew :patches:compileJava :patches:compileKotlin :patches:compileNicoidHelpers --no-daemon
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]4[.]0[[:space:]]*$' gradle.properties; then
+            # Verify current source and D8 without rebuilding the published MPP.
+            ./gradlew :patches:compileJava :patches:compileKotlin :patches:nicoidHelpersDex --no-daemon
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]0[[:space:]]*$' gradle.properties; then
+            bash .github/scripts/prepare-v2.3.0-mpp.sh
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]2[.]0[[:space:]]*$' gradle.properties; then
+            sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+            test -n "$sdk"
+            android="$sdk/platforms/android-37.2/android.jar"
+            if [[ ! -f "$android" ]]; then
+              sdkmanager --install 'platforms;android-37.2'
+            fi
+            test -f "$android"
+            test -x "${JAVA_HOME_21_X64:?Java 21 required}/bin/java"
+            python3 porting/revisions/v2.2.0-recovery/prepare-ci-inputs.py "$RUNNER_TEMP/v220-inputs" --android-jar "$android"
+            bash .github/scripts/prepare-v2.2.0-mpp.sh "$RUNNER_TEMP/v220-inputs" "$JAVA_HOME_21_X64"
+            python3 .github/scripts/verify-release-mpp.py record 2.2.0
+            python3 .github/scripts/verify-v2.2.0-prepared-release.py 2.2.0
+          else
+            ./gradlew :patches:buildAndroid --no-daemon
+          fi
+          version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
+          if [[ "$GITHUB_REF" == "refs/heads/dev" && "$version" =~ ^2[.]6[.]4-dev[.]([3-9]|[1-9][0-9]+)$ ]]; then
+            file="patches/build/libs/patches-$version.mpp"
+            python3 porting/tests/test_mpp_archive_checks.py "$file" "$version"
+            pin=$(cut -d ' ' -f 1 "porting/revisions/v$version/candidate.sha256")
+            printf '%s  %s\n' "$pin" "$file" | sha256sum -c -
+            printf 'Verified private candidate: %s, %s, SHA-256 %s, ready UTC %s\n' "$GITHUB_SHA" "$version" "$pin" "$(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"
+            echo "Private candidate ready UTC $(date -u +%FT%TZ)"
+          fi
       - name: Check source-only v2 live regression contracts
         run: python3 porting/revisions/v2.0.0-dev.1/tests/verify-dev12.py
       - name: Verify v2.0.1 stable release configuration without publishing
@@ -838,37 +885,6 @@ jobs:
             porting/revisions/v2.0.6-dev.8/java/e/e/a/PlaybackChoice266.java \
             porting/revisions/v2.0.6-dev.8/tests/PlaybackChoice266Test.java
           java -cp /tmp/nicoid-menu-v266 e.e.a.PlaybackChoice266Test
-      - name: Build current Morphe Kotlin patch classes
-        if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/feature/bulk-video-list-actions'
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          if grep -Eq '^version[[:space:]]*=[[:space:]]*(2[.]3[.]3-dev[.](1[123456789]|2[0123456789]|3[0123456789]|4[0123456789]|5[0123])|2[.]4[.]0-rc[.]1)[[:space:]]*$' gradle.properties; then
-            python3 porting/revisions/v2.3.3-dev.11/test_motion241.py
-            ./gradlew :patches:compileJava :patches:compileKotlin :patches:compileNicoidHelpers --no-daemon
-          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]4[.]0[[:space:]]*$' gradle.properties; then
-            # Verify current source and D8 without rebuilding the published MPP.
-            ./gradlew :patches:compileJava :patches:compileKotlin :patches:nicoidHelpersDex --no-daemon
-          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]3[.]0[[:space:]]*$' gradle.properties; then
-            bash .github/scripts/prepare-v2.3.0-mpp.sh
-          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]2[.]0[[:space:]]*$' gradle.properties; then
-            sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-            test -n "$sdk"
-            android="$sdk/platforms/android-37.2/android.jar"
-            if [[ ! -f "$android" ]]; then
-              sdkmanager --install 'platforms;android-37.2'
-            fi
-            test -f "$android"
-            test -x "${JAVA_HOME_21_X64:?Java 21 required}/bin/java"
-            python3 porting/revisions/v2.2.0-recovery/prepare-ci-inputs.py "$RUNNER_TEMP/v220-inputs" --android-jar "$android"
-            bash .github/scripts/prepare-v2.2.0-mpp.sh "$RUNNER_TEMP/v220-inputs" "$JAVA_HOME_21_X64"
-            python3 .github/scripts/verify-release-mpp.py record 2.2.0
-            python3 .github/scripts/verify-v2.2.0-prepared-release.py 2.2.0
-          else
-            ./gradlew :patches:buildAndroid --no-daemon
-          fi
       - name: Build guarded v2 candidate MPP from stable release and validated sources
         id: candidate
         if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/feature/bulk-video-list-actions' || github.ref == 'refs/heads/v2.0.0-dev'
@@ -897,13 +913,10 @@ jobs:
               builder=""
             fi
           fi
-          if [[ "$GITHUB_REF" == "refs/heads/dev" && ( "$version" == "2.6.4-dev.3" || "$version" == "2.6.4-dev.4" || "$version" == "2.6.4-dev.5" || "$version" == "2.6.4-dev.6" || "$version" == "2.6.4-dev.7" || "$version" == "2.6.4-dev.8" || "$version" == "2.6.4-dev.9" || "$version" == "2.6.4-dev.10" || "$version" == "2.6.4-dev.11" || "$version" == "2.6.4-dev.12" || "$version" == "2.6.4-dev.13" || "$version" == "2.6.4-dev.14" || "$version" == "2.6.4-dev.15" || "$version" == "2.6.4-dev.16" || "$version" == "2.6.4-dev.17" || "$version" == "2.6.4-dev.18" || "$version" == "2.6.4-dev.19" || "$version" == "2.6.4-dev.20" ) ]]; then
-            # buildAndroid ran the version-owned private builder, including its full Android gate.
-            file="patches/build/libs/patches-$version.mpp"
-            python3 porting/tests/test_mpp_archive_checks.py "$file" "$version"
-            pin=$(cut -d ' ' -f 1 "porting/revisions/v$version/candidate.sha256")
-            printf '%s  %s\n' "$pin" "$file" | sha256sum -c -
-            printf 'Verified private candidate: %s, %s, SHA-256 %s\n' "$GITHUB_SHA" "$version" "$pin" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$GITHUB_REF" == "refs/heads/dev" && "$version" =~ ^2[.]6[.]4-dev[.]([3-9]|[1-9][0-9]+)$ ]]; then
+            # The earlier canonical build step already ran the Android, QA,
+            # archive and exact SHA-256 gates. Do not rebuild or upload it.
+            test -s "patches/build/libs/patches-$version.mpp"
             exit 0  # no candidate, stock APK or applied APK uploaded on dev
           fi
           if [[ "$version" == "2.3.2-dev.1" || "$version" == "2.3.2-dev.2" || "$version" == "2.3.3-dev.1" || "$version" == "2.3.3-dev.2" || "$version" == "2.3.3-dev.3" || "$version" == "2.3.3-dev.4" || "$version" == "2.3.3-dev.5" || "$version" == "2.3.3-dev.6" || "$version" == "2.3.3-dev.7" || "$version" == "2.3.3-dev.8" || "$version" == "2.3.3-dev.9" || "$version" == "2.3.3-dev.10" || "$version" == "2.3.3-dev.11" || "$version" == "2.3.3-dev.12" || "$version" == "2.3.3-dev.13" || "$version" == "2.3.3-dev.14" || "$version" == "2.3.3-dev.15" || "$version" == "2.3.3-dev.16" || "$version" == "2.3.3-dev.17" || "$version" == "2.3.3-dev.18" || "$version" == "2.3.3-dev.19" || "$version" == "2.3.3-dev.20" || "$version" == "2.3.3-dev.21" || ( "$version" == "2.3.3-dev.22" || "$version" == "2.3.3-dev.23" || "$version" == "2.3.3-dev.24" || "$version" == "2.3.3-dev.25" || "$version" == "2.3.3-dev.26" || "$version" == "2.3.3-dev.27" || "$version" == "2.3.3-dev.28" || "$version" == "2.3.3-dev.29" || "$version" == "2.3.3-dev.30" || "$version" == "2.3.3-dev.31" || "$version" == "2.3.3-dev.32" || "$version" == "2.3.3-dev.33" || "$version" == "2.3.3-dev.34" || "$version" == "2.3.3-dev.35" || "$version" == "2.3.3-dev.36" || "$version" == "2.3.3-dev.37" || "$version" == "2.3.3-dev.38" || "$version" == "2.3.3-dev.39" || "$version" == "2.3.3-dev.40" || "$version" == "2.3.3-dev.41" || "$version" == "2.3.3-dev.42" || "$version" == "2.3.3-dev.43" || "$version" == "2.3.3-dev.44" || "$version" == "2.3.3-dev.45" || "$version" == "2.3.3-dev.46" || "$version" == "2.3.3-dev.47" || "$version" == "2.3.3-dev.48" || "$version" == "2.3.3-dev.49" || "$version" == "2.3.3-dev.50" || "$version" == "2.3.3-dev.51" || "$version" == "2.3.3-dev.52" || "$version" == "2.3.3-dev.53" || "$version" == "2.4.0-rc.1" ) ]]; then
@@ -1376,12 +1389,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Select historical replay from verified input scope
+        id: history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/historical_ci.py dev-mpp
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: steps.history.outputs.replay == 'true'
         with:
           distribution: temurin
           java-version: '25'
           check-latest: true
       - name: Verify patched Java 25 runtime
+        if: steps.history.outputs.replay == 'true'
         run: python3 .github/scripts/verify-java25-cspu.py
       - name: Verify performance report parsing
         run: |
@@ -1390,6 +1410,7 @@ jobs:
           python3 porting/quality-audit/test_ci_summary.py
           python3 porting/quality-audit/benchmark_diagnostics.py
       - name: Build and verify v2.5.1-dev.3 MPP
+        if: steps.history.outputs.replay == 'true'
         run: |
           set -euo pipefail
           inputs="$RUNNER_TEMP/dev-mpp-inputs"
@@ -1412,6 +1433,7 @@ jobs:
           echo "41179da1437e49adeadbb99aa66f1454740d5b9cb1054da397e0bfcc3830727c  $candidate" | sha256sum -c -
           python3 .github/scripts/verify_android_mpp.py "$candidate" 2.5.1-dev.3
       - name: Build and verify v2.5.4-dev.2 MPP
+        if: steps.history.outputs.replay == 'true'
         run: |
           set -euo pipefail
           dir=porting/revisions/v2.5.4-dev.1
@@ -1430,13 +1452,14 @@ jobs:
           python3 "$next/check.py" "$RUNNER_TEMP/dev254-2/helpers"
           python3 .github/scripts/verify_android_mpp.py "$output" 2.5.4-dev.2
       - name: Identify private verification-only builds
+        if: steps.history.outputs.replay == 'true'
         id: distribution
         run: |
           if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]4-dev[.]([3-9]|[1-9][0-9]+)[[:space:]]*$' gradle.properties; then
             echo "private_only=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.distribution.outputs.private_only != 'true'
+        if: steps.distribution.outputs.private_only != 'true' && steps.history.outputs.replay == 'true'
         with:
           name: nicoid-re-v2.5.4-dev.2-mpp
           path: ${{ runner.temp }}/nicoid-re-v2.5.4-dev.2.mpp
@@ -1444,10 +1467,12 @@ jobs:
           compression-level: 0
           retention-days: 7
       - name: Reproduce historical development baseline
+        if: steps.history.outputs.replay == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/build-dev-mpp.sh "$RUNNER_TEMP/dev-mpp-inputs" "$RUNNER_TEMP/dev-mpp-output"
       - name: Verify development runtime and regression models
+        if: steps.history.outputs.replay == 'true'
         run: |
           set -euo pipefail
           dir=porting/revisions/v2.4.6-dev.10
@@ -1479,6 +1504,7 @@ jobs:
           bash "$dir/../v2.4.6-dev.1/check.sh" "$file" 2.4.6-dev.10
 
       - name: Build v2.4.7 candidate without publishing
+        if: steps.history.outputs.replay == 'true'
         run: |
           set -euo pipefail
           dir=porting/revisions/v2.4.6-dev.10
@@ -1501,6 +1527,7 @@ jobs:
           python3 "$dir/update_description.py" "$file" "$inputs/smali/tools"
           python3 .github/scripts/verify_android_mpp.py "$file" 2.4.7
       - name: Build stable-version recovery candidate without publishing
+        if: steps.history.outputs.replay == 'true'
         run: |
           set -euo pipefail
           dir=porting/revisions/v2.4.6-dev.10
@@ -1775,11 +1802,20 @@ jobs:
     if: github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Select historical replay from verified input scope
+        id: history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/historical_ci.py verify-v243-candidate
       - name: Reproduce and verify the approved development artifact
+        if: steps.history.outputs.replay == 'true'
         run: |
           set -euo pipefail
           w="$RUNNER_TEMP/v243"

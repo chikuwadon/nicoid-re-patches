@@ -67,3 +67,37 @@ java -XX:ActiveProcessorCount=2 -Xmx1500m -cp "$JAR" \
 - 満杯のDEXに別のDEXの実在型（元表にないメソッドを宣言）を1個追加して、**同じ書き込み区画**で処理する。元DEXの全型名・メソッド参照表が維持され、次のDEXに追加型とそのメソッドが載ることを確認する。境界に到達しない入力は `NOT EXERCISED`（終了3）、検査失敗は非0、境界通過時だけ `PASS`（終了0）。実際の配置順の固定・全メソッド本体の同値性・端末速度を証明する試験ではない。
 - v2.6.4-dev.6の実例（stock 6.49 / Patcher 2.9.1、CPU数2、署名前APK SHA-256 `7f4a908c018afef2fbebfbd5f316959f91d7a4377a3bd7e5d26ac5a1e1ec0aaf`）：classes/2/3/4.dex のメソッド参照数 65,514 / 18,576 / 65,536 / 28,470。classes3の7,307型・65,536参照を保持し、実在型1個（次DEXの参照2件）を取りこぼさず繰り越した。MPP内のヘルパーは55,766参照・空き9,770件で、既存の予約下限8,192件を満たす。
 - dev.5→dev.6の同条件の実適用でも、APK全体の固有メソッド参照は156,726→156,737となり、既存の型2個がclasses3からclasses4へ自然に移った。Patcher 2.9.1は次の型で上限を**超える**場合に直前の状態を確定させ、新DEXでその型を再処理する。個別DEXの余白を指定する公開設定は見当たらず、満杯は新機能が追加不能という意味ではない。今後もPatcher更新・機能追加後の実適用で検証し、全シャードの合法性や単独クラスの収まりを無条件には保証しない。
+
+### CI critical path (v2.6.4-dev.20 and later)
+
+Measure separately: earliest runner start to private MPP readiness (the
+`Private candidate ready UTC` log, after Android, QA, archive and digest gates),
+and earliest runner start to final required-job completion. Queue time and
+actual private delivery time are separate metrics. On SHA
+`1769e2543fc8bb45041c79e369f3d31d3925aa57`, the prior measured runner interval
+was about 650.6 s overall (CodeQL Java/Kotlin 648.8 s); the canonical MPP
+builder finished after about 426.0 s from the first runner start. The historical
+`dev-mpp` job took 514.2 s. The baseline excludes queue time; private Library
+delivery was not timed by the workflow.
+
+- Current private candidates have one canonical `buildAndroid` production
+  path. CodeQL independently compiles the real host/helper and patch metadata
+  sources without re-assembling the candidate; it also traces the cumulative
+  Java build and QA tools. Do not cache compiled CodeQL outputs.
+- Historical replay jobs retain their existing names and complete recipes.
+  A dev push may reuse the last successful replay only for isolated additions
+  to a new private revision directory and a version-only properties change.
+  Missing evidence, other edits, changed CI files, or manual dispatch trigger
+  the complete replay. The decision and proof commit/run are in the job summary.
+- The Gradle dependency cache is read-only in the private and CodeQL build
+  jobs. No private MPP, applied APK, stock APK or private cache is uploaded.
+  For authorized local runners, `NICOID_VERIFIED_PARENT_DIR` can supply the
+  immediately preceding MPP named `verified-2.6.4-dev.N.mpp` (or
+  `official-v263.mpp` for dev.3). Both the imported and copied SHA-256 must
+  match the locked parent; the version-owned builder and all QA still run.
+  Missing inputs fall back to deterministic reconstruction; a mismatched
+  supplied digest fails closed.
+- Recheck baseline and improvement on the same runner class and comparable
+  cache state. Do not report the effort targets (60/120/180 s) as measured
+  results. A cold public hosted runner still has to reconstruct the private
+  cumulative chain until an authorized persistent private store is available.

@@ -26,7 +26,7 @@
 - 正式版生成経路は porting/revisions/v2.6.3-release と .github/scripts/prepare-v2.6.3-mpp.sh。実機動作問題なしと確認された dev.9 の固定 MPP から版表示のみを昇格する。Morphe がロードする外側 classes.dex は API 26 / DEX 038 とする。内包データ DEX は維持する。後続版も外側 DEX の形式と整合性検査を維持する。
 - dev.9 は利用者による実機動作確認済み。個別の Android 8 / Fire OS / Fold7 / Cast 機器等の実機動作は未確認。正式公開前に同一 main SHA の必須3ワークフローを確認する。
 
-- 現行の非公開候補は [v2.6.5-dev.3](porting/revisions/v2.6.5-dev.3/README.md)。固定 dev.2 のPatcher互換実装と設定行修正を保持し、タブ内長押し再生速度のイベント所有を修正する。公開物・配信情報は変更しない。
+- 現行の非公開候補は [v2.6.5-dev.4](porting/revisions/v2.6.5-dev.4/README.md)。固定 dev.3 の長押し修正・Patcher互換を保持し、公開 extension API によるヘルパー分離、設定更新の集約、Glassの表示境界、再生選択メニューの共通モーションを実装する。公開物・配信情報は変更しない。
 - v2.6.4 の正式版生成は [v2.6.4-release](porting/revisions/v2.6.4-release/README.md) の固定MPP・版表示のみ昇格を使用する。
 - v2.6.4の最終dev候補の正本は [v2.6.4-dev.21](porting/revisions/v2.6.4-dev.21/README.md)。dev.16の共通アウトライン表示・dev.17の所有権とキャッシュ修正・dev.18のDEX参照監査・dev.19の無損失圧縮を保持する。純正6.49適用後のデータ・描画・再生所有者を確認し、ホスト試験を実機の描画性能と取り違えない。devへの反映は公開許可ではない。
 - v2.6.4-dev.20 以降の累積生成は [統合ソース経路](porting/integrated-v264/README.md) を優先する。公式固定 MPP とレビュー済み型単位差分だけから dev.19 の固定 SHA-256 を再現し、直近版差分を適用する。従来経路を独立した再現用に保存し、統合点更新時には双方の完全一致と全必須検証を行う。非公開 MPP/DEX を公開キャッシュ・GitHub Artifact・追加の非公開リポジトリへ保存しない。

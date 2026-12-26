@@ -85,8 +85,11 @@ delivery was not timed by the workflow.
   sources without re-assembling the candidate; it also traces the cumulative
   Java build and QA tools. Do not cache compiled CodeQL outputs.
 - Historical replay jobs retain their existing names and complete recipes.
-  A dev push may reuse the last successful replay only for isolated additions
-  to a new private revision directory and a version-only properties change.
+  A dev push may reuse a successful full replay from the previous seven days
+  only for isolated additions to a new private revision directory, a
+  version-only properties change, or modifications to the two explicitly
+  non-input documents AGENTS.md and this diagnostics document. The prior
+  replay step must have actually succeeded, not merely been skipped.
   Missing evidence, other edits, changed CI files, or manual dispatch trigger
   the complete replay. The decision and proof commit/run are in the job summary.
 - The Gradle dependency cache is read-only in the private and CodeQL build
@@ -124,3 +127,22 @@ Whole reproduction was 90.749 s with initial dependency acquisition and
 same-cache comparison. Independent QA of the byte-identical output took
 17.713 s. This does not imply a cold hosted build or all mandatory CI jobs
 are within the effort targets.
+
+
+Same-cache repeat measurement (JDK 21, verified dev.19 parent and already
+downloaded SHA-pinned tools, sequential trials on the same local runner):
+reference compression 48.292 s, optimized 18.159 s; total reproduction
+62.611 s -> 34.286 s. Both outputs and the warm-up output matched
+`c5a4a0d9893681193d43ac546c6222e7b74268c4d61392856b560a49c4dfae41`
+(11,408,563 bytes). Independent QA of the optimized output passed in 17.696 s,
+and archive/DEX checks passed. This comparison does not include Gradle host
+compilation or GitHub queue/run times.
+
+On private dev CI, the locked reproduction and canonical Gradle host/D8 build
+now run concurrently within a single runner via
+`.github/scripts/build-private-parallel.py`. Each runs once. The Gradle
+finalizer requires the real host output, waits for an atomic, fresh same-job
+handoff and checks the complete candidate digest, Android/QA gates and archive
+checks. Worker failure cancels the other process and removes any unverified
+delivery-named file. The ordinary local Gradle path remains unchanged when
+there is no CI handoff. Never persist a handoff in a public cache.

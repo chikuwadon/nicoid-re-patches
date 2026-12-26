@@ -559,6 +559,9 @@ jobs:
             bash .github/scripts/prepare-v2.2.0-mpp.sh "$RUNNER_TEMP/v220-inputs" "$JAVA_HOME_21_X64"
             python3 .github/scripts/verify-release-mpp.py record 2.2.0
             python3 .github/scripts/verify-v2.2.0-prepared-release.py 2.2.0
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]4-dev[.]([3-9]|[1-9][0-9]+)[[:space:]]*$' gradle.properties; then
+            version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
+            python3 .github/scripts/build-private-parallel.py "$version"
           else
             ./gradlew :patches:buildAndroid --no-daemon
           fi

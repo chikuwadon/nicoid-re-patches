@@ -2,6 +2,7 @@ import importlib.util
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -12,6 +13,10 @@ import historical_ci
 SPEC = importlib.util.spec_from_file_location("finalizer", Path(__file__).with_name("finalize-private-mpp.py"))
 finalizer = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(finalizer)
+
+PARALLEL = importlib.util.spec_from_file_location("parallel", Path(__file__).with_name("build-private-parallel.py"))
+parallel = importlib.util.module_from_spec(PARALLEL)
+PARALLEL.loader.exec_module(parallel)
 
 
 class HistoryTest(unittest.TestCase):
@@ -33,6 +38,8 @@ class HistoryTest(unittest.TestCase):
         check(b"M\0porting/revisions/v2.6.4-dev.20/reproduce.py\0", wanted=False)
         check(b"M\0.github/workflows/private-build.yml\0", wanted=False)
         check(b"M\0patches/build.gradle.kts\0", wanted=False)
+        check(b"M\0AGENTS.md\0M\0porting/quality-audit/diagnostics.md\0")
+        check(b"M\0porting/revisions/v2.5.4-dev.1/README.md\0", wanted=False)
         check(b"D\0porting/revisions/v2.6.4-dev.21/reproduce.py\0", wanted=False)
 
     def test_manual_and_unverified_replay(self):
@@ -42,6 +49,47 @@ class HistoryTest(unittest.TestCase):
                                     "GITHUB_SHA": "1"*40, "GITHUB_REPOSITORY": "x/y"}):
             with patch.object(historical_ci, "api", side_effect=OSError):
                 self.assertIsNone(historical_ci.choose("dev-mpp"))
+
+    def test_parallel_handoff(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            data = b"candidate"
+            pin = hashlib.sha256(data).hexdigest()
+            with self.assertRaises(TimeoutError):
+                finalizer.wait_prepared(root, pin, timeout=0)
+            candidate = root / "candidate.mpp"
+            candidate.write_bytes(data)
+            self.assertEqual(finalizer.wait_prepared(root, pin), candidate)
+            with self.assertRaises(ValueError):
+                finalizer.wait_prepared(root, "0"*64)
+        env = os.environ.copy()
+        fine = [sys.executable, "-c", "pass"]
+        fail = [sys.executable, "-c", "raise SystemExit(3)"]
+        parallel.concurrent_build([fine, fine], env)
+        with self.assertRaises(RuntimeError):
+            parallel.concurrent_build([fail, fine], env)
+
+    def test_history_requires_recent_real_replay(self):
+        from datetime import datetime, timedelta, timezone
+        now = datetime.now(timezone.utc)
+        run = {"id": 123, "run_attempt": 1, "head_sha": "2"*40,
+               "head_repository": {"full_name": "x/y"}, "created_at": now.isoformat()}
+        job = {"name": "dev-mpp", "conclusion": "success", "steps": [
+            {"name": historical_ci.REPLAY_STEPS["dev-mpp"], "conclusion": "success"}]}
+        with patch.dict(os.environ, {"GITHUB_EVENT_NAME": "push", "GITHUB_REF": "refs/heads/dev",
+                                    "GITHUB_SHA": "1"*40, "GITHUB_REPOSITORY": "x/y"}):
+            def check(wanted):
+                with patch.object(historical_ci, "api", side_effect=[
+                    {"workflow_runs": [run]}, {"jobs": [job]}]), \
+                    patch.object(historical_ci, "equivalent", return_value=True), \
+                    patch.object(historical_ci.subprocess, "run"):
+                    self.assertEqual(historical_ci.choose("dev-mpp"), wanted)
+            check(("2"*40, 123))
+            job["steps"][0]["conclusion"] = "skipped"
+            check(None)
+            job["steps"][0]["conclusion"] = "success"
+            run["created_at"] = (now - timedelta(days=8)).isoformat()
+            check(None)
 
     def test_private_parent(self):
         self.assertEqual(finalizer.parent_file("2.6.4-dev.21"), "verified-2.6.4-dev.20.mpp")

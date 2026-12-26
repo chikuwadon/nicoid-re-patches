@@ -8,7 +8,7 @@ test -x "$JAVA_HOME/bin/java"
 export PATH="$JAVA_HOME/bin:$PATH"
 v=${1:-2.6.5-dev.1}
 case "$v" in
-  2.6.5-dev.1|2.6.5-dev.2) ;;
+  2.6.5-dev.1|2.6.5-dev.2|2.6.5-dev.3) ;;
   *) echo "Unsupported canonical candidate: $v" >&2; exit 1 ;;
 esac
 revision=porting/revisions/v2.6.5-dev.1
@@ -25,6 +25,11 @@ if [[ "$v" == 2.6.5-dev.1 ]]; then
 else
   parent="$cache/verified-2.6.5-dev.1.mpp"
   python3 -B "$revision/reproduce.py" --base "$base" --cache "$cache" --output "$parent"
+  if [[ "$v" == 2.6.5-dev.3 ]]; then
+    intermediate="$cache/verified-2.6.5-dev.2.mpp"
+    python3 -B porting/revisions/v2.6.5-dev.2/reproduce.py --base "$parent" --cache "$cache" --output "$intermediate"
+    parent="$intermediate"
+  fi
   python3 -B "porting/revisions/v$v/reproduce.py" --base "$parent" --cache "$cache" --output "$output"
 fi
 python3 -B .github/scripts/verify_android_mpp.py "$output" "$v"

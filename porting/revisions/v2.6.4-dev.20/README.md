@@ -36,3 +36,9 @@ dev.18の実機確認後、ユーザーがよいとしたタブ・再生・更�
     python3 -B porting/revisions/v2.6.4-dev.20/qa/verify.py "$base" "$candidate" --cache "$cache" --applied "$old_apk" "$new_apk"
 
 独立監査では、両方の実効画像ローダーを含む83条件と、丸ごと適用したAPKの変更23メソッド（呼出300か所・フィールド190か所・return 25か所・wide 7組）のレジスタ型を検査した。新たなABI参照243件は内部124件・Android 93件・Java 26件を解決した。これは端末ARTでの実行と同義ではない。再現する場合は、Google Smaliの固定ツールをクラスパスに入れて `qa/ScopeReg20.java` をコンパイルし、`java -cp "$classes:$smali_cp" ScopeReg20 "$android_jar" "$new_apk"` で確認できる。
+
+### 開発ホストの互換性
+
+初回のJDK 25 CIでJDK内部のASMを使う旧登録簿検査がコンパイルできなかった。dev.20の生成と逆差分検査にはGradle 9.9.4と同じ公開ASM 9.10.1（core、tree）を使用する。両JARの長さ・SHA-256・必須クラスを照合し、固定済みの既存生成器と独立検査器のimport宣言だけを切り替える。旧版の再現ソースは変更しない。Desktop登録簿は全470,079 B・SHA-256が一致し、追加型名・field accessを改変する2種類の負例を拒否した。Android APKや検証MPPにはASMを加えない。
+
+依存CIの読み取り専用観測で、settings、Morphe・Androidプラグインと各projectスクリプト内のAGP実クラスローダーはJNA 5.19.1であることを確認した。旧5.6.0は別の `:extensions:extension:androidLintTool` 構成で解決される。これをアプリ本体の依存や新版AGPのロード結果と混同しない。

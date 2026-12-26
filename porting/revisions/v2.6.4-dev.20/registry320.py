@@ -1,6 +1,7 @@
 """The only added descriptor is the app-owned shared-thumbnail animation."""
 from pathlib import Path
 import re,os,hashlib
+from registry_asm import compile_tool
 HERE=Path(__file__).resolve().parent
 OWNER='app/nicoid/patches/LegacyOkHttpPrune262'
 OLD_ROOT='b2512a84e78f7f27929b48c2f1a62c2588944cd123e113487e693916dac5b20b'
@@ -30,10 +31,9 @@ def build_registry(src,material,additions,cache,tmp,cp,classes,java):
     wrap='    invoke-static {v0}, Ljava/util/Collections;->unmodifiableSet(Ljava/util/Set;)Ljava/util/Set;\n\n    move-result-object v0\n\n    sput-object v0, L'+OWNER+';->ADDED221:Ljava/util/Set;'
     need(s.count(wrap)==1,'native registry anchor')
     f.write_text(s.replace(wrap,'    const-string v3, "'+ADD+'"\n\n    invoke-virtual {v0, v3}, Ljava/util/TreeSet;->add(Ljava/lang/Object;)Z\n\n'+wrap))
-    exports=['--add-exports','java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED','--add-exports','java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED']
-    java(170,'-jar',cache/'deps/ecj.jar','-17','-nowarn','-proc:none',*exports,'-cp',cp,'-d',classes,HERE.parent/'v2.6.4-dev.10'/'RegistryEditor.java')
+    toolcp=compile_tool(HERE.parent/'v2.6.4-dev.10'/'RegistryEditor.java',cache,classes,lambda *args:java(170,*args))
     before=tmp/'before.class';after=tmp/'after.class';before.write_bytes(host);items=tmp/'registry-add.txt';items.write_text(ADD+'\n')
-    java(250,*exports,'-cp',classes,'RegistryEditor',before,after,items,NEW_SET,'1367','101',OLD_SET)
+    java(250,'-cp',toolcp,'RegistryEditor',before,after,items,NEW_SET,'1367','101',OLD_SET)
     donor=tmp/'root-donor.dex';out=tmp/'root-after.dex';plan=tmp/'root-plan.tsv';plan.write_text(typ+'\treplace\n')
     java(240,'-cp',cp,'com.android.tools.smali.smali.Main','a','-a','26','-j','1',tree,'-o',donor)
     java(320,'-cp',str(classes)+os.pathsep+cp,'OverlayDex9','26',original,donor,plan,out)

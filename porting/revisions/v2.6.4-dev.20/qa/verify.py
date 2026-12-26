@@ -44,7 +44,7 @@ def main():
  d=json.loads((HERE/'reviewed.json').read_text());lock_checks(d)
  v14.verify_archive(a,d,q);cp=v16.v15.pin_tools(a.cache);v16.gates(a,cp)
  prev=HERE.parents[1]/'v2.6.4-dev.9/qa'
- load(prev/'root_review.py').review_root(a.baseline,a.candidate,a.cache,{'added':{S}},prev)
+ load(HERE/'root_review20.py').review_root(a.baseline,a.candidate,a.cache,{'added':{S}},prev)
  for name,scope in d['payloads'].items():
   mode=v14.PAYLOADS[name];x=v14.canonical(a.baseline,mode,REPO,a.cache);y=v14.canonical(a.candidate,mode,REPO,a.cache);v14.same_scope(x,y,scope,need)
  if a.applied:

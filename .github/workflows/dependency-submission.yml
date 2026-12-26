@@ -17,6 +17,8 @@ on:
       - '.github/scripts/audit_maven_versions.py'
       - '.github/scripts/test_audit_maven_versions.py'
       - '.github/scripts/host-jna/**'
+      # The portable registry tool pins two jars already furnished by the Gradle distribution.
+      - 'porting/revisions/**/registry_asm.py'
   schedule:
     - cron: '17 20 * * 0' # Monday 05:17 JST
   workflow_dispatch:

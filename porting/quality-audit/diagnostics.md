@@ -101,3 +101,26 @@ delivery was not timed by the workflow.
   cache state. Do not report the effort targets (60/120/180 s) as measured
   results. A cold public hosted runner still has to reconstruct the private
   cumulative chain until an authorized persistent private store is available.
+
+The first implementation (`c248951`, private run 51935163571, CodeQL
+51935163581, dependency run 51935163594) passed all 11 required jobs (three
+conditional jobs skipped). The dependency graph initially hit a transient
+pinned Morphe plugin resolution failure and passed on the failed-job retry.
+Runner interval: 437.7 s overall, about 316.3 s to validated MPP readiness,
+206.3 s for Java/Kotlin CodeQL, 425.1 s for the historical dev-mpp job.
+Historical replay was required because the CI recipes changed. These are
+single-run measurements, not guaranteed SLOs.
+
+Differential compression is available from dev.20: unchanged DEFLATE streams
+are read only from the SHA-256-pinned prior MPP and checked by decompression,
+CRC, full archive verification and the exact locked output digest. Ambiguous
+streams are recomputed; a mismatch triggers the original reference compressor,
+whose output must also match the locked digest. Set
+`NICOID_REFERENCE_COMPRESSION=1` to force the reference path. No public cache
+contains the candidate. A local dev.20 run with the verified dev.19 parent
+reused 98 streams (compression stage 51.598 s -> 14.220 s; same artifact SHA).
+Whole reproduction was 90.749 s with initial dependency acquisition and
+29.551 s with warm dependencies; the two whole-run times are not a
+same-cache comparison. Independent QA of the byte-identical output took
+17.713 s. This does not imply a cold hosted build or all mandatory CI jobs
+are within the effort targets.

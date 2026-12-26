@@ -49,7 +49,8 @@ def engine(pack=True):
             raw=tmp/'pre-compression.mpp';original_assemble(base,cache,tmp,raw)
             pin=(HERE/'uncompressed-source.sha256').read_text().split()[0]
             b.need(b.sha(raw)==pin,'unexpected uncompressed intermediate')
-            prevmod.pack(PREVIOUS,cache,raw,pin,out)
+            prevmod.pack(PREVIOUS,cache,raw,pin,out,parent=base,parent_sha=PARENT,
+                         output_sha=(HERE/'candidate.sha256').read_text().split()[0])
         b.assemble=assemble
     def verified_parent(cache):
         p=cache/'verified-2.6.4-dev.19.mpp';cache.mkdir(parents=True,exist_ok=True)

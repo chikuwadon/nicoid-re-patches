@@ -7,7 +7,7 @@ BASE=HERE.parent/'v2.6.4-dev.10'
 PREVIOUS=HERE.parent/'v2.6.4-dev.18'
 VERSION='2.6.4-dev.19'
 PARENT='dbad3b7f135ae666c597022e312b0b7141863d66ebf0482e6e3c719bc23cf342'
-def pack(here,cache,source,source_sha,output):
+def pack(here,cache,source,source_sha,output,*,parent=None,parent_sha=None,output_sha=None):
     import subprocess
     folder=here/'compression'
     # Import the pinned extension only from a new private temporary directory.
@@ -16,8 +16,15 @@ def pack(here,cache,source,source_sha,output):
         subprocess.run([sys.executable,'-I','-B',str(folder/'prepare_compressor.py'),
                         '--cache',str(cache/'compressor'), '--extract',t],check=True)
         launcher="import sys,runpy;sys.path.insert(0,sys.argv.pop(1));runpy.run_path(sys.argv.pop(1),run_name='__main__')"
-        subprocess.run([sys.executable,'-I','-B','-c',launcher,t,str(folder/'repack_zopfli.py'),
-                        str(source),str(output),'--expected-source-sha',source_sha],check=True)
+        if (parent is not None and parent_sha is not None and output_sha is not None
+                and os.environ.get('NICOID_REFERENCE_COMPRESSION') != '1'):
+            subprocess.run([sys.executable,'-I','-B','-c',launcher,t,str(folder/'test_repack_cached.py')],check=True)
+            subprocess.run([sys.executable,'-I','-B','-c',launcher,t,str(folder/'repack_cached.py'),
+                            str(source),str(output),str(parent),'--expected-source-sha',source_sha,
+                            '--expected-parent-sha',parent_sha,'--expected-output-sha',output_sha],check=True)
+        else:
+            subprocess.run([sys.executable,'-I','-B','-c',launcher,t,str(folder/'repack_zopfli.py'),
+                            str(source),str(output),'--expected-source-sha',source_sha],check=True)
 def engine():
     spec=importlib.util.spec_from_file_location('candidate319',BASE/'reproduce.py')
     build=importlib.util.module_from_spec(spec)

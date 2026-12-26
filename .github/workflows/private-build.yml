@@ -1382,13 +1382,16 @@ jobs:
           if-no-files-found: error
           retention-days: 2
 
-  dev-mpp:
+  dev-mpp-history:
+    name: Select historical MPP replay
     if: github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     permissions:
       contents: read
       actions: read
+    outputs:
+      replay: ${{ steps.history.outputs.replay }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -1398,23 +1401,38 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/historical_ci.py dev-mpp
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        if: steps.history.outputs.replay == 'true'
-        with:
-          distribution: temurin
-          java-version: '25'
-          check-latest: true
-      - name: Verify patched Java 25 runtime
-        if: steps.history.outputs.replay == 'true'
-        run: python3 .github/scripts/verify-java25-cspu.py
       - name: Verify performance report parsing
         run: |
           python3 porting/quality-audit/test_device_metrics.py
           python3 -m unittest discover -s porting/quality-audit -p test_diagnostics.py -v
           python3 porting/quality-audit/test_ci_summary.py
           python3 porting/quality-audit/benchmark_diagnostics.py
+
+  dev-mpp-replay:
+    name: Historical replay (${{ matrix.lane }})
+    needs: dev-mpp-history
+    if: github.ref == 'refs/heads/dev' && needs.dev-mpp-history.outputs.replay == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [early, baseline, runtime]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+          check-latest: true
+      - name: Verify patched Java 25 runtime
+        run: python3 .github/scripts/verify-java25-cspu.py
       - name: Build and verify v2.5.1-dev.3 MPP
-        if: steps.history.outputs.replay == 'true'
+        if: matrix.lane == 'early'
         run: |
           set -euo pipefail
           inputs="$RUNNER_TEMP/dev-mpp-inputs"
@@ -1437,7 +1455,7 @@ jobs:
           echo "41179da1437e49adeadbb99aa66f1454740d5b9cb1054da397e0bfcc3830727c  $candidate" | sha256sum -c -
           python3 .github/scripts/verify_android_mpp.py "$candidate" 2.5.1-dev.3
       - name: Build and verify v2.5.4-dev.2 MPP
-        if: steps.history.outputs.replay == 'true'
+        if: matrix.lane == 'early'
         run: |
           set -euo pipefail
           dir=porting/revisions/v2.5.4-dev.1
@@ -1455,28 +1473,14 @@ jobs:
           python3 "$dir/check.py" "$RUNNER_TEMP/dev254-2/helpers"
           python3 "$next/check.py" "$RUNNER_TEMP/dev254-2/helpers"
           python3 .github/scripts/verify_android_mpp.py "$output" 2.5.4-dev.2
-      - name: Identify private verification-only builds
-        if: steps.history.outputs.replay == 'true'
-        id: distribution
-        run: |
-          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]4-dev[.]([3-9]|[1-9][0-9]+)[[:space:]]*$' gradle.properties; then
-            echo "private_only=true" >> "$GITHUB_OUTPUT"
-          fi
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.distribution.outputs.private_only != 'true' && steps.history.outputs.replay == 'true'
-        with:
-          name: nicoid-re-v2.5.4-dev.2-mpp
-          path: ${{ runner.temp }}/nicoid-re-v2.5.4-dev.2.mpp
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
       - name: Reproduce historical development baseline
-        if: steps.history.outputs.replay == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
+        if: matrix.lane == 'baseline'
         run: bash .github/scripts/build-dev-mpp.sh "$RUNNER_TEMP/dev-mpp-inputs" "$RUNNER_TEMP/dev-mpp-output"
+      - name: Prepare verified runtime replay inputs
+        if: matrix.lane == 'runtime'
+        run: bash .github/scripts/build-dev-mpp.sh "$RUNNER_TEMP/dev-mpp-inputs" "$RUNNER_TEMP/dev-mpp-output" --prepare-runtime
       - name: Verify development runtime and regression models
-        if: steps.history.outputs.replay == 'true'
+        if: matrix.lane == 'runtime'
         run: |
           set -euo pipefail
           dir=porting/revisions/v2.4.6-dev.10
@@ -1508,7 +1512,7 @@ jobs:
           bash "$dir/../v2.4.6-dev.1/check.sh" "$file" 2.4.6-dev.10
 
       - name: Build v2.4.7 candidate without publishing
-        if: steps.history.outputs.replay == 'true'
+        if: matrix.lane == 'runtime'
         run: |
           set -euo pipefail
           dir=porting/revisions/v2.4.6-dev.10
@@ -1531,7 +1535,7 @@ jobs:
           python3 "$dir/update_description.py" "$file" "$inputs/smali/tools"
           python3 .github/scripts/verify_android_mpp.py "$file" 2.4.7
       - name: Build stable-version recovery candidate without publishing
-        if: steps.history.outputs.replay == 'true'
+        if: matrix.lane == 'runtime'
         run: |
           set -euo pipefail
           dir=porting/revisions/v2.4.6-dev.10
@@ -1551,6 +1555,29 @@ jobs:
               if changed != {"META-INF/MANIFEST.MF", "nicoid/helpers.mpe"}:
                   raise ValueError(f"Unexpected stable candidate differences: {changed}")
           PY
+
+  dev-mpp:
+    # Preserve the existing required check name. A failed/missing shard must
+    # never turn into a successful skipped aggregate.
+    needs: [dev-mpp-history, dev-mpp-replay]
+    if: always() && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Require all historical replay lanes or verified previous proof
+        env:
+          SELECTOR: ${{ needs.dev-mpp-history.result }}
+          REPLAY: ${{ needs.dev-mpp-history.outputs.replay }}
+          SHARDS: ${{ needs.dev-mpp-replay.result }}
+        run: |
+          set -euo pipefail
+          test "$SELECTOR" = success
+          case "$REPLAY:$SHARDS" in
+            true:success|false:skipped) ;;
+            *) echo "::error::Historical replay contract failed" >&2; exit 1 ;;
+          esac
 
   v241-candidate:
     if: github.ref == 'refs/heads/dev' && github.event_name == 'workflow_dispatch' && inputs.reproduce_v241

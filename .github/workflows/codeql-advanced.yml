@@ -221,10 +221,11 @@ jobs:
             set -o pipefail
             gradle_log="$RUNNER_TEMP/codeql-canonical.log"
             if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]4-dev[.]([3-9]|[1-9][0-9]+)[[:space:]]*$' gradle.properties; then
-              # Trace the same real compilation and metadata tasks, not the private
-              # cumulative packaging (independently checked in Private patch build).
-              # Never use compiled-output caches for a CodeQL manual trace.
-              build=(./gradlew :patches:compileJava :patches:compileKotlin :patches:compileNicoidHelpers :patches:generatePatchesList --no-daemon --no-build-cache --rerun-tasks)
+              # Trace all real Java/Kotlin sources, including the Android extension.
+              # The current private build separately generates/validates metadata and
+              # packages resources. Neither packaging nor compiled-output caches
+              # are needed for a manual CodeQL source trace.
+              build=(./gradlew :patches:compileJava :patches:compileKotlin :patches:compileNicoidHelpers :extensions:extension:compileReleaseJavaWithJavac :extensions:extension:compileReleaseKotlin --no-daemon --no-build-cache --rerun-tasks)
             else
               build=(./gradlew clean :patches:buildAndroid :patches:generatePatchesList --no-daemon --no-build-cache --rerun-tasks)
             fi
@@ -261,7 +262,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/nicoid-codeql-security-tests
-          curl -fLs --retry 2 https://repo.maven.apache.org/maven2/org/json/json/20260814/json-20260814.jar -o /tmp/nicoid-codeql-orgjson.jar
+          python3 .github/scripts/fetch_ci_test_jar.py org/json/json/20260814/json-20260814.jar /tmp/nicoid-codeql-orgjson.jar
           javac --release 8 -cp /tmp/nicoid-codeql-orgjson.jar -d /tmp/nicoid-codeql-security-tests \
             extensions/extension/src/main/java/e/e/a/HistoryRules.java \
             extensions/extension/src/main/java/e/e/a/ChannelFeed.java \

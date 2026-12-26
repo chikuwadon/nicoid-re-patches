@@ -65,7 +65,7 @@ def main():
         commands = [
             [sys.executable, str(ROOT / ".github/scripts/finalize-private-mpp.py"),
              "--prepare", str(ROOT / "build/private-candidate-inputs"), tmp, version],
-            [str(ROOT / "gradlew"), ":patches:buildAndroid", "--no-daemon"],
+            [str(ROOT / "gradlew"), ":patches:buildAndroid", ":patches:generatePatchesList", "--no-daemon"],
         ]
         try:
             concurrent_build(commands, env)

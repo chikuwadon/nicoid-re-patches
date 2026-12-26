@@ -74,22 +74,52 @@ class HistoryTest(unittest.TestCase):
         now = datetime.now(timezone.utc)
         run = {"id": 123, "run_attempt": 1, "head_sha": "2"*40,
                "head_repository": {"full_name": "x/y"}, "created_at": now.isoformat()}
-        job = {"name": "dev-mpp", "conclusion": "success", "steps": [
-            {"name": historical_ci.REPLAY_STEPS["dev-mpp"], "conclusion": "success"}]}
+        def job(name, steps):
+            return {"name": name, "conclusion": "success",
+                    "steps": [{"name": s, "conclusion": "success"} for s in steps]}
+        jobs = [
+            job("dev-mpp", ["Require all historical replay lanes or verified previous proof"]),
+            job("Select historical MPP replay", [
+                "Select historical replay from verified input scope", "Verify performance report parsing"]),
+            *[job(name, steps) for name, steps in historical_ci.HISTORICAL_LANES.items()],
+        ]
         with patch.dict(os.environ, {"GITHUB_EVENT_NAME": "push", "GITHUB_REF": "refs/heads/dev",
                                     "GITHUB_SHA": "1"*40, "GITHUB_REPOSITORY": "x/y"}):
-            def check(wanted):
+            def check(wanted, proof=jobs):
                 with patch.object(historical_ci, "api", side_effect=[
-                    {"workflow_runs": [run]}, {"jobs": [job]}]), \
+                    {"workflow_runs": [run]}, {"jobs": proof}]), \
                     patch.object(historical_ci, "equivalent", return_value=True), \
                     patch.object(historical_ci.subprocess, "run"):
                     self.assertEqual(historical_ci.choose("dev-mpp"), wanted)
             check(("2"*40, 123))
-            job["steps"][0]["conclusion"] = "skipped"
-            check(None)
-            job["steps"][0]["conclusion"] = "success"
+            for lane in jobs[2:]:
+                check(None, [x for x in jobs if x is not lane])
+                lane["conclusion"] = "failure"
+                check(None)
+                lane["conclusion"] = "success"
+                for step in lane["steps"]:
+                    step["conclusion"] = "skipped"
+                    check(None)
+                    step["conclusion"] = "success"
+            check(None, jobs + [jobs[-1]])
+            check(None, jobs[:2])  # a green aggregate alone is not replay proof
             run["created_at"] = (now - timedelta(days=8)).isoformat()
             check(None)
+
+    def test_aggregate_requires_exact_selector_and_matrix_outcome(self):
+        # Execute the real aggregate shell body (not a mock) with failure cases.
+        workflow = (Path(__file__).resolve().parents[1] / "workflows/private-build.yml").read_text()
+        block = workflow.split("      - name: Require all historical replay lanes or verified previous proof", 1)[1]
+        body = block.split("        run: |\n", 1)[1].split("\n  v241-candidate:", 1)[0]
+        script = "\n".join(line[10:] for line in body.splitlines() if line.strip())
+        for selector, replay, shards, allowed in [
+                ("success","true","success",True), ("success","false","skipped",True),
+                ("success","true","skipped",False), ("failure","false","skipped",False),
+                ("success","true","failure",False), ("success","true","cancelled",False),
+                ("success","","skipped",False), ("success","false","success",False)]:
+            env = dict(os.environ, SELECTOR=selector, REPLAY=replay, SHARDS=shards)
+            result = subprocess.run(["bash","-c",script], env=env, capture_output=True)
+            self.assertEqual(result.returncode==0, allowed, (selector,replay,shards,result))
 
     def test_private_parent(self):
         self.assertEqual(finalizer.parent_file("2.6.4-dev.21"), "verified-2.6.4-dev.20.mpp")

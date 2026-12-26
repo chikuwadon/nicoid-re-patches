@@ -17,10 +17,47 @@ SHA = re.compile(r"[a-f0-9]{40}")
 # These documents are not inputs of either historical replay recipe.
 DOCS = {"AGENTS.md", "porting/quality-audit/diagnostics.md"}
 REPLAY_STEPS = {
-    "dev-mpp": "Reproduce historical development baseline",
     "verify-v243-candidate": "Reproduce and verify the approved development artifact",
 }
+# A proof is the complete successful replay from one workflow attempt, not
+# merely a green aggregate (which can also mean a verified prior proof).
+HISTORICAL_LANES = {
+    "Historical replay (early)": (
+        "Build and verify v2.5.1-dev.3 MPP",
+        "Build and verify v2.5.4-dev.2 MPP",
+    ),
+    "Historical replay (baseline)": (
+        "Reproduce historical development baseline",
+    ),
+    "Historical replay (runtime)": (
+        "Prepare verified runtime replay inputs",
+        "Verify development runtime and regression models",
+        "Build v2.4.7 candidate without publishing",
+        "Build stable-version recovery candidate without publishing",
+    ),
+}
 MAX_PROOF_AGE = timedelta(days=7)
+
+
+def successful_job(jobs, name, steps):
+    matches = [j for j in jobs if j["name"] == name]
+    if len(matches) != 1 or matches[0]["conclusion"] != "success":
+        return False
+    for step in steps:
+        outcomes = [s["conclusion"] for s in matches[0]["steps"] if s["name"] == step]
+        if outcomes != ["success"]:
+            return False
+    return True
+
+
+def full_replay(jobs, job):
+    if job == "dev-mpp":
+        return (successful_job(jobs, job, ("Require all historical replay lanes or verified previous proof",))
+                and successful_job(jobs, "Select historical MPP replay", (
+                    "Select historical replay from verified input scope", "Verify performance report parsing"))
+                and all(successful_job(jobs, name, steps) for name, steps in HISTORICAL_LANES.items()))
+    return job in REPLAY_STEPS and successful_job(jobs, job, (REPLAY_STEPS[job],))
+
 
 
 def git(*args):
@@ -64,7 +101,7 @@ def choose(job):
     if (os.environ.get("GITHUB_EVENT_NAME") != "push" or
             os.environ.get("GITHUB_REF") != "refs/heads/dev" or not SHA.fullmatch(head)):
         return None
-    if job not in REPLAY_STEPS:
+    if job != "dev-mpp" and job not in REPLAY_STEPS:
         return None
     try:
         runs = api(f"repos/{repo}/actions/workflows/private-build.yml/runs?branch=dev&event=push&status=success&per_page=5")
@@ -78,9 +115,7 @@ def choose(job):
             if not timedelta(0) <= age <= MAX_PROOF_AGE:
                 continue
             # Reuse a real full replay, never a chain of skipped replays.
-            if not any(j["name"] == job and j["conclusion"] == "success" and
-                       any(step["name"] == REPLAY_STEPS[job] and step["conclusion"] == "success"
-                           for step in j["steps"]) for j in jobs["jobs"]):
+            if not full_replay(jobs["jobs"], job):
                 continue
             subprocess.run(["git", "fetch", "--no-tags", "--depth=1", "origin", base],
                            check=True, timeout=30, stdout=subprocess.DEVNULL)

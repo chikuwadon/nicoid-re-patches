@@ -30,9 +30,14 @@ for name in ("DexParity.java", "JvmRegistryAudit.java", "JvmRegistryAudit14.java
              "Registry308.java", "Registry309.java", "RegistryEditor.java", "PlaybackRegisterGate.java"):
     groups.extend([[p] for p in sorted(REV.glob(f"v2.6.4-dev.*/**/{name}"))])
 groups.append([REV / "v2.6.4-dev.18/qa" / name for name in ("CacheReg.java", "Callers.java")])
-for i, sources in enumerate(groups):
+def compile_group(item):
+    i, sources = item
     out = CACHE / "trace-classes" / str(i)
     out.mkdir(parents=True, exist_ok=True)
     subprocess.run([str(javac), "-source", "17", "-target", "17", "-proc:none",
                     *exports, "-cp", cp, "-d", str(out), *map(str, sources)], check=True)
+# Each invocation has an isolated destination and is traced, never served from
+# a compiled class cache. Two workers avoid overloading the standard runner.
+with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+    list(pool.map(compile_group, enumerate(groups)))
 print(f"PASS: traced {len(groups)} private build/QA tool compilation groups")

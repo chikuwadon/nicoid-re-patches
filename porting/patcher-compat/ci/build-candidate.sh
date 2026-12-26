@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# No Gradle artifact is substituted for the canonical reviewed build.
+set -euo pipefail
+v=2.6.5-dev.1
+revision=porting/revisions/v$v
+cache="${RUNNER_TEMP:?}/patcher-candidate-inputs"
+output="patches/build/libs/patches-$v.mpp"
+base="$cache/patches-2.6.4.mpp"
+mkdir -p "$cache" "$(dirname "$output")"
+curl --disable --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+  --retry 2 --connect-timeout 10 --max-time 120 --max-filesize 48000000 -o "$base" \
+  'https://github.com/chikuwadon/nicoid-re-patches/releases/download/v2.6.4/patches-2.6.4.mpp'
+printf '%s  %s\n' d4d7e799cda55788c8fd52a1340c7db7e59939d7911f6ef9951ef3eec555e1c9 "$base" | sha256sum -c -
+python3 -B "$revision/reproduce.py" --base "$base" --cache "$cache" --output "$output"
+python3 -B .github/scripts/verify_android_mpp.py "$output" "$v"
+python3 -B porting/tests/test_mpp_archive_checks.py "$output" "$v"
+python3 -B porting/patcher-compat/ci/test_canary.py

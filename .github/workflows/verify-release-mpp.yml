@@ -1,6 +1,11 @@
 name: Verify immutable release MPP gate
 
 on:
+  # Hosted scheduled runs only activate after an authorized default-branch merge.
+  # Do not trigger any release, branch change, skill synchronization, or upload.
+  schedule:
+    - cron: '19 19 * * 3'
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
@@ -259,6 +264,7 @@ permissions:
 
 jobs:
   test:
+    if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -471,3 +477,25 @@ jobs:
           python3 .github/scripts/verify_android_mpp.py "$RUNNER_TEMP/stable-v2.1.4.mpp" 2.1.4
           python3 .github/scripts/verify-release-mpp.py record 2.1.4 "$RUNNER_TEMP/stable-v2.1.4.mpp"
           python3 .github/scripts/verify-release-mpp.py check 2.1.4 "$RUNNER_TEMP/stable-v2.1.4.mpp"
+
+  upstream-patcher-canary:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 12
+    concurrency:
+      group: upstream-patcher-canary-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Exercise latest stable and preview against the published MPP only
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="${JAVA_HOME_21_X64:?JDK 21 required}"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          python3 -B porting/patcher-compat/ci/canary.py --mode watch \
+            --cache "$RUNNER_TEMP/public-inputs" --work "$RUNNER_TEMP/public-patcher-canary"

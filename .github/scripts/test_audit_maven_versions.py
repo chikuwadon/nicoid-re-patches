@@ -35,6 +35,12 @@ class Sources(unittest.TestCase):
     self.assertEqual(m.latest(xml(['2.9.9','2.10.1','2.9.12'])),'2.10.1')
     self.assertEqual(m.latest(xml(['2.0.0-jre','3.0.0-rc1','2.1.0-jre'],'2.1.0-jre')),'2.1.0-jre')
     self.assertEqual(m.latest(xml([])),'')
+ def test_legacy_antlr_date(self):
+    data=xml(['2.7.6','20030911','2.7.7','2.7.8-rc1'],'20030911')
+    self.assertEqual(m.lookup(('antlr','antlr'),lambda _:data)[0],'2.7.7')
+    self.assertEqual(m.lookup(('example','antlr'),lambda _:data)[0],'20030911')
+    self.assertEqual(m.latest(xml(['20030911']),('antlr','antlr')),'20030911')
+    self.assertEqual(m.latest(xml(['20030911','2.7.8']),('antlr','antlr')),'2.7.8')
  def test_receipt(self):
     with tempfile.TemporaryDirectory() as d:
       root=Path(d); calls=[];root.joinpath('snap.json').write_text(json.dumps({'manifests':{'build':{'resolved':{str(k):{'package_url':f'pkg:maven/com.android.tools/common@{k}'} for k in [1,2]}}}}))

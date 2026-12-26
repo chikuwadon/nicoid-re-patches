@@ -17,16 +17,24 @@ COMPONENT = re.compile(r'[A-Za-z0-9_][A-Za-z0-9_.-]*\Z')
 GOOGLE_GROUPS = ('androidx', 'android.arch', 'com.android', 'com.google.android.material',
                  'com.google.android.gms', 'com.google.android.play', 'com.google.firebase',
                  'com.google.gms', 'com.google.mlkit')
+# Older ANTLR2 dated build is not a major version (upstream released 2.7.7 in 2006).
+# Match that withdrawn-as-an-upgrade identifier only, not dates used legitimately by other GAs.
+# Source: https://www.antlr3.org/download (ANTLR v2)
+LEGACY_DATED_CANDIDATES = {('antlr', 'antlr'): {'20030911'}}
 FIELDS = ('group','artifact','resolved','latest_stable_candidate','source','error')
 
 def registries(group):
     first_google = any(group == prefix or group.startswith(prefix + '.') for prefix in GOOGLE_GROUPS)
     return (GOOGLE, CENTRAL) if first_google else (CENTRAL, GOOGLE)
 
-def latest(data):
+def latest(data, ga=None):
     tree = ET.fromstring(data)
     stable = [s.strip() for e in tree.findall('./versioning/versions/version')
               if (s := e.text) and s.strip() and not PRERELEASE.search(s)]
+    legacy = LEGACY_DATED_CANDIDATES.get(ga)
+    if legacy:
+        # If the registry reports only the old build, report that evidence rather than invent a release.
+        stable = [s for s in stable if s not in legacy] or stable
     if not stable:
         return ''
     # Numeric Android/Gradle versions are orderable even if metadata republishes an older release.
@@ -51,7 +59,7 @@ def lookup(ga, read=fetch):
     for base in registries(group):
         url = f'{base}/{path}'
         try:
-            candidate = latest(read(url))
+            candidate = latest(read(url), ga)
             if candidate:
                 return candidate, url, '; '.join(errors) if errors else ''
             errors.append(f'{base}: no stable versions listed')

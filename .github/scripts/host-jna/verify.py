@@ -1,5 +1,5 @@
 """Prepare only pinned official archives; the actual Java tests run offline. No install/credentials."""
-import argparse,hashlib,json,os,pathlib,shutil,subprocess,tempfile,urllib.request
+import argparse,hashlib,json,os,pathlib,shutil,subprocess,sys,tempfile,urllib.request
 p=pathlib.Path(__file__).resolve().parent
 args=argparse.ArgumentParser()
 args.add_argument('--cache',required=True,type=pathlib.Path)
@@ -25,4 +25,13 @@ if not opt.prepare:
             lines=[s for s in result.stdout.splitlines() if s.startswith('RESULT ')]
             if len(lines)!=1: raise SystemExit('missing native result')
             print(v,lines[0]);rows+=lines
-        if rows[0]!=rows[1]:raise SystemExit('legacy/candidate AGP or native results differ')
+        # On native Apple Silicon only, the verified legacy Intel-only archive is
+        # expected not to load. Candidate must still prove real native+AGP success.
+        # Exact protocol keeps unknown native failures and any candidate fallback fatal.
+        legacy_prefix='RESULT Darwin legacy Intel-only Mach-O; real AGP fallback=false translated=false key='
+        candidate_prefix='RESULT Darwin native/AGP translated=false key='
+        if rows[0].startswith(legacy_prefix):
+            suffix=rows[0][len(legacy_prefix):]
+            if sys.platform!='darwin' or suffix not in ('0','absent') or rows[1]!=candidate_prefix+suffix:
+                raise SystemExit('candidate did not restore native Apple Silicon support')
+        elif rows[0]!=rows[1]:raise SystemExit('legacy/candidate AGP or native results differ')

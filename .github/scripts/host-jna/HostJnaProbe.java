@@ -32,6 +32,48 @@ public final class HostJnaProbe {
             require(Boolean.FALSE.equals(common.getMethod("access$computeIsRosetta").invoke(null)),"failure fallback common");
         }
     }
+    private static String command(String... args) throws Exception {
+        Process p = new ProcessBuilder(args).redirectErrorStream(true).start();
+        require(p.waitFor(5,TimeUnit.SECONDS)&&p.exitValue()==0,"native command failed: "+args[0]);
+        return new String(p.getInputStream().readAllBytes(),java.nio.charset.StandardCharsets.UTF_8).trim();
+    }
+    // The pinned 5.6.0 JAR carries a universal Intel-only dylib. Permit *that* known
+    // limitation only on an independently verified native Apple Silicon host. Old
+    // failures elsewhere and every candidate failure remain fatal.
+    private static void verifyLegacyArm64Fallback(String analytics,String common,String key) throws Exception {
+        require("arm64".equals(command("/usr/bin/uname","-m")),"not a native arm64 host");
+        require("1".equals(command("/usr/sbin/sysctl","-n","hw.optional.arm64")),"not Apple Silicon");
+        require(!"1".equals(key),"unexpected emulated arm64 host");
+        java.io.InputStream raw=Native.class.getResourceAsStream("/com/sun/jna/darwin/libjnidispatch.jnilib");
+        require(raw!=null,"legacy pinned native resource missing");
+        try(java.io.DataInputStream in=new java.io.DataInputStream(raw)) {
+            require(in.readInt()==0xcafebabe,"unexpected legacy fat Mach-O format");
+            require(in.readInt()==2,"unexpected legacy architecture count");
+            java.util.Set<Integer> cpus=new java.util.HashSet<>();
+            for(int n=0;n<2;n++) { cpus.add(in.readInt()); for(int i=0;i<4;i++) in.readInt(); }
+            require(cpus.equals(java.util.Set.of(7,0x01000007)),"legacy JAR is not the known Intel-only pair");
+        }
+        // Let the actual AGP consumers encounter the failure rather than synthesize
+        // the LinkageError. Analytics first encounters the failed initialization;
+        // common observes its failed provider. Both paths must safely return false.
+        require(!call(analytics,"isRosetta"),"legacy analytics did not safely fall back");
+        require(!call(common,"access$computeIsRosetta"),"legacy common did not safely fall back");
+        // Independently obtain the real loader error in a clean classloader. Do not
+        // treat another link/load error or an available native backend as success.
+        java.util.List<java.net.URL> urls=new java.util.ArrayList<>();
+        for(String entry:System.getProperty("java.class.path").split(java.util.regex.Pattern.quote(java.io.File.pathSeparator)))
+            if(entry.endsWith(".jar")) urls.add(new java.io.File(entry).toURI().toURL());
+        try(java.net.URLClassLoader isolated=new java.net.URLClassLoader(urls.toArray(new java.net.URL[0]),ClassLoader.getPlatformClassLoader())) {
+            try {
+                Class.forName("com.sun.jna.Native",true,isolated);
+                throw new AssertionError("unexpected ARM64 native support in pinned legacy JAR");
+            } catch(UnsatisfiedLinkError expected) {
+                String reason=String.valueOf(expected.getMessage());
+                require(reason.contains("missing compatible architecture")&&reason.contains("i386,x86_64")&&reason.contains("arm64"),"unexpected legacy loader error: "+reason);
+            }
+        }
+        System.out.println("RESULT Darwin legacy Intel-only Mach-O; real AGP fallback=false translated=false key="+(key.isEmpty()?"absent":key));
+    }
     public static void main(String[] args) throws Exception {
         if(args.length!=1) throw new AssertionError("expected JNA version");
         String version = args[0] + " ";
@@ -49,11 +91,14 @@ public final class HostJnaProbe {
             require(call(analytics,"isWindowsArm64")==arm64,"AGP vs actual IsWow64Process2 mismatch");
             System.out.println("RESULT Win32 nativeMachine="+machine+" processMachine="+(process.getValue().intValue()&0xffff)+" AGP-ARM64="+arm64);
         } else if (Platform.isMac()) {
-            Process q=new ProcessBuilder("/usr/sbin/sysctl","-in","sysctl.proc_translated").redirectErrorStream(true).start();
-            require(q.waitFor(5,TimeUnit.SECONDS)&&q.exitValue()==0,"sysctl command failed");
-            String output=new String(q.getInputStream().readAllBytes(),java.nio.charset.StandardCharsets.UTF_8).trim();
+            String output=command("/usr/sbin/sysctl","-in","sysctl.proc_translated");
             require(output.isEmpty()||output.equals("0")||output.equals("1"),"unexpected proc_translated");
             boolean translated=output.equals("1");
+            String arch=System.getProperty("os.arch","");
+            if(args[0].equals("5.6.0")&&(arch.equals("aarch64")||arch.equals("arm64"))) {
+                verifyLegacyArm64Fallback(analytics,"com.android.utils.ComputerArchUtilsKt",output);
+                return;
+            }
             ClassLoader loader=HostJnaProbe.class.getClassLoader();
             Class<?> sys=Class.forName("com.sun.jna.platform.mac.SystemB",true,loader);
             Method m=sys.getMethod("sysctlbyname",String.class,Pointer.class,com.sun.jna.ptr.IntByReference.class,Pointer.class,int.class);

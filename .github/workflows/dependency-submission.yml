@@ -93,7 +93,10 @@ jobs:
           cache-provider: basic
           dependency-graph: generate-and-submit
           dependency-graph-continue-on-failure: false
-          additional-arguments: --no-daemon
+          # Only observe the configurations this graph run already resolves.
+          additional-arguments: >-
+            --no-daemon
+            ${{ steps.jna.outputs.changed == 'true' && '-I .github/scripts/host-jna/observe.init.gradle' || '' }}
 
       - name: Report resolved JUnit dependencies
         run: python3 .github/scripts/report-junit-dependencies.py
@@ -153,6 +156,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /.github/scripts/verify-java25-cspu.py
+            /.github/scripts/host-jna/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin

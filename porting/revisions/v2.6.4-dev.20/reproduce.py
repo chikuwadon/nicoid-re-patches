@@ -56,7 +56,10 @@ def engine(pack=True):
         p=cache/'verified-2.6.4-dev.19.mpp';cache.mkdir(parents=True,exist_ok=True)
         if not p.is_file() or b.sha(p)!=PARENT:
             with tempfile.TemporaryDirectory(dir=cache) as tmp:
-                o=Path(tmp)/'base.mpp';b.run(sys.executable,'-B',PREVIOUS/'reproduce.py','--cache',cache,'--output',o)
+                o=Path(tmp)/'base.mpp'
+                # Retain the independent historical recipe for audit/reproduction.
+                script=PREVIOUS/'reproduce.py' if os.environ.get('NICOID_REFERENCE_CUMULATIVE')=='1' else HERE.parent.parent/'integrated-v264/reproduce.py'
+                b.run(sys.executable,'-B',script,'--cache',cache,'--output',o)
                 b.need(b.sha(o)==PARENT,'parent reproduction');os.replace(o,p)
         return p
     b.verified_parent=verified_parent

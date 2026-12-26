@@ -5,7 +5,10 @@ binary base; no private input is fetched from a public cache, artifact or releas
 The reviewed per-revision sources remain authoritative and unchanged.
 
 - Consolidate dev.3–19 into seven changed DEX payloads (including the three
-  nested Cast payloads), one edit/assembly/merge per payload. The mandatory JVM
+  nested Cast payloads), one edit/assembly/merge per payload. Three bounded
+  workers process independent DEX payloads with isolated temporary directories;
+  archive assembly stays in original order. Use `--workers 1` to compare serial
+  execution against the same input and output pins. The mandatory JVM
   registry is extended once in historical append order, preserving its exact
   fingerprint and Material digest guards. Resources are rebuilt using the
   existing pinned recipe.

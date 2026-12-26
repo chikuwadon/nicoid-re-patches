@@ -118,6 +118,7 @@ echo "$dev8_sha  $baseline" | sha256sum -c -
 version=2.4.2-dev.9
 candidate="nicoid-re-v$version"
 python3 "$revisions/v$version/build_candidate.py" "$baseline" "$inputs" "$output/$candidate.mpp"
+echo "30cd2f9c7f38bc875dfee367fc8692f37a1a910f90fcfe19004cb98567d3f583  $output/$candidate.mpp" | sha256sum -c -
 python3 "$root/.github/scripts/verify_runtime_inventory.py" "$output/$candidate.mpp" "$version"
 if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
     echo "artifact=$candidate-mpp" >> "$GITHUB_OUTPUT"

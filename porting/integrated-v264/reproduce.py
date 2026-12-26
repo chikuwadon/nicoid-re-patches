@@ -170,7 +170,7 @@ def host_registry(src, material, cp, classes, work, cache):
 FP = registry.FP.copy()
 
 
-def build(cache, base, output):
+def build(cache, base, output, workers=3):
     start = time.monotonic()
     check(base.read_bytes(), BASE, 'official baseline')
     plans = json.loads((HERE/'plan.json').read_text())
@@ -188,9 +188,14 @@ def build(cache, base, output):
         java(170,'-jar',cache/'deps/ecj.jar','-17','-nowarn','-proc:none','-cp',cp,'-d',classes,REV/'v2.6.3-dev.9/OverlayDex9.java')
         changes = {}
         with ZipFile(io.BytesIO(src.read(CAST))) as nested:
-            for n,(name,plan) in enumerate(plans.items()):
-                data = nested.read(name.split('!')[1]) if '!' in name else src.read(name)
-                changes[name] = dex_overlay(data,name,plan,cp,classes,work/str(n))
+            # Read the ZIP on the coordinator; workers share only read-only tools.
+            # Preserve plan order irrespective of completion order.
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                jobs = {}
+                for n,(name,plan) in enumerate(plans.items()):
+                    data = nested.read(name.split('!')[1]) if '!' in name else src.read(name)
+                    jobs[name] = pool.submit(dex_overlay,data,name,plan,cp,classes,work/str(n))
+                changes.update((name,job.result()) for name,job in jobs.items())
             cast_changes = {k.split('!')[1]:changes.pop(k) for k in list(changes) if '!' in k}
             changes[CAST] = archive_bytes(nested,cast_changes)
         changes.update(host_registry(src,changes[M],cp,classes,work/'host',cache))
@@ -223,13 +228,15 @@ def main():
     parser.add_argument('--cache',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--base',type=Path)
+    parser.add_argument('--workers',type=int,choices=(1,2,3),default=3,
+                        help='Independent DEX workers (1 for serial comparison)')
     a = parser.parse_args()
     cache = a.cache.resolve()
     base = a.base.resolve() if a.base else cache/'official-v263.mpp'
     if not a.base:
         old.fetch((base,{'url':old.OFFICIAL,'sha256':BASE}))
     need(base != a.output.resolve(),'no overwrite')
-    build(cache,base,a.output.resolve())
+    build(cache,base,a.output.resolve(),a.workers)
 
 
 if __name__=='__main__':

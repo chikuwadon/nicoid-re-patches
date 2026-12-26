@@ -146,3 +146,19 @@ handoff and checks the complete candidate digest, Android/QA gates and archive
 checks. Worker failure cancels the other process and removes any unverified
 delivery-named file. The ordinary local Gradle path remains unchanged when
 there is no CI handoff. Never persist a handoff in a public cache.
+
+#### Independent DEX workers
+
+The integrated dev.19 checkpoint uses three bounded DEX workers, each with
+its own temporary tree, retaining archive order and all per-type/payload pins.
+In one paired local run (JDK 21, populated public dependency cache, no private
+checkpoint reuse), serial vs. parallel uncompressed generation was 30.533 s
+vs. 17.750 s; full checkpoint generation 49.027 s vs. 34.806 s. Both returned
+the locked dev.19 SHA-256. This is not a full hosted CI timing.
+
+The historical v2.4.2-dev.4–9 recipes overlap only independent host/Android
+or helper/Cast work (maximum two workers). The original compiler versions,
+all class audits, per-stage pins and regression tests remain in effect.
+The final dev.9 output is additionally checked against the already locked
+promotion input SHA-256. Changes to this scope require actual historical
+replay, not a reused proof.

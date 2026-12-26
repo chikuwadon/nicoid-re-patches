@@ -26,7 +26,7 @@
 - 正式版生成経路は porting/revisions/v2.6.3-release と .github/scripts/prepare-v2.6.3-mpp.sh。実機動作問題なしと確認された dev.9 の固定 MPP から版表示のみを昇格する。Morphe がロードする外側 classes.dex は API 26 / DEX 038 とする。内包データ DEX は維持する。後続版も外側 DEX の形式と整合性検査を維持する。
 - dev.9 は利用者による実機動作確認済み。個別の Android 8 / Fire OS / Fold7 / Cast 機器等の実機動作は未確認。正式公開前に同一 main SHA の必須3ワークフローを確認する。
 
-- 現行dev候補の正本は [v2.6.4-dev.14](porting/revisions/v2.6.4-dev.14/README.md)。固定dev.13から再生成し、読み込み表示の共通化、投稿者直接遷移・既存セッションの安全な再利用と実効ペイロードを独立検査する。devへの反映は公開許可ではない。
+- 現行dev候補の正本は [v2.6.4-dev.15](porting/revisions/v2.6.4-dev.15/README.md)。固定dev.14から再生成し、Watch APIのARTレジスタ型不整合を修正する。実効DEXの引数型検査と従来のcleanup指紋検査を維持する。devへの反映は公開許可ではない。
 
 ## ビルド入力と履歴の区別
 

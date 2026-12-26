@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 # No Gradle artifact is substituted for the canonical reviewed build.
 set -euo pipefail
+# The fixed candidate uses the JDK 21 ASM implementation for RewireCast.
+# Keep the caller's Gradle/CodeQL JDK separate from this reproducible build.
+export JAVA_HOME="${JAVA_HOME_21_X64:?Java 21 toolchain required for the canonical candidate}"
+test -x "$JAVA_HOME/bin/java"
+export PATH="$JAVA_HOME/bin:$PATH"
 v=2.6.5-dev.1
 revision=porting/revisions/v$v
 cache="${RUNNER_TEMP:?}/patcher-candidate-inputs"

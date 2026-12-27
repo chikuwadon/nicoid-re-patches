@@ -108,6 +108,8 @@ def assemble(base,cache,work,output,lock):
         run('java','-Xmx640m','-cp',cache/'deps/r8.jar','com.android.tools.r8.D8','--release','--min-api','26','--lib',cache/'deps/api28.jar','--lib',Path(shutil.which('java')).resolve().parents[1],'--classpath',stub,'--output',d8,appjar)
         compiled=work/'donor-from-java'
         run('java','-Xmx300m','-cp',cp,BAK,'d','-a','26','-j','1',d8/'classes.dex','-o',compiled)
+        from codeql_seed import verify as verify_codeql_seed
+        verify_codeql_seed(abi,compiled)
         added=set(census(compiled))
         need(added==set(lock['added']) and added.isdisjoint(census(old['helper'])),'unreviewed compiled DEX inventory: '+str(sorted(added^set(lock['added']))))
         shutil.copytree(compiled,working['helper'],dirs_exist_ok=True)

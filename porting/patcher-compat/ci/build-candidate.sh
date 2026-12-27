@@ -85,3 +85,8 @@ if [[ "$v" == 2.6.5-dev.14 ]]; then
   python3 -B "$rev/verify_aggregate.py" --base "$parent" --candidate "$output" --cache "$cache"
   bash "$rev/test_current.sh" "$cache"
 fi
+if [[ "$v" == 2.6.5-dev.15 ]]; then
+  rev="porting/revisions/v$v"
+  python3 -B "$rev/verify_aggregate.py" --base "$parent" --candidate "$output" --cache "$cache"
+  bash "$rev/test_current.sh" "$cache"
+fi

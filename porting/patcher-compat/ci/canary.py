@@ -61,7 +61,7 @@ def metadata(repo, suffix):
     return json.loads(subprocess.check_output(CURL + ['--max-filesize', '4194304', url], timeout=320))
 
 
-def channels(repo):
+def channels(repo, releases=None):
     stable = metadata(repo, 'latest')
     require(not stable['draft'] and not stable['prerelease'], 'unpublished/stale stable')
     # GitHub sorts by creation time, not semantic version. Select the most recently
@@ -69,7 +69,7 @@ def channels(repo):
     sv = version(stable['tag_name'].removeprefix('v'))
     require('-' not in sv, 'stable channel points to a prerelease')
     def base(v): return tuple(map(int, v.partition('-')[0].split('.')))
-    previews = [r for r in metadata(repo, '?per_page=100')
+    previews = [r for r in (metadata(repo, '?per_page=100') if releases is None else releases)
                 if not r['draft'] and r['prerelease'] and r.get('published_at') and
                 base(version(r['tag_name'].removeprefix('v'))) > base(sv)]
     return [stable] + ([max(previews, key=lambda r: r['published_at'])] if previews else [])
@@ -78,11 +78,12 @@ def channels(repo):
 
 def current_targets():
     """Current stable, previous published stable, and active preview; no legacy whitelist."""
-    active = [version(r['tag_name'].removeprefix('v')) for r in channels(PATCH)]
+    rows = metadata(PATCH, '?per_page=100')
+    active = [version(r['tag_name'].removeprefix('v')) for r in channels(PATCH, rows)]
     stable = active[0]
     key = lambda v: tuple(map(int, v.split('.')))
     previous = []
-    for row in metadata(PATCH, '?per_page=100'):
+    for row in rows:
         if row['draft'] or row['prerelease'] or not row.get('published_at'):
             continue
         v = version(row['tag_name'].removeprefix('v'))
@@ -90,6 +91,11 @@ def current_targets():
             previous.append(v)
     require(previous, 'UNTESTED: previous official stable release not resolved')
     return list(dict.fromkeys([stable, max(previous, key=key), *active[1:]]))
+
+def targets_for(mode):
+    if mode=='baseline': return [PIN_STABLE]
+    current=current_targets()
+    return list(dict.fromkeys([*PINS,*current])) if mode=='full' else current
 
 def asset(release, repo, name):
     v = version(release['tag_name'].removeprefix('v'))
@@ -152,14 +158,31 @@ def pinned(cache, target):
 def hosts(cache, targets):
     out = {v: pinned(cache, v) for v in targets if v in PINS}
     if set(targets) - out.keys():
-        for rel in channels(DESK):
+        # Desktop and Patcher versions do not advance together. A previous Patcher stable
+        # may require a historical official Desktop jar even when both active channels exist.
+        rows=metadata(DESK, '?per_page=100')
+        active=channels(DESK, rows)
+        historical=sorted((r for r in rows if not r['draft'] and r.get('published_at')),
+                          key=lambda r:r['published_at'],reverse=True)
+        if all('-' not in v for v in set(targets)-out.keys()):
+            historical.sort(key=lambda r:bool(r['prerelease']))  # keep newest first within each channel
+        seen={v[0] for v in PINS.values()}
+        extra=0
+        for rel in active+historical:
             d = version(rel['tag_name'].removeprefix('v'))
-            name = f'morphe-desktop-{d}-all.jar'
-            url, pin = asset(rel, DESK, name)
-            path = fetch(cache, name, url, pin, 150 << 20)
-            actual = host_version(path)
+            if d in seen: continue
+            seen.add(d)
+            name=f'morphe-desktop-{d}-all.jar'
+            if rel not in active:
+                if extra>=3: break  # bounded cost; uncovered engine remains explicitly UNTESTED
+                if not any(a.get('name')==name for a in rel.get('assets',())): continue
+                extra+=1
+            url,pin=asset(rel,DESK,name)
+            path=fetch(cache,name,url,pin,150 << 20)
+            actual=host_version(path)
             if actual in targets:
-                out.setdefault(actual, path)
+                out.setdefault(actual,path)
+            if not set(targets)-out.keys(): break
     missing = set(targets) - out.keys()
     require(not missing, f'UNTESTED: upstream Patcher lacks matching verified Desktop host: {sorted(missing)}. Provision matching official runtime; do not substitute an older version.')
     return out
@@ -236,9 +259,7 @@ def main(args):
     else:
         require(args.mpp is not None and args.sha256 is not None, 'expected exact same MPP + SHA')
         mpp, pin = args.mpp.resolve(), digest(args.sha256)
-        targets = [PIN_STABLE] if args.mode == 'baseline' else current_targets() if args.mode == 'current' else list(PINS)
-        if args.mode == 'full':
-            targets += [version(x['tag_name'].removeprefix('v')) for x in channels(PATCH)]
+        targets=targets_for(args.mode)
     require(sha(mpp) == pin, 'MPP identity mismatch')
     targets = list(dict.fromkeys(targets))
     if args.mode == 'full': require(manifest(mpp)[1] in targets, 'MPP behavior target untested by matrix')

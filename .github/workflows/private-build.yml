@@ -604,7 +604,7 @@ jobs:
           bundle="patches/build/libs/patches-$version.mpp"
           mode=full
           if [[ "$FULL_COMPAT" != true && "$TRIGGER_EVENT" == push ]] &&
-             python3 -B porting/patcher-compat/ci/current_eligible.py "$PRIOR_COMMIT" "$GITHUB_SHA" "$version"; then
+             python3 -B porting/patcher-compat/ci/current_eligible.py "$PRIOR_COMMIT" "$GITHUB_SHA" "$version" "$bundle" "$RUNNER_TEMP/patcher-candidate-inputs"; then
             mode=current
           fi
           python3 -B porting/patcher-compat/ci/canary.py --mode "$mode" --mpp "$bundle" --sha256 "$pin" \

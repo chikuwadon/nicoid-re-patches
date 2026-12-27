@@ -1,4 +1,6 @@
 import json
+import hashlib
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,6 +8,8 @@ from unittest.mock import patch
 from zipfile import ZipFile
 import canary as c
 from candidate_pin import pin
+from import_parent import import_parent
+import compact_dev10_11
 
 
 class MatrixTests(unittest.TestCase):
@@ -21,6 +25,36 @@ class MatrixTests(unittest.TestCase):
             self.assertEqual(pin(r,'2.7.0-dev.2'),h)
             (r/'candidate.sha256').write_text('c'*64)
             with self.assertRaises(ValueError): pin(r,'2.7.0-dev.2')
+
+    def test_local_verified_parent_rejects_unknown_bytes_and_hosted_reuse(self):
+        previous=os.getcwd()
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{'GITHUB_ACTIONS':'false'}):
+            try:
+                os.chdir(tmp);v='2.6.5-dev.11';r=Path('porting/revisions/v'+v);r.mkdir(parents=True)
+                a=Path('patches-'+v+'.mpp');b=Path('verified-'+v+'.mpp');a.write_bytes(b'canonical')
+                (r/'candidate.json').write_text(json.dumps({'mpp':hashlib.sha256(a.read_bytes()).hexdigest()}))
+                import_parent(a,b,v); self.assertEqual(b.read_bytes(),a.read_bytes())
+                a.write_bytes(b'incorrect')
+                with self.assertRaisesRegex(ValueError,'does not match'): import_parent(a,b,v)
+                self.assertEqual(b.read_bytes(),b'canonical')
+                os.environ['GITHUB_ACTIONS']='true'
+                with self.assertRaisesRegex(ValueError,'disabled on hosted CI'):import_parent(a,b,v)
+            finally:os.chdir(previous)
+
+    def test_compact_history_is_frozen_or_sequential(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            # Missing history (e.g. sparse local checkout) is never fast-path eligible.
+            self.assertFalse(compact_dev10_11.eligible(root))
+            if not compact_dev10_11.eligible():
+                return  # an intentional edit selects sequential history
+            for n in (10,11):
+                v='v2.6.5-dev.'+str(n);(root/v).mkdir()
+                for k in ('change.py','reproduce.py','test_changes.py','candidate.json'):
+                    (root/v/k).write_bytes((compact_dev10_11.REV/v/k).read_bytes())
+            self.assertTrue(compact_dev10_11.eligible(root))
+            p=root/v/'change.py';p.write_bytes(p.read_bytes()+b'\n')
+            self.assertFalse(compact_dev10_11.eligible(root))
 
     def test_fixed_inputs(self):
         self.assertEqual(set(c.PINS), {'2.5.0','2.8.2','2.9.0','2.9.1','2.9.2-dev.3'})
@@ -45,6 +79,23 @@ class MatrixTests(unittest.TestCase):
                 self.assertEqual(c.current_targets(),[stable,previous,preview])
         with patch.object(c,'channels',return_value=[release('2.9.1')]), patch.object(c,'metadata',return_value=[]):
             with self.assertRaisesRegex(ValueError,'UNTESTED'): c.current_targets()
+
+    def test_future_full_contains_dynamic_current(self):
+        new=['2.10.1','2.10.0','2.11.0-dev.1']
+        with patch.object(c,'current_targets',return_value=new):
+            self.assertEqual(c.targets_for('current'),new)
+            self.assertEqual(c.targets_for('full'),list(c.PINS)+new)
+            self.assertEqual(c.targets_for('baseline'),[c.PIN_STABLE])
+
+    def test_matching_historical_desktop(self):
+        def rel(v):
+            return dict(tag_name='v'+v,published_at='2026-12-27',draft=False,prerelease=False,
+                        assets=[dict(name='morphe-desktop-'+v+'-all.jar',state='uploaded',digest='sha256:'+'a'*64,
+                        browser_download_url='https://github.com/'+c.DESK+'/releases/download/v'+v+'/morphe-desktop-'+v+'-all.jar')])
+        active,older=rel('3.4.1'),rel('3.4.0')
+        with patch.object(c,'channels',return_value=[active]),patch.object(c,'metadata',return_value=[active,older]), \
+             patch.object(c,'fetch',side_effect=lambda ca,n,*x:Path(n)),patch.object(c,'host_version',side_effect=['3.1.1','3.1.0']):
+            self.assertEqual(c.hosts(Path('.'),['3.1.1','3.1.0'])['3.1.0'],Path('morphe-desktop-3.4.0-all.jar'))
 
     def test_untrusted_inputs(self):
         for bad in ('2.0.0;date','/tmp/2.0.0','1.0','v2.5.0','../../escape','01.0.0'):
@@ -89,7 +140,7 @@ class MatrixTests(unittest.TestCase):
                 self.assertFalse(c.witnessed(p,m,[e]))
 
     def test_absent_new_engine_never_alias(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.object(c,'channels',return_value=[]):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(c,'channels',return_value=[]), patch.object(c,'metadata',return_value=[]):
             with self.assertRaisesRegex(ValueError,'UNTESTED'): c.hosts(Path(tmp),['3.0.0'])
 
 

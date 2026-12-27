@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Read-only interoperability gate: identical MPP, verified official Desktop/Patcher JVM hosts.
 
-Test pins describe CI inputs only, never runtime eligibility. No uploads, APK download,
-secret, public artifact/cache or release operation. All private outputs remain local.
+Test pins describe CI inputs only, never runtime eligibility. No uploads, stock APK download,
+public artifact/cache or release operation. An optional ephemeral API credential is isolated to
+fixed official metadata requests; it is not inherited by runtime tools. All private outputs remain local.
 """
 from __future__ import annotations
 
@@ -32,6 +33,9 @@ HASH = r'[0-9a-f]{64}'
 CURL = ['curl', '--disable', '--fail', '--silent', '--show-error', '--location',
         '--proto', '=https', '--proto-redir', '=https', '--max-redirs', '5',
         '--retry', '2', '--connect-timeout', '10', '--max-time', '100']
+# Optional ephemeral Actions read-only token; remove it before any JVM,
+# Gradle, downloaded executable, or other child inherits the environment.
+_METADATA_TOKEN = os.environ.pop('NICOID_PATCHER_METADATA_TOKEN', None)
 
 
 def require(ok, why):
@@ -55,10 +59,26 @@ def digest(text):
 
 
 def metadata(repo, suffix):
-    # Fixed org/repository/endpoint only. No API token reaches the runtime or redirects.
+    # Fixed official API host/owner/path only. No redirect and no token in
+    # arguments, logs or runtime child environment, even on HTTP failure.
     require(repo in (DESK, PATCH, APP) and suffix in ('latest', '?per_page=100'), 'invalid endpoint')
     url = f'https://api.github.com/repos/{repo}/releases' + ('/latest' if suffix == 'latest' else suffix)
-    return json.loads(subprocess.check_output(CURL + ['--max-filesize', '4194304', url], timeout=320))
+    command = [x for x in CURL if x != '--location'] + ['--max-filesize', '4194304',
+                '--write-out', '\n%{http_code}']
+    def request(header=None):
+        args = command + (['--header', '@-'] if header else []) + [url]
+        result = subprocess.run(args, input=header, env={k:v for k,v in os.environ.items()
+                                if k != 'NICOID_PATCHER_METADATA_TOKEN'}, stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, timeout=320)
+        body, sep, code = result.stdout.rpartition(b'\n')
+        require(sep and re.fullmatch(rb'[0-9]{3}', code), 'UNTESTED: official release metadata transport failed')
+        return result.returncode, code, body
+    rc, code, body = request()
+    if (rc or code != b'200') and code in (b'403', b'429') and _METADATA_TOKEN is not None:
+        require(re.fullmatch(r'[A-Za-z0-9_.-]{20,512}', _METADATA_TOKEN), 'invalid ephemeral metadata credential')
+        rc, code, body = request(('Authorization: Bearer ' + _METADATA_TOKEN + '\n').encode('ascii'))
+    require(not rc and code == b'200', f'UNTESTED: official release metadata HTTP {code.decode("ascii")}')
+    return json.loads(body)
 
 
 def channels(repo, releases=None):

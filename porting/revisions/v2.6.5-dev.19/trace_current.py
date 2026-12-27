@@ -28,6 +28,10 @@ def main():
    resolved.append(f)
  qa=sorted((HERE/'qa').glob('*.java'))
  if not qa:raise ValueError('missing current independent QA source')
+ if 'version = 2.6.5' in (ROOT/'gradle.properties').read_text().splitlines():
+  release=HERE.parent/'v2.6.5-release/ReleaseParity265.java'
+  if not release.is_file():raise ValueError('missing immutable stable release parity source')
+  qa.append(release)
  qaout=work/'qa';qaout.mkdir()
  predecessor=HERE.parent/'v2.6.5-dev.16/qa/Effective16.java'
  subprocess.run([*javac,'-source','17','-target','17','-proc:none','-encoding','UTF-8','-cp',os.pathsep.join(map(str,resolved)),'-d',str(qaout),str(predecessor),*map(str,qa)],check=True)

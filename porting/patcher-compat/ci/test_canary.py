@@ -151,6 +151,33 @@ class MatrixTests(unittest.TestCase):
                 p.write_text(json.dumps(dict(obj,hosts={e:dict(row,**{k:'unknown'})})))
                 self.assertFalse(c.witnessed(p,m,[e]))
 
+    def test_metadata_http_rejection_has_safe_exact_api_fallback(self):
+        refused=SimpleNamespace(returncode=22,stdout=b'\n403')
+        ok=SimpleNamespace(returncode=0,stdout=b'[]\n200')
+        missing=SimpleNamespace(returncode=22,stdout=b'\n404')
+        token='ghs_fixture_only_123456789012345'
+        with patch.object(c,'_METADATA_TOKEN',token),patch.dict(os.environ,{'NICOID_PATCHER_METADATA_TOKEN':token}), \
+             patch.object(c.subprocess,'run',side_effect=[refused,ok]) as run:
+            self.assertEqual(c.metadata(c.PATCH,'?per_page=100'),[])
+            self.assertEqual(run.call_count,2)
+            for call in run.call_args_list:
+                self.assertNotIn('--location',call.args[0])
+                self.assertNotIn(token,' '.join(call.args[0]))
+                self.assertNotIn('NICOID_PATCHER_METADATA_TOKEN', call.kwargs['env'])
+                self.assertTrue(call.args[0][-1].startswith('https://api.github.com/repos/MorpheApp/morphe-patcher/releases'))
+            self.assertIsNone(run.call_args_list[0].kwargs['input'])
+            self.assertEqual(run.call_args_list[1].kwargs['input'],('Authorization: Bearer '+token+'\n').encode())
+            self.assertIn('@-',run.call_args_list[1].args[0])
+        for answer in (missing,SimpleNamespace(returncode=0,stdout=b'[]\n302')):
+            with patch.object(c,'_METADATA_TOKEN',token),patch.object(c.subprocess,'run',return_value=answer) as run:
+                with self.assertRaisesRegex(ValueError,'UNTESTED.*HTTP'): c.metadata(c.PATCH,'?per_page=100')
+                self.assertEqual(run.call_count,1)
+        with patch.object(c,'_METADATA_TOKEN','bad\r\nheader'),patch.object(c.subprocess,'run',return_value=refused) as run:
+            with self.assertRaisesRegex(ValueError,'invalid ephemeral'): c.metadata(c.PATCH,'latest')
+            self.assertEqual(run.call_count,1)
+        with patch.object(c.subprocess,'run',side_effect=AssertionError('must not call unknown host')):
+            with self.assertRaisesRegex(ValueError,'invalid endpoint'): c.metadata('other/repo','latest')
+
     def test_absent_new_engine_never_alias(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(c,'channels',return_value=[]), patch.object(c,'metadata',return_value=[]), \
              patch.object(c,'resolve_maven',side_effect=ValueError('no official published variant')) as resolve:

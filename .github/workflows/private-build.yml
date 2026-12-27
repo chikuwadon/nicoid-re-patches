@@ -591,6 +591,7 @@ jobs:
         if: github.ref == 'refs/heads/dev'
         shell: bash
         env:
+          NICOID_PATCHER_METADATA_TOKEN: ${{ github.token }}
           PRIOR_COMMIT: ${{ github.event.before }}
           FULL_COMPAT: ${{ inputs.full_patcher_compatibility }}
           TRIGGER_EVENT: ${{ github.event_name }}

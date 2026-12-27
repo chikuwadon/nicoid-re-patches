@@ -75,3 +75,8 @@ if [[ "$v" == 2.6.5-dev.12 ]]; then
   java -jar "$cache/deps/ecj.jar" -8 -nowarn -proc:none -d "$classes" "$rev/java/e/e/a/SessionOrder265.java" "$rev/java/e/e/a/DestinationIndex265.java" "$rev/tests/SessionOrder265Test.java" "$rev/qa/IndependentSession265.java" "$rev/tests/DestinationIndex265Test.java"
   for suite in SessionOrder265Test IndependentSession265 DestinationIndex265Test; do java -Xverify:all -cp "$classes" "e.e.a.$suite"; done
 fi
+if [[ "$v" == 2.6.5-dev.13 ]]; then
+  rev="porting/revisions/v$v"
+  python3 -B "$rev/verify_aggregate.py" --base "$parent" --candidate "$output" --cache "$cache"
+  bash "$rev/test_current.sh" "$cache"
+fi

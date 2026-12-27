@@ -16,17 +16,14 @@ independently force transitive majors. The device's newer development
 Patcher is a compatibility target, not a mandatory build-tool version.
 Existing Kotlin host and ABI holds remain pending evidence of safe upgrades.
 
-Dev.3 dependency submission 51984914451 completed successfully,
-including the resolved JUnit check and Maven registry comparison.
-Graph artifact 17925772927 and Maven audit artifact 17926820218 were
-listed, but their binary contents could not be retrieved using the
-available repository connector. Thus the exact current per-GAV differences
-and all npm latest dist-tags are not claimed independently rechecked.
-The prior detailed v2.6.4-dev.18 inventory is retained, not passed off as a
-new measurement. No new library versions were adopted without ABI evidence.
-
-Next evidence: retrieve the graph and Maven version audit artifacts and
-the strict-peer npm outdated report, join by owning edge/configuration,
-and compare compatible wanted/latest. Preserve all fixed historic
-inputs and publication guards. Evaluate current app legacy library ABI
-before any replacement; no speculated version labels.
+Dev.3 and dev.4 dependency submission runs 51984914451 and 51987586492
+completed successfully. Both graph artifacts and Maven audit CSVs were
+subsequently retrieved and SHA-256 checked. Their resolved manifests and
+Maven-audit CSV contents matched: 186 GAVs, 161 GA, 50 direct, 136 indirect,
+515 dependency edges; 97 matching candidates, 84 differing, 5 metadata
+gaps. JNA and JNA Platform 5.19.1 are the two additional GAVs relative
+to the 184-GAV handoff; both match their registry candidate. The older
+5.6.0 pair is selected by another owner and is not globally forced.
+The registry's ANTLR candidate 2.7.6 is below resolved 2.7.7.
+See the dev.5 dependency follow-up for the subsequent full npm audit.
+No version changes were made in dev.4.

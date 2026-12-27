@@ -461,7 +461,7 @@ jobs:
           NODE
 
       - name: Test version and release-note calculation using a local-only remote
-        if: github.ref == 'refs/heads/audit/v263-ui-tools'
+        if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/audit/v263-ui-tools'
         run: node .github/scripts/dry-run-release.mjs
 
       - name: Generate and test isolated semantic-release 26 migration
@@ -565,10 +565,13 @@ jobs:
             bash .github/scripts/prepare-v2.2.0-mpp.sh "$RUNNER_TEMP/v220-inputs" "$JAVA_HOME_21_X64"
             python3 .github/scripts/verify-release-mpp.py record 2.2.0
             python3 .github/scripts/verify-v2.2.0-prepared-release.py 2.2.0
-          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]5-dev[.][1234][[:space:]]*$' gradle.properties; then
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]5-dev[.][12345][[:space:]]*$' gradle.properties; then
             ./gradlew :patches:compileJava :patches:compileKotlin --no-daemon
             version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
             bash porting/patcher-compat/ci/build-candidate.sh "$version"
+            pin=$(python3 -B porting/patcher-compat/ci/candidate_pin.py "$version")
+            printf '%s  %s\n' "$pin" "patches/build/libs/patches-$version.mpp" | sha256sum -c -
+            printf 'Verified private candidate: %s, %s, SHA-256 %s, ready UTC %s\n' "$GITHUB_SHA" "$version" "$pin" "$(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"
           elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]4-dev[.]([3-9]|[1-9][0-9]+)[[:space:]]*$' gradle.properties; then
             version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
             python3 .github/scripts/build-private-parallel.py "$version"

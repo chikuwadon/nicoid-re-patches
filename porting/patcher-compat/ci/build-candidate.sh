@@ -105,3 +105,8 @@ if [[ "$v" == 2.6.5-dev.18 ]]; then
   python3 -B "$rev/verify_aggregate.py" --base "$parent" --candidate "$output" --cache "$cache"
   # The dev.18 reconstruction already runs its focused source/owner suites.
 fi
+if [[ "$v" == 2.6.5-dev.19 ]]; then
+  rev="porting/revisions/v$v"
+  python3 -B "$rev/verify_aggregate.py" --base "$parent" --candidate "$output" --cache "$cache"
+  # The dev.19 reconstruction already runs its focused source/owner suites.
+fi

@@ -19,7 +19,10 @@ def main():
     p.add_argument('candidate',nargs='*',type=Path)
     p.add_argument('--cache',type=Path,required=True)
     p.add_argument('--work',type=Path,required=True)
+    p.add_argument('--expected',nargs='+',default=['Le/e/a/SelectionSurface263;','Le/e/a/PatchVersion237;'],
+                   help='exact set of reviewed changed class descriptors (default: dev.7)')
     a=p.parse_args();a.work.mkdir(parents=True,exist_ok=True)
+    need(len(set(a.expected))==len(a.expected) and all(re.fullmatch(r'L[^;]+;',t) for t in a.expected),'invalid expected class descriptors')
     vr=HERE.parent/'v2.6.4-dev.6/qa'
     q=load('gate6',vr/'verify.py')
     infra=load('infra',REPO/'porting/patcher-compat/qa/verify_semantics.py')
@@ -54,7 +57,7 @@ def main():
         return inv,defs,digest
     base,old,base_hash=inspect(a.baseline)
     result={'baseline':{'sha256':base_hash,'bytes':a.baseline.stat().st_size,'classes':len(old),'non_dex':len(base[0]),'dex':base[2]},'candidates':[]}
-    expected={'Le/e/a/SelectionSurface263;','Le/e/a/PatchVersion237;'}
+    expected=set(a.expected)
     for apk in a.candidate:
         now,new,digest=inspect(apk)
         need(now[0]==base[0],'non-DEX resources diverged')

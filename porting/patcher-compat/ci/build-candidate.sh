@@ -8,7 +8,7 @@ test -x "$JAVA_HOME/bin/java"
 export PATH="$JAVA_HOME/bin:$PATH"
 v=${1:-2.6.5-dev.1}
 case "$v" in
-  2.6.5-dev.1|2.6.5-dev.2|2.6.5-dev.3|2.6.5-dev.4|2.6.5-dev.5|2.6.5-dev.6|2.6.5-dev.7) ;;
+  2.6.5-dev.1|2.6.5-dev.2|2.6.5-dev.3|2.6.5-dev.4|2.6.5-dev.5|2.6.5-dev.6|2.6.5-dev.7|2.6.5-dev.8) ;;
   *) echo "Unsupported canonical candidate: $v" >&2; exit 1 ;;
 esac
 cache="${RUNNER_TEMP:?}/patcher-candidate-inputs"
@@ -22,7 +22,7 @@ printf '%s  %s\n' d4d7e799cda55788c8fd52a1340c7db7e59939d7911f6ef9951ef3eec555e1
 # Reuse exactly one locally produced, checksum-verified parent per stage.
 # Do not persist or upload any of these private intermediates.
 parent="$base"
-for stage in 2.6.5-dev.1 2.6.5-dev.2 2.6.5-dev.3 2.6.5-dev.4 2.6.5-dev.5 2.6.5-dev.6 2.6.5-dev.7; do
+for stage in 2.6.5-dev.1 2.6.5-dev.2 2.6.5-dev.3 2.6.5-dev.4 2.6.5-dev.5 2.6.5-dev.6 2.6.5-dev.7 2.6.5-dev.8; do
   if [[ "$stage" == "$v" ]]; then
     python3 -B "porting/revisions/v$stage/reproduce.py" --base "$parent" --cache "$cache" --output "$output"
     break

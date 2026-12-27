@@ -7,10 +7,15 @@ export JAVA_HOME="${JAVA_HOME_21_X64:?Java 21 toolchain required for the canonic
 test -x "$JAVA_HOME/bin/java"
 export PATH="$JAVA_HOME/bin:$PATH"
 v=${1:-2.6.5-dev.1}
-case "$v" in
-  2.6.5-dev.1|2.6.5-dev.2|2.6.5-dev.3|2.6.5-dev.4|2.6.5-dev.5|2.6.5-dev.6|2.6.5-dev.7|2.6.5-dev.8|2.6.5-dev.9|2.6.5-dev.10|2.6.5-dev.11) ;;
-  *) echo "Unsupported canonical candidate: $v" >&2; exit 1 ;;
-esac
+if [[ ! "$v" =~ ^2\.6\.5-dev\.([1-9][0-9]{0,2})$ ]]; then
+  echo "Unsupported canonical candidate: $v" >&2; exit 1
+fi
+count="${BASH_REMATCH[1]}"
+# Validate the complete contiguous chain before fetching or compiling anything.
+for ((i=1;i<=count;i++)); do
+  stage="2.6.5-dev.$i"
+  test -f "porting/revisions/v$stage/reproduce.py"
+done
 cache="${RUNNER_TEMP:?}/patcher-candidate-inputs"
 output="patches/build/libs/patches-$v.mpp"
 base="$cache/patches-2.6.4.mpp"
@@ -22,7 +27,8 @@ printf '%s  %s\n' d4d7e799cda55788c8fd52a1340c7db7e59939d7911f6ef9951ef3eec555e1
 # Reuse exactly one locally produced, checksum-verified parent per stage.
 # Do not persist or upload any of these private intermediates.
 parent="$base"
-for stage in 2.6.5-dev.1 2.6.5-dev.2 2.6.5-dev.3 2.6.5-dev.4 2.6.5-dev.5 2.6.5-dev.6 2.6.5-dev.7 2.6.5-dev.8 2.6.5-dev.9 2.6.5-dev.10 2.6.5-dev.11; do
+for ((i=1;i<=count;i++)); do
+  stage="2.6.5-dev.$i"
   if [[ "$stage" == "$v" ]]; then
     python3 -B "porting/revisions/v$stage/reproduce.py" --base "$parent" --cache "$cache" --output "$output"
     break
@@ -34,3 +40,4 @@ done
 python3 -B .github/scripts/verify_android_mpp.py "$output" "$v"
 python3 -B porting/tests/test_mpp_archive_checks.py "$output" "$v"
 python3 -B porting/patcher-compat/ci/test_canary.py
+python3 -B porting/patcher-compat/ci/test_current_eligible.py

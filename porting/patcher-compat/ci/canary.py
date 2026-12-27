@@ -75,6 +75,22 @@ def channels(repo):
     return [stable] + ([max(previews, key=lambda r: r['published_at'])] if previews else [])
 
 
+
+def current_targets():
+    """Current stable, previous published stable, and active preview; no legacy whitelist."""
+    active = [version(r['tag_name'].removeprefix('v')) for r in channels(PATCH)]
+    stable = active[0]
+    key = lambda v: tuple(map(int, v.split('.')))
+    previous = []
+    for row in metadata(PATCH, '?per_page=100'):
+        if row['draft'] or row['prerelease'] or not row.get('published_at'):
+            continue
+        v = version(row['tag_name'].removeprefix('v'))
+        if '-' not in v and key(v) < key(stable):
+            previous.append(v)
+    require(previous, 'UNTESTED: previous official stable release not resolved')
+    return list(dict.fromkeys([stable, max(previous, key=key), *active[1:]]))
+
 def asset(release, repo, name):
     v = version(release['tag_name'].removeprefix('v'))
     url = f'https://github.com/{repo}/releases/download/v{v}/{name}'
@@ -220,7 +236,7 @@ def main(args):
     else:
         require(args.mpp is not None and args.sha256 is not None, 'expected exact same MPP + SHA')
         mpp, pin = args.mpp.resolve(), digest(args.sha256)
-        targets = [PIN_STABLE] if args.mode == 'baseline' else list(PINS)
+        targets = [PIN_STABLE] if args.mode == 'baseline' else current_targets() if args.mode == 'current' else list(PINS)
         if args.mode == 'full':
             targets += [version(x['tag_name'].removeprefix('v')) for x in channels(PATCH)]
     require(sha(mpp) == pin, 'MPP identity mismatch')
@@ -231,7 +247,7 @@ def main(args):
     # Compile the tiny fixture once on the current stable host, then reuse its
     # exact input bytes. The actual MPP is already one identical hash across all rows.
     prepared = None
-    profile_targets = {PIN_STABLE, '2.9.2-dev.3'} | (set(targets) - PINS.keys())
+    profile_targets = ({PIN_STABLE, '2.9.2-dev.3'} | (set(targets) - PINS.keys()) | (set(targets) if args.mode == 'current' else set()))
     for target in sorted(targets, key=lambda v: v != PIN_STABLE):
         rt = matrix[target]; sub = work/target; sub.mkdir()
         try:
@@ -253,7 +269,7 @@ def main(args):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--mode', choices=('baseline', 'full', 'watch'), required=True)
+    p.add_argument('--mode', choices=('baseline', 'current', 'full', 'watch'), required=True)
     p.add_argument('--work', required=True, type=Path)
     p.add_argument('--cache', required=True, type=Path)
     p.add_argument('--force', action='store_true', help='watch: retest even a verified unchanged public tuple')

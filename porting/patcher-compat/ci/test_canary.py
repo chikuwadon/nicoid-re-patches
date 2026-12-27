@@ -36,6 +36,16 @@ class MatrixTests(unittest.TestCase):
         with patch.object(c, 'metadata', side_effect=[stable,rows]): self.assertEqual(c.channels(c.PATCH), [stable,rows[-1]])
         with patch.object(c, 'metadata', side_effect=[stable,[stable]]): self.assertEqual(c.channels(c.PATCH), [stable])
 
+    def test_current_targets_follow_official_channels(self):
+        def release(v, pre=False, draft=False):
+            return dict(tag_name='v'+v, published_at='2026-12-25', prerelease=pre, draft=draft)
+        for stable, previous, preview in [('2.9.1','2.9.0','2.9.2-dev.3'), ('2.10.1','2.10.0','2.11.0-dev.1')]:
+            rows=[release('2.5.0'),release(stable),release(previous),release(preview,True),release('9.0.0',draft=True)]
+            with patch.object(c,'channels',return_value=[release(stable),release(preview,True)]), patch.object(c,'metadata',return_value=rows):
+                self.assertEqual(c.current_targets(),[stable,previous,preview])
+        with patch.object(c,'channels',return_value=[release('2.9.1')]), patch.object(c,'metadata',return_value=[]):
+            with self.assertRaisesRegex(ValueError,'UNTESTED'): c.current_targets()
+
     def test_untrusted_inputs(self):
         for bad in ('2.0.0;date','/tmp/2.0.0','1.0','v2.5.0','../../escape','01.0.0'):
             with self.subTest(bad=bad), self.assertRaises(ValueError): c.version(bad)

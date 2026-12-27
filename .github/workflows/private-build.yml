@@ -565,7 +565,7 @@ jobs:
             bash .github/scripts/prepare-v2.2.0-mpp.sh "$RUNNER_TEMP/v220-inputs" "$JAVA_HOME_21_X64"
             python3 .github/scripts/verify-release-mpp.py record 2.2.0
             python3 .github/scripts/verify-v2.2.0-prepared-release.py 2.2.0
-          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]5-dev[.]([123456789]|10|11)[[:space:]]*$' gradle.properties; then
+          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]5-dev[.][1-9][0-9]{0,2}[[:space:]]*$' gradle.properties; then
             ./gradlew :patches:compileJava :patches:compileKotlin --no-daemon
             version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
             bash porting/patcher-compat/ci/build-candidate.sh "$version"
@@ -593,6 +593,7 @@ jobs:
         env:
           PRIOR_COMMIT: ${{ github.event.before }}
           FULL_COMPAT: ${{ inputs.full_patcher_compatibility }}
+          TRIGGER_EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
           version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
@@ -602,13 +603,9 @@ jobs:
           revision="porting/revisions/v$version"
           bundle="patches/build/libs/patches-$version.mpp"
           mode=full
-          if [[ "$FULL_COMPAT" != true && "$PRIOR_COMMIT" =~ ^[0-9a-f]{40}$ ]] &&
-             git cat-file -e "$PRIOR_COMMIT^{commit}" 2>/dev/null &&
-             git diff --quiet "$PRIOR_COMMIT" "$GITHUB_SHA" -- patches/src porting/patcher-compat "$revision" \
-               build.gradle.kts settings.gradle.kts patches/build.gradle.kts gradle.properties gradle gradlew \
-               .github/scripts .github/workflows/private-build.yml porting/integrated-v264 \
-               ':(glob)porting/revisions/**/reproduce.py' ':(glob)porting/revisions/**/stage.py'; then
-            mode=baseline
+          if [[ "$FULL_COMPAT" != true && "$TRIGGER_EVENT" == push ]] &&
+             python3 -B porting/patcher-compat/ci/current_eligible.py "$PRIOR_COMMIT" "$GITHUB_SHA" "$version"; then
+            mode=current
           fi
           python3 -B porting/patcher-compat/ci/canary.py --mode "$mode" --mpp "$bundle" --sha256 "$pin" \
             --cache "$RUNNER_TEMP/patcher-hosts" --work "$RUNNER_TEMP/patcher-canary"

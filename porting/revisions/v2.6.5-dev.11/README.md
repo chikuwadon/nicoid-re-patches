@@ -16,7 +16,7 @@ Private candidate based on the exact dev.10 MPP. dev.10 mandatory CI: all three 
 - Candidate: `010953182d70835ac669013870832b8ef6ed765f3456d806a398425686e0dae4`, 11,444,868 bytes (+37).
 - Independently reproduced with canonical cached compressor; byte-identical to reference-compressed MPP. 3,814 mutable classes unchanged in inventory; exactly 4 reviewed definitions changed; 3,104 stable helper classes byte-identical. Root DEX 038, 43 classes. Archive/CRC/DEX integrity and no JUnit in delivered payload pass. Seven Patcher canary unit tests pass.
 - VerifyMenuCalls.java checks the actual applied DEX route from the Activity through menu assembly, predicate, existing listener and existing dialog. No UI screenshot or Android runtime behavior is inferred from static call wiring.
-- Actual stock 6.49 load, fixture and apply: Patcher 2.9.0, 2.9.1, 2.9.2-dev.3 all pass; profile fixtures on 2.9.1 and 2.9.2-dev.3 pass. All three outputs byte-identical (16,003,236 bytes; +216 versus prior host candidate), SHA-256 `0011e710f82f76c25204fe0fa4f3fbf97b3c0602d3c06b30af6f68269a6b0a3d`. VerifyMenuCalls passes on each. Legacy host policy is unchanged; older host checks are not claimed locally for this build.
+- Actual stock 6.49 load, fixture and apply: Patcher 2.9.0, 2.9.1, 2.9.2-dev.3 all pass; profile fixtures on 2.9.1 and 2.9.2-dev.3 pass. All three outputs byte-identical (16,003,236 bytes; +216 versus prior host candidate), SHA-256 `0011e710f82f76c25204fe0fa4f3fbf97b3c0602d3c06b30af6f68269a6b0a3d`. VerifyMenuCalls passes on each. Older host checks are not claimed locally for this build. The accompanying CI-only policy keeps the full matrix for this change and release gates, selects active stable/previous stable/preview for future verified new app-only revisions.
 
 ## Next implementation boundaries
 
@@ -24,4 +24,4 @@ The current queue dialog reads only ManualQueue119.pending. PlaylistQueueD6.Fram
 
 VideoRows191.bind is the common existing video row formatting entry; follow actual adapter coverage and playback owner lifecycle before implementing a row-height-neutral current item indication. LocalPlaylists.choose currently uses an AlertDialog item list; AccountLists.show uses a Spinner and separate memo input. Registration redesign needs shared search/list, fixed chrome and asynchronous success/failure semantics; preserve stable destination IDs, input and selected state, and don't change persistence or duplicate registration behavior without tests. These are not completed by this candidate.
 
-This candidate does not claim the full UI overhaul, queue unification, library upgrades, Patcher matrix policy change or physical performance audit are complete.
+This candidate does not claim the full UI overhaul, queue unification, library upgrades or physical performance audit are complete.

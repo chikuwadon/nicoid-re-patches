@@ -272,6 +272,9 @@ jobs:
                   python3 -B porting/revisions/v2.6.5-dev.15/trace_current.py "$RUNNER_TEMP/dev265-dev15-codeql" "$android" "$RUNNER_TEMP/dev265-codeql" "$RUNNER_TEMP/private-codeql-tools" "$JAVA_HOME_21_X64/bin/javac"
                   if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]5(-dev[.](1[6-9]|[2-9][0-9]|[1-9][0-9]{2}))?[[:space:]]*$' gradle.properties; then
                     python3 -B porting/revisions/v2.6.5-dev.16/trace_current.py "$RUNNER_TEMP/dev265-dev16-codeql" "$android" "$RUNNER_TEMP/dev265-codeql" "$RUNNER_TEMP/private-codeql-tools" "$JAVA_HOME_21_X64/bin/javac"
+                    if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]5(-dev[.](1[7-9]|[2-9][0-9]|[1-9][0-9]{2}))?[[:space:]]*$' gradle.properties; then
+                      python3 -B porting/revisions/v2.6.5-dev.17/trace_current.py "$RUNNER_TEMP/dev265-dev17-codeql" "$android" "$RUNNER_TEMP/dev265-codeql" "$RUNNER_TEMP/private-codeql-tools" "$JAVA_HOME_21_X64/bin/javac"
+                    fi
                   fi
                 fi
               fi

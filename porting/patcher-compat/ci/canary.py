@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only interoperability gate: identical MPP, verified official Desktop/Patcher hosts.
+"""Read-only interoperability gate: identical MPP, verified official Desktop/Patcher JVM hosts.
 
 Test pins describe CI inputs only, never runtime eligibility. No uploads, APK download,
 secret, public artifact/cache or release operation. All private outputs remain local.
@@ -155,6 +155,39 @@ def pinned(cache, target):
     return path
 
 
+def resolve_maven(target, cache):
+    # Only called for an exact published engine target lacking a verified matching Desktop.
+    # No substitute version or unverified/fat-JAR fallback is ever supplied.
+    from maven_runtime import resolve
+    return resolve(target, cache)
+
+
+def runtime_paths(runtime):
+    if isinstance(runtime, Path):
+        return (runtime,)
+    paths = tuple(runtime.jars)
+    require(paths and paths[0] == runtime.engine_jar and len(set(paths)) == len(paths)
+            and all(isinstance(p, Path) and p.is_file() and p.suffix == '.jar' and os.pathsep not in str(p)
+                    for p in paths), 'invalid verified Maven runtime classpath')
+    # The resolver proves publisher hashes. Recheck its complete ordered receipt
+    # against the bytes consumed here, including after an earlier host ran.
+    receipt = runtime.receipt
+    rows = receipt['classpath']
+    require(len(rows) == len(paths) and len(runtime.artifact_hashes) == len(paths)
+            and {r['coordinate'] for r in rows} == set(runtime.artifact_hashes),
+            'incomplete verified Maven runtime receipt')
+    for p, row in zip(paths, rows):
+        h = digest(row['sha256'])
+        require(row['file'] == p.name and row['bytes'] == p.stat().st_size
+                and runtime.artifact_hashes.get(row['coordinate']) == h and sha(p) == h,
+                'verified Maven runtime changed: '+p.name)
+    identity = {k: receipt[k] for k in ('engine', 'nodes', 'edges', 'classpath', 'metadata')}
+    graph_sha = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    require(graph_sha == runtime.graph_sha256 == receipt['graph_sha256']
+            and receipt['root_sha256'] == rows[0]['sha256'], 'verified Maven runtime graph identity mismatch')
+    return paths
+
+
 def hosts(cache, targets):
     out = {v: pinned(cache, v) for v in targets if v in PINS}
     if set(targets) - out.keys():
@@ -173,9 +206,11 @@ def hosts(cache, targets):
             if d in seen: continue
             seen.add(d)
             name=f'morphe-desktop-{d}-all.jar'
+            # An announced release with no matching binary is absence, not an integrity failure.
+            # An advertised binary still must pass all existing URL/digest/version checks.
+            if not any(a.get('name')==name for a in rel.get('assets',())): continue
             if rel not in active:
-                if extra>=3: break  # bounded cost; uncovered engine remains explicitly UNTESTED
-                if not any(a.get('name')==name for a in rel.get('assets',())): continue
+                if extra>=3: break  # bounded Desktop search; missing engine needs exact official Maven proof
                 extra+=1
             url,pin=asset(rel,DESK,name)
             path=fetch(cache,name,url,pin,150 << 20)
@@ -184,21 +219,34 @@ def hosts(cache, targets):
                 out.setdefault(actual,path)
             if not set(targets)-out.keys(): break
     missing = set(targets) - out.keys()
-    require(not missing, f'UNTESTED: upstream Patcher lacks matching verified Desktop host: {sorted(missing)}. Provision matching official runtime; do not substitute an older version.')
+    for target in sorted(missing):
+        try:
+            rt = resolve_maven(target, cache)
+            require(rt.receipt['source'] == 'official Maven', 'Maven runtime must be publisher-verified')
+            require(host_version(rt.engine_jar) == target and rt.receipt['engine'] == target, 'Maven engine embedded version mismatch')
+            runtime_paths(rt)
+            out[target] = rt
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as exc:
+            raise ValueError(f'UNTESTED: upstream Patcher {target} has no matching verified Desktop or verified official Maven runtime: {exc}. Do not substitute an older version.') from exc
+    require(set(targets) <= out.keys(), 'UNTESTED: incomplete verified Patcher host matrix')
     return out
 
 
 def run_host(mpp, stock, runtime, work, prepared, ecj, engine, profile_case=False):
     app, behavior = manifest(mpp)
     classes = work / 'loader'; classes.mkdir()
-    cp = str(runtime)
+    paths = runtime_paths(runtime)
+    cp = os.pathsep.join(map(str, paths))
+    runtime_args = ['--runtime', str(paths[0])]
+    for dep in paths[1:]:
+        runtime_args.extend(('--dependency', str(dep)))
     compiler = ['java', '-jar', str(ecj), '-8'] if ecj else ['javac']
     def javac(src, output, **kwargs):
         return subprocess.run(compiler + ['-proc:none', '-cp', cp, '-d', str(output), str(src)], **kwargs)
     javac(HERE/'LoadMPP.java', classes, check=True)
-    subprocess.run(['java', '-cp', os.pathsep.join(map(str, (classes, runtime))),
+    subprocess.run(['java', '-cp', os.pathsep.join((str(classes), cp)),
                     'LoadMPP', str(mpp), app, behavior], check=True)
-    fixture = [sys.executable, '-B', str(FIXTURE), '--runtime', cp, '--work', str(work/'fixture')]
+    fixture = [sys.executable, '-B', str(FIXTURE), *runtime_args, '--work', str(work/'fixture')]
     if engine in PINS:  # prior observations, not a capability rule for future hosts
         fixture += ['--expect', 'legacy' if engine in ('2.5.0', '2.8.2') else 'modern']
     if prepared: fixture += ['--prepared', str(prepared)]
@@ -210,7 +258,7 @@ def run_host(mpp, stock, runtime, work, prepared, ecj, engine, profile_case=Fals
     if profile_case and trace['route'] == 'modern':
         # The real stock has no baseline profile; test valid rebasing and malformed stripping
         # separately with the *same* tiny public-API removal/extension fixture.
-        subprocess.run([sys.executable, '-B', str(FIXTURE.parent/'profile.py'), '--runtime', cp,
+        subprocess.run([sys.executable, '-B', str(FIXTURE.parent/'profile.py'), *runtime_args,
                         '--prepared', str(prepared or work/'fixture'), '--work', str(work/'profile')], check=True)
         result['art_profile_fixture'] = 'pass'
     if stock is not None:
@@ -220,7 +268,7 @@ def run_host(mpp, stock, runtime, work, prepared, ecj, engine, profile_case=Fals
         cls = work/'apply-host'; cls.mkdir()
         javac(FIXTURE.parent/'Host.java', cls, check=True)
         apk = work/'applied.apk'
-        subprocess.run(['java', '-Xmx1200m', '-XX:+UseSerialGC', '-cp', os.pathsep.join(map(str, (cls, runtime))),
+        subprocess.run(['java', '-Xmx1200m', '-XX:+UseSerialGC', '-cp', os.pathsep.join((str(cls), cp)),
                         'Host', str(mpp), str(stock), str(work/'engine-work'), str(apk), 'nicoid Re'],
                        check=True, timeout=300)
         with ZipFile(apk) as z: require(z.testzip() is None, 'applied APK contains corrupt ZIP entry')
@@ -277,7 +325,15 @@ def main(args):
             row['fixture_sha256'] = sha(prepared/'fixture.mpp')
         except (OSError, ValueError, subprocess.SubprocessError) as e:
             row = {'error': str(e)}
-        report['hosts'][target] = dict(row, host_jar_sha256=sha(rt))
+        paths = runtime_paths(rt)
+        row['host_jar_sha256'] = sha(paths[0])
+        if isinstance(rt, Path):
+            row['runtime_source'] = 'official-desktop'
+        else:
+            row['runtime_source'] = 'official-maven'
+            row['runtime_graph_sha256'] = rt.graph_sha256
+            row['runtime_receipt'] = rt.receipt
+        report['hosts'][target] = row
     require(sha(mpp) == pin, 'MPP mutated by a host')
     data = json.dumps(report, indent=2, sort_keys=True)
     print(data); (work/'receipt.json').write_text(data+'\n')

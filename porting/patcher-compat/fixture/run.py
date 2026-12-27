@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
-"""Real offline Patcher desktop fixture. No real application, keys, downloads or private assets required."""
+"""Real offline Patcher JVM fixture. No real application, keys, downloads or private assets required."""
 import argparse, hashlib, json, os, re, shutil, struct, subprocess as sp, zipfile
 from pathlib import Path
 if not __debug__: raise RuntimeError('validation requires enabled Python assertions')
 H=Path(__file__).resolve().parent
 def command(cmd,**kwargs):
     return sp.run([str(x) for x in cmd],check=True,**kwargs)
+def runtime_classpath(engine, dependencies):
+    """The engine JAR is first; dependencies are the verified runtime variant, not a merged archive."""
+    jars = [Path(x).resolve() for x in (engine, *dependencies)]
+    if len(set(jars)) != len(jars) or any(not x.is_file() or x.suffix != '.jar'
+                                        or os.pathsep in str(x) for x in jars):
+        raise ValueError('invalid/duplicate runtime JAR path')
+    return os.pathsep.join(map(str, jars))
+
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 def binary_manifest():
@@ -33,13 +41,13 @@ def zwrite(z,n,b):
 def build(a,w):
     cls=w/'classes';cls.mkdir();src=[H/'Probe.java',H/'Host.java']
     compiler=['java','-jar',a.ecj,'-source','8','-target','8','-nowarn'] if a.ecj else ['javac','--release','8']
-    command(compiler+['-cp',a.runtime,'-d',cls,*src])
+    command(compiler+['-cp',a.classpath,'-d',cls,*src])
     decl=lambda key,field:'.class public Lfixture/'+key+';\n.super Ljava/lang/Object;\n.field public '+field+':I\n'
     (w/'host').mkdir();shutil.copy2(cls/'Host.class',w/'host'/'Host.class')
     for name,items in [('original',[('A','oldMarker'),('B','keepMarker')]),('collision',[('A','oldMarker'),('B','keepMarker'),('C','intruderMarker')]),('replacement',[('A','newMarker'),('C','addedMarker')]),('addition',[('C','addedMarker')])]:
         d=w/name;d.mkdir()
         for k,f in items:(d/(k+'.smali')).write_text(decl(k,f))
-        command(['java','-cp',a.runtime,'com.android.tools.smali.smali.Main','assemble','-o',w/(name+'.dex'),d])
+        command(['java','-cp',a.classpath,'com.android.tools.smali.smali.Main','assemble','-o',w/(name+'.dex'),d])
     for name in ('original','collision'):
         with zipfile.ZipFile(w/(name+'.apk'),'x') as z:
             zwrite(z,'AndroidManifest.xml',binary_manifest());zwrite(z,'classes.dex',(w/(name+'.dex')).read_bytes())
@@ -72,7 +80,7 @@ def apply(a,w,src):
     rows=[]
     for case,marker in [('normal',None),('collision','planned extension collision'),('preflight','preflight-veto'),('merge-order','proved-default-merge-not-replacement'),('final-veto','final-veto'),('fail-after-remove','post-remove-veto')]:
         output=w/(case+'-out.apk');log=w/(case+'.log')
-        cp=os.pathsep.join([str(src/'host'),str(a.runtime)])
+        cp=os.pathsep.join([str(src/'host'),a.classpath])
         args=prefix+['-Dfixture.mode='+case,'-cp',cp,'Host',src/'fixture.mpp',src/(('collision' if case=='collision' else 'original')+'.apk'),w/('work-'+case),output,'Fixture']
         with log.open('wb') as f:r=sp.run([str(x) for x in args],stdout=f,stderr=sp.STDOUT)
         txt=log.read_text(errors='replace')
@@ -89,9 +97,10 @@ def apply(a,w,src):
             expected={'Lfixture/A;':['newMarker' if modern else 'oldMarker'],'Lfixture/B;':['keepMarker'],'Lfixture/C;':['addedMarker']}
             assert inventory(output)==expected,inventory(output)
         rows.append(case)
-    print(json.dumps(dict(patcher=v,mpp_sha256=sha(src/'fixture.mpp'),route='modern' if modern else 'legacy-fixture',scenarios=rows,host='Desktop/JVM',android_tested=False)))
+    print(json.dumps(dict(patcher=v,mpp_sha256=sha(src/'fixture.mpp'),route='modern' if modern else 'legacy-fixture',scenarios=rows,host='Maven/JVM' if a.dependency else 'Desktop/JVM',android_tested=False)))
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--runtime',required=True,type=lambda x:Path(x).resolve());p.add_argument('--work',required=True,type=lambda x:Path(x).resolve());p.add_argument('--ecj');p.add_argument('--index',action='store_true',help='build with official optional patch class index');p.add_argument('--prepared',type=lambda x:Path(x).resolve(),help='previous build dir; runs exact same MPP, without recompiling');p.add_argument('--expect',choices=['modern','legacy']);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--runtime',required=True,type=lambda x:Path(x).resolve());p.add_argument('--dependency',type=Path,action='append',default=[],help='verified official runtime dependency JAR, in classpath order');p.add_argument('--work',required=True,type=lambda x:Path(x).resolve());p.add_argument('--ecj');p.add_argument('--index',action='store_true',help='build with official optional patch class index');p.add_argument('--prepared',type=lambda x:Path(x).resolve(),help='previous build dir; runs exact same MPP, without recompiling');p.add_argument('--expect',choices=['modern','legacy']);a=p.parse_args()
+    a.classpath=runtime_classpath(a.runtime,a.dependency)
     a.work.mkdir(parents=True,exist_ok=False);source=a.prepared or a.work
     if not a.prepared:build(a,a.work)
     apply(a,a.work,source)

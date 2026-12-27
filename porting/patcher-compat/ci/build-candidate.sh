@@ -63,6 +63,7 @@ done
 python3 -B .github/scripts/verify_android_mpp.py "$output" "$v"
 python3 -B porting/tests/test_mpp_archive_checks.py "$output" "$v"
 python3 -B porting/patcher-compat/ci/test_canary.py
+python3 -B porting/patcher-compat/ci/test_maven_runtime.py
 python3 -B porting/patcher-compat/ci/test_current_eligible.py
 
 if [[ "$v" == 2.6.5-dev.12 ]]; then

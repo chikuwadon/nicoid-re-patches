@@ -8,6 +8,7 @@ import struct
 import subprocess
 from zipfile import ZIP_DEFLATED, ZipFile
 import zlib
+from run import runtime_classpath
 
 
 def require(ok, message):
@@ -71,12 +72,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--prepared', type=Path, required=True, help='fixture build directory produced by run.py')
     p.add_argument('--work', type=Path, required=True, help='fresh output directory')
-    p.add_argument('--runtime', type=Path, required=True, help='verified official Patcher desktop all-JAR')
+    p.add_argument('--runtime', type=Path, required=True, help='verified official Patcher engine/desktop JAR')
+    p.add_argument('--dependency', type=Path, action='append', default=[], help='verified official runtime dependency JAR, in classpath order')
     a = p.parse_args()
     work = a.work.resolve()
     work.mkdir(parents=True, exist_ok=False)
     src = a.prepared.resolve()
-    runtime = a.runtime.resolve()
+    runtime = runtime_classpath(a.runtime, a.dependency)
     valid = profile_input((src / 'original.dex').read_bytes())
     result = {}
     for case, profile in [('valid', valid), ('malformed', b'truncated')]:

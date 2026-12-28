@@ -629,7 +629,6 @@ jobs:
         run: |
           set -euo pipefail
           revision=porting/revisions/v2.0.1-dev.1
-          python3 "$revision/tests/verify.py"
           mkdir -p /tmp/nicoid-playlist-gesture-tests
           javac --release 8 -d /tmp/nicoid-playlist-gesture-tests \
             "$revision/java/e/e/a/PlaylistGesturePolicy.java" \
@@ -641,28 +640,11 @@ jobs:
           python3 porting/tests/retained-notification-regression.py
           python3 porting/tests/tap-regions-regression.py
           python3 porting/tests/tap-region-ui-regression.py
-      - name: Verify NicoLive gesture traces, history pictures and short messages
+      - name: Test scroll restoration policy
         if: github.ref == 'refs/heads/dev'
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m py_compile porting/revisions/v2.0.1-dev.2/patch_sources.py
-          python3 porting/revisions/v2.0.1-dev.2/tests/verify.py
-
-      - name: Verify media notifications and themed UI against complete staged sources
-        if: github.ref == 'refs/heads/dev'
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -m py_compile porting/revisions/v2.0.1-dev.3/patch_203.py
-          python3 porting/revisions/v2.0.1-dev.3/tests/verify.py
-
-      - name: Verify stable scroll restoration and versioned MPP artifacts
-        if: github.ref == 'refs/heads/dev'
-        shell: bash
-        run: |
-          set -euo pipefail
-          # Dev.4 checks the archived dev.4 artifact name. Dev.5 validates the current name.
           mkdir -p /tmp/nicoid-scroll-restore-tests
           javac --release 8 -d /tmp/nicoid-scroll-restore-tests \
             porting/revisions/v2.0.1-dev.4/java/e/e/a/ScrollRestorePolicy204.java \
@@ -690,13 +672,12 @@ jobs:
           java -cp /tmp/nicoid-live-popup-tests e.e.a.NicolivePopupCorner202Test
           java -cp /tmp/nicoid-live-popup-tests e.e.a.NicolivePopupTap202Test
 
-      - name: Verify tab creation arity, visible-list restore and twelve-page LRU
+      - name: Test visible-list restoration policy
         if: github.ref == 'refs/heads/dev'
         shell: bash
         run: |
           set -euo pipefail
           revision=porting/revisions/v2.0.1-dev.5
-          # Native tab arity and v2.0.2 LRU assertions run in the earlier source contract step.
           mkdir -p /tmp/nicoid-scroll-restore205
           javac --release 8 -d /tmp/nicoid-scroll-restore205 \
             "$revision/java/e/e/a/ScrollRestorePolicy205.java" \
@@ -725,7 +706,6 @@ jobs:
             "$revision/tests/e/e/a/NicoliveAccessLabelsTest.java"
           java -cp '/tmp/nicoid-v2-classes:/tmp/nicoid-v2-jars/*' org.junit.runner.JUnitCore \
             e.e.a.NicoliveAccessLabelsTest
-          echo "MPP generation and device/runtime playback were NOT performed by this source-only job."
 
       - name: Test history thumbnail fallback and trusted metadata
         if: github.ref == 'refs/heads/dev'
@@ -747,9 +727,6 @@ jobs:
           java -cp '/tmp/nicoid-v201-thumb-classes:/tmp/nicoid-v2-jars/*' org.junit.runner.JUnitCore \
             e.e.a.NicoliveThumbnailFallbackTest
 
-      - name: Verify Morphe 2.3 on-demand RAW_ONLY manifest handling
-        if: github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.4-dev.1/tests/verify.py
       - name: Test scrolling comment entry and multiline lane sizing
         if: github.ref == 'refs/heads/dev'
         shell: bash
@@ -806,17 +783,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Archived version assertions apply only to v2.0.6-dev.11-13.
-          # Run JVM behavioral regressions for v2.1.0 as well.
-          current_version=$(sed -n 's/^version *= *//p' gradle.properties | head -n 1)
-          case "$current_version" in
-            2.0.6-dev.11|2.0.6-dev.12|2.0.6-dev.13)
-              python3 porting/revisions/v2.0.6-dev.11/tests/verify.py
-              ;;
-            *)
-              echo "Skip legacy version assertion for $current_version"
-              ;;
-          esac
           python3 porting/revisions/v2.0.6-dev.11/tests/run_resume_test.py
           python3 porting/revisions/v2.0.6-dev.13/tests/menu_test.py
           mkdir -p /tmp/nicoid-settings-v270

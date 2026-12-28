@@ -9,6 +9,10 @@ on:
         description: Run the complete verified Patcher-host matrix for the current private candidate
         type: boolean
         default: false
+      historical_reproducibility:
+        description: Rebuild archived MPP candidates for recovery and reproducibility audit
+        type: boolean
+        default: false
       verify_legacy_live_sources:
         description: Verify historical v2 live source snapshots
         type: boolean
@@ -1457,11 +1461,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Select historical replay from verified input scope
+      - name: Select historical audit from explicit request
         id: history
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/historical_ci.py dev-mpp
+          REQUESTED: ${{ github.event_name == 'workflow_dispatch' && inputs.historical_reproducibility }}
+        run: |
+          set -euo pipefail
+          case "$REQUESTED" in
+            true|false) echo "replay=$REQUESTED" >> "$GITHUB_OUTPUT" ;;
+            *) exit 1 ;;
+          esac
       - name: Verify performance report parsing
         run: |
           python3 porting/quality-audit/test_device_metrics.py

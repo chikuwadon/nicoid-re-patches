@@ -66,18 +66,67 @@ jobs:
         with:
           languages: java-kotlin
           build-mode: manual
-      - name: Trace canonical Morphe build and helper compilation
-        timeout-minutes: 20
+      - name: Trace canonical and cumulative sources in parallel
+        timeout-minutes: 25
         run: |
           set -euo pipefail
           # Retry the same pinned registry miss as in the earlier source route.
-          # Keep the full clean build, and propagate all other failures.
+          # Compile real sources without packaging; propagate all failures.
           set -o pipefail
           gradle_log="$RUNNER_TEMP/codeql-canonical.log"
           build=(./gradlew :patches:compileJava :patches:compileKotlin :patches:compileNicoidHelpers :extensions:extension:compileReleaseJavaWithJavac :extensions:extension:compileReleaseKotlin --no-daemon --no-build-cache --rerun-tasks)
           (
             python3 -B .github/scripts/test_trace_private_build_tools.py
             python3 .github/scripts/trace-private-build-tools.py "$RUNNER_TEMP/private-codeql-tools"
+            if [[ "$GITHUB_REF" == refs/heads/dev || "$GITHUB_REF" == refs/heads/main || -f porting/revisions/v2.6.5-dev.12/codeql-abi.json ]]; then
+              android="$RUNNER_TEMP/dev-settings-android.jar"
+              curl --proto '=https' --proto-redir '=https' -fLsS --retry 2 --max-time 180 \
+                https://repo.maven.apache.org/maven2/org/robolectric/android-all/9-robolectric-4913185-2/android-all-9-robolectric-4913185-2.jar \
+                -o "$android"
+              echo "cf4aed5e458deb48ddc0ca92fc25156e6f478d9d5c1d948cdd1817a67ee11b32  $android" | sha256sum -c -
+              dir=porting/revisions/v2.4.6-dev.9
+              mkdir -p "$RUNNER_TEMP/dev-settings-codeql"
+              javac --release 8 -cp "$android" -d "$RUNNER_TEMP/dev-settings-codeql" \
+                "$dir/SettingsValueStyle246.java" "$dir/UploaderMenu277.java" "$dir/RuntimeSymbols.java" \
+                "$dir/../v2.4.6-dev.10/WebViewSecurityPolicy.java"
+              # Trace every applicable historical owner. A post-2.6.5 cumulative
+              # delta adds its own actual source trace; it cannot replace this one.
+              v=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
+              last=0
+              if [[ "$v" == 2.6.5 || "$v" == 2.6.6 || "$v" =~ ^2\.6\.6-dev\.[1-9][0-9]{0,2}$ ]]; then
+                last=19
+              elif [[ "$v" =~ ^2\.6\.5-dev\.([1-9][0-9]{0,2})$ ]]; then
+                last=${BASH_REMATCH[1]}
+              fi
+              if ((last >= 12)); then
+                test -f porting/revisions/v2.6.5-dev.12/codeql-abi.json
+                python3 -B .github/scripts/trace-dev265.py "$RUNNER_TEMP/dev265-codeql" "$android" "$RUNNER_TEMP/private-codeql-tools" "$JAVA_HOME_21_X64/bin/javac"
+                # Each stage reads the verified dev.12 inputs and writes its own
+                # output directory. Keep all real compilations under CodeQL tracing.
+                # Bound concurrency and wait for every child, including failures.
+                pids=()
+                trace_failed=0
+                for ((stage=13; stage<=last && stage<=19; ++stage)); do
+                  python3 -B "porting/revisions/v2.6.5-dev.$stage/trace_current.py" "$RUNNER_TEMP/dev265-dev$stage-codeql" "$android" "$RUNNER_TEMP/dev265-codeql" "$RUNNER_TEMP/private-codeql-tools" "$JAVA_HOME_21_X64/bin/javac" &
+                  pids+=("$!")
+                  if ((${#pids[@]} == 2)); then
+                    for pid in "${pids[@]}"; do
+                      wait "$pid" || trace_failed=1
+                    done
+                    pids=()
+                    if ((trace_failed)); then exit 1; fi
+                  fi
+                done
+                for pid in "${pids[@]}"; do
+                  wait "$pid" || trace_failed=1
+                done
+                if ((trace_failed)); then exit 1; fi
+              fi
+              if [[ "$v" == 2.6.6 ]]; then v=2.6.6-dev.3; fi
+              if [[ "$v" =~ ^2\.6\.6-dev\.[1-9][0-9]{0,2}$ ]]; then
+                python3 -B "porting/revisions/v$v/trace_current.py" "$RUNNER_TEMP/post265-codeql" "$android" "$RUNNER_TEMP/dev265-codeql" "$RUNNER_TEMP/private-codeql-tools" "$JAVA_HOME_21_X64/bin/javac"
+              fi
+            fi
           ) &
           trace_pid=$!
           build_status=0
@@ -98,57 +147,6 @@ jobs:
           fi
           if ((build_status)); then exit "$build_status"; fi
           if ((trace_status)); then exit "$trace_status"; fi
-      - name: Trace development settings, video menu, WebView and cumulative runtime helpers
-        if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main' || hashFiles('porting/revisions/v2.6.5-dev.12/codeql-abi.json') != ''
-        run: |
-          set -euo pipefail
-          android="$RUNNER_TEMP/dev-settings-android.jar"
-          curl --proto '=https' --proto-redir '=https' -fLsS --retry 2 --max-time 180 \
-            https://repo.maven.apache.org/maven2/org/robolectric/android-all/9-robolectric-4913185-2/android-all-9-robolectric-4913185-2.jar \
-            -o "$android"
-          echo "cf4aed5e458deb48ddc0ca92fc25156e6f478d9d5c1d948cdd1817a67ee11b32  $android" | sha256sum -c -
-          dir=porting/revisions/v2.4.6-dev.9
-          mkdir -p "$RUNNER_TEMP/dev-settings-codeql"
-          javac --release 8 -cp "$android" -d "$RUNNER_TEMP/dev-settings-codeql" \
-            "$dir/SettingsValueStyle246.java" "$dir/UploaderMenu277.java" "$dir/RuntimeSymbols.java" \
-            "$dir/../v2.4.6-dev.10/WebViewSecurityPolicy.java"
-          # Trace every applicable historical owner. A post-2.6.5 cumulative
-          # delta adds its own actual source trace; it cannot replace this one.
-          v=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
-          last=0
-          if [[ "$v" == 2.6.5 || "$v" == 2.6.6 || "$v" =~ ^2\.6\.6-dev\.[1-9][0-9]{0,2}$ ]]; then
-            last=19
-          elif [[ "$v" =~ ^2\.6\.5-dev\.([1-9][0-9]{0,2})$ ]]; then
-            last=${BASH_REMATCH[1]}
-          fi
-          if ((last >= 12)); then
-            test -f porting/revisions/v2.6.5-dev.12/codeql-abi.json
-            python3 -B .github/scripts/trace-dev265.py "$RUNNER_TEMP/dev265-codeql" "$android" "$RUNNER_TEMP/private-codeql-tools" "$JAVA_HOME_21_X64/bin/javac"
-            # Each stage reads the verified dev.12 inputs and writes its own
-            # output directory. Keep all real compilations under CodeQL tracing.
-            # Bound concurrency and wait for every child, including failures.
-            pids=()
-            trace_failed=0
-            for ((stage=13; stage<=last && stage<=19; ++stage)); do
-              python3 -B "porting/revisions/v2.6.5-dev.$stage/trace_current.py" "$RUNNER_TEMP/dev265-dev$stage-codeql" "$android" "$RUNNER_TEMP/dev265-codeql" "$RUNNER_TEMP/private-codeql-tools" "$JAVA_HOME_21_X64/bin/javac" &
-              pids+=("$!")
-              if ((${#pids[@]} == 2)); then
-                for pid in "${pids[@]}"; do
-                  wait "$pid" || trace_failed=1
-                done
-                pids=()
-                if ((trace_failed)); then exit 1; fi
-              fi
-            done
-            for pid in "${pids[@]}"; do
-              wait "$pid" || trace_failed=1
-            done
-            if ((trace_failed)); then exit 1; fi
-          fi
-          if [[ "$v" == 2.6.6 ]]; then v=2.6.6-dev.3; fi
-          if [[ "$v" =~ ^2\.6\.6-dev\.[1-9][0-9]{0,2}$ ]]; then
-            python3 -B "porting/revisions/v$v/trace_current.py" "$RUNNER_TEMP/post265-codeql" "$android" "$RUNNER_TEMP/dev265-codeql" "$RUNNER_TEMP/private-codeql-tools" "$JAVA_HOME_21_X64/bin/javac"
-          fi
       - name: Verify XXE and URL denial-of-service security regressions
         shell: bash
         run: |

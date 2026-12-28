@@ -9,6 +9,10 @@ on:
         description: Run the complete verified Patcher-host matrix for the current private candidate
         type: boolean
         default: false
+      reproduce_legacy_hotfix:
+        description: Run legacy v2.3.x hotfix recovery checks
+        type: boolean
+        default: false
       reproduce_v241:
         description: Also reproduce the fixed v2.4.1 development baseline
         type: boolean
@@ -1657,7 +1661,8 @@ jobs:
 
   v231-hotfix:
     name: Build cumulative hotfix candidate (no publication)
-    if: github.ref == 'refs/heads/dev'
+    # Legacy recovery only; current candidates use the canonical validation job.
+    if: github.ref == 'refs/heads/dev' && github.event_name == 'workflow_dispatch' && inputs.reproduce_legacy_hotfix
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:

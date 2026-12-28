@@ -386,6 +386,19 @@ jobs:
         env:
           NICOID_PATCHER_METADATA_TOKEN: ${{ github.token }}
         run: python3 -B porting/patcher-compat/ci/private_validate.py "$RUNNER_TEMP"
+      - name: Validate a pending stable promotion without publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(python3 -B porting/patcher-compat/ci/current_build.py --version)
+          published=$(python3 -c 'import json;print(json.load(open("patches-bundle.json"))["version"])')
+          if [[ "$version" == *-* || "$version" == "$published" ]]; then exit 0; fi
+          python3 -B porting/patcher-compat/ci/current_stable.py lint
+          python3 -B porting/tests/test_release_mpp_integrity.py
+          python3 -B "porting/revisions/v$version-release/test_promotion.py"
+          python3 -B "porting/revisions/v$version-release/online-metadata.py" --dry --output "$RUNNER_TEMP/stable-feed-preview"
+          python3 -B .github/scripts/verify-release-mpp.py record "$version" "patches/build/libs/patches-$version.mpp"
+          python3 -B porting/patcher-compat/ci/current_stable.py check
       - name: Verify current MPP without publishing
         id: ready
         shell: bash

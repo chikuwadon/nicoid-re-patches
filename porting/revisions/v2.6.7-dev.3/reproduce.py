@@ -105,7 +105,17 @@ def verify_owners(base,roots,reviewed):
         for t,row in owners.items():
             need(b.get(t)==row['before'],'public owner mismatch '+t)
 
-def raw(base,cache,work,out,reviewed):
+def raw(base,cache,work,out,reviewed,*,version=VERSION,display_patch=None):
+    # The accepted dev recipe keeps the same defaults and bytes. The
+    # version-only stable adapter supplies its independently locked display
+    # patch at the original donor assembly, not through another overlay.
+    if version==VERSION:
+        need(display_patch is None,'unexpected development version override')
+    else:
+        need(version==VERSION.split('-')[0] and
+             display_patch==REV/('v'+version+'-release')/'display.patch' and
+             display_patch.resolve()==display_patch and display_patch.is_file(),
+             'only the reviewed same-family stable display promotion is allowed')
     cp=ensure(cache)
     initial=time.monotonic()
     roots=inputs(base,work,cp,tuple(KEYS));verify_owners(base,roots,reviewed)
@@ -118,7 +128,8 @@ def raw(base,cache,work,out,reviewed):
         for typ,row in owners.items():
             if row['kind']=='patch':
                 rel=Path(typ[1:-1]+'.smali')
-                apply_patch(roots[key][0]/rel,HERE/'cumulative'/key/rel.with_suffix('.patch'),donor/rel,row)
+                delta=display_patch if typ==TAG and display_patch is not None else HERE/'cumulative'/key/rel.with_suffix('.patch')
+                apply_patch(roots[key][0]/rel,delta,donor/rel,row)
     compiled,abi=compile_sources(roots,work,cache)
     jar=work/'real-source.jar';prior.engine.jar_folder(compiled,jar);d8=work/'d8';d8.mkdir()
     extras=['--classpath',work/'compile-supplemental'] if source_files('compile-only') else []
@@ -159,7 +170,7 @@ def raw(base,cache,work,out,reviewed):
         changes.update(tls.apply(z,changes,cache,work,run))
         mf=z.read(M);needle=b'\r\nVersion: 2.6.6\r\n'
         need(mf.count(needle)==1,'manifest version')
-        changes[M]=mf.replace(needle,('\r\nVersion: '+VERSION+'\r\n').encode())
+        changes[M]=mf.replace(needle,('\r\nVersion: '+version+'\r\n').encode())
         # Per-member hashes approved independently from dev2 release bytes.
         # The only members not identical to that accepted bundle are the
         # version manifest and its helper owner (all classes checked above).

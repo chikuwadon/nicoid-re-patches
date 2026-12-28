@@ -13,17 +13,18 @@ import reproduce as r
 sys.path.insert(0,str(ROOT/'porting/tests'))
 from current_runtime_regression import test_inputs,CACHE_MANIFEST
 
-def main(base,cache,candidate):
+def main(base,cache,candidate,*,expected_version=owner,contract=None,reviewed=None):
     start=time.monotonic()
-    contract=json.loads((REV/'candidate.json').read_text(),object_pairs_hook=r.prior.unique)
-    reviewed=r.lock()
+    r.need(expected_version in (owner,owner.split('-')[0]),'wrong same-family candidate version')
+    contract=contract if contract is not None else json.loads((REV/'candidate.json').read_text(),object_pairs_hook=r.prior.unique)
+    reviewed=reviewed if reviewed is not None else r.lock()
     r.need(r.sha(base)==r.BASE and r.sha(candidate)==contract['mpp'],'candidate identity')
     with ZipFile(base) as a,ZipFile(candidate) as b:
         r.need(a.namelist()==b.namelist() and b.testzip() is None,'archive structure or CRC')
         r.need({n for n in a.namelist() if a.read(n)!=b.read(n)}==set(contract['changed_members']),'unexpected cumulative member delta')
         old=a.read(r.M)
         r.need(old.count(b'\r\nVersion: 2.6.6\r\n')==1 and
-               b.read(r.M)==old.replace(b'\r\nVersion: 2.6.6\r\n',('\r\nVersion: '+owner+'\r\n').encode()),'manifest candidate version')
+               b.read(r.M)==old.replace(b'\r\nVersion: 2.6.6\r\n',('\r\nVersion: '+expected_version+'\r\n').encode()),'manifest candidate version')
         tls=r.module('tls_verify2673',REV/'tls/change.py')
         for n,digest in reviewed['immutable_members'].items():
             if n==tls.MEMBER:

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2.6.7-dev.3",
-  "sha256": "b375fdb3010ef9040e85f4c5bb114d6cf6ea13291e7c1fa8ff23a6d786da096c",
+  "version": "2.6.7",
+  "sha256": "f5fea76fecaf71610f1526a93413c2d5c2f4c0dac2a42bac6ef477ee1d52265c",
   "public_parent": {
     "version": "2.6.6",
     "bytes": 11512850,

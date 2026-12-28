@@ -1,5 +1,7 @@
 # 2.6.7 stable preparation
 
+**Superseded:** a new dev.4 TLS compatibility candidate is under review. This previously prepared stable candidate, its notes and its pins remain historical evidence only; do not publish or enable its publication contract. Review and prepare a new version-only promotion only after the new development candidate is accepted.
+
 This is an unapproved preparation, not general publication. The accepted
 development parent is 2.6.7-dev.3 at
 `62cf7d4cc54a2ef16c0a8e2e643815d9fffc34d0`. It is not needed as a build

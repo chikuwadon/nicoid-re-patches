@@ -105,17 +105,24 @@ def verify_owners(base,roots,reviewed):
         for t,row in owners.items():
             need(b.get(t)==row['before'],'public owner mismatch '+t)
 
-def raw(base,cache,work,out,reviewed,*,version=VERSION,display_patch=None):
-    # The accepted dev recipe keeps the same defaults and bytes. The
-    # version-only stable adapter supplies its independently locked display
-    # patch at the original donor assembly, not through another overlay.
+def raw(base,cache,work,out,reviewed,*,version=VERSION,display_patch=None,tls_change=None):
+    # The accepted dev recipe keeps its original defaults and exact bytes.
+    # A reviewed same-family successor supplies its independently locked
+    # display patch and resource owner at the original assembly stage.
+    family=VERSION.split('-')[0]
     if version==VERSION:
-        need(display_patch is None,'unexpected development version override')
-    else:
-        need(version==VERSION.split('-')[0] and
-             display_patch==REV/('v'+version+'-release')/'display.patch' and
+        need(display_patch is None and tls_change is None,'unexpected accepted development override')
+    elif version==family:
+        need(tls_change is None and display_patch==REV/('v'+version+'-release')/'display.patch' and
              display_patch.resolve()==display_patch and display_patch.is_file(),
-             'only the reviewed same-family stable display promotion is allowed')
+             'unreviewed stable display promotion')
+    else:
+        match=re.fullmatch(re.escape(family)+r'-dev\.([1-9][0-9]*)',version)
+        target=REV/('v'+version)
+        need(match is not None and int(match.group(1))>int(VERSION.split('.')[-1]) and
+             display_patch==target/'display.patch' and display_patch.resolve()==display_patch and display_patch.is_file() and
+             tls_change==target/'tls/change.py' and tls_change.resolve()==tls_change and tls_change.is_file(),
+             'unreviewed same-family successor source')
     cp=ensure(cache)
     initial=time.monotonic()
     roots=inputs(base,work,cp,tuple(KEYS));verify_owners(base,roots,reviewed)
@@ -166,7 +173,7 @@ def raw(base,cache,work,out,reviewed,*,version=VERSION,display_patch=None):
         pins=module('material2673',PREV/'material/pins.py')
         pins.pin_material(z,changes,cache,work,cp,tool,run,
                           lock_path=PREV/'material/transition-dev1.json')
-        tls=module('tls2673',HERE/'tls/change.py')
+        tls=module('tls2673',tls_change if tls_change is not None else HERE/'tls/change.py')
         changes.update(tls.apply(z,changes,cache,work,run))
         mf=z.read(M);needle=b'\r\nVersion: 2.6.6\r\n'
         need(mf.count(needle)==1,'manifest version')

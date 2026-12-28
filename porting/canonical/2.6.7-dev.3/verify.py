@@ -2,6 +2,7 @@
 from pathlib import Path
 from zipfile import ZipFile
 import json
+import re
 import sys
 import tempfile
 import time
@@ -13,9 +14,17 @@ import reproduce as r
 sys.path.insert(0,str(ROOT/'porting/tests'))
 from current_runtime_regression import test_inputs,CACHE_MANIFEST
 
-def main(base,cache,candidate,*,expected_version=owner,contract=None,reviewed=None):
+def main(base,cache,candidate,*,expected_version=owner,contract=None,reviewed=None,tls_dir=None):
     start=time.monotonic()
-    r.need(expected_version in (owner,owner.split('-')[0]),'wrong same-family candidate version')
+    family=owner.split('-')[0]
+    if expected_version in (owner,family):
+        r.need(tls_dir is None,'unexpected accepted TLS owner override')
+        tls_dir=REV/'tls'
+    else:
+        match=re.fullmatch(re.escape(family)+r'-dev\.([1-9][0-9]*)',expected_version)
+        r.need(match is not None and int(match.group(1))>int(owner.split('.')[-1]) and
+               tls_dir==REV.parent/('v'+expected_version)/'tls' and tls_dir.resolve()==tls_dir and tls_dir.is_dir(),
+               'wrong same-family successor TLS owner')
     contract=contract if contract is not None else json.loads((REV/'candidate.json').read_text(),object_pairs_hook=r.prior.unique)
     reviewed=reviewed if reviewed is not None else r.lock()
     r.need(r.sha(base)==r.BASE and r.sha(candidate)==contract['mpp'],'candidate identity')
@@ -25,7 +34,7 @@ def main(base,cache,candidate,*,expected_version=owner,contract=None,reviewed=No
         old=a.read(r.M)
         r.need(old.count(b'\r\nVersion: 2.6.6\r\n')==1 and
                b.read(r.M)==old.replace(b'\r\nVersion: 2.6.6\r\n',('\r\nVersion: '+expected_version+'\r\n').encode()),'manifest candidate version')
-        tls=r.module('tls_verify2673',REV/'tls/change.py')
+        tls=r.module('tls_verify2673',tls_dir/'change.py')
         for n,digest in reviewed['immutable_members'].items():
             if n==tls.MEMBER:
                 r.need(r.digest(a.read(n))==digest==tls.OLD and r.digest(b.read(n))==tls.NEW,
@@ -59,7 +68,7 @@ def main(base,cache,candidate,*,expected_version=owner,contract=None,reviewed=No
         r.run(*py,r.FIRST/'menu/test_menu.py','--ecj',cache/'deps/ecj.jar','--candidate-helper',roots['helper'],
               '--candidate-native',roots['native'],'--tool-cache',cache,'--enjarify',projector)
     r.run(*py,r.FIRST/'tls/verify.py',base,candidate,cache)
-    r.run(*py,REV/'tls/verify.py',base,candidate,cache)
+    r.run(*py,tls_dir/'verify.py',base,candidate,cache)
     # This verifier retains the accepted clock, scheduler and backward
     # compatibility assertions using the identical public baseline Entry.
     r.run(*py,REV/'comment/verify.py',base,candidate,cache)

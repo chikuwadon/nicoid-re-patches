@@ -22,7 +22,13 @@ def modern_revision(match):
 
 
 def modern_version(data):
-    return modern_revision(VERSION.search(data))
+    match = VERSION.search(data)
+    return modern_revision(match) or (
+        match is not None
+        and tuple(int(x) for x in match.groups()[:3]) == (2, 6, 4)
+        and match.group(4) is not None
+        and int(match.group(4)) >= 3
+    )
 SHA = re.compile(r"[a-f0-9]{40}")
 # These documents are not inputs of either historical replay recipe.
 DOCS = {"AGENTS.md", "porting/quality-audit/diagnostics.md"}

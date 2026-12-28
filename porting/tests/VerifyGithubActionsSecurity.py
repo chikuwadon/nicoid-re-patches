@@ -53,12 +53,12 @@ private = workflows["private-build.yml"]
 main = workflows["verify-main.yml"]
 release = workflows["release.yml"]
 sync = workflows["sync-release-notes.yml"]
-upload_versions = re.findall(
-    r"uses:\s*actions/upload-artifact@[0-9a-f]{40}\s+#\s+v(\d+)", private
-)
-assert len(upload_versions) >= 2 and all(int(v) >= 6 for v in upload_versions), (
-    "Only Node.js 24-compatible upload-artifact versions may be used"
-)
+# Keep private bytes runner-local. The retired migration artifact contained npm
+# metadata only; ordinary npm-ci + dry-run now test that *current* lock directly.
+for action in USES.findall(private):
+    assert not action.startswith(('actions/upload-artifact@','actions/cache@','actions/cache/save@')), (
+        'Private CI must not upload or externally cache candidate APK, MPP, DEX or a containing directory'
+    )
 assert "persist-credentials: false" in private
 assert main.count("persist-credentials: false") >= 2
 assert "permissions:\n  contents: read" in private

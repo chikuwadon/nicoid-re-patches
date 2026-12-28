@@ -2,7 +2,7 @@
 are only a compile/link boundary; no data from a real device is used. Pass authorized
 local APK/MPP and already available Android/JSON/tools JARs."""
 from pathlib import Path
-import sys,zipfile,tempfile,subprocess,re,hashlib
+import sys,zipfile,tempfile,subprocess,re,hashlib,io
 subject,enjarify,ecj,jsonjar,androidjar=map(lambda s:Path(s).resolve(),sys.argv[1:6])
 mode=sys.argv[6]; here=Path(__file__).resolve().parent
 sys.path.insert(0,str(enjarify));from enjarify.parsedex import DexFile
@@ -24,21 +24,54 @@ assert signed_decode([0x17,0,0x8000],0,0x17)[1][-1]==-2147483648
 assert signed_decode([0x17,0xffff,0x7fff],0,0x17)[1][-1]==2147483647
 
 roots={'PlaylistBackup213','LocalPlaylistData','HistoryRules','PlaylistDates262','PlaylistLength263','PlaylistSummary262','SettingsBackup','SettingsBackupData','FlatUi191','MiniGeometry263','PlaybackPreferences','InertiaDuration262','PlayerSettings','BackupExport262'}; exact={'e/e/a/BulkVideoActions215$Video','e/e/a/LocalPlaylists$Edit','e/e/a/PlaylistStorage$Edit','e/e/a/VideoMiniPlayer$Placement'}
+if mode == 'current':
+ roots.update(('WebViewSecurityPolicy','UploaderMenu277'))
 with tempfile.TemporaryDirectory() as folder:
  p=Path(folder);out=p/'classes';out.mkdir()
  with zipfile.ZipFile(subject) as z:
-  names=[n for n in z.namelist() if re.fullmatch(r'classes\d*\.dex',n)] if 'nicoid/helpers.mpe' not in z.namelist() else ['nicoid/helpers.mpe','nicoid/material-slider.mpe']
+  names=[n for n in z.namelist() if re.fullmatch(r'classes\d*\.dex',n)] if 'nicoid/helpers.mpe' not in z.namelist() else [n for n in z.namelist() if n.startswith('nicoid/') and n.endswith('.mpe')]
   found=set()
-  for n in names:
-   for c in DexFile(z.read(n)).classes:
+  def dex_assets():
+   for n in names:
+    yield z.read(n)
+   if 'nicoid/cast-sdk.zip' in z.namelist():
+    with zipfile.ZipFile(io.BytesIO(z.read('nicoid/cast-sdk.zip'))) as sdk:
+     for n in sdk.namelist():
+      if n.endswith('.dex'): yield sdk.read(n)
+  requested=set(sys.argv[9].split(',')) if mode=='current' else set()
+  disassembled=set()
+  for dex in dex_assets():
+   classes=DexFile(dex).classes
+   if requested:
+    hits={decode(c.name) for c in classes}&requested
+    if hits:
+     if hits&disassembled:raise ValueError('duplicate runtime definition '+str(hits&disassembled))
+     (p/'input.dex').write_bytes(dex)
+     subprocess.run(['java','-cp',sys.argv[8],'com.android.tools.smali.baksmali.Main','d','-a','28','-j','1',
+       '--classes',','.join('L'+x+';' for x in sorted(hits)),'-o',sys.argv[7],str(p/'input.dex')],check=True)
+     disassembled.update(hits)
+   for c in classes:
     name=decode(c.name)
     if (name.startswith('e/e/a/') and name[6:].split('$')[0] in roots) or name in exact:
      if name in found:raise ValueError('duplicate actual class '+name)
+     # A method-local test projects only the real sort methods. Other uploader
+     # callbacks require the Android activity/network stack, not this fixture.
+     if mode=='current' and name=='e/e/a/UploaderMenu277':
+      c.parseData()
+      c.data.methods=[m for m in c.data.methods if m.id.name in (b'placeInOrder',b'placeAfter')]
      dest=out/(name+'.class');dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(writeclass.toClassFile(c,options.NONE));found.add(name)
+ if disassembled!=requested:raise ValueError('actual contract owners missing: '+str(requested-disassembled))
  if not ({'e/e/a/'+x for x in roots}|exact)<=found:raise ValueError(found)
  print('Actual projected types:',sorted(found),flush=True)
  cp=':'.join(map(str,(out,jsonjar,androidjar)))
  java=['java','-XX:-UsePerfData']
  subprocess.run(java+['-jar',str(ecj),'-8','-nowarn','-proc:none','-cp',cp,'-d',str(out),str(here/'SortBackupIndependent.java'),*(str(f) for f in sorted((here/'stubs').rglob('*.java')))],check=True)
  subprocess.run(java+['-Xverify:all','-cp',cp,'e.e.a.SortBackupIndependent',mode],check=True)
+ if mode == 'current':
+  rev=here.parents[2]
+  login=rev/'v2.4.6-dev.10/tests'
+  sources=[*(login/'android/webkit').glob('*.java'),login/'e/e/a/WebViewSecurityPolicyTest.java',rev/'v2.4.6-dev.9/UploaderOrderTest.java']
+  subprocess.run(java+['-jar',str(ecj),'-8','-nowarn','-proc:none','-cp',cp,'-d',str(out),*map(str,sources)],check=True)
+  for name in ('WebViewSecurityPolicyTest','UploaderOrderTest'):
+   subprocess.run(java+['-Xverify:all','-cp',cp,'e.e.a.'+name],check=True)
  print('Actual asset SHA-256:',hashlib.sha256(subject.read_bytes()).hexdigest())

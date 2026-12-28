@@ -1,8 +1,5 @@
 """Exercise the production baseline/recipe and reject unsafe fallbacks without a network."""
 import hashlib
-import os
-import shutil
-import runpy
 import json
 from pathlib import Path
 import tempfile
@@ -113,53 +110,6 @@ class Contract(unittest.TestCase):
     def test_bad_recipe_digest(self): self.exercise(bad_result=True)
     def test_failed_gate_no_output(self): self.exercise(failure='test_current.sh')
     def test_changed_parent_no_output(self): self.exercise(failure='mutate')
-
-
-class ParallelContract(unittest.TestCase):
-    def test_shared_job_joins_both_tools_and_removes_failed_output(self):
-        # Use real child processes and a rendezvous, not a timing threshold.
-        with tempfile.TemporaryDirectory() as t:
-            root=Path(t)
-            scripts=root/'.github/scripts'
-            scripts.mkdir(parents=True)
-            for f in ('build-canonical-parallel.py','build-private-parallel.py'):
-                shutil.copyfile(b.ROOT/'.github/scripts'/f, scripts/f)
-            job=runpy.run_path(str(scripts/'build-canonical-parallel.py'))['run']
-            (root/'gradle.properties').write_text('version = '+V+'\n')
-            helpers=root/'porting/patcher-compat/ci'
-            helpers.mkdir(parents=True)
-            jdk=root/'jdk'
-            (jdk/'bin').mkdir(parents=True)
-            (jdk/'bin/java').touch()
-            out=root/'patches/build/libs'/('patches-'+V+'.mpp')
-            out.parent.mkdir(parents=True)
-            gradle=root/'gradlew'
-            gradle.write_text('#!/bin/sh\nset -eu\n'
-                              'test "$1" = :patches:compileJava; test "$2" = :patches:compileKotlin\n'
-                              'touch gradle-started; i=0; while ! test -f candidate-finished; do '
-                              'i=$((i+1)); test "$i" -lt 50; sleep .05; done\n'
-                              'test ! -e should-fail\n')
-            gradle.chmod(0o755)
-            script=helpers/'published_base.py'
-            script.write_text("from pathlib import Path\nimport os,sys,time\n"
-                              "assert os.environ['JAVA_HOME']==str(Path('jdk').resolve())\n"
-                              "assert sys.argv[1:3]==['--candidate','"+V+"']\n"
-                              "for _ in range(50):\n"
-                              " if Path('gradle-started').is_file(): break\n"
-                              " time.sleep(.05)\n"
-                              "else: raise ValueError('Gradle was not concurrent')\n"
-                              "Path('"+str(out)+"').write_bytes(b'fixture')\n"
-                              "Path('candidate-finished').touch()\n")
-            with patch.dict(os.environ, JAVA_HOME_21_X64=str(jdk),RUNNER_TEMP=t):
-                job(V)
-                self.assertEqual(out.read_bytes(),b'fixture')
-                for path in (out,root/'candidate-finished',root/'gradle-started'): path.unlink()
-                (root/'should-fail').touch()
-                with self.assertRaises(RuntimeError): job(V)
-                self.assertFalse(out.exists())
-                self.assertTrue((root/'candidate-finished').is_file())
-                for bad in ('2.6.5','2.6.6-dev.0','2.6.6-dev.2'):
-                    with self.assertRaises(ValueError): job(bad)
 
 
 if __name__=='__main__':

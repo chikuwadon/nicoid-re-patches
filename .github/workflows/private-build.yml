@@ -2,7 +2,7 @@ name: Private patch build
 
 on:
   push:
-    branches: [dev, 'audit/**', 'feature/bulk-video-list-actions', 'v2.0.0-dev']
+    branches: [dev]
   workflow_dispatch:
     inputs:
       full_patcher_compatibility:
@@ -25,13 +25,8 @@ env:
 
 jobs:
   build:
-    if: >-
-      github.ref != 'refs/heads/v2.0.0-dev' &&
-      github.ref != 'refs/heads/dev' &&
-      github.ref != 'refs/heads/feature/bulk-video-list-actions' &&
-      (github.event_name != 'push' ||
-       (!startsWith(github.event.head_commit.message, 'docs: update release notes') &&
-        !startsWith(github.event.head_commit.message, 'chore(maintenance):')))
+    name: Additional regression coverage
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     timeout-minutes: 65
     steps:
@@ -47,6 +42,10 @@ jobs:
           check-latest: true
       - name: Verify patched Java 25 runtime
         run: python3 .github/scripts/verify-java25-cspu.py
+      - name: Verify historical 2.6.4 source-builder reproducibility guards
+        run: |
+          python3 -B .github/scripts/test_ci_architecture.py
+          python3 -B porting/integrated-v264/test_integrated.py
       - name: Check short gesture policy
         run: |
           javac -d /tmp/nicoid-shorts-tests extensions/extension/src/main/java/e/e/a/ShortsRules.java porting/tests/ShortsRulesTest.java
@@ -319,116 +318,8 @@ jobs:
             porting/revisions/v1.11.1/java/e/e/a/AmbientSampling148.java \
             porting/tests/AmbientSampling148Test.java
           java -cp /tmp/nicoid-ambient19 e.e.a.AmbientSampling148Test
-      - name: Build Morphe bundle
-        run: ./gradlew :patches:buildAndroid --no-daemon
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Reproduce the private audit candidate from the public baseline
-        if: github.ref == 'refs/heads/audit/v263-ui-tools'
-        run: |
-          export JAVA_HOME="${JAVA_HOME_21_X64:?Java 21 toolchain required}"
-          export PATH="$JAVA_HOME/bin:$PATH"
-          python3 porting/revisions/v2.6.3-dev.9/reproduce.py --cache "$RUNNER_TEMP/v263-inputs" --output "$RUNNER_TEMP/v263-private/candidate.mpp"
-      - name: Inventory selected dependency graphs without modifying the lockfiles
-        if: github.ref == 'refs/heads/audit/v263-ui-tools'
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NICOID_GRAPH_OUTPUT: ${{ runner.temp }}/toolchain-audit/gradle-graph.json
-          NICOID_LINT_CLASSPATH_OUTPUT: ${{ runner.temp }}/toolchain-lint-classpath.json
-        run: |
-          ./gradlew --no-daemon --no-parallel --no-configuration-cache -I .github/scripts/toolchain-graph.init.gradle v263DependencyAudit
-          python3 .github/scripts/test-lint-toolchain.py "$RUNNER_TEMP/toolchain-lint-classpath.json"
-      - name: Compare selected versions with official metadata
-        if: github.ref == 'refs/heads/audit/v263-ui-tools'
-        run: |
-          python3 .github/scripts/toolchain-ledger.py maven "$RUNNER_TEMP/toolchain-audit/gradle-graph.json" "$RUNNER_TEMP/toolchain-audit"
-      - name: Save read-only dependency verification
-        if: ${{ !cancelled() && github.ref == 'refs/heads/audit/v263-ui-tools' && hashFiles('**/.github/scripts/toolchain-graph.init.gradle') != '' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: v263-toolchain-graph
-          path: ${{ runner.temp }}/toolchain-audit/
-          if-no-files-found: warn
-          retention-days: 3
-      # This audit build must verify the currently generated version rather
-      # than assuming an archived development version.
-      - name: Verify final distributed MPP identity and staged cumulative payload
-        id: candidate
-        shell: bash
-        run: |
-          set -euo pipefail
-          version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
-          test -n "$version"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          NICOID_CI_VERSION="$version" python3 - <<'PY'
-          import os
-          from pathlib import Path
-          from zipfile import ZipFile
-          version = os.environ["NICOID_CI_VERSION"]
-          bundle = Path("patches/build/libs") / f"patches-{version}.mpp"
-          assert bundle.is_file() and bundle.stat().st_size > 0, f"Missing MPP: {bundle}"
-          with ZipFile(bundle) as archive:
-              assert archive.testzip() is None, "Corrupt MPP ZIP"
-              manifest = archive.read("META-INF/MANIFEST.MF").decode()
-              assert f"Version: {version}" in manifest, "MPP manifest version mismatch"
-              for name in ("nicoid/helpers.mpe", "nicoid/method-delta.dex"):
-                  # Gradle sourceSets.main uses stageCumulativePayload, not the legacy resources.
-                  expected = Path("patches/build/nicoid/cumulative-resources") / name
-                  assert archive.read(name) == expected.read_bytes(), f"Stale packaged payload: {name}"
-          print(f"PASS: MPP {version} ZIP, manifest and packaged helper resources")
-          PY
-          if [[ "$version" == "2.1.9" ]]; then
-            bundle="patches/build/libs/patches-$version.mpp"
-            staged="/tmp/nicoid-re-$version-staged.mpp"
-            python3 porting/revisions/v2.1.9-release/stage_candidate.py --compiled "$bundle" --output "$staged"
-            python3 .github/scripts/verify_android_mpp.py "$staged" "$version"
-            mv "$staged" "$bundle"
-          elif [[ "$version" == "2.1.9-dev.7" ]]; then
-            bundle="patches/build/libs/patches-$version.mpp"
-            staged="/tmp/nicoid-re-$version-staged.mpp"
-            python3 porting/revisions/v2.1.9-dev.7/stage_verified.py --compiled "$bundle" --output "$staged"
-            python3 .github/scripts/verify_android_mpp.py "$staged" "$version"
-            mv "$staged" "$bundle"
-          elif [[ "$version" == 2.1.9* ]]; then
-            echo "Unreviewed v2.1.9 staging version: $version" >&2
-            exit 1
-          fi
-      - name: Prepare versioned source archives and verification report
-        shell: bash
-        run: |
-          set -euo pipefail
-          version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
-          mkdir -p patches/build/dev-delivery
-          git archive --format=zip --prefix="nicoid-re-$version/" \
-            --output="patches/build/dev-delivery/nicoid-re-$version-source.zip" HEAD
-          git archive --format=tar.gz --prefix="nicoid-re-$version/" \
-            --output="patches/build/dev-delivery/nicoid-re-$version-source.tar.gz" HEAD
-          {
-            echo "nicoid Re $version / private build verification"
-            echo "Commit: $GITHUB_SHA"
-            echo "Bundle build and manifest/resource checks: PASS"
-            echo "Android device/emulator runtime testing: NOT PERFORMED"
-            echo "Official release/tag update: NOT PERFORMED"
-            echo "Files (SHA-256):"
-            sha256sum patches/build/libs/*.mpp patches/build/dev-delivery/*source.*
-          } > patches/build/dev-delivery/verification.txt
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: nicoid-re-${{ steps.candidate.outputs.version }}-mpp
-          path: patches/build/libs/*.mpp
-          if-no-files-found: error
-          retention-days: 2
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: nicoid-re-${{ steps.candidate.outputs.version }}-source-verification
-          path: patches/build/dev-delivery/
-          if-no-files-found: error
-          retention-days: 2
-
   release-tools-smoke:
-    if: github.ref != 'refs/heads/v2.0.0-dev'
+    if: github.ref == 'refs/heads/dev'
     name: Validate lockfile and release tooling without publishing
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -457,31 +348,11 @@ jobs:
           NODE
 
       - name: Test version and release-note calculation using a local-only remote
-        if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/audit/v263-ui-tools'
+        if: github.ref == 'refs/heads/dev'
         run: node .github/scripts/dry-run-release.mjs
 
-      - name: Generate and test isolated semantic-release 26 migration
-        if: >-
-          github.ref == 'refs/heads/dev' &&
-          (github.event_name == 'workflow_dispatch' ||
-          startsWith(github.event.head_commit.message, 'build: validate remaining toolchain updates') ||
-          vars.VALIDATE_SEMANTIC_RELEASE_26 == 'true')
-        run: bash .github/scripts/validate-semantic-release-26.sh "$RUNNER_TEMP/semantic-release-26-candidate"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: >-
-          github.ref == 'refs/heads/dev' &&
-          (github.event_name == 'workflow_dispatch' ||
-          startsWith(github.event.head_commit.message, 'build: validate remaining toolchain updates') ||
-          vars.VALIDATE_SEMANTIC_RELEASE_26 == 'true')
-        with:
-          name: semantic-release-26-candidate
-          path: ${{ runner.temp }}/semantic-release-26-candidate/
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 2
-
   actions-lock-verify:
-    if: github.ref != 'refs/heads/v2.0.0-dev'
+    if: github.ref == 'refs/heads/dev'
     name: Verify GitHub official workflow lockfile
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -503,7 +374,10 @@ jobs:
 
   v2-source-test:
     name: Current Patch Validation
-    if: github.ref == 'refs/heads/v2.0.0-dev' || github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/feature/bulk-video-list-actions' || startsWith(github.ref, 'refs/heads/audit/')
+    if: github.ref == 'refs/heads/dev'
+    outputs:
+      pin: ${{ steps.ready.outputs.pin }}
+      host-mode: ${{ steps.ready.outputs.host_mode }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -522,19 +396,10 @@ jobs:
         run: python3 .github/scripts/verify-java25-cspu.py
       - name: Verify pinned CI inputs and streaming hashes
         run: |
+          python3 -B porting/tests/VerifyGithubActionsSecurity.py
           python3 -B .github/scripts/test_ci_file_inputs.py
-          python3 -B .github/scripts/test_ci_architecture.py
-          python3 -B porting/integrated-v264/test_integrated.py
-      - name: Verify released cumulative parent and guarded input contract
-        if: github.ref == 'refs/heads/dev'
-        env:
-          # These are public baseline bytes only; never persist private MPPs.
-          BASE_INPUTS: ${{ runner.temp }}/patcher-candidate-inputs
-        run: |
-          python3 -B porting/patcher-compat/ci/test_published_base.py
-          if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]5[[:space:]]*$' gradle.properties; then
-            python3 -B porting/patcher-compat/ci/published_base.py --cache "$BASE_INPUTS" --check-base
-          fi
+      - name: Verify current recipe contract and rejection paths
+        run: python3 -B porting/patcher-compat/ci/test_current_build.py
       - name: Verify performance report parsing
         run: |
           python3 porting/quality-audit/test_device_metrics.py
@@ -543,42 +408,17 @@ jobs:
           python3 porting/quality-audit/benchmark_diagnostics.py
       - name: Check canonical helper ownership before development validation
         run: python3 porting/tests/VerifyCanonicalHelpers.py
-      - name: Restore Gradle dependencies (no private candidate cache)
-        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-        with:
-          cache-provider: basic
-          cache-read-only: true
-          dependency-graph: disabled
-      - name: Build current Morphe Kotlin patch classes
-        if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/feature/bulk-video-list-actions'
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reproduce and verify current MPP from the reviewed public parent
+        shell: bash
         run: |
-          set -euo pipefail
-          version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
-          test -n "$version"
-          if [[ "$version" =~ ^2[.]6[.][56]-dev[.][1-9][0-9]{0,2}$ ]]; then
-            version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
-            python3 -B .github/scripts/build-canonical-parallel.py "$version"
-            pin=$(python3 -B porting/patcher-compat/ci/candidate_pin.py "$version")
-            printf '%s  %s\n' "$pin" "patches/build/libs/patches-$version.mpp" | sha256sum -c -
-            printf 'Verified private candidate: %s, %s, SHA-256 %s, ready UTC %s\n' "$GITHUB_SHA" "$version" "$pin" "$(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"
-          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]4-dev[.]([3-9]|[1-9][0-9]+)[[:space:]]*$' gradle.properties; then
-            version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
-            python3 .github/scripts/build-private-parallel.py "$version"
-          else
-            ./gradlew :patches:buildAndroid --no-daemon
-          fi
-          version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
-          if [[ "$GITHUB_REF" == "refs/heads/dev" && "$version" =~ ^2[.]6[.]4-dev[.]([3-9]|[1-9][0-9]+)$ ]]; then
-            file="patches/build/libs/patches-$version.mpp"
-            python3 porting/tests/test_mpp_archive_checks.py "$file" "$version"
-            pin=$(cut -d ' ' -f 1 "porting/revisions/v$version/candidate.sha256")
-            printf '%s  %s\n' "$pin" "$file" | sha256sum -c -
-            printf 'Verified private candidate: %s, %s, SHA-256 %s, ready UTC %s\n' "$GITHUB_SHA" "$version" "$pin" "$(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"
-            echo "Private candidate ready UTC $(date -u +%FT%TZ)"
-          fi
+          export JAVA_HOME="${JAVA_HOME_21_X64:?}"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          python3 -B porting/patcher-compat/ci/current_build.py --build "$RUNNER_TEMP/patcher-candidate-inputs"
+      - name: Run actual MPP runtime regressions against the reproduced bytes
+        run: |
+          ci=porting/patcher-compat/ci/current_build.py
+          version=$(python3 -B "$ci" --version)
+          python3 -B porting/tests/current_runtime_regression.py --mpp "patches/build/libs/patches-$version.mpp" --cache "$RUNNER_TEMP/patcher-candidate-inputs"
       - name: Test identical private MPP against verified Patcher hosts (no stock APK or uploads)
         if: github.ref == 'refs/heads/dev'
         shell: bash
@@ -590,9 +430,10 @@ jobs:
         run: |
           set -euo pipefail
           version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
-          # Only run on a canonical candidate that has a reviewed whole-MPP digest.
-          pin=$(python3 -B porting/patcher-compat/ci/candidate_pin.py "$version")
-          [[ -n "$pin" ]] || exit 0
+          ci=porting/patcher-compat/ci/current_build.py
+          # For a public stable, a separate job verifies the exact same bytes.
+          if [[ $(python3 -B "$ci" --published) == true ]]; then exit 0; fi
+          pin=$(python3 -B "$ci" --pin)
           revision="porting/revisions/v$version"
           bundle="patches/build/libs/patches-$version.mpp"
           mode=full
@@ -785,64 +626,92 @@ jobs:
             porting/revisions/v2.0.6-dev.8/tests/PlaybackChoice266Test.java
           java -cp /tmp/nicoid-menu-v266 e.e.a.PlaybackChoice266Test
       - name: Verify current MPP without publishing
-        if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/feature/bulk-video-list-actions'
+        id: ready
         shell: bash
         run: |
-          set -euo pipefail
-          version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
-          test -n "$version"
-          bundle="patches/build/libs/patches-$version.mpp"
-          test -s "$bundle"
-          if [[ -f "$RUNNER_TEMP/verified-canonical-compat.sha256" ]]; then
+          ci=porting/patcher-compat/ci/current_build.py
+          version=$(python3 -B "$ci" --version)
+          pin=$(python3 -B "$ci" --pin)
+          echo "$pin  patches/build/libs/patches-$version.mpp" | sha256sum --check
+          if [[ $(python3 -B "$ci" --published) == false ]]; then
             sha256sum -c "$RUNNER_TEMP/verified-canonical-compat.sha256"
+            echo "host_mode=local" >> "$GITHUB_OUTPUT"
           else
-            unzip -tq "$bundle"
-            python3 .github/scripts/verify_android_mpp.py "$bundle" "$version"
-            unzip -p "$bundle" META-INF/MANIFEST.MF | grep -Fq "Version: $version"
+            echo "host_mode=public" >> "$GITHUB_OUTPUT"
           fi
-          sha256sum "$bundle" >> "$GITHUB_STEP_SUMMARY"
+          echo "pin=$pin" >> "$GITHUB_OUTPUT"
 
-      - name: Package complete source archives
-        if: github.ref != 'refs/heads/dev'
-        id: source
-        shell: bash
+  canonical-compile:
+    if: github.ref == 'refs/heads/dev'
+    name: Compile current Morphe sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+          check-latest: true
+      - name: Verify patched Java 25 runtime
+        run: python3 .github/scripts/verify-java25-cspu.py
+      - name: Restore Gradle dependencies (no private candidate cache)
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-provider: basic
+          cache-read-only: true
+          dependency-graph: disabled
+      - name: Compile actual Java and Kotlin patch sources
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew :patches:compileJava :patches:compileKotlin --no-daemon
+
+  public-hosts:
+    if: github.ref == 'refs/heads/dev'
+    name: Check Patcher hosts against exact public bytes
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      pin: ${{ steps.hosts.outputs.pin }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+          check-latest: true
+      - name: Verify patched Java 25 runtime
+        run: python3 .github/scripts/verify-java25-cspu.py
+      - name: Check published output or require in-job private verification
+        id: hosts
+        env:
+          NICOID_PATCHER_METADATA_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          mkdir -p /tmp/nicoid-v2-source
-          version=2.0.3-dev.5
-          if [[ "$GITHUB_REF" == "refs/heads/dev" || "$GITHUB_REF" == "refs/heads/feature/bulk-video-list-actions" ]]; then
-            version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
-            test -n "$version"
+          ci=porting/patcher-compat/ci/current_build.py
+          if [[ $(python3 -B "$ci" --published) == false ]]; then
+            echo "pin=verified-in-source-job" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          git archive -9 --format=zip --output="/tmp/nicoid-v2-source/nicoid-re-$version-source.zip" HEAD
-          git archive -9 --format=tar.gz --output="/tmp/nicoid-v2-source/nicoid-re-$version-source.tar.gz" HEAD
-          unzip -tq "/tmp/nicoid-v2-source/nicoid-re-$version-source.zip"
-          tar -tzf "/tmp/nicoid-v2-source/nicoid-re-$version-source.tar.gz" > /dev/null
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.source.outputs.version != ''
-        with:
-          name: ${{ (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/feature/bulk-video-list-actions') && format('nicoid-re-v{0}-source', steps.source.outputs.version) || 'nicoid-re-v2.0.0-dev-source' }}
-          path: /tmp/nicoid-v2-source/*-source.zip
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 2
-
-      # Keep both source formats, but avoid forcing every user to download
-      # both copies when only ZIP or tar.gz is required.
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.source.outputs.version != ''
-        with:
-          name: ${{ (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/feature/bulk-video-list-actions') && format('nicoid-re-v{0}-source-targz', steps.source.outputs.version) || 'nicoid-re-v2.0.0-dev-source-targz' }}
-          path: /tmp/nicoid-v2-source/*-source.tar.gz
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 2
+          bundle=$(python3 -B "$ci" --get-published "$RUNNER_TEMP/public")
+          pin=$(python3 -B "$ci" --pin)
+          python3 -B porting/patcher-compat/ci/canary.py --mode full --mpp "$bundle" --sha256 "$pin" --cache "$RUNNER_TEMP/patcher-hosts" --work "$RUNNER_TEMP/patcher-canary"
+          echo "$pin  $bundle" | sha256sum --check
+          echo "pin=$pin" >> "$GITHUB_OUTPUT"
 
   dev-mpp:
     # Keep the required check context; validate the current candidate job.
-    needs: v2-source-test
+    needs: [v2-source-test, canonical-compile, public-hosts]
     if: always() && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -852,4 +721,16 @@ jobs:
       - name: Require current patch validation
         env:
           VALIDATION: ${{ needs.v2-source-test.result }}
-        run: test "$VALIDATION" = success
+          COMPILE: ${{ needs.canonical-compile.result }}
+          HOSTS: ${{ needs.public-hosts.result }}
+          LOCAL_PIN: ${{ needs.v2-source-test.outputs.pin }}
+          HOST_PIN: ${{ needs.public-hosts.outputs.pin }}
+          HOST_MODE: ${{ needs.v2-source-test.outputs.host-mode }}
+        run: |
+          test "$VALIDATION/$COMPILE/$HOSTS" = success/success/success
+          [[ "$LOCAL_PIN" =~ ^[0-9a-f]{64}$ ]]
+          case "$HOST_MODE" in
+            public) [[ "$HOST_PIN" == "$LOCAL_PIN" ]] ;;
+            local) [[ "$HOST_PIN" == verified-in-source-job ]] ;;
+            *) exit 1 ;;
+          esac

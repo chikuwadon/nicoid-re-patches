@@ -1,8 +1,5 @@
 import importlib.util
-import os
 from pathlib import Path
-import subprocess
-import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -12,11 +9,6 @@ import hashlib
 SPEC = importlib.util.spec_from_file_location("finalizer", Path(__file__).with_name("finalize-private-mpp.py"))
 finalizer = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(finalizer)
-
-PARALLEL = importlib.util.spec_from_file_location("parallel", Path(__file__).with_name("build-private-parallel.py"))
-parallel = importlib.util.module_from_spec(PARALLEL)
-PARALLEL.loader.exec_module(parallel)
-
 
 class HistoryTest(unittest.TestCase):
     def test_parallel_handoff(self):
@@ -31,12 +23,6 @@ class HistoryTest(unittest.TestCase):
             self.assertEqual(finalizer.wait_prepared(root, pin), candidate)
             with self.assertRaises(ValueError):
                 finalizer.wait_prepared(root, "0"*64)
-        env = os.environ.copy()
-        fine = [sys.executable, "-c", "pass"]
-        fail = [sys.executable, "-c", "raise SystemExit(3)"]
-        parallel.concurrent_build([fine, fine], env)
-        with self.assertRaises(RuntimeError):
-            parallel.concurrent_build([fail, fine], env)
 
     def test_private_parent(self):
         self.assertEqual(finalizer.parent_file("2.6.4-dev.21"), "verified-2.6.4-dev.20.mpp")

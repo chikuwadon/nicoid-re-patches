@@ -20,6 +20,10 @@
 | UI/設定/動画行 | [UI編集の必須規則](porting/quality-audit/ui-rules.md)。該当変更前に読み、[Expressive UI の適用基準](porting/quality-audit/expressive-ui.md)に沿って有用な部品・状態・動きを実装する。テーマ・保存・読み上げ・順位・画像形式を維持する |
 | 旧版の再現・監査履歴 | [版別入力・旧検証の索引](porting/quality-audit/history-through-v2.6.3.md)。旧版を扱うときに参照し、最新の合格や公開許可には流用しない |
 
+## 現行の非公開ビルド
+
+- 通常のdev CIは [現行のビルド契約](porting/current-build.json) を読み、前の公開安定版からソースを直接累積適用する。手順・指定可能な入力・安全な並列検証は [汎用ビルド入口](porting/canonical/README.md) を参照。CI短縮を理由に対象版のソース再現・Patcherホスト・回帰・CodeQLを省略しない。
+
 ## v2.6.3
 
 - v2.6.3 の検証の正本は `porting/revisions/v2.6.3-dev.9/`。同版の `reproduce.py` で公開 v2.6.2 の固定 MPP からバイト一致した dev.8 を経て段階的に構築する。dev.9 は最終品質監査の型限定修正であり、資源および第三者依存は dev.8 を維持する。通常 Gradle 成果物とは異なる。監査ブランチの CI は候補を公開せず、専用経路と SHA-256 を検査する。

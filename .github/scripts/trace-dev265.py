@@ -2,7 +2,7 @@
 The small reviewed ABI declaration seed is independently matched to canonical
 post-hook bytecode by reproduce.py. All stubs remain transient compiler inputs.
 """
-import hashlib,importlib.util,os,subprocess,sys
+import hashlib,importlib.util,os,shutil,subprocess,sys
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -29,7 +29,10 @@ def trace(work,android,tools,javac):
     # Media3 is already embedded at this exact version. javac needs its real
     # Player.Listener parent; this pinned AAR is trace-only, never a new runtime dependency.
     aar=work/'media3-common.aar'
-    subprocess.run(['curl','--disable','--proto','=https','--proto-redir','=https','--fail','--silent','--show-error','--location','--retry','2','--connect-timeout','10','--max-time','90','--max-filesize','3000000',MEDIA_URL,'-o',str(aar)],check=True)
+    if shared:=os.environ.get('NICOID_TRACE_MEDIA_AAR'):
+        shutil.copyfile(shared,aar)
+    else:
+        subprocess.run(['curl','--disable','--proto','=https','--proto-redir','=https','--fail','--silent','--show-error','--location','--retry','2','--connect-timeout','10','--max-time','90','--max-filesize','3000000',MEDIA_URL,'-o',str(aar)],check=True)
     need(sha(aar)==MEDIA_SHA,'unverified Media3 compiler dependency')
     media=work/'media3-common.jar'
     with ZipFile(aar) as z:

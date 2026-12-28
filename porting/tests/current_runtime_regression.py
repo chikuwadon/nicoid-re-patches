@@ -17,6 +17,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 REVS = ROOT / 'porting/revisions'
@@ -97,7 +98,50 @@ def test_inputs(cache,manifest):
     return cache/PROJECTOR/('enjarify-'+ENJARIFY)
 
 
-def verify_methods(folder):
+def candidate_version(path):
+    with ZipFile(path) as archive:
+        manifest=archive.read('META-INF/MANIFEST.MF').replace(b'\r\n',b'\n')
+    lines=re.findall(rb'(?m)^Version: ([0-9]+\.[0-9]+\.[0-9]+(?:-(?:dev|rc)\.[1-9][0-9]*)?)$',manifest.split(b'\n\n',1)[0])
+    if len(lines)!=1:raise ValueError('unexpected candidate version for runtime wiring')
+    return lines[0].decode('ascii')
+
+
+def paced_live_expected(version):
+    match=re.fullmatch(r'(\d+)\.(\d+)\.(\d+)(?:-(dev|rc)\.([1-9]\d*))?',version)
+    if match is None:raise ValueError('unknown runtime wiring version')
+    family=tuple(map(int,match.group(1,2,3)))
+    return family>(2,6,7) or (family==(2,6,7) and (match[4]!='dev' or int(match[5])>=2))
+
+
+def verify_live_wiring(method,ordered,version):
+    if paced_live_expected(version):
+        # dev.2 replaces the unconditional redraw request with an owned,
+        # at-most-one VSync runnable. Keep the original playing/epoch order
+        # and independently check the new visibility and lifetime controls.
+        live=method('NicoliveCommentsView','onDraw')
+        if '->postInvalidateOnAnimation()' in live:
+            raise ValueError('unbounded legacy NicoLive redraw bypass')
+        ordered('NicoliveCommentsView','onDraw','->removePendingFrame()','->commentPlaying()',
+                '->commentEpoch()','->scheduleComments()')
+        ordered('NicoliveCommentsView','onDraw','->refreshSettings()','->commentDrawn()','->scheduleComments()')
+        ordered('NicoliveCommentsView','scheduleComments','framePending:Z','if-nez','->commentVisible()','if-eqz',
+                'framePending:Z','->postOnAnimation(')
+        ordered('NicoliveCommentsView','commentVisible','enabled:Z','->isAttachedToWindow()','->isShown()',
+                '->getWindowVisibility()','->commentPlaying()','->isEmpty()')
+        ordered('NicoliveCommentsView','run','framePending:Z','->commentVisible()','->refreshSettings()',
+                'nextCommentNs:J','->nanoTime()','->scheduleComments()','->invalidate()','->cancelCommentFrame()')
+        ordered('NicoliveCommentsView','removePendingFrame','framePending:Z','->removeCallbacks(',
+                'framePending:Z')
+        ordered('NicoliveCommentsView','cancelCommentFrame','->removePendingFrame()','nextCommentNs:J')
+        ordered('NicoliveCommentsView','clear','->cancelCommentFrame()')
+        ordered('NicoliveCommentsView','onDetachedFromWindow','->cancelCommentFrame()','->onDetachedFromWindow()')
+        ordered('NicoliveCommentsView','onWindowVisibilityChanged','->onWindowVisibilityChanged(',
+                '->scheduleComments()','->cancelCommentFrame()')
+    else:
+        ordered('NicoliveCommentsView','onDraw','->commentPlaying()','->commentEpoch()','->postInvalidateOnAnimation()')
+
+
+def verify_methods(folder,version):
     # A class may back several flows; read each disassembly once.
     from functools import cache
     @cache
@@ -137,7 +181,7 @@ def verify_methods(folder):
     ordered('ThemeChoice$1','onLowMemory','0x50','->onTrimMemory(I)')
     ordered('CommentRate221','viewHint','SDK_INT','0x23','if-lt','if-lez')
     ordered('ScrollingComments267','drawEntry','if-eqz p6','->setTextSize(F)','if-eq','->setColor(I)','->setAlpha(I)','->drawText(')
-    ordered('NicoliveCommentsView','onDraw','->commentPlaying()','->commentEpoch()','->postInvalidateOnAnimation()')
+    verify_live_wiring(method,ordered,version)
     ordered('NicoliveService','requestCommentWake','if-nez', '->postDelayed(', 'if-nez')
     ordered('NicoliveService$2','run','->commentPlaying()', '->commentEpoch()', '->commentTimestamp(', '->poll()')
     ordered('LandscapeDivider','route','->getDecorView()', 'WeakReference;->get()', '->getRootView()', '->touch(')
@@ -194,7 +238,7 @@ def main():
         selected=sorted({LOGIN, *(BASE+c for c in (*HELPERS,*SDK,*notification.CONTRACT_OWNERS)), *player_gaps.WIRE})
         run(sys.executable,'-B',REVS/'v2.6.4-dev.6/qa/backup-host/run.py',src,projector,cache/'deps/ecj.jar',
             framework,framework,'current',workspace,cp,','.join(selected))
-        verify_methods(workspace)
+        verify_methods(workspace,candidate_version(src))
     if not __debug__: raise RuntimeError('host model assertions must be enabled')
     for model in ('platform246','frames','livedraw','split','live'):
         run(sys.executable,'-B',REVS/'v2.4.6-dev.3'/f'{model}.py')

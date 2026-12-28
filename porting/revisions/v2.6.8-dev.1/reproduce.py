@@ -41,14 +41,14 @@ def inputs(base,work,cp):
             api={'035':'23','037':'24','038':'26','039':'28'}[dex.read_bytes()[4:7].decode()]
             run('java','-Xmx600m','-cp',cp,BAK,'d','-a',api,'-j','3',dex,'-o',root);roots[key]=(root,dex)
     return roots
-def compile_sources(roots,work,cache,*,javac=None):
+def compile_sources(roots,work,cache,*,javac=None,trace_abi=()):
     abi=prior.make_abi(roots,work);out=work/'compiled';sup=work/'compile-supplemental'
     def compile_to(dst,paths,classpath):
         dst.mkdir()
         prefix=[javac,'-source','8','-target','8'] if javac else ['java','-Xmx640m','-jar',cache/'deps/ecj.jar','-8','-nowarn']
         run(*prefix,'-g:none','-encoding','UTF-8','-proc:none','-cp',os.pathsep.join(map(str,classpath)),'-d',dst,*paths)
     compile_to(sup,sorted((REV/'v2.6.7-dev.1/menu/compile-only').rglob('*.java')),[abi,cache/'deps/api28.jar'])
-    compile_to(out,sorted((HERE/'java').rglob('*.java')),[sup,abi,cache/'deps/api28.jar',cache/'deps/re2j.jar',cache/'deps/jspecify.jar'])
+    compile_to(out,sorted((HERE/'java').rglob('*.java')),[sup,abi,*trace_abi,cache/'deps/api28.jar',cache/'deps/re2j.jar',cache/'deps/jspecify.jar'])
     return out,abi,sup
 def patches():
     result={}

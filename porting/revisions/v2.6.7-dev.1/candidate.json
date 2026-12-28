@@ -1,0 +1,10 @@
+{
+  "version": "2.6.7-dev.1",
+  "raw": "9b11291c6d43a364a6ee96af07b1513688b35912d7bbc854898fc4771f2d0f68",
+  "mpp": "e72213b477b0940152e5d7ba2ea231effc4d9c5de6bb8db0c67b368b66ec9dec",
+  "public_parent": {
+    "version": "2.6.6",
+    "bytes": 11512850,
+    "sha256": "e16c11e0c0f24728af828e295d265ae5c584ddf6afe7d4ab9606f0035b9d2063"
+  }
+}

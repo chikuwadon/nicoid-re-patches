@@ -122,16 +122,16 @@ def choose(job):
     if job != "dev-mpp" and job not in REPLAY_STEPS:
         return None
     try:
-        runs = api(f"repos/{repo}/actions/workflows/private-build.yml/runs?branch=dev&event=push&status=success&per_page=5")
+        runs = api(f"repos/{repo}/actions/workflows/private-build.yml/runs?branch=dev&event=push&status=success&per_page=30")
         for run in runs["workflow_runs"]:
             base = run["head_sha"]
             if not SHA.fullmatch(base) or base == head or run["head_repository"]["full_name"] != repo:
                 continue
-            jobs = api(f"repos/{repo}/actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100")
             created = datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
             age = datetime.now(timezone.utc) - created
             if not timedelta(0) <= age <= MAX_PROOF_AGE:
                 continue
+            jobs = api(f"repos/{repo}/actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100")
             # Reuse a real full replay, never a chain of skipped replays.
             if not full_replay(jobs["jobs"], job):
                 continue

@@ -82,6 +82,7 @@ class HistoryTest(unittest.TestCase):
             job("Select historical MPP replay", [
                 "Select historical replay from verified input scope", "Verify performance report parsing"]),
             *[job(name, steps) for name, steps in historical_ci.HISTORICAL_LANES.items()],
+            *[job(name, [step]) for name, step in historical_ci.REPLAY_STEPS.items()],
         ]
         with patch.dict(os.environ, {"GITHUB_EVENT_NAME": "push", "GITHUB_REF": "refs/heads/dev",
                                     "GITHUB_SHA": "1"*40, "GITHUB_REPOSITORY": "x/y"}):

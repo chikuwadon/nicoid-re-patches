@@ -73,7 +73,8 @@ def full_replay(jobs, job):
         return (successful_job(jobs, job, ("Require all historical replay lanes or verified previous proof",))
                 and successful_job(jobs, "Select historical MPP replay", (
                     "Select historical replay from verified input scope", "Verify performance report parsing"))
-                and all(successful_job(jobs, name, steps) for name, steps in HISTORICAL_LANES.items()))
+                and all(successful_job(jobs, name, steps) for name, steps in HISTORICAL_LANES.items())
+                and all(successful_job(jobs, name, (step,)) for name, step in REPLAY_STEPS.items()))
     return job in REPLAY_STEPS and successful_job(jobs, job, (REPLAY_STEPS[job],))
 
 

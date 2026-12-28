@@ -1851,23 +1851,17 @@ jobs:
           retention-days: 3
 
   verify-v243-candidate:
-    if: github.ref == 'refs/heads/dev'
+    needs: dev-mpp-history
+    if: github.ref == 'refs/heads/dev' && needs.dev-mpp-history.outputs.replay == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
-      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Select historical replay from verified input scope
-        id: history
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/historical_ci.py verify-v243-candidate
       - name: Reproduce and verify the approved development artifact
-        if: steps.history.outputs.replay == 'true'
         run: |
           set -euo pipefail
           w="$RUNNER_TEMP/v243"

@@ -45,12 +45,12 @@ def qa_sources(owners):
 
 def main(work, android, tools, javac, current):
     base = load('base_trace', ROOT/'.github/scripts/trace-dev265.py')
-    base.trace(work, android, tools, [str(javac)])
-    # base.trace verified every one of these immutable inputs, in this process
-    # and under this job's own private directories, before producing its QA output.
-    pins = json.loads((REV/'v2.6.3-dev.4/inputs.json').read_text())
-    jars = [tools/k for k in sorted(pins) if k.startswith('new/')]
-    qa_cp = os.pathsep.join(map(str, jars))
+    # All release/tool QA groups below have the same actual classpath and
+    # compiler flags. Compile them in the base's independently verified batch,
+    # never project precompiled outputs on their classpath.
+    sources = qa_sources(ANCESTORS)
+    sources.append(REV/'v2.6.5-release/ReleaseParity265.java')
+    base.trace(work, android, tools, [str(javac)], extra_qa_sources=sources)
     stage_seed = load('abi_seed', BASE/'codeql_seed.py').stage
 
     def compile_app(owner):
@@ -69,15 +69,6 @@ def main(work, android, tools, javac, current):
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         list(pool.map(compile_app, ANCESTORS))
-    # Same compiler, flags and exact classpath for all seven historical QA
-    # invocations. Effective16 is the same source path in four of them.
-    sources = qa_sources(ANCESTORS)
-    stable = REV/'v2.6.5-release/ReleaseParity265.java'
-    sources.append(stable)
-    target = work/'cumulative-qa'
-    target.mkdir()
-    subprocess.run([javac,'-source','17','-target','17','-proc:none','-encoding','UTF-8',
-                    '-cp',qa_cp,'-d',target,*sources],check=True)
     if current.parent != REV or current.is_symlink() or not current.is_dir():
         raise ValueError('invalid trace owner')
     script = current/'trace_current.py'

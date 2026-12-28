@@ -8,12 +8,11 @@ import os
 from pathlib import Path
 import subprocess
 
-OWNERS={'Dev117','Dev119','PlaylistUrlParser','VideoMenu274','AppResume253'}
+OWNERS={'Dev117','Dev119','PlaylistUrlParser','VideoMenu274','AppResume253','ResumeModes272','ResumeGuard273'}
 EXACT={'e/e/a/ListActions$Action'}
 METHODS={
     'Dev119': {'shouldRetain'},
     'VideoMenu274': {'publish','nativeId','settingId','lambda$0','lambda$1','lambda$2','lambda$3'},
-    'AppResume253': {'<clinit>','prepareReturn'},
 }
 
 
@@ -74,6 +73,10 @@ public class ScreenOff136 {
 '''))
     run_group(folder,cp,files,['e.e.a.Regression136','e.e.a.PlaylistUrlParserTest','ScreenOff136'])
 
+    run_menu_cases(rev,tmp,cp)
+    run_resume_cases(rev,tmp,cp)
+
+def run_menu_cases(rev,tmp,cp):
     folder=tmp/'current-menu';folder.mkdir()
     old=rev/'v2.0.6-dev.13/tests'
     stubs=source_dict(old/'menu_test.py','SOURCES')
@@ -102,36 +105,60 @@ public class ScreenOff136 {
     files.append(put(folder,'VideoMenu274Test.java',fixture))
     run_group(folder,cp,files,['e.e.a.VideoMenu274Test'])
 
+def run_resume_cases(rev,tmp,cp):
+    source=rev.parents[1]/'porting/tests'
     folder=tmp/'current-resume-intent';folder.mkdir()
     stubs=source_dict(rev/'v2.0.6-dev.11/tests/run_resume_test.py','stubs')
-    needed=('android.content.Context','android.app.Activity','android.app.Service',
-        'android.content.Intent','android.os.Looper','android.os.Handler')
-    files=[stub(folder,key,stubs[key]) for key in needed]
-    files.append(put(folder,'ResumeIntentCurrent.java','''
-import android.app.Service;
-import android.content.Intent;
-import e.e.a.AppResume253;
-import java.lang.reflect.Field;
-public class ResumeIntentCurrent {
- static void check(boolean ok,String reason){if(!ok)throw new AssertionError(reason);}
- public static void main(String[] args)throws Exception {
-  Service owner=new Service(),other=new Service();
-  Field active=AppResume253.class.getDeclaredField("fullscreenOwner");active.setAccessible(true);
-  active.set(null,owner);
-  Intent pending=new Intent().putExtra("nicoid_portrait_restore",true);
-  AppResume253.prepareReturn(owner,pending);
-  check(pending.getBooleanExtra("isFullScreen",false),"owner fullscreen");
-  check(pending.getBooleanExtra("isLandscape",false),"owner landscape");
-  check(pending.getBooleanExtra("nicoid_fullscreen_handoff208",false),"native handoff");
-  check(!pending.getBooleanExtra("nicoid_portrait_restore",true),"no later portrait reset");
-  Intent unrelated=new Intent().putExtra("nicoid_portrait_restore",true);
-  AppResume253.prepareReturn(other,unrelated);
-  check(!unrelated.getBooleanExtra("isFullScreen",false),"unrelated owner unchanged");
-  check(unrelated.getBooleanExtra("nicoid_portrait_restore",false),"unrelated portrait unchanged");
-  active.set(null,null);Intent manual=new Intent();AppResume253.prepareReturn(owner,manual);
-  check(!manual.getBooleanExtra("isFullScreen",false),"manual unaffected");
-  System.out.println("PASS current resume intent owner isolation: 7 conditions");
- }
-}
-'''))
-    run_group(folder,cp,files,['ResumeIntentCurrent'])
+    # The current production helpers use the full Android method descriptors
+    # and two independently persisted preference rows; the original one-row
+    # fixture is insufficient.
+    stubs['android.os.Handler']=stubs['android.os.Handler'].replace(
+        'void post(Runnable work) { queue.add(work); }','boolean post(Runnable work) { queue.add(work); return true; }').replace(
+        'void postDelayed(Runnable work, long delay) { post(work); }','boolean postDelayed(Runnable work, long delay) { return post(work); }').replace(
+        'while (!queue.isEmpty()) queue.remove().run();','for(int i=0;!queue.isEmpty();i++){if(i>=100)throw new AssertionError("unbounded callback loop"); queue.remove().run();}')
+    stubs['android.os.SystemClock']='public class SystemClock {public static long uptimeMillis(){return 1000L;}}'
+    stubs['android.util.Log']='''public class Log {
+        public static int i(String t,String s){return 0;}
+        public static int w(String t,String s){return 0;}
+        public static int w(String t,String s,Throwable error){throw new AssertionError(s,error);}
+    }'''
+    stubs['android.content.SharedPreferences']=stubs['android.content.SharedPreferences'].replace(
+        'String getString(String key, String fallback);','boolean contains(String key); String getString(String key, String fallback);')
+    stubs['android.preference.Preference']='''public class Preference {
+        String key; int order; CharSequence title;
+        public interface OnPreferenceChangeListener {boolean onPreferenceChange(Preference p,Object value);}
+        public String getKey(){return key;} public void setKey(String k){key=k;}
+        public int getOrder(){return order;} public void setOrder(int o){order=o;}
+        public void setTitle(CharSequence t){title=t;}
+    }'''
+    stubs['android.preference.PreferenceGroup']='''public class PreferenceGroup extends Preference {
+        final java.util.ArrayList<Preference> rows=new java.util.ArrayList<>();
+        public boolean addPreference(Preference p){return !rows.contains(p)&&rows.add(p);}
+        public boolean removePreference(Preference p){return rows.remove(p);}
+        public int getPreferenceCount(){return rows.size();}
+        public Preference getPreference(int n){return rows.get(n);}
+        public Preference findPreference(CharSequence k){
+          for(Preference p:rows){if(k.equals(p.getKey()))return p;
+            if(p instanceof PreferenceGroup){Preference q=((PreferenceGroup)p).findPreference(k);if(q!=null)return q;}}
+          return null;}
+    }'''
+    stubs['android.preference.PreferenceScreen']='public class PreferenceScreen extends PreferenceGroup {}'
+    stubs['android.preference.PreferenceActivity']='''public class PreferenceActivity extends android.app.Activity {
+        public final PreferenceScreen screen=new PreferenceScreen();
+        public PreferenceScreen getPreferenceScreen(){return screen;}
+        public Preference findPreference(CharSequence k){return screen.findPreference(k);}
+    }'''
+    stubs['android.preference.ListPreference']=stubs['android.preference.ListPreference'].replace(
+        'public Change listener;','public OnPreferenceChangeListener listener; public ListPreference(android.content.Context c){}').replace(
+        'setOnPreferenceChangeListener(Change next)','setOnPreferenceChangeListener(OnPreferenceChangeListener next)')
+    stubs['com.sauzask.nicoid.NicoidVideoActivity']=stubs['com.sauzask.nicoid.NicoidVideoActivity'].replace(
+        'AppResume253Test.Player','CurrentResumeModesCases.Player')
+    stubs['e.e.a.PopupSwitch216']='public class PopupSwitch216 {public static void left(android.content.Context c){} public static void cancelPending236(){}}'
+    stubs['e.e.a.DirectBackground235']='public class DirectBackground235 {static Object active; public static void prepared(Object owner){}}'
+    stubs['e.e.a.MiniSession225']='public class MiniSession225 {static boolean active; public static boolean showing(){return active;}}'
+    stubs['e.e.a.Dev115']=stubs['e.e.a.Dev115'].replace(
+        'seamlessReturn(android.app.Service owner)', 'seamlessReturn(Object candidate)').replace(
+        'calls++;','android.app.Service owner=(android.app.Service)candidate; calls++;')
+    files=[stub(folder,key,source) for key,source in stubs.items()]
+    files.append(source/'CurrentResumeModesCases.java')
+    run_group(folder,cp,files,['e.e.a.CurrentResumeModesCases'])

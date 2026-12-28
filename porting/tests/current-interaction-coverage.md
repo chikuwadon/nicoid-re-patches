@@ -12,10 +12,16 @@ coverage. The rows below explain which historical runners have full replacements
 | `retained-notification-regression.py` | 17 real Dev140 return checks (including the original 12), actual inline notification dispatch / fallback/exception cleanup, ten call-site checks including token retirement. | A real Android notification, inline Surface and decoder handover are not reproduced on a JVM. |
 | `tap-regions-regression.py` | All 55 original assertions executed on actual TapRegions141/TapControls141/PopupTouch125/PopupTouchPolicy125 bytecode including confirmed tap, physical region bounds and opening-only modes | Retired the duplicate historical Java compilation. The Android SharedPreferences/Editor fixtures now expose actual interface descriptors; overlay inertia and embedded Activity are outside this fixture. |
 | `tap-region-ui-regression.py` | Current actual DEX: all five stored preset IDs, rounded anchored PopupWindow, selection/dismissal order, padding/margins/minimum hit sizes, standard main dialog | Exact old dp literals belong to the original screen; its layout fixture remains on manual historical validation. Screenshot/TalkBack/rotation on physical devices are not proven. |
-| `v2.0.6-dev.11/tests/run_resume_test.py` | Actual AppResume253.prepareReturn: 7 owner/manual/Intent/portrait handoff conditions | Today's ResumeModes272 owns background and popup settings separately; single-choice old install/localization/retry contracts are not a complete current replacement |
+| `v2.0.6-dev.11/tests/run_resume_test.py` | Actual AppResume253 + nested callbacks, ResumeModes272 + actual preference-change listener, ResumeGuard273: 305 checks. All eight legacy migration combinations per app mode (including invalid and fullscreen flag), independent background/popup values, single observer, row order, persistence, Japanese/English/Chinese summary, retry, retained player reuse, fullscreen/normal/keep Intent, manual/other-owner isolation, replaced owner rejection, mini owner and disabled-switch behavior. | The current design deliberately keeps the two settings independently editable when app-switch playback is disabled; automatic return is disabled at runtime. Original runner remains for historical source reproduction, not normal CI. Actual Android decoder/Activity/Surface transitions still require a device. |
 | `v2.0.6-dev.13/tests/menu_test.py` | Existing default/custom order, visibility, paired action callbacks, disabled behavior, contextual filtering; now executes actual ListActions$Action constructor. Current native id aliases tested: 7→9, 9/order5→0x46e4, other 9→7 | Original aliases 9→9 and 9/order5→0x46e0 are historical. Current MenuOptions119 assigns 0x46e4 to とりあえずマイリストに追加 and 0x46e0 to マイリストから削除. Keep the original runner for historical source compatibility, not as a claim about current ID behavior. |
 
 Current JVM support projection limits the large helper classes to the methods
 called by these deterministic fixtures. No method bodies are replaced.
-All remaining historical runners can be evaluated for direct candidate
-replacement independently; removing them is not justified by partial overlap.
+The two old source-only resume/menu runners now have full current behavior
+replacements, with intentional changed expectations recorded above. Remove
+their duplicate routine CI job, not the historical source/fixtures. Current
+NicoLive always requires lifecycle-owned scheduling; version-specific legacy
+redraw compatibility belongs to historical reproducibility, not this suite.
+The current cumulative comment verifier uses public v2.6.6 as its immutable
+arithmetic baseline: the only previously private-parent-dependent class
+(ScrollingTimeline267$Entry) is exactly the same accepted dev.1 class.

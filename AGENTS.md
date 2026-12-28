@@ -30,6 +30,7 @@
 - 正式版生成経路は porting/revisions/v2.6.3-release と .github/scripts/prepare-v2.6.3-mpp.sh。実機動作問題なしと確認された dev.9 の固定 MPP から版表示のみを昇格する。Morphe がロードする外側 classes.dex は API 26 / DEX 038 とする。内包データ DEX は維持する。後続版も外側 DEX の形式と整合性検査を維持する。
 - dev.9 は利用者による実機動作確認済み。個別の Android 8 / Fire OS / Fold7 / Cast 機器等の実機動作は未確認。正式公開前に同一 main SHA の必須3ワークフローを確認する。
 
+- v2.6.7-dev.3 以降の現行入口は、公開 v2.6.6 と最新統合型差分の一括適用を使用する。歴史 MPP の逐次再現やキャッシュを通常 CI の前提にせず、親/承認済み定義/最終出力の独立 SHA、所有型と両ローダー、全 Patcher ホストを照合する。現行回帰は実候補の DEX を使用し、歴史的な再現性検証は別途保持する。
 - v2.6.7-dev.2 の正本は `porting/revisions/v2.6.7-dev.2/` と現行契約。公開 v2.6.6 から前回承認済み dev.1 の固定 raw SHA をその場で再現し、新しい所有型の差分を適用する。検証済みの前段 DEX デコードと build-only tool を同一ランで再利用し、最終候補だけ圧縮する。前回の非公開 MPP を取得/永続保存しない。Material 両ローダーのサイズ/SHA は独立した入力契約で照合し、実候補と全既存回帰を検証する。
 - v2.6.7-dev.1 の親は公開済み v2.6.6 MPP。現行正本は `porting/revisions/v2.6.7-dev.1/` の独立した型所有宣言・ソース差分と `porting/current-build.json`。各機能の追加・置換型、全DEX・両ローダー登録表、公開親の無関係な資材を照合する。全Patcherホストおよび現行実MPPでの回帰に加え、Android実機の描画/端末互換性を区別する。
 - v2.6.6-dev の親は公開済み v2.6.5 MPP。既存の履歴19段を毎回再構築せず、各 revision は [公開親の検証契約](porting/patcher-compat/ci/published-base.md) に従い累積ソース差分を直接適用する。公開親の取得・照合は正式版のソース再現の代わりではない。

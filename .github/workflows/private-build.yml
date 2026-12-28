@@ -4,11 +4,6 @@ on:
   push:
     branches: [dev]
   workflow_dispatch:
-    inputs:
-      full_patcher_compatibility:
-        description: Run the complete verified Patcher-host matrix for the current private candidate
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -376,7 +371,9 @@ jobs:
           python3 -B porting/tests/test_current_runtime_inputs.py
           python3 -B porting/tests/test_current_live_cases.py
       - name: Verify current recipe contract and rejection paths
-        run: python3 -B porting/patcher-compat/ci/test_current_build.py
+        run: |
+          python3 -B porting/patcher-compat/ci/test_current_build.py
+          python3 -B porting/patcher-compat/ci/test_private_validate.py
       - name: Verify performance report parsing
         run: |
           python3 porting/quality-audit/test_device_metrics.py
@@ -385,48 +382,10 @@ jobs:
           python3 porting/quality-audit/benchmark_diagnostics.py
       - name: Check canonical helper ownership before development validation
         run: python3 porting/tests/VerifyCanonicalHelpers.py
-      - name: Reproduce and verify current MPP from the reviewed public parent
-        shell: bash
-        run: |
-          export JAVA_HOME="${JAVA_HOME_21_X64:?}"
-          export PATH="$JAVA_HOME/bin:$PATH"
-          python3 -B porting/patcher-compat/ci/current_build.py --build "$RUNNER_TEMP/patcher-candidate-inputs"
-      - name: Run actual MPP runtime regressions against the reproduced bytes
-        run: |
-          ci=porting/patcher-compat/ci/current_build.py
-          version=$(python3 -B "$ci" --version)
-          python3 -B porting/tests/current_runtime_regression.py --mpp "patches/build/libs/patches-$version.mpp" --cache "$RUNNER_TEMP/patcher-candidate-inputs"
-      - name: Test identical private MPP against verified Patcher hosts (no stock APK or uploads)
-        if: github.ref == 'refs/heads/dev'
-        shell: bash
+      - name: Validate current source, actual MPP regression and exact full Patcher matrix
         env:
           NICOID_PATCHER_METADATA_TOKEN: ${{ github.token }}
-          PRIOR_COMMIT: ${{ github.event.before }}
-          FULL_COMPAT: ${{ inputs.full_patcher_compatibility }}
-          TRIGGER_EVENT: ${{ github.event_name }}
-        run: |
-          set -euo pipefail
-          version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
-          ci=porting/patcher-compat/ci/current_build.py
-          # For a public stable, a separate job verifies the exact same bytes.
-          if [[ $(python3 -B "$ci" --published) == true ]]; then exit 0; fi
-          pin=$(python3 -B "$ci" --pin)
-          revision="porting/revisions/v$version"
-          bundle="patches/build/libs/patches-$version.mpp"
-          mode=full
-          if [[ "$FULL_COMPAT" != true && "$TRIGGER_EVENT" == push ]] &&
-             python3 -B porting/patcher-compat/ci/current_eligible.py "$PRIOR_COMMIT" "$GITHUB_SHA" "$version" "$bundle" "$RUNNER_TEMP/patcher-candidate-inputs"; then
-            mode=current
-          fi
-          python3 -B porting/patcher-compat/ci/canary.py --mode "$mode" --mpp "$bundle" --sha256 "$pin" \
-            --cache "$RUNNER_TEMP/patcher-hosts" --work "$RUNNER_TEMP/patcher-canary"
-          printf '%s  %s\n' "$pin" "$bundle" > "$RUNNER_TEMP/verified-canonical-compat.sha256"
-          printf 'Private MPP %.64s: Patcher %s loader+fixture gate passed; stock APK is verified on the authorized host, not in this hosted job.\n' "$pin" "$mode" >> "$GITHUB_STEP_SUMMARY"
-      - name: Compare historical resume settings and menu ID contracts
-        run: |
-          python3 porting/revisions/v2.0.6-dev.11/tests/run_resume_test.py
-          python3 porting/revisions/v2.0.6-dev.13/tests/menu_test.py
-
+        run: python3 -B porting/patcher-compat/ci/private_validate.py "$RUNNER_TEMP"
       - name: Verify current MPP without publishing
         id: ready
         shell: bash

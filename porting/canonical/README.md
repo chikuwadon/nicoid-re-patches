@@ -18,3 +18,5 @@ A main CI verification runs in VERIFY mode; it cannot publish. Historical
 release workflows are preserved in their immutable tags, not duplicated as
 branches in the current workflow. The separate historical v2.1.4 provenance
 proof remains active.
+
+The active cumulative source recipe composes final reviewed owners directly from the public parent. It does not generate earlier private MPPs. Each owner has a public-input and independently accepted final definition digest; prior version sources remain for historical reproduction. Current actual regressions do not depend on previous private binary checkpoints. The private validation runner may prepare verified **public** Patcher inputs during the source build, but it waits for an atomic exact-output readiness marker following all actual candidate checks before any candidate loader/fixture tests. A failed source, runtime or full compatibility gate fails the required aggregate. No private output is transferred.

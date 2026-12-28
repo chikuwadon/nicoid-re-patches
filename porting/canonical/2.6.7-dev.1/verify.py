@@ -25,9 +25,18 @@ def main(base,cache,candidate):
             known[key].update(item['add'])
     additions=set().union(*known.values())
     if additions:expected.update(('classes.dex',r.REG+'.class'))
+    if r.KEYS['material'] in expected:
+        expected.update(('classes.dex','app/nicoid/patches/MaterialPilotExtension.class'))
     with ZipFile(base) as a,ZipFile(candidate) as b:
         r.need(a.namelist()==b.namelist() and b.testzip() is None,'archive member structure drift')
         r.need({n for n in a.namelist() if a.read(n)!=b.read(n)}==expected,'unexpected payload delta')
+        if r.KEYS['material'] in expected:
+            from payload_pins import reviewed_material
+            pin=reviewed_material();data=b.read(pin.TARGET)
+            r.need(len(data)==pin.NEW_SIZE and hashlib.sha256(data).hexdigest()==pin.NEW_SHA,'material payload pin')
+            name=pin.OWNER+'.class'
+            r.need(b.read(name)==pin.host_patch(a.read(name)),'material host pin mismatch')
+            r.need(a.read(pin.STABLE)==b.read(pin.STABLE),'stable material mutation')
         manifest=b.read(r.M)
         r.need(a.read(r.M).replace(b'\r\nVersion: 2.6.6\r\n',('\r\nVersion: '+owner+'\r\n').encode())==manifest,'manifest promotion mismatch')
         for key in r.KEYS:

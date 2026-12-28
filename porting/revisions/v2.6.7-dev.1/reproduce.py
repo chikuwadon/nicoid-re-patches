@@ -264,6 +264,10 @@ def raw(cache,base,work,out):
     need(additions==declared_add,'missing declared added classes')
     with ZipFile(base) as z:
         if additions:changes.update(update_registry(z,additions,cache,work,cp,tool))
+        if KEYS['material'] in changes:
+            pin=module('payload267',HERE/'payload_pins.py').reviewed_material()
+            changes.setdefault('classes.dex',z.read('classes.dex'))
+            pin.pins(z,changes,cache,work,cp,tool,run)
         mf=z.read(M);old=b'\r\nVersion: 2.6.6\r\n'
         need(mf.count(old)==1,'version manifest')
         changes[M]=mf.replace(old,('\r\nVersion: '+VERSION+'\r\n').encode())

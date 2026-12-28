@@ -39,8 +39,14 @@ def run(*args):
 def main():
     if len(sys.argv)!=4: raise SystemExit('usage: verify.py BASE CANDIDATE CACHE')
     base,candidate,cache=[Path(x).resolve() for x in sys.argv[1:]]
-    need(base!=candidate and not base.is_relative_to(cache) and not candidate.is_relative_to(cache),
-         'keep candidate and parent outside public input cache')
+    need(base!=candidate and not candidate.is_relative_to(cache),
+         'keep private candidate outside public input cache')
+    # The source build legitimately stores its *public* verified parent in the
+    # input cache. Require exact published bytes even when invoked alone.
+    need(base.is_file() and base.stat().st_size==11512850 and
+         hashlib.file_digest(base.open('rb'),'sha256').hexdigest()==
+         'e16c11e0c0f24728af828e295d265ae5c584ddf6afe7d4ab9606f0035b9d2063',
+         'unverified public parent')
     manifest=json.loads(shared.CACHE_MANIFEST.read_text())
     projector=shared.test_inputs(cache,manifest)
     sys.path.insert(0,str(projector))

@@ -556,7 +556,7 @@ jobs:
           tag=v2.6.7
           bundle=patches/build/libs/patches-2.6.7.mpp
           notes=.github/release-notes/v2.6.7.md
-          digest=sha256:f5fea76fecaf71610f1526a93413c2d5c2f4c0dac2a42bac6ef477ee1d52265c
+          digest=sha256:8820177e66efe47005b78d8608646360c12386774b1dfd444fe4769b6517347f
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           tag_status=0
           git ls-remote --exit-code origin "refs/tags/$tag" > "$RUNNER_TEMP/tag-prepublish.txt" || tag_status=$?

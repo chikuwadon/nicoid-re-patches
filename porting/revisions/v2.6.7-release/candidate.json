@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "version": "2.6.7",
-  "approved_parent": "b375fdb3010ef9040e85f4c5bb114d6cf6ea13291e7c1fa8ff23a6d786da096c",
+  "approved_parent": "492f61dbfc34b86d054884e24dcf2af7602a19322aa36243ee7c6e4af2bbc8ad",
   "public_parent": "e16c11e0c0f24728af828e295d265ae5c584ddf6afe7d4ab9606f0035b9d2063",
   "display_sha256": "ba1cadf53ee9a981a23b7f326a2655b1595aad6635622f7c9bb970097d6a5d30",
-  "raw": "beb2b7459adcbd0cfcdfa2f185e456a5c48d78d2d36976aa8ec60cc3d90cc9d3",
-  "mpp": "f5fea76fecaf71610f1526a93413c2d5c2f4c0dac2a42bac6ef477ee1d52265c",
-  "bytes": 11504353,
+  "raw": "bed09910f156ab4728a9ec753242851d00da799cac909554c3be0816eaa77d82",
+  "mpp": "8820177e66efe47005b78d8608646360c12386774b1dfd444fe4769b6517347f",
+  "bytes": 11504347,
   "changed_members": [
     "META-INF/MANIFEST.MF",
     "app/nicoid/patches/LegacyOkHttpPrune262.class",

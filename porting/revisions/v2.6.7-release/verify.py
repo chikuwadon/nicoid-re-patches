@@ -52,7 +52,7 @@ def verify(dev,stable,cache,applied=None):
             def data(z):return {n:r.digest(z.read(n)) for n in z.namelist() if not re.fullmatch(r'classes(?:[2-9]|[1-9]\d+)?\.dex',n)}
             need(a.testzip() is None and b.testzip() is None and data(a)==data(b) and len(data(a))==2869,'APK nonDEX drift')
             print('PASS all 2869 nonDEX entries, legacy NSC and modern equivalents unchanged')
-    print('PASS exact accepted dev.3 → stable version-only promotion, all other 152 MPP members preserved')
+    print('PASS exact accepted dev.4 → stable version-only promotion, all other 152 MPP members preserved')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('dev',type=Path);p.add_argument('stable',type=Path)

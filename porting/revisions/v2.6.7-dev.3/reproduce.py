@@ -113,7 +113,7 @@ def raw(base,cache,work,out,reviewed,*,version=VERSION,display_patch=None,tls_ch
     if version==VERSION:
         need(display_patch is None and tls_change is None,'unexpected accepted development override')
     elif version==family:
-        need(tls_change is None and display_patch==REV/('v'+version+'-release')/'display.patch' and
+        need(tls_change==REV/'v2.6.7-dev.4'/'tls/change.py' and tls_change.resolve()==tls_change and tls_change.is_file() and display_patch==REV/('v'+version+'-release')/'display.patch' and
              display_patch.resolve()==display_patch and display_patch.is_file(),
              'unreviewed stable display promotion')
     else:

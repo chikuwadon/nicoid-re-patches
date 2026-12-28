@@ -13,5 +13,5 @@ spec=importlib.util.spec_from_file_location('verify_current267',ROOT/'porting/ca
 verify=importlib.util.module_from_spec(spec);spec.loader.exec_module(verify)
 def main(base,cache,candidate):
     c=stable.lock()
-    verify.main(base,cache,candidate,expected_version=stable.VERSION,contract=c,reviewed=stable.reviewed())
+    verify.main(base,cache,candidate,expected_version=stable.VERSION,contract=c,reviewed=stable.reviewed(),tls_dir=ROOT/'porting/revisions/v2.6.7-dev.4/tls')
 if __name__=='__main__':main(*map(Path,sys.argv[1:]))

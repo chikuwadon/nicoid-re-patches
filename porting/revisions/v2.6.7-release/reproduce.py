@@ -1,4 +1,4 @@
-"""Prepare the exact verified dev.3 display-version promotion, never publish.
+"""Prepare the exact verified dev.4 display-version promotion, never publish.
 
 Local promotion establishes an independent accepted-version comparison.
 The ordinary release-source recipe directly builds the final stable version
@@ -17,10 +17,10 @@ import tempfile
 HERE=Path(__file__).resolve().parent
 REV=HERE.parent
 ROOT=REV.parents[1]
-DEV='2.6.7-dev.3'
+DEV='2.6.7-dev.4'
 VERSION='2.6.7'
 BASE='e16c11e0c0f24728af828e295d265ae5c584ddf6afe7d4ab9606f0035b9d2063'
-APPROVED='b375fdb3010ef9040e85f4c5bb114d6cf6ea13291e7c1fa8ff23a6d786da096c'
+APPROVED='492f61dbfc34b86d054884e24dcf2af7602a19322aa36243ee7c6e4af2bbc8ad'
 H='nicoid/helpers.mpe';M='META-INF/MANIFEST.MF'
 TYPE='Le/e/a/PatchVersion237;'
 def load_dev():
@@ -30,7 +30,8 @@ def load_dev():
     try:sp.loader.exec_module(r)
     finally:sys.path.pop(0)
     return r
-r=load_dev()
+accepted=load_dev()
+r=accepted.r
 need,sha,run=r.need,r.sha,r.run
 def raw_local(cache,approved,work,out):
     need(sha(approved)==APPROVED,'unverified accepted MPP')
@@ -44,7 +45,7 @@ def raw_local(cache,approved,work,out):
         old=work/'old'
         run('java','-Xmx600m','-cp',cp,r.BAK,'d','-a','28','-j','3',h,'-o',old)
         rel=Path(TYPE[1:-1]+'.smali');src=old/rel
-        need(sha(src)==r.lock()['owners']['helper'][TYPE]['expected'],'accepted display type drift')
+        need(sha(src)==accepted.reviewed()['owners']['helper'][TYPE]['expected'],'accepted display type drift')
         text=src.read_text(encoding='utf-8')
         needle='"'+DEV+'"'
         need(text.count(needle)==1,'ambiguous display version')
@@ -99,8 +100,8 @@ def lock():
     return c
 
 def reviewed():
-    c=lock();data=r.lock()
-    # All non-display owners retain their independently reviewed dev.3
+    c=lock();data=accepted.reviewed()
+    # All non-display owners retain their independently reviewed dev.4
     # effective definition; the sole different expected digest is the
     # literal-only promotion result independently measured above.
     data['owners']['helper'][TYPE]['expected']=c['display_sha256']
@@ -111,7 +112,7 @@ def build(base,cache,out):
     need(out.resolve()==out and not out.exists() and not out.is_relative_to(cache),'unsafe stable output')
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         work=Path(tmp);source=work/'current.raw.mpp'
-        changes=r.raw(base,cache,work,source,reviewed(),version=VERSION,display_patch=HERE/'display.patch')
+        changes=r.raw(base,cache,work,source,reviewed(),version=VERSION,display_patch=HERE/'display.patch',tls_change=REV/('v'+DEV)/'tls/change.py')
         need(sha(source)==c['raw'] and changes==c['changed_members'],'direct source differs from independent version promotion')
         pack(cache,source,c['raw'],out,parent=base,parent_sha=BASE,mpp=c['mpp'])
         need(sha(out)==c['mpp'] and out.stat().st_size==c['bytes'],'stable candidate differs from independent promotion')
@@ -123,10 +124,10 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--cache',required=True,type=Path)
     p.add_argument('--output',required=True,type=Path)
-    g=p.add_mutually_exclusive_group(required=True);g.add_argument('--base-dev3',type=Path);g.add_argument('--public-base',type=Path)
+    g=p.add_mutually_exclusive_group(required=True);g.add_argument('--base-dev4',type=Path);g.add_argument('--public-base',type=Path)
     p.add_argument('--initialize',action='store_true',help='local exact approved-candidate promotion only')
     a=p.parse_args()
-    if a.base_dev3:promote_local(a.cache.resolve(),a.base_dev3.resolve(),a.output.absolute(),a.initialize)
+    if a.base_dev4:promote_local(a.cache.resolve(),a.base_dev4.resolve(),a.output.absolute(),a.initialize)
     else:
         need(not a.initialize,'initial digest must come from independent approved-candidate promotion')
         build(a.public_base.resolve(),a.cache.resolve(),a.output.absolute())

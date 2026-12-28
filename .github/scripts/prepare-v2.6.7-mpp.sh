@@ -15,6 +15,6 @@ trap 'rm -rf "$w"' EXIT
 # predecessor and no output upload. This command cannot publish a release.
 python3 -B porting/patcher-compat/ci/current_build.py --build "$w/public-inputs"
 bundle=patches/build/libs/patches-2.6.7.mpp
-printf '%s  %s\n' 'f5fea76fecaf71610f1526a93413c2d5c2f4c0dac2a42bac6ef477ee1d52265c' "$bundle" | sha256sum -c -
+printf '%s  %s\n' '8820177e66efe47005b78d8608646360c12386774b1dfd444fe4769b6517347f' "$bundle" | sha256sum -c -
 python3 -B .github/scripts/verify-release-mpp.py record 2.6.7 "$bundle"
 python3 -B .github/scripts/verify-release-mpp.py check 2.6.7 "$bundle"

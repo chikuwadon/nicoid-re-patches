@@ -74,7 +74,7 @@ def inspect(bundle: Path, version: str, baseline: Path | None = None) -> dict:
             if version == "2.6.7":
                 require(len(archive.namelist()) == len(set(archive.namelist())) == 154,
                         "Unexpected v2.6.7 package members")
-                require(bundle_sha == "f5fea76fecaf71610f1526a93413c2d5c2f4c0dac2a42bac6ef477ee1d52265c",
+                require(bundle_sha == "8820177e66efe47005b78d8608646360c12386774b1dfd444fe4769b6517347f",
                         "Unreviewed v2.6.7 MPP")
             if version == "2.6.6":
                 require(len(archive.namelist()) == len(set(archive.namelist())) == 154,

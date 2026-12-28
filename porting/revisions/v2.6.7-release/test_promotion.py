@@ -7,7 +7,7 @@ import reproduce as stable
 
 class StableTests(unittest.TestCase):
     def test_only_display_owner_changes(self):
-        prior=stable.r.lock();new=stable.reviewed()
+        prior=stable.accepted.reviewed();new=stable.reviewed()
         self.assertNotEqual(prior['owners']['helper'][stable.TYPE]['expected'],
                             new['owners']['helper'][stable.TYPE]['expected'])
         new['owners']['helper'][stable.TYPE]['expected']=prior['owners']['helper'][stable.TYPE]['expected']

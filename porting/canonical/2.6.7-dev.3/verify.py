@@ -17,9 +17,12 @@ from current_runtime_regression import test_inputs,CACHE_MANIFEST
 def main(base,cache,candidate,*,expected_version=owner,contract=None,reviewed=None,tls_dir=None):
     start=time.monotonic()
     family=owner.split('-')[0]
-    if expected_version in (owner,family):
+    if expected_version==owner:
         r.need(tls_dir is None,'unexpected accepted TLS owner override')
         tls_dir=REV/'tls'
+    elif expected_version==family:
+        r.need(tls_dir==REV.parent/'v2.6.7-dev.4'/'tls' and tls_dir.resolve()==tls_dir and tls_dir.is_dir(),
+               'wrong stable approved TLS owner')
     else:
         match=re.fullmatch(re.escape(family)+r'-dev\.([1-9][0-9]*)',expected_version)
         r.need(match is not None and int(match.group(1))>int(owner.split('.')[-1]) and

@@ -35,7 +35,7 @@ DOCS = {"AGENTS.md", "porting/quality-audit/diagnostics.md"}
 # The independent CodeQL workflow is not executed by historical MPP recipes.
 NON_REPLAY_INPUTS = DOCS | {".github/workflows/codeql-advanced.yml"}
 REPLAY_STEPS = {
-    "verify-v243-candidate": "Reproduce and verify the approved development artifact",
+    "Historical Candidate Reproducibility": "Reproduce and verify the approved development artifact",
 }
 # A proof is the complete successful replay from one workflow attempt, not
 # merely a green aggregate (which can also mean a verified prior proof).

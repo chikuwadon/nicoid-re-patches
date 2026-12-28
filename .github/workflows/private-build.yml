@@ -514,7 +514,7 @@ jobs:
 
 
   v2-source-test:
-    name: Validate v2 live source changes (no APK)
+    name: Current Patch Validation
     if: github.ref == 'refs/heads/v2.0.0-dev' || github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/feature/bulk-video-list-actions' || startsWith(github.ref, 'refs/heads/audit/')
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -1620,7 +1620,7 @@ jobs:
   dev-mpp:
     # Preserve the existing required check name. A failed/missing shard must
     # never turn into a successful skipped aggregate.
-    needs: [dev-mpp-history, dev-mpp-replay]
+    needs: [dev-mpp-history, dev-mpp-replay, verify-v243-candidate]
     if: always() && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -1632,15 +1632,17 @@ jobs:
           SELECTOR: ${{ needs.dev-mpp-history.result }}
           REPLAY: ${{ needs.dev-mpp-history.outputs.replay }}
           SHARDS: ${{ needs.dev-mpp-replay.result }}
+          CANDIDATE: ${{ needs.verify-v243-candidate.result }}
         run: |
           set -euo pipefail
           test "$SELECTOR" = success
-          case "$REPLAY:$SHARDS" in
-            true:success|false:skipped) ;;
+          case "$REPLAY:$SHARDS:$CANDIDATE" in
+            true:success:success|false:skipped:skipped) ;;
             *) echo "::error::Historical replay contract failed" >&2; exit 1 ;;
           esac
 
   v241-candidate:
+    name: Legacy Baseline Recovery
     if: github.ref == 'refs/heads/dev' && github.event_name == 'workflow_dispatch' && inputs.reproduce_v241
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -1659,7 +1661,7 @@ jobs:
         run: bash porting/revisions/v2.4.1-dev.1/build_candidate.sh "$RUNNER_TEMP/v241-inputs" "$RUNNER_TEMP/nicoid-re-v2.4.1-dev.10.mpp" 2.4.1-dev.10
 
   v231-hotfix:
-    name: Build cumulative hotfix candidate (no publication)
+    name: Legacy Hotfix Recovery
     # Legacy recovery only; current candidates use the canonical validation job.
     if: github.ref == 'refs/heads/dev' && github.event_name == 'workflow_dispatch' && inputs.reproduce_legacy_hotfix
     runs-on: ubuntu-latest
@@ -1857,6 +1859,7 @@ jobs:
           retention-days: 3
 
   verify-v243-candidate:
+    name: Historical Candidate Reproducibility
     needs: dev-mpp-history
     if: github.ref == 'refs/heads/dev' && needs.dev-mpp-history.outputs.replay == 'true'
     runs-on: ubuntu-latest

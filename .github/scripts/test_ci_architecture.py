@@ -113,12 +113,13 @@ class HistoryTest(unittest.TestCase):
         block = workflow.split("      - name: Require all historical replay lanes or verified previous proof", 1)[1]
         body = block.split("        run: |\n", 1)[1].split("\n  v241-candidate:", 1)[0]
         script = "\n".join(line[10:] for line in body.splitlines() if line.strip())
-        for selector, replay, shards, allowed in [
-                ("success","true","success",True), ("success","false","skipped",True),
-                ("success","true","skipped",False), ("failure","false","skipped",False),
-                ("success","true","failure",False), ("success","true","cancelled",False),
-                ("success","","skipped",False), ("success","false","success",False)]:
-            env = dict(os.environ, SELECTOR=selector, REPLAY=replay, SHARDS=shards)
+        for selector, replay, shards, candidate, allowed in [
+                ("success","true","success","success",True), ("success","false","skipped","skipped",True),
+                ("success","true","success","failure",False), ("success","false","skipped","success",False),
+                ("success","true","skipped","skipped",False), ("failure","false","skipped","skipped",False),
+                ("success","true","failure","failure",False), ("success","true","cancelled","cancelled",False),
+                ("success","","skipped","skipped",False), ("success","false","success","success",False)]:
+            env = dict(os.environ, SELECTOR=selector, REPLAY=replay, SHARDS=shards, CANDIDATE=candidate)
             result = subprocess.run(["bash","-c",script], env=env, capture_output=True)
             self.assertEqual(result.returncode==0, allowed, (selector,replay,shards,result))
 

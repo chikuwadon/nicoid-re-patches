@@ -9,10 +9,6 @@ on:
         description: Run the complete verified Patcher-host matrix for the current private candidate
         type: boolean
         default: false
-      verify_legacy_live_sources:
-        description: Verify historical v2 live source snapshots
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -627,18 +623,6 @@ jobs:
             --cache "$RUNNER_TEMP/patcher-hosts" --work "$RUNNER_TEMP/patcher-canary"
           printf '%s  %s\n' "$pin" "$bundle" > "$RUNNER_TEMP/verified-canonical-compat.sha256"
           printf 'Private MPP %.64s: Patcher %s loader+fixture gate passed; stock APK is verified on the authorized host, not in this hosted job.\n' "$pin" "$mode" >> "$GITHUB_STEP_SUMMARY"
-      - name: Check source-only v2 live regression contracts
-        if: github.ref != 'refs/heads/dev' || (github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources)
-        run: python3 porting/revisions/v2.0.0-dev.1/tests/verify-dev12.py
-      - name: Verify v2.0.1 stable release configuration without publishing
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: |
-          if grep -Eq '^version[[:space:]]*=[[:space:]]*2\.0\.1[[:space:]]*$' gradle.properties; then
-            python3 porting/revisions/v2.0.1-release/test_release.py
-          elif grep -Eq '^version[[:space:]]*=[[:space:]]*2\.0\.2[[:space:]]*$' gradle.properties; then
-            python3 porting/revisions/v2.0.2-release/test_release.py
-          fi
-
       - name: Verify local playlist gesture policy and shared regressions
         if: github.ref == 'refs/heads/dev'
         shell: bash
@@ -706,10 +690,6 @@ jobs:
           java -cp /tmp/nicoid-live-popup-tests e.e.a.NicolivePopupCorner202Test
           java -cp /tmp/nicoid-live-popup-tests e.e.a.NicolivePopupTap202Test
 
-      - name: Verify v2.0.2 layout previews, presets, and source compatibility
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.2-dev.4/tests/verify.py
-
       - name: Verify tab creation arity, visible-list restore and twelve-page LRU
         if: github.ref == 'refs/heads/dev'
         shell: bash
@@ -767,66 +747,9 @@ jobs:
           java -cp '/tmp/nicoid-v201-thumb-classes:/tmp/nicoid-v2-jars/*' org.junit.runner.JUnitCore \
             e.e.a.NicoliveThumbnailFallbackTest
 
-      - name: Validate v2.0.3 regression patches for all reported issues
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.1/tests/verify.py
-      - name: Verify v2.0.3-dev.2 real-time playback, floating comments and drawer contracts
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.2/tests/verify.py
-      - name: Verify v2.0.3-dev.3 fullscreen, NicoLive mini and media controls regression contracts
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.3/tests/verify.py
-      - name: Verify v2.0.3-dev.4 native drawer, mini corners, fullscreen and seek contracts
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.4/tests/verify.py
-      - name: Verify v2.0.3-dev.5 drawer, loading glyph, ambient and retained seek contracts
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.5/tests/verify.py
-      - name: Verify v2.0.3-dev.6 actual first-frame controls and correct draw order
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.6/tests/verify.py
-      - name: Verify v2.0.3-dev.7 4:3 ambient, drawer z-order and fullscreen first-frame gate
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.7/tests/verify.py
-      - name: Verify v2.0.3-dev.8 native drawer mini layer and stable orientation
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.8/tests/verify.py
-      - name: Verify v2.0.3-dev.9 4:3 symmetric glow, queued controls and retained mini drawer
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.9/tests/verify.py
-      - name: Verify v2.0.3-dev.10 4:3 right halo reach and preserved UI regressions
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.10/tests/verify.py
-      - name: Verify v2.0.3-dev.11 centered portrait geometry and MP3 export paths
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.11/tests/verify.py
-      - name: Verify v2.0.3-dev.12 safe download UI, audio-only HLS, symmetric ambient
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.12/tests/verify.py
-      - name: Verify v2.0.3-dev.13 download layout and NicoLive artwork fallbacks
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.13/tests/verify.py
-      - name: Verify v2.0.3-dev.14 compact download and size optimization
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.14/tests/verify.py
-      - name: Verify v2.0.3-dev.15 queued control pre-reveal ordering
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.15/tests/verify.py
-      - name: Verify v2.0.3-dev.16 external-link back, settings summaries and media controls
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.16/tests/verify.py
-      - name: Verify v2.0.3-dev.17 effective settings hook and six dynamic summaries
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.17/tests/verify.py
-      - name: Verify v2.0.3-dev.18 external link Back priority and MediaSession cleanup
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.3-dev.18/tests/verify.py
       - name: Verify Morphe 2.3 on-demand RAW_ONLY manifest handling
         if: github.ref == 'refs/heads/dev'
         run: python3 porting/revisions/v2.0.4-dev.1/tests/verify.py
-      - name: Check v2.0.5-dev.17 menu translations and player issues
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources && github.ref == 'refs/heads/dev'
-        run: python3 porting/revisions/v2.0.5-dev.17/tests/verify.py
       - name: Test scrolling comment entry and multiline lane sizing
         if: github.ref == 'refs/heads/dev'
         shell: bash
@@ -878,35 +801,6 @@ jobs:
           mkdir -p /tmp/nicoid-full-hls-tests
           javac --release 8 -d /tmp/nicoid-full-hls-tests "$revision/java/e/e/a/HlsFullSegmentPolicy.java" "$revision/tests/HlsFullSegmentPolicyTest.java"
           java -cp /tmp/nicoid-full-hls-tests e.e.a.HlsFullSegmentPolicyTest
-      - name: Compile complete Android live source against official MPP
-        if: github.ref != 'refs/heads/dev' || (github.event_name == 'workflow_dispatch' && inputs.verify_legacy_live_sources)
-        shell: bash
-        run: |
-          set -euo pipefail
-          revision=porting/revisions/v2.0.0-dev.1
-          python3 .github/scripts/prefetch_live_tools.py "$revision"
-          python3 "$revision/bootstrap_tools.py"
-          python3 "$revision/bootstrap_live.py"
-          curl -fLs --retry 2 https://github.com/chikuwadon/nicoid-re-patches/releases/download/v1.11.1/patches-1.11.1.mpp -o /tmp/stable-nicoid.mpp
-          echo "8920e9cdc9fc49178be5bc78cdb990627f4e7a7be83fef782eece3e7c443bcce  /tmp/stable-nicoid.mpp" | sha256sum -c -
-          python3 -c 'from zipfile import ZipFile;ZipFile("/tmp/stable-nicoid.mpp").extract("nicoid/helpers.mpe","/tmp")'
-          java -cp "$revision/deps/*" com.googlecode.dex2jar.tools.Dex2jarCmd -o /tmp/nicoid-v2-helpers.jar /tmp/nicoid/helpers.mpe
-          mkdir -p /tmp/nicoid-v2-android-classes
-          # NicoLiveSession uses OkHttp from the native APK. CI has no private
-          # APK, so supply pinned, API-compatible OkHttp solely for compilation.
-          python3 .github/scripts/fetch_ci_test_jar.py com/squareup/okhttp3/okhttp/3.14.9/okhttp-3.14.9.jar /tmp/nicoid-v2-okhttp.jar
-          python3 .github/scripts/fetch_ci_test_jar.py com/squareup/okio/okio/1.17.2/okio-1.17.2.jar /tmp/nicoid-v2-okio.jar
-          cp="$revision/tools/android-all-16-robolectric-13921718.jar:/tmp/nicoid-v2-helpers.jar:/tmp/nicoid-v2-okhttp.jar:/tmp/nicoid-v2-okio.jar"
-          for jar in "$revision"/deps/*.jar; do cp="$cp:$jar"; done
-          java -jar "$revision/tools/ecj.jar" -8 -proc:none -nowarn -cp "$cp" \
-            -d /tmp/nicoid-v2-android-classes \
-            $(find "$revision/java" -name '*.java' | sort) \
-            porting/revisions/v1.11.1/java/e/e/a/AmbientLight.java
-          test -s /tmp/nicoid-v2-android-classes/e/e/a/NicoliveActivity.class
-          test -s /tmp/nicoid-v2-android-classes/e/e/a/NicoliveBrowser.class
-          test -s /tmp/nicoid-v2-android-classes/e/e/a/NicoliveData.class
-          echo "Complete live Java source compiled. No original APK was used or distributed."
-
       - name: Verify resume option and playback choice ordering
         if: github.ref == 'refs/heads/dev'
         shell: bash

@@ -1,3 +1,10 @@
+## v2.6.6 (2026-12-28)
+
+### 🐛 Bug Fixes
+
+- nicoid: Fix a crash when playing cached videos
+- nicoid: Fix patching failures with newer Morphe Patcher versions
+
 ## v2.6.5 (2026-12-28)
 
 ### ✨ New Features

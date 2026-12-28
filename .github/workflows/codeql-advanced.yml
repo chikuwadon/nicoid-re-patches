@@ -264,7 +264,7 @@ jobs:
           # delta adds its own actual source trace; it cannot replace this one.
           v=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' gradle.properties)
           last=0
-          if [[ "$v" == 2.6.5 || "$v" =~ ^2\.6\.6-dev\.[1-9][0-9]{0,2}$ ]]; then
+          if [[ "$v" == 2.6.5 || "$v" == 2.6.6 || "$v" =~ ^2\.6\.6-dev\.[1-9][0-9]{0,2}$ ]]; then
             last=19
           elif [[ "$v" =~ ^2\.6\.5-dev\.([1-9][0-9]{0,2})$ ]]; then
             last=${BASH_REMATCH[1]}
@@ -276,6 +276,7 @@ jobs:
               python3 -B "porting/revisions/v2.6.5-dev.$stage/trace_current.py" "$RUNNER_TEMP/dev265-dev$stage-codeql" "$android" "$RUNNER_TEMP/dev265-codeql" "$RUNNER_TEMP/private-codeql-tools" "$JAVA_HOME_21_X64/bin/javac"
             done
           fi
+          if [[ "$v" == 2.6.6 ]]; then v=2.6.6-dev.3; fi
           if [[ "$v" =~ ^2\.6\.6-dev\.[1-9][0-9]{0,2}$ ]]; then
             python3 -B "porting/revisions/v$v/trace_current.py" "$RUNNER_TEMP/post265-codeql" "$android" "$RUNNER_TEMP/dev265-codeql" "$RUNNER_TEMP/private-codeql-tools" "$JAVA_HOME_21_X64/bin/javac"
           fi

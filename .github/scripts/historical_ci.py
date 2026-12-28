@@ -16,6 +16,8 @@ VERSION = re.compile(rb"(?m)^version\s*=\s*2\.6\.4-dev\.(?:[3-9]|[1-9][0-9]+)[ \
 SHA = re.compile(r"[a-f0-9]{40}")
 # These documents are not inputs of either historical replay recipe.
 DOCS = {"AGENTS.md", "porting/quality-audit/diagnostics.md"}
+# The independent CodeQL workflow is not executed by historical MPP recipes.
+NON_REPLAY_INPUTS = DOCS | {".github/workflows/codeql-advanced.yml"}
 REPLAY_STEPS = {
     "verify-v243-candidate": "Reproduce and verify the approved development artifact",
 }
@@ -65,7 +67,7 @@ def git(*args):
 
 
 def equivalent(base, head):
-    """Only isolated new private revisions, version and non-input docs may differ."""
+    """Only isolated new private revisions, version and explicit non-input files may differ."""
     rows = git("diff", "--no-renames", "--name-status", "-z", base, head).decode().split("\0")
     rows.pop()
     if len(rows) % 2:
@@ -77,7 +79,7 @@ def equivalent(base, head):
             directory = path.split("/", 3)[:3]
             if git("ls-tree", base, "--", "/".join(directory)).strip():
                 return False
-        elif status == "M" and path in DOCS:
+        elif status == "M" and path in NON_REPLAY_INPUTS:
             # Do not generalize this to every Markdown file.
             continue
         elif status == "M" and path == "gradle.properties":

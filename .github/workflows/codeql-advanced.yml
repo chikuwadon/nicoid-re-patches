@@ -221,7 +221,7 @@ jobs:
             set -o pipefail
             gradle_log="$RUNNER_TEMP/codeql-canonical.log"
             if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]4(-dev[.]([3-9]|[1-9][0-9]+))?[[:space:]]*$' gradle.properties || \
-               grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.](5(-dev[.][1-9][0-9]{0,2})?|6-dev[.][1-9][0-9]{0,2})[[:space:]]*$' gradle.properties; then
+               grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.](5(-dev[.][1-9][0-9]{0,2})?|6(-dev[.][1-9][0-9]{0,2})?)[[:space:]]*$' gradle.properties; then
               # Trace all real Java/Kotlin sources, including the Android extension.
               # The current private build separately generates/validates metadata and
               # packages resources. Neither packaging nor compiled-output caches
@@ -241,7 +241,7 @@ jobs:
               "${build[@]}" --refresh-dependencies
             fi
             if grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.]4(-dev[.]([3-9]|[1-9][0-9]+))?[[:space:]]*$' gradle.properties || \
-               grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.](5(-dev[.][1-9][0-9]{0,2})?|6-dev[.][1-9][0-9]{0,2})[[:space:]]*$' gradle.properties; then
+               grep -Eq '^version[[:space:]]*=[[:space:]]*2[.]6[.](5(-dev[.][1-9][0-9]{0,2})?|6(-dev[.][1-9][0-9]{0,2})?)[[:space:]]*$' gradle.properties; then
               python3 -B .github/scripts/test_trace_private_build_tools.py
               python3 .github/scripts/trace-private-build-tools.py "$RUNNER_TEMP/private-codeql-tools"
             fi

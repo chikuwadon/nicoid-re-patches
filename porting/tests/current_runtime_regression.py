@@ -5,6 +5,8 @@ and disassembly live outside the input cache. Run with the same verified input
 cache used by the source-only builder. This is a host test, not device evidence.
 """
 import argparse
+import current_player_gap_cases as player_gaps
+import current_notification_cases as notification
 import concurrent.futures
 import hashlib
 import json
@@ -23,7 +25,7 @@ ZIP_SHA = '3d5c4672569a1d8d16b6335a7635bc35b403876590b29f544c3cd1fdb13791ca'
 CACHE_MANIFEST = REVS / 'v2.6.3-dev.4/inputs.json'
 LOGIN = 'com/sauzask/nicoid/ModernLoginActivity'
 BASE = 'e/e/a/'
-HELPERS = ['ThemeChoice$1','ScrollingComments267','NicoliveCommentsView','NicoliveService','NicoliveService$2',
+HELPERS = ['TapRegionSettings141','TapRegionSettings141$Editor','TapRegions141','ThemeChoice$1','ScrollingComments267','NicoliveCommentsView','NicoliveService','NicoliveService$2',
            'CommentRate221','Nicoad190','SettingsBackup','SettingsBackup$Picker','RowDates194','UiStrings','SettingsValueStyle246',
            'SettingsValueStyle246$Row','VideoMenu274','MenuEditor120','ListActions','DownloadActions116',
            'MenuOptions119','VideoTitleOverrides','UploaderMenu277','SettingsCategories241','SettingsLabels252','TabRoutes228']
@@ -118,6 +120,10 @@ def verify_methods(folder):
                 raise ValueError(f'{obj}.{name}: missing/out-of-order {term}')
             pos=at+len(term)
         return body
+    import current_tap_cases
+    current_tap_cases.verify_ui(source,method,ordered)
+    notification.verify_notification_wiring(source,method,ordered)
+    player_gaps.verify_wiring(folder)
     for owner, entry in ((LOGIN,'onCreate'),('Nicoad190','open')):
         body=ordered(owner,entry,'WebViewSecurityPolicy;->apply(', '->setJavaScriptEnabled(', '->loadUrl(')
         if body.count('WebViewSecurityPolicy;->apply(')!=1: raise ValueError('multiple policy applications: '+owner)
@@ -185,7 +191,7 @@ def main():
     with tempfile.TemporaryDirectory() as temp:
         tmp=Path(temp);workspace=tmp/'smali';workspace.mkdir()
         cp=os.pathsep.join(str(cache/k) for k in jars)
-        selected=[LOGIN, *(BASE+c for c in HELPERS+SDK)]
+        selected=sorted({LOGIN, *(BASE+c for c in (*HELPERS,*SDK,*notification.CONTRACT_OWNERS)), *player_gaps.WIRE})
         run(sys.executable,'-B',REVS/'v2.6.4-dev.6/qa/backup-host/run.py',src,projector,cache/'deps/ecj.jar',
             framework,framework,'current',workspace,cp,','.join(selected))
         verify_methods(workspace)

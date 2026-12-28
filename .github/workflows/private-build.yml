@@ -46,6 +46,10 @@ jobs:
         run: |
           python3 -B .github/scripts/test_ci_architecture.py
           python3 -B porting/integrated-v264/test_integrated.py
+      - name: Verify original register transforms and backup overlays against their historical sources
+        run: python3 -B porting/tests/regression141.py
+      - name: Preserve the original anchored tap editor layout contract
+        run: python3 -B porting/tests/tap-region-ui-regression.py
       - name: Check short gesture policy
         run: |
           javac -d /tmp/nicoid-shorts-tests extensions/extension/src/main/java/e/e/a/ShortsRules.java porting/tests/ShortsRulesTest.java
@@ -422,17 +426,7 @@ jobs:
             --cache "$RUNNER_TEMP/patcher-hosts" --work "$RUNNER_TEMP/patcher-canary"
           printf '%s  %s\n' "$pin" "$bundle" > "$RUNNER_TEMP/verified-canonical-compat.sha256"
           printf 'Private MPP %.64s: Patcher %s loader+fixture gate passed; stock APK is verified on the authorized host, not in this hosted job.\n' "$pin" "$mode" >> "$GITHUB_STEP_SUMMARY"
-      - name: Verify shared interaction and notification wiring
-        run: |
-          set -euo pipefail
-          python3 porting/tests/regression136.py
-          python3 porting/tests/regression141.py
-          python3 porting/tests/regression155.py
-          python3 porting/tests/retained-notification-regression.py
-          python3 porting/tests/tap-regions-regression.py
-          python3 porting/tests/tap-region-ui-regression.py
-
-      - name: Check resume and menu wiring
+      - name: Compare historical resume settings and menu ID contracts
         run: |
           python3 porting/revisions/v2.0.6-dev.11/tests/run_resume_test.py
           python3 porting/revisions/v2.0.6-dev.13/tests/menu_test.py

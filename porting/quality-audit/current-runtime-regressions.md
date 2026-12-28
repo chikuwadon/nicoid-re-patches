@@ -21,6 +21,12 @@ tests do not replace actual Morphe application or Android testing.
 | v2 pure-policy source rebuilds | Seventeen suites execute the actual current policies: exit timing, HLS playlist continuity/bounded retry, credential renewal, playlist gestures, restoration timing, six layout modes, popup resize/taps, comment lanes/velocity/density (1,501 entries) and playback choices/order. The source-clock rule superseded late comment retiming, and current scroll restore polls every 75ms for at most 4,000ms instead of 1,100ms. The old fixtures keep their reference mode. Nested types use the exact same JVM binary names without adding alternate production classes. |
 | check.sh candidate archive integrity | Current builder and Android MPP verifier retain version, integrity and DEX checks; this regression gate consumes that same file and rejects omitted/ambiguous class definitions. |
 
+Current DEX also runs the original 3 access-label + 4 thumbnail JUnit cases,
+7 ListView restoration assertions, diagnostic FIFO/secret-redaction and normal,
+truncated, oversize and stalled frame cases; see
+[interaction mapping](../tests/current-interaction-coverage.md) for the
+other screen/player/tap fixtures and explicit device limitations.
+
 The gate uses host Android service doubles. It does not simulate a media
 decoder, Cast receiver, real SAF provider, rendering driver, battery or user
 login. Real playback/comment continuity, rotation, accessibility, frame times

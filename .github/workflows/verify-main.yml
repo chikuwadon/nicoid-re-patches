@@ -69,12 +69,9 @@ jobs:
       - name: Run release regressions
         run: |
           set -euo pipefail
-          python3 porting/tests/regression136.py
-          python3 porting/tests/regression141.py
-          python3 porting/tests/regression155.py
-          python3 porting/tests/retained-notification-regression.py
-          python3 porting/tests/tap-regions-regression.py
-          python3 porting/tests/tap-region-ui-regression.py
+          ci=porting/patcher-compat/ci/current_build.py
+          version=$(python3 -B "$ci" --version)
+          python3 -B porting/tests/current_runtime_regression.py --mpp "patches/build/libs/patches-$version.mpp" --cache "$RUNNER_TEMP/runtime-regression-public-tools"
       - name: Validate staged official runtime DEX
         run: |
           python3 -B porting/patcher-compat/ci/current_stable.py check

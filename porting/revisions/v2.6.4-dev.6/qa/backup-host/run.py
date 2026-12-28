@@ -28,7 +28,10 @@ if mode == 'current':
  sys.path.insert(0,str(here.parents[3]/'tests'))
  from current_policy_cases import owners, policy_cases
  from current_live_cases import OWNERS, run_live_cases, select_support_methods
- roots.update(owners | OWNERS)
+ import current_tap_cases, current_notification_cases as notification, current_player_gap_cases as player_gaps
+ from current_interaction_cases import OWNERS as interaction_owners, EXACT as interaction_exact, select_methods, run_interaction_cases
+ roots.update(owners | OWNERS | interaction_owners | current_tap_cases.OWNERS | player_gaps.OWNERS)
+ exact.update(interaction_exact | notification.EXACT | player_gaps.EXACT)
  roots.update(('WebViewSecurityPolicy','UploaderMenu277','UiStrings','LocalePatch215','ContentFilterRules','HistoryLimit120','SecurityPolicy240','VideoCountRules','ManualCookie','GestureRules','PostingRules','CacheSupport'))
 with tempfile.TemporaryDirectory() as folder:
  p=Path(folder);out=p/'classes';out.mkdir()
@@ -37,23 +40,28 @@ with tempfile.TemporaryDirectory() as folder:
   found=set()
   def dex_assets():
    for n in names:
-    yield z.read(n)
+    yield z.read(n), False
+   if mode=="current" and "nicoid/method-delta.dex" in z.namelist():
+    yield z.read("nicoid/method-delta.dex"), True
    if 'nicoid/cast-sdk.zip' in z.namelist():
     with zipfile.ZipFile(io.BytesIO(z.read('nicoid/cast-sdk.zip'))) as sdk:
      for n in sdk.namelist():
-      if n.endswith('.dex'): yield sdk.read(n)
+      if n.endswith('.dex'): yield sdk.read(n), False
   requested=set(sys.argv[9].split(',')) if mode=='current' else set()
   disassembled=set()
-  for dex in dex_assets():
+  for dex,overlay in dex_assets():
    classes=DexFile(dex).classes
    if requested:
     hits={decode(c.name) for c in classes}&requested
+    if overlay:
+     hits &= {"com/sauzask/nicoid/NicoidVideoFragment"}
     if hits:
      if hits&disassembled:raise ValueError('duplicate runtime definition '+str(hits&disassembled))
      (p/'input.dex').write_bytes(dex)
      subprocess.run(['java','-cp',sys.argv[8],'com.android.tools.smali.baksmali.Main','d','-a','28','-j','1',
        '--classes',','.join('L'+x+';' for x in sorted(hits)),'-o',sys.argv[7],str(p/'input.dex')],check=True)
      disassembled.update(hits)
+   if overlay: continue  # Partial stock method overlay, not a helper library.
    for c in classes:
     name=decode(c.name)
     if (name.startswith('e/e/a/') and name[6:].split('$')[0] in roots) or name in exact:
@@ -63,7 +71,11 @@ with tempfile.TemporaryDirectory() as folder:
      if mode=='current' and name=='e/e/a/UploaderMenu277':
       c.parseData()
       c.data.methods=[m for m in c.data.methods if m.id.name in (b'placeInOrder',b'placeAfter')]
-     if mode=='current':select_support_methods(name[6:], c)
+     if mode=='current':
+      select_support_methods(name[6:], c)
+      select_methods(name[6:], c)
+      notification.select_notification_methods(name,c)
+      player_gaps.select_methods(name[6:],c)
      dest=out/(name+'.class');dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(writeclass.toClassFile(c,options.NONE));found.add(name)
  if disassembled!=requested:raise ValueError('actual contract owners missing: '+str(requested-disassembled))
  if not ({'e/e/a/'+x for x in roots}|exact)<=found:raise ValueError(found)
@@ -90,4 +102,8 @@ with tempfile.TemporaryDirectory() as folder:
   for name in ('WebViewSecurityPolicyTest','UploaderOrderTest'):
    subprocess.run(java+['-Xverify:all','-cp',cp,'e.e.a.'+name],check=True)
   run_live_cases(rev,p,cp,ecj)
+  current_tap_cases.run_cases(shared,p,cp,ecj)
+  run_interaction_cases(rev,p,cp)
+  notification.run_notification_cases(shared,p,cp,ecj)
+  player_gaps.run_cases(rev,p,cp,ecj)
  print('Actual asset SHA-256:',hashlib.sha256(subject.read_bytes()).hexdigest())

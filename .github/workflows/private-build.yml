@@ -1651,13 +1651,6 @@ jobs:
         run: python3 .github/scripts/verify-java25-cspu.py
       - name: Reproduce the fixed development baseline
         run: bash porting/revisions/v2.4.1-dev.1/build_candidate.sh "$RUNNER_TEMP/v241-inputs" "$RUNNER_TEMP/nicoid-re-v2.4.1-dev.10.mpp" 2.4.1-dev.10
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: nicoid-re-v2.4.1-dev.10-mpp
-          path: ${{ runner.temp }}/nicoid-re-v2.4.1-dev.10.mpp
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
 
   v231-hotfix:
     name: Build cumulative hotfix candidate (no publication)
@@ -1736,13 +1729,6 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.ui233.outcome == 'success'
         with:
-          name: nicoid-re-v${{ steps.version.outputs.version }}-hotfix-mpp
-          path: ${{ runner.temp }}/ui233/delivery/*.mpp
-          if-no-files-found: error
-          retention-days: 3
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.ui233.outcome == 'success'
-        with:
           name: nicoid-re-v${{ steps.version.outputs.version }}-verification
           path: ${{ runner.temp }}/ui233/audit/*
           if-no-files-found: error
@@ -1808,13 +1794,6 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.version.outputs.build == 'true' && steps.version.outputs.version != '2.3.2-dev.2'
         with:
-          name: nicoid-re-v${{ steps.version.outputs.version }}-hotfix-mpp
-          path: ${{ runner.temp }}/v231/delivery/*.mpp
-          if-no-files-found: error
-          retention-days: 3
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.version.outputs.build == 'true' && steps.version.outputs.version != '2.3.2-dev.2'
-        with:
           name: nicoid-re-v${{ steps.version.outputs.version }}-hotfix-verification
           path: |
             ${{ runner.temp }}/v231/delivery/SHA256SUMS
@@ -1838,13 +1817,6 @@ jobs:
         shell: bash
         run: bash porting/revisions/v2.3.2-dev.8/build_candidate.sh "$RUNNER_TEMP/v231"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.quality_dev8.outcome == 'success'
-        with:
-          name: nicoid-re-v2.3.2-dev.8-hotfix-mpp
-          path: ${{ runner.temp }}/v231/dev8-delivery/*.mpp
-          if-no-files-found: error
-          retention-days: 3
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && (steps.dependency_reuse.outputs.reused == 'true' || steps.version.outputs.version == '2.3.2-dev.2')
         with:
           name: nicoid-re-v2.3.2-dev.8-verification
@@ -1867,13 +1839,6 @@ jobs:
           python3 "$GITHUB_WORKSPACE/.github/scripts/verify_android_mpp.py" stable-delivery/patches-2.3.1.mpp 2.3.1
           python3 "$GITHUB_WORKSPACE/porting/revisions/v2.3.1-release/compare_candidate.py" delivery/nicoid-re-v2.3.1-dev.2.mpp stable-delivery/patches-2.3.1.mpp "$w/smali" stable-delivery/verification.json
           (cd stable-delivery && sha256sum *.mpp > SHA256SUMS)
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.version.outputs.version == '2.3.1-dev.2'
-        with:
-          name: nicoid-re-v2.3.1-stable-candidate-NOT-PUBLISHED
-          path: ${{ runner.temp }}/v231/stable-delivery/*.mpp
-          if-no-files-found: error
-          retention-days: 3
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.version.outputs.version == '2.3.1-dev.2'

@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import sys
 import tempfile
+from staged_entries import compose_raw
 ROOT=Path(__file__).resolve().parents[3]
 REV=ROOT/'porting/revisions'
 owner=(Path(__file__).resolve().parent/'source-owner.txt').read_text().strip()
@@ -21,7 +22,7 @@ def main(base,cache,out):
     delta.prior.VERSION=version
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         work=Path(tmp); raw=work/'integrated.mpp'
-        delta.raw(cache,base,work,raw)
+        compose_raw(delta,cache,base,work,raw)
         rawpin=(stable/'raw.sha256').read_text().split()[0]
         delta.need(delta.sha(raw)==rawpin,'raw source output differs from historical promotion')
         pack=REV/'v2.6.4-dev.19'

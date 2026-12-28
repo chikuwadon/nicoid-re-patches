@@ -27,7 +27,8 @@ roots={'PlaylistBackup213','LocalPlaylistData','HistoryRules','PlaylistDates262'
 if mode == 'current':
  sys.path.insert(0,str(here.parents[3]/'tests'))
  from current_policy_cases import owners, policy_cases
- roots.update(owners)
+ from current_live_cases import OWNERS, run_live_cases, select_support_methods
+ roots.update(owners | OWNERS)
  roots.update(('WebViewSecurityPolicy','UploaderMenu277','UiStrings','LocalePatch215','ContentFilterRules','HistoryLimit120','SecurityPolicy240','VideoCountRules','ManualCookie','GestureRules','PostingRules','CacheSupport'))
 with tempfile.TemporaryDirectory() as folder:
  p=Path(folder);out=p/'classes';out.mkdir()
@@ -62,6 +63,7 @@ with tempfile.TemporaryDirectory() as folder:
      if mode=='current' and name=='e/e/a/UploaderMenu277':
       c.parseData()
       c.data.methods=[m for m in c.data.methods if m.id.name in (b'placeInOrder',b'placeAfter')]
+     if mode=='current':select_support_methods(name[6:], c)
      dest=out/(name+'.class');dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(writeclass.toClassFile(c,options.NONE));found.add(name)
  if disassembled!=requested:raise ValueError('actual contract owners missing: '+str(requested-disassembled))
  if not ({'e/e/a/'+x for x in roots}|exact)<=found:raise ValueError(found)
@@ -87,4 +89,5 @@ with tempfile.TemporaryDirectory() as folder:
   if failures:raise RuntimeError('current payload regression(s): '+', '.join(failures))
   for name in ('WebViewSecurityPolicyTest','UploaderOrderTest'):
    subprocess.run(java+['-Xverify:all','-cp',cp,'e.e.a.'+name],check=True)
+  run_live_cases(rev,p,cp,ecj)
  print('Actual asset SHA-256:',hashlib.sha256(subject.read_bytes()).hexdigest())

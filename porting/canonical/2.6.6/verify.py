@@ -11,6 +11,7 @@ sys.path.insert(0,str(REV/('v'+owner)))
 import verify_aggregate as audit
 
 def main(base,cache,out):
+    subprocess.run([sys.executable,'-B',Path(__file__).with_name('test_staged_entries.py')],check=True)
     c=json.loads((ROOT/'porting/current-build.json').read_text())
     # Reuse the dev verifier's independently reconstructed CacheHls reference,
     # changing ONLY the expected displayed release literal and expected output pin.

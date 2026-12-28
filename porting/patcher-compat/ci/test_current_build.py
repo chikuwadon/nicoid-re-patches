@@ -46,6 +46,29 @@ class Contract(unittest.TestCase):
             self.assertEqual(r.name,c['version'])
             self.assertEqual(o.name,'v'+c['source_owner'])
 
+    def test_stable_promotion_and_absence_are_fail_closed(self):
+        import current_stable as stable
+        with self.assertRaises(ValueError):
+            stable.layout(self.root)
+        rel=self.root/'porting/revisions'/('v'+self.v+'-release')
+        rel.mkdir()
+        for f in ('verify.py','reproduce.py','online-metadata.py'):
+            (rel/f).write_text('pass')
+        scr=self.root/'.github/scripts'/('prepare-v'+self.v+'-mpp.sh')
+        scr.parent.mkdir(parents=True)
+        scr.write_text('exit 0')
+        name='patches-'+self.v+'.mpp'
+        pin=rel/'stable.sha256'
+        pin.write_text(self.data['sha256']+'  '+name+'\n')
+        stable.run(self.root,'lint',{})
+        with self.assertRaises(ValueError):
+            stable.run(self.root,'prepare',{'GITHUB_ACTIONS':'true','GITHUB_REF':'refs/heads/dev'})
+        with self.assertRaises(ValueError):
+            stable.run(self.root,'check',{})
+        pin.write_text(self.data['public_parent']['sha256']+'  '+name+'\n')
+        with self.assertRaises(ValueError):
+            stable.layout(self.root)
+
     def test_reject_invalid_schema_identity_and_pins(self):
         for path, val in [('schema', True),('version','../17.19.23'),('version','17.19.23-rc.1'),('sha256',self.pin(self.base)),
                           ('sha256','z'*64),('source_owner','3.0.0'),('source_owner','17.19.23;id'),
@@ -110,6 +133,47 @@ class Contract(unittest.TestCase):
                   public|dict(HOST_PIN=local['HOST_PIN']), local|dict(HOST_PIN=pin),
                   local|dict(HOST_MODE=''), local|dict(LOCAL_PIN='')):
             self.assertNotEqual(rc(x),0)
+
+    def test_release_workflow_preflight_is_read_only_and_strict(self):
+        workflow=(ci.ROOT/'.github/workflows/release.yml').read_text()
+        self.assertNotIn('publish-fixed-v265:',workflow)
+        fragment=workflow.split("python3 - <<'PYVERSION'\n",1)[1].split('          PYVERSION\n',1)[0]
+        code=textwrap.dedent(fragment)
+        props=self.root/'gradle.properties'
+        def run(version):
+            props.write_text(version+'\n')
+            return subprocess.run([ci.sys.executable,'-B','-c',code],cwd=self.root,
+                capture_output=True).returncode
+        for invalid in ('version = 2.5.3','version = 2.6.6','version = 2.6.7-dev.1','version = 2.7.1\nversion = 2.7.2'):
+            self.assertNotEqual(run(invalid),0)
+        self.assertNotEqual(run('version = 2.7.1'),0)  # not a git repository
+        def git(*args):
+            subprocess.run(['git','-c','user.name=fixture','-c','user.email=fixture@invalid.example',*args],
+                           cwd=self.root,check=True,capture_output=True)
+        git('init','-q');git('commit','--allow-empty','-qm','fixture')
+        self.assertEqual(run('version = 2.7.1'),0)
+        git('tag','v2.7.1')
+        self.assertNotEqual(run('version = 2.7.1'),0)
+
+    def test_release_requires_every_latest_same_head_main_push(self):
+        import runpy
+        gate=runpy.run_path(str(ci.ROOT/'.github/scripts/require-current-main-ci.py'))
+        sha='1'*40
+        env={'GITHUB_REF':'refs/heads/main','GITHUB_SHA':sha,'GITHUB_EVENT_NAME':'workflow_dispatch','GITHUB_REPOSITORY':gate['REPOSITORY']}
+        row={'head_sha':sha,'head_branch':'main','event':'push','status':'completed','conclusion':'success'}
+        called=[]
+        def respond(path):
+            called.append(path)
+            return {'workflow_runs':[row]}
+        gate['verify'](env,respond)
+        self.assertEqual(len(set(called)),4)
+        for url in called:
+            self.assertNotIn('status=success',url)
+        for rows in ([],[row|{'head_sha':'2'*40}],[row|{'event':'workflow_dispatch'}],[row|{'conclusion':'failure'}],[row|{'status':'queued'}]):
+            with self.assertRaises(ValueError):
+                gate['verify'](env,lambda p: {'workflow_runs':rows if 'codeql' in p else [row]})
+        for k,v in [('GITHUB_REF','refs/heads/dev'),('GITHUB_EVENT_NAME','push'),('GITHUB_REPOSITORY','other/fork')]:
+            with self.assertRaises(ValueError):gate['verify'](env|{k:v},respond)
 
     def test_transactions(self):
         out=self.root/'dist/actual.mpp'

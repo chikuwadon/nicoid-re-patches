@@ -9,3 +9,12 @@ The dev workflow reads `porting/current-build.json`. The same commands handle st
 5. Ordinary Gradle Java/Kotlin production compilation, release-tool dry runs, action provenance, regression and security checks remain separate controls. A formal release continues to require the explicit authorization/immutable gates of its release workflow. Checks do not authorize a release or update the Morphe feed.
 
 Historic one-off publish/repair jobs are intentionally absent from dev. Their exact definitions and pinned inputs remain in the relevant Git history; do not restore them into normal CI to retest a historical release.
+
+On main, current_stable.py routes the version in the same contract to the
+reviewed stable promotion adapter. The adapter and its promotion-specific
+tests must be present; a missing adapter, different SHA, development version
+or missing source is a validation failure, never a generic Gradle fallback.
+A main CI verification runs in VERIFY mode; it cannot publish. Historical
+release workflows are preserved in their immutable tags, not duplicated as
+branches in the current workflow. The separate historical v2.1.4 provenance
+proof remains active.

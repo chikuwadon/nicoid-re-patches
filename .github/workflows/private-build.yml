@@ -374,6 +374,7 @@ jobs:
           python3 -B porting/tests/VerifyGithubActionsSecurity.py
           python3 -B .github/scripts/test_ci_file_inputs.py
           python3 -B porting/tests/test_current_runtime_inputs.py
+          python3 -B porting/tests/test_current_live_cases.py
       - name: Verify current recipe contract and rejection paths
         run: python3 -B porting/patcher-compat/ci/test_current_build.py
       - name: Verify performance report parsing
@@ -430,49 +431,6 @@ jobs:
           python3 porting/tests/retained-notification-regression.py
           python3 porting/tests/tap-regions-regression.py
           python3 porting/tests/tap-region-ui-regression.py
-
-      - name: Test runtime scroll cancellation, frame progress and diagnostic flush
-        if: github.ref == 'refs/heads/dev'
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 porting/revisions/v2.0.1-dev.7/tests/test_runtime.py
-
-      - name: Run NicoLive data/API contract JUnit tests
-        shell: bash
-        run: |
-          set -euo pipefail
-          revision=porting/revisions/v2.0.0-dev.1
-          mkdir -p /tmp/nicoid-v2-jars /tmp/nicoid-v2-classes
-          python3 .github/scripts/fetch_ci_test_jar.py org/json/json/20260814/json-20260814.jar /tmp/nicoid-v2-jars/json.jar
-          python3 .github/scripts/fetch_ci_test_jar.py junit/junit/4.13.2/junit-4.13.2.jar /tmp/nicoid-v2-jars/junit.jar
-          python3 .github/scripts/fetch_ci_test_jar.py org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar /tmp/nicoid-v2-jars/hamcrest.jar
-          javac --release 8 -cp '/tmp/nicoid-v2-jars/*' -d /tmp/nicoid-v2-classes \
-            "$revision/java/e/e/a/NicoliveData.java" \
-            "$revision/java/e/e/a/NicoliveCatalog.java" \
-            "$revision/tests/e/e/a/NicoliveAccessLabelsTest.java"
-          java -cp '/tmp/nicoid-v2-classes:/tmp/nicoid-v2-jars/*' org.junit.runner.JUnitCore \
-            e.e.a.NicoliveAccessLabelsTest
-
-      - name: Test history thumbnail fallback and trusted metadata
-        if: github.ref == 'refs/heads/dev'
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import sys
-          from pathlib import Path
-          sys.path.insert(0,"porting/revisions/v2.0.1-dev.2")
-          from patch_sources import stage
-          stage(Path("porting/revisions/v2.0.0-dev.1/java/e/e/a"),
-                Path("/tmp/nicoid-v201-thumbnail-overrides"))
-          PY
-          mkdir -p /tmp/nicoid-v201-thumb-classes
-          javac --release 8 -cp '/tmp/nicoid-v2-jars/*' -d /tmp/nicoid-v201-thumb-classes \
-            /tmp/nicoid-v201-thumbnail-overrides/NicoliveData.java \
-            porting/revisions/v2.0.1-dev.2/tests/e/e/a/NicoliveThumbnailFallbackTest.java
-          java -cp '/tmp/nicoid-v201-thumb-classes:/tmp/nicoid-v2-jars/*' org.junit.runner.JUnitCore \
-            e.e.a.NicoliveThumbnailFallbackTest
 
       - name: Check resume and menu wiring
         run: |

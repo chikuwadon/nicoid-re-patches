@@ -11,8 +11,18 @@ from pathlib import Path
 import re
 import subprocess
 
-PRIVATE = re.compile(r"porting/revisions/v2\.6\.4-dev\.([3-9]|[1-9][0-9]+)/.+")
-VERSION = re.compile(rb"(?m)^version\s*=\s*2\.6\.4-dev\.(?:[3-9]|[1-9][0-9]+)[ \t]*$")
+# Historical recipes predate this boundary. Only newly added revision
+# directories qualify; modifications to any existing directory still replay.
+PRIVATE = re.compile(r"porting/revisions/v(\d+)\.(\d+)\.(\d+)-dev\.([1-9][0-9]*)/.+")
+VERSION = re.compile(rb"(?m)^version[ \t]*=[ \t]*(\d+)\.(\d+)\.(\d+)(?:-dev\.([1-9][0-9]*))?[ \t]*$")
+
+
+def modern_revision(match):
+    return match is not None and tuple(int(x) for x in match.groups()[:3]) >= (2, 6, 5)
+
+
+def modern_version(data):
+    return modern_revision(VERSION.search(data))
 SHA = re.compile(r"[a-f0-9]{40}")
 # These documents are not inputs of either historical replay recipe.
 DOCS = {"AGENTS.md", "porting/quality-audit/diagnostics.md"}
@@ -74,7 +84,7 @@ def equivalent(base, head):
         return False
     for status, path in zip(rows[::2], rows[1::2]):
         match = PRIVATE.fullmatch(path)
-        if status == "A" and match:
+        if status == "A" and (modern_revision(match) or (match and tuple(int(x) for x in match.groups()[:3]) == (2, 6, 4) and int(match.group(4)) >= 3)):
             # Never treat additions to an existing revision as isolated.
             directory = path.split("/", 3)[:3]
             if git("ls-tree", base, "--", "/".join(directory)).strip():
@@ -84,7 +94,7 @@ def equivalent(base, head):
             continue
         elif status == "M" and path == "gradle.properties":
             old, new = (git("show", f"{ref}:{path}") for ref in (base, head))
-            if not VERSION.search(old) or not VERSION.search(new):
+            if not modern_version(old) or not modern_version(new):
                 return False
             if VERSION.sub(b"version = PRIVATE", old) != VERSION.sub(b"version = PRIVATE", new):
                 return False

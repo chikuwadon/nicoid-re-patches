@@ -26,6 +26,7 @@
 - 正式版生成経路は porting/revisions/v2.6.3-release と .github/scripts/prepare-v2.6.3-mpp.sh。実機動作問題なしと確認された dev.9 の固定 MPP から版表示のみを昇格する。Morphe がロードする外側 classes.dex は API 26 / DEX 038 とする。内包データ DEX は維持する。後続版も外側 DEX の形式と整合性検査を維持する。
 - dev.9 は利用者による実機動作確認済み。個別の Android 8 / Fire OS / Fold7 / Cast 機器等の実機動作は未確認。正式公開前に同一 main SHA の必須3ワークフローを確認する。
 
+- v2.6.6-dev の親は公開済み v2.6.5 MPP。既存の履歴19段を毎回再構築せず、各 revision は [公開親の検証契約](porting/patcher-compat/ci/published-base.md) に従い累積ソース差分を直接適用する。公開親の取得・照合は正式版のソース再現の代わりではない。
 - v2.6.5 の正式版生成は [v2.6.5-release](porting/revisions/v2.6.5-release/README.md) の固定MPP・版表示のみ昇格を使用する。実機動作確認済み [v2.6.5-dev.19](porting/revisions/v2.6.5-dev.19/README.md) と正式版の機能差はない。公開は同一main SHAの必須検証と明示的な専用リリース承認後に行い、実機未確認やPatcher統合環境の未確認を区別する。
 - v2.6.4 の正式版生成は [v2.6.4-release](porting/revisions/v2.6.4-release/README.md) の固定MPP・版表示のみ昇格を使用する。
 - v2.6.4の最終dev候補の正本は [v2.6.4-dev.21](porting/revisions/v2.6.4-dev.21/README.md)。dev.16の共通アウトライン表示・dev.17の所有権とキャッシュ修正・dev.18のDEX参照監査・dev.19の無損失圧縮を保持する。純正6.49適用後のデータ・描画・再生所有者を確認し、ホスト試験を実機の描画性能と取り違えない。devへの反映は公開許可ではない。

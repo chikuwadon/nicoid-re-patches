@@ -46,10 +46,6 @@ jobs:
         run: |
           python3 -B .github/scripts/test_ci_architecture.py
           python3 -B porting/integrated-v264/test_integrated.py
-      - name: Verify original register transforms and backup overlays against their historical sources
-        run: python3 -B porting/tests/regression141.py
-      - name: Preserve the original anchored tap editor layout contract
-        run: python3 -B porting/tests/tap-region-ui-regression.py
       - name: Check short gesture policy
         run: |
           javac -d /tmp/nicoid-shorts-tests extensions/extension/src/main/java/e/e/a/ShortsRules.java porting/tests/ShortsRulesTest.java

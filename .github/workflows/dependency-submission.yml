@@ -6,6 +6,13 @@ on:
   push:
     branches: [main, dev]
     paths:
+      # Release verification requires all four push checks on the exact main SHA.
+      - 'porting/patcher-compat/ci/**'
+      - '.github/workflows/verify-main.yml'
+      - '.github/workflows/verify-release-mpp.yml'
+      - '.github/workflows/codeql-advanced.yml'
+      - '.github/workflows/dependency-submission.yml'
+      - '.github/workflows/release.yml'
       - '**/*.gradle'
       - '**/*.gradle.kts'
       - 'gradle/**'

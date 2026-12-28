@@ -5,9 +5,11 @@ and disassembly live outside the input cache. Run with the same verified input
 cache used by the source-only builder. This is a host test, not device evidence.
 """
 import argparse
+import concurrent.futures
 import hashlib
 import json
 import os
+import stat
 from pathlib import Path
 import re
 import subprocess
@@ -32,25 +34,65 @@ def run(*args):
     subprocess.run(list(map(str,args)),check=True)
 
 
-def check_hash(path, expected):
-    with path.open('rb') as f:
-        actual = hashlib.file_digest(f,'sha256').hexdigest()
-    if actual != expected:
-        raise ValueError(f'input hash mismatch: {path.name}')
+# Bounded downloads. URLs and SHA-256 values for the compiler, Android host test
+# framework and Smali tools live in one established project manifest.
+SIZES={
+    'deps/api28.jar':120933029, 'deps/ecj.jar':3403576,
+    'new/antlr-runtime.jar':173220, 'new/antlr.jar':1185428, 'new/guava.jar':3070217,
+    'new/jcommander.jar':93826, 'new/smali-baksmali.jar':132976,
+    'new/smali-dexlib2.jar':1200356, 'new/smali-util.jar':33389, 'new/smali.jar':313207,
+    'new/stringtemplate.jar':148627,
+}
+PROJECTOR='test-enjarify-'+ENJARIFY+'.zip'
 
 
-def verified_projector(cache):
-    archive = cache / ('test-enjarify-' + ENJARIFY + '.zip')
-    if not archive.exists():
-        with tempfile.TemporaryDirectory(dir=cache) as tmp:
-            downloaded = Path(tmp) / 'download'
-            run('curl','--proto','=https','--proto-redir','=https','--retry','2','--max-time','90','-fsSL',
-                'https://codeload.github.com/google/enjarify/zip/'+ENJARIFY,'-o',downloaded)
-            check_hash(downloaded, ZIP_SHA)
-            os.replace(downloaded,archive)
-    check_hash(archive, ZIP_SHA)
-    # zipimport; no extraction or execution of repository scripts.
-    return archive / ('enjarify-' + ENJARIFY)
+def check_input(path,expected,size):
+    # Validate by file descriptor; never hash/use a link, directory, FIFO, etc.
+    flags=os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+    with os.fdopen(os.open(path,flags),'rb') as stream:
+        info=os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_size!=size:
+            raise ValueError(f'not a regular pinned-size input: {path.name}')
+        if hashlib.file_digest(stream,'sha256').hexdigest()!=expected:
+            raise ValueError(f'input hash mismatch: {path.name}')
+
+
+def ensure(cache,key,url,digest,size):
+    path=cache/key
+    if path.resolve()!=path:
+        raise ValueError(f'symlinked or non-canonical test input: {key}')
+    path.parent.mkdir(parents=True,exist_ok=True)
+    try:
+        check_input(path,digest,size)
+        return
+    except FileNotFoundError:
+        pass
+    # Keep the previous/canonical artifact untouched on a partial download.
+    urls=[url]
+    maven='https://repo.maven.apache.org/maven2/'
+    if url.startswith(maven):
+        urls.append('https://maven-central.storage-download.googleapis.com/maven2/'+url[len(maven):])
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        part=Path(tmp)/'download'
+        for candidate in urls:
+            result=subprocess.run(['curl','--disable','--proto','=https','--proto-redir','=https',
+                '--connect-timeout','12','--max-time','180','--retry','1','--max-filesize',str(size),
+                '-fsSL',candidate,'-o',str(part)])
+            if result.returncode: continue
+            try:check_input(part,digest,size)
+            except (ValueError,OSError):continue
+            if path.resolve()!=path:raise ValueError(f'cache target changed: {key}')
+            os.replace(part,path)
+            return
+    raise ValueError(f'all verified sources failed: {key}')
+
+
+def test_inputs(cache,manifest):
+    urls=[(k,manifest[k]['url'],manifest[k]['sha256'],size) for k,size in SIZES.items()]
+    urls.append((PROJECTOR,'https://codeload.github.com/google/enjarify/zip/'+ENJARIFY,ZIP_SHA,376107))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(lambda item:ensure(cache,*item),urls))
+    return cache/PROJECTOR/('enjarify-'+ENJARIFY)
 
 
 def verify_methods(folder):
@@ -130,11 +172,15 @@ def main():
     p.add_argument('--mpp',type=Path,required=True)
     p.add_argument('--cache',type=Path,required=True)
     args=p.parse_args()
-    src=args.mpp.resolve(strict=True);cache=args.cache.resolve(strict=True)
+    src=args.mpp.resolve(strict=True);cache=args.cache.absolute()
+    if cache.resolve()!=cache or src.is_relative_to(cache):
+        raise ValueError('use a non-symlinked public tools cache separate from the candidate MPP')
+    cache.mkdir(parents=True,exist_ok=True)
     manifest=json.loads(CACHE_MANIFEST.read_text())
-    jars=[k for k in sorted(manifest) if k.startswith('new/') and k.endswith('.jar')]
-    for name in [*jars,'deps/ecj.jar','deps/api28.jar']: check_hash(cache/name,manifest[name]['sha256'])
-    projector=verified_projector(cache)
+    jars=[k for k in sorted(SIZES) if k.startswith('new/')]
+    if set(jars)!={k for k in manifest if k.startswith('new/')}:
+        raise ValueError('tool manifest changed; review the expected official artifact sizes')
+    projector=test_inputs(cache,manifest)
     framework=cache/'deps/api28.jar'
     with tempfile.TemporaryDirectory() as temp:
         tmp=Path(temp);workspace=tmp/'smali';workspace.mkdir()

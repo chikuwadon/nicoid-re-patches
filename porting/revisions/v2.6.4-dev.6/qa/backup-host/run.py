@@ -25,7 +25,10 @@ assert signed_decode([0x17,0xffff,0x7fff],0,0x17)[1][-1]==2147483647
 
 roots={'PlaylistBackup213','LocalPlaylistData','HistoryRules','PlaylistDates262','PlaylistLength263','PlaylistSummary262','SettingsBackup','SettingsBackupData','FlatUi191','MiniGeometry263','PlaybackPreferences','InertiaDuration262','PlayerSettings','BackupExport262'}; exact={'e/e/a/BulkVideoActions215$Video','e/e/a/LocalPlaylists$Edit','e/e/a/PlaylistStorage$Edit','e/e/a/VideoMiniPlayer$Placement'}
 if mode == 'current':
- roots.update(('WebViewSecurityPolicy','UploaderMenu277'))
+ sys.path.insert(0,str(here.parents[3]/'tests'))
+ from current_policy_cases import owners, policy_cases
+ roots.update(owners)
+ roots.update(('WebViewSecurityPolicy','UploaderMenu277','UiStrings','LocalePatch215','ContentFilterRules','HistoryLimit120','SecurityPolicy240','VideoCountRules','ManualCookie','GestureRules','PostingRules','CacheSupport'))
 with tempfile.TemporaryDirectory() as folder:
  p=Path(folder);out=p/'classes';out.mkdir()
  with zipfile.ZipFile(subject) as z:
@@ -71,7 +74,17 @@ with tempfile.TemporaryDirectory() as folder:
   rev=here.parents[2]
   login=rev/'v2.4.6-dev.10/tests'
   sources=[*(login/'android/webkit').glob('*.java'),login/'e/e/a/WebViewSecurityPolicyTest.java',rev/'v2.4.6-dev.9/UploaderOrderTest.java']
+  shared=here.parents[3]/'tests'
+  cases=['UiStringsTest','ContentHistoryRulesTest','VideoCountRulesTest','ManualCookieTest','GestureRulesTest','PostingRulesTest','CacheSupportTest']
+  sources.extend(shared/(n+'.java') for n in cases)
+  policies=policy_cases(rev,p)
+  sources.extend(f for f,_ in policies)
   subprocess.run(java+['-jar',str(ecj),'-8','-nowarn','-proc:none','-cp',cp,'-d',str(out),*map(str,sources)],check=True)
+  failures=[]
+  names=[test if test=='GestureRulesTest' else 'e.e.a.'+test for test in cases]
+  for test in names+[name for _,name in policies]:
+   if subprocess.run(java+['-Xverify:all','-Dnicoid.test.current=true','-cp',cp,test]).returncode:failures.append(test)
+  if failures:raise RuntimeError('current payload regression(s): '+', '.join(failures))
   for name in ('WebViewSecurityPolicyTest','UploaderOrderTest'):
    subprocess.run(java+['-Xverify:all','-cp',cp,'e.e.a.'+name],check=True)
  print('Actual asset SHA-256:',hashlib.sha256(subject.read_bytes()).hexdigest())

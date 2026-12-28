@@ -15,6 +15,13 @@ on:
       - '.github/workflows/codeql-advanced.yml'
       - '.github/workflows/dependency-submission.yml'
       - '.github/workflows/release.yml'
+      # Release-audit-only fixes must also obtain the dependency push
+      # receipt required by the exact-main-SHA publication preflight.
+      - 'porting/revisions/v1.11.1/release-readiness-audit.py'
+      - 'porting/tests/VerifyReleaseBaseline.py'
+      - 'porting/tests/VerifyGithubActionsSecurity.py'
+      - '.github/scripts/require-current-main-ci.py'
+      - '.github/scripts/verify-release-mpp.py'
       - '**/*.gradle'
       - '**/*.gradle.kts'
       - 'gradle/**'

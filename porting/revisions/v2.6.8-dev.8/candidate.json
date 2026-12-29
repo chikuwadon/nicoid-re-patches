@@ -5,9 +5,9 @@
     "bytes": 11504347,
     "sha256": "8820177e66efe47005b78d8608646360c12386774b1dfd444fe4769b6517347f"
   },
-  "raw": "89d1b9f8d421d5e62eb2a9e5c57e6d205d1957f90cfe81ddeb08a61c6a568c51",
-  "mpp": "aaa1765d24200ff31cd2abb6c37f0b22bb89d63a2dbcc5708cf08c0bd73d3f80",
-  "bytes": 11668848,
+  "raw": "ecd8b9c94ee2e93e52fafb90c0e4e95b61b5adeb37e26b43b99fb46cff8ce529",
+  "mpp": "93ee06edde7bd88f1537fba64988e146e076a7898ebd0ce1e6df33b1500f7545",
+  "bytes": 11669690,
   "changed_members": [
     "META-INF/MANIFEST.MF",
     "app/nicoid/patches/LegacyOkHttpPrune262.class",

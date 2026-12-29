@@ -36,7 +36,7 @@ public final class LocalNgUi268 {
     static void show(Activity a,String video){
         if(a==null||a.isFinishing())return;Manager m=new Manager(a,video);UiDialogs.insetContent(m.root);
         AlertDialog d=UiDialogs.builder(a).setTitle(tr(a,"NG設定","NG settings","NG 設定")).setView(m.root).create();
-        m.settingsChrome(d);d.setOnDismissListener(x->m.detach());UiDialogs.show(d);NgWidgets269.frame(d,a,620);m.loadAccount();
+        m.settingsChrome(d);d.setOnDismissListener(x->m.detach());UiDialogs.show(d);NgWidgets269.frame(d,a,620);NgWidgets269.fillDialog(d,m.root);m.loadAccount();
     }
     private static final Map<NicoidNGListFragment,String> PLAYER_VIDEO=new WeakHashMap<>();
     public static void bindPlayerOwner(NicoidNGListFragment f,Object owner){PLAYER_VIDEO.put(f,video(owner));}

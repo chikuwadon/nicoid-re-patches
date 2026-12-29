@@ -183,6 +183,30 @@ final class NgWidgets269 {
          int width=Math.max(1,Math.min(dp(owner,maxWidth),w-dp(owner,24))),height=Math.max(1,Math.min((int)(h*.88f),dp(owner,720)));
          if(width!=prior[0]||height!=prior[1]){prior[0]=width;prior[1]=height;win.setLayout(width,height);}};
      decor.getViewTreeObserver().addOnGlobalLayoutListener(size);decor.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener(){public void onViewAttachedToWindow(View v){}public void onViewDetachedFromWindow(View v){if(v.getViewTreeObserver().isAlive())v.getViewTreeObserver().removeOnGlobalLayoutListener(size);}});size.onGlobalLayout();}
+ // AlertDialog may measure its custom panel as WRAP_CONTENT even with a weighted
+ // child. Reserve the available measured interior so the fixed footer does not
+ // follow the list's current row count. Recalculate after IME and size changes.
+ static void fillDialog(Dialog dialog,LinearLayout body){
+    Window win=dialog.getWindow();if(win==null)return;View decor=win.getDecorView();
+    int[] a=new int[2],b=new int[2];
+    ViewTreeObserver.OnGlobalLayoutListener fit=()->{
+        if(body.getParent()==null||decor.getHeight()<=0)return;
+        decor.getLocationInWindow(a);body.getLocationInWindow(b);
+        int bottom=0;View v=body;
+        while(v!=decor&&v.getParent() instanceof View){
+            ViewGroup.LayoutParams lp=v.getLayoutParams();
+            if(lp instanceof ViewGroup.MarginLayoutParams)bottom+=((ViewGroup.MarginLayoutParams)lp).bottomMargin;
+            v=(View)v.getParent();bottom+=v.getPaddingBottom();
+        }
+        if(v!=decor)return;
+        int h=Math.max(0,decor.getHeight()-(b[1]-a[1])-bottom);
+        if(h>0&&body.getMinimumHeight()!=h)body.setMinimumHeight(h);
+    };
+    decor.getViewTreeObserver().addOnGlobalLayoutListener(fit);
+    decor.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener(){public void onViewAttachedToWindow(View v){}
+        public void onViewDetachedFromWindow(View v){if(v.getViewTreeObserver().isAlive())v.getViewTreeObserver().removeOnGlobalLayoutListener(fit);v.removeOnAttachStateChangeListener(this);}});
+    fit.onGlobalLayout();
+ }
  // Inline vector: center it on the text's font metrics, not the baseline. The stock
  // listener still selects the NG tab; the accessibility label is the original caption.
  static void ngCapsule(Button b){

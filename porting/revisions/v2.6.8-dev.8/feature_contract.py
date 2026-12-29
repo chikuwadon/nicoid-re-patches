@@ -42,6 +42,7 @@ def audit_features(helper,native):
     added("Media3VideoPlayer","bindProgress","BookMarkers268","bind")
     mark=get("BookMarkers268")
     need("Landroid/view/ViewOverlay;->add(Landroid/graphics/drawable/Drawable;)" in mark and "Landroid/view/ViewOverlay;->remove(Landroid/graphics/drawable/Drawable;)" in mark,"owned touch-transparent markers")
+    need("Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V" in mark and "->drawRect(" not in mark,"small round bookmark markers")
     need(not any(x in mark for x in ("->setThumb(","->setProgressDrawable(","->setOnTouchListener(","->postDelayed(")),"no replacement seekbar or polling")
     contains("BookPlayback268","seek","Media3VideoPlayer;->seekTo(J)V")
     seek="".join(methods("BookPlayback268","seek"))

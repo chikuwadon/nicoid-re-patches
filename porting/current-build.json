@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.6.8-dev.5",
-  "sha256": "43a32f97a94a0e8682cd0728008cc6849435a2cb1d7500e0c448636657cbcec0",
+  "version": "2.6.8-dev.6",
+  "sha256": "5b149bfa0bae0c6b0b18dd2de296d757de063a64d03433e900f212cda4a7ad66",
   "public_parent": {
     "version": "2.6.7",
     "bytes": 11504347,
     "sha256": "8820177e66efe47005b78d8608646360c12386774b1dfd444fe4769b6517347f"
   },
-  "source_owner": "2.6.8-dev.5",
+  "source_owner": "2.6.8-dev.6",
   "published_output_bytes": null
 }

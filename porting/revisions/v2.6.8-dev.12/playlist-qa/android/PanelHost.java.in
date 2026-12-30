@@ -3,7 +3,7 @@ import android.app.*;import android.content.*;import android.preference.*;import
 
 /* Boundaries only. No fixtures for the repair preview, consent, transaction, undo or inspection logic. */
 class LocalPlaylists{
- static class Page{Activity a;LinearLayout root;String folder="";boolean reordering;List visible=new ArrayList();int renders;
+ static class Page{Activity a;LinearLayout root;String folder="",group="@unfiled",sortFolder,detailFolderD2,detailQueryD2="";boolean reordering,selecting;Set<String> selected=new HashSet<>();List visible=new ArrayList();int renders;
  Page(Activity a){this.a=a;root=new LinearLayout(a);a.setContentView(root);}void render(){renders++;}}
  static LocalPlaylistData read(Context c){try{return new LocalPlaylistData(PreferenceManager.getDefaultSharedPreferences(c).getString(PlaylistRepair268.KEY,"{}"));}catch(Exception e){throw new IllegalStateException(e);}}
  static void readOnWorker265(Runnable r){r.run();}

@@ -225,7 +225,16 @@ final class SeriesProgressUi268 {
             if(media!=null){media.addView(progress,new FrameLayout.LayoutParams(MATCH,dp(c,4),Gravity.BOTTOM));status.setTextColor(0xffffffff);status.setTextSize(10);status.setSingleLine(true);status.setEllipsize(TextUtils.TruncateAt.END);status.setPadding(dp(c,3),0,dp(c,3),0);status.setBackgroundColor(0xb3000000);
                 media.addView(status,new FrameLayout.LayoutParams(WRAP,WRAP,Gravity.TOP|Gravity.START));}
             else {wrap.addView(status);track(wrap,progress);}
-            more=NgWidgets269.icon(c,"⋮",action(c,14));LinearLayout.LayoutParams actionSlot=new LinearLayout.LayoutParams(dp(c,48),dp(c,48));actionSlot.gravity=Gravity.END;wrap.addView(more,actionSlot);more.setOnClickListener(v->{
+            more=NgWidgets269.icon(c,"⋮",action(c,14));
+            // Retain the native title at full content width. Put the action next to metadata,
+            // not on its own full-width row and not beside the title.
+            LinearLayout content=nativeRow.getChildCount()>1&&nativeRow.getChildAt(1) instanceof LinearLayout?(LinearLayout)nativeRow.getChildAt(1):null;
+            if(content!=null&&content.getOrientation()==LinearLayout.VERTICAL&&content.getChildCount()>0){
+                LinearLayout footer=line(c),details=stack(c);
+                while(content.getChildCount()>1){View child=content.getChildAt(1);content.removeViewAt(1);details.addView(child);}
+                tight(footer,details);icon(footer,more);content.addView(footer,new LinearLayout.LayoutParams(MATCH,WRAP));
+            }else icon(nativeRow,more);
+            more.setOnClickListener(v->{
                 if(!SeriesProgress268.fresh(s.catalog)||safe(row.id).isEmpty())return;
                 boolean done=row.state==SeriesProgress268.DONE;
                 NgWidgets269.menu(v,new String[]{action(c,done?7:6)},new int[]{android.R.drawable.checkbox_on_background},i->s.mark(row,!done));});

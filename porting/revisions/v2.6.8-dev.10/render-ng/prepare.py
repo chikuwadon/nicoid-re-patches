@@ -21,4 +21,6 @@ shutil.copy(here.parent.parent/"v2.0.2-dev.4/java/e/e/a/AppBarLayoutMath202.java
 shutil.copy(here.parent.parent/'v2.6.5-dev.17/java/e/e/a/IconMotion265.java',pkg)
 shutil.copy(here.parent.parent/'v2.6.4-dev.8/shared/ExpressiveMotion264.java',pkg)
 (pkg/'MenuOutcome265.java').write_text('package e.e.a; class MenuOutcome265 {static void commandReattach(android.view.View v){}}')
-f=pkg/'NgHost.java';f.write_text(f.read_text().replace('static int accent(Context c)', 'static int actionTextAccent(Context c){return accent(c);}static int accent(Context c)'))
+f=pkg/'NgHost.java';f.write_text('\n'.join(l for l in f.read_text().splitlines() if not l.startswith('class ExpressiveMotion264{')).replace('static int accent(Context c)', 'static int actionTextAccent(Context c){return accent(c);}static int accent(Context c)'))
+
+(pkg/'MenuGlyphSegments265.java').write_text('package e.e.a; class MenuGlyphSegments265 {static boolean draw(android.graphics.Canvas c,android.graphics.drawable.Drawable d,int r,float f,int direction,int event,float... values){return false;}}')

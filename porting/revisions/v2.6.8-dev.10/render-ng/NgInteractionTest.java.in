@@ -15,6 +15,18 @@ public class NgInteractionTest{
  static void tapLabel(View popup,String label){TextView t=find(popup,TextView.class,label);assertNotNull(label,t);assertEquals("visible label instead of only content description",label,t.getText().toString());View target=t;while(!target.isClickable()&&target.getParent() instanceof View)target=(View)target.getParent();assertTrue(label,target.performClick());idle();}
  static void pickStatus(View root,String label){tapLabel(overflow(root),label);assertFalse(UiDialogs.popup.isShowing());}
  static void layout(View v,int width,int height){int exact=View.MeasureSpec.EXACTLY;v.measure(View.MeasureSpec.makeMeasureSpec(width,exact),View.MeasureSpec.makeMeasureSpec(height,exact));v.layout(0,0,width,height);v.getViewTreeObserver().dispatchOnGlobalLayout();v.measure(View.MeasureSpec.makeMeasureSpec(width,exact),View.MeasureSpec.makeMeasureSpec(height,exact));v.layout(0,0,width,height);}
+ @Test public void iconChromeUsesVectorMotionOvalMaskAndPreservesSpecialBackground(){
+  Button glyph=NgWidgets269.icon(a,"⌕","Search");a.setContentView(glyph);layout(glyph,48,48);
+  assertEquals(48,glyph.getWidth());assertEquals(48,glyph.getHeight());
+  assertTrue(glyph.getForeground() instanceof IconMotion265);assertEquals(IconMotion265.TAG,IconMotion265.boundRole(glyph));
+  assertEquals(24,glyph.getForeground().getIntrinsicWidth());assertEquals(24,glyph.getForeground().getIntrinsicHeight());
+  android.graphics.drawable.RippleDrawable ripple=(android.graphics.drawable.RippleDrawable)glyph.getBackground();
+  assertEquals(android.graphics.drawable.GradientDrawable.OVAL,((android.graphics.drawable.GradientDrawable)ripple.getDrawable(0)).getShape());
+  ImageButton nativeButton=new ImageButton(a);nativeButton.setImageDrawable(new ControlChrome270.Glyph(a,"⋮"));
+  nativeButton.setBackgroundColor(Color.TRANSPARENT);assertTrue(ControlChrome270.nativeIcon(nativeButton));assertTrue(nativeButton.getDrawable() instanceof IconMotion265);
+  ImageButton special=new ImageButton(a);special.setImageDrawable(new ControlChrome270.Glyph(a,"⋮"));special.setBackgroundColor(Color.RED);
+  assertFalse(ControlChrome270.nativeIcon(special));assertEquals(Color.RED,((android.graphics.drawable.ColorDrawable)special.getBackground()).getColor());
+ }
  @Test public void directFiltersFromEmptyAndSelectedMenusNeverMisaddressOtherActions(){View root=manager();View popup=overflow(root);assertNull(find(popup,TextView.class,"選択解除"));assertNull(find(popup,TextView.class,"有効状態で絞り込む"));assertNotNull(find(popup,TextView.class,"NGしたコメントを表示"));assertNull(find(popup,TextView.class,"すべて表示"));tapLabel(popup,"NGしたコメントを表示");assertEquals("NGしたコメントを表示",Shadows.shadowOf(last()).getTitle());last().dismiss();
   for(String label:new String[]{"有効のみ表示","無効のみ表示","すべて表示","無効のみ表示","無効のみ表示"})pickStatus(root,label);
   popup=overflow(root);assertNull(find(popup,TextView.class,"すべて表示"));UiDialogs.popup.dismiss();

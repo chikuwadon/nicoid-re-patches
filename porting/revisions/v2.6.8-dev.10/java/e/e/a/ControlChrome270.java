@@ -38,7 +38,8 @@ public final class ControlChrome270 {
         Drawable image=b.getDrawable();
         if(image==null)return false;
         // Preserve existing animated artwork and playback/custom background ownership.
-        if(image instanceof IconMotion265||image instanceof Animatable)return false;
+        if(image instanceof IconMotion265)return IconMotion265.boundRole(b)==IconMotion265.TAG&&b.getBackground() instanceof RippleDrawable;
+        if(image instanceof Animatable)return false;
         if(b.getBackground() instanceof RippleDrawable){
             RippleDrawable ripple=(RippleDrawable)b.getBackground();
             if(ripple.getNumberOfLayers()>1)return false;

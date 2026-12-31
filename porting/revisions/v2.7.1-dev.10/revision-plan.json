@@ -1,5 +1,6 @@
 {
   "effective_changed": [
+    "Le/e/a/CatalogReorder98;",
     "Le/e/a/MyPageLayout298;",
     "Le/e/a/PlaylistCatalogD2;",
     "Le/e/a/SelectionD4$Header;",
@@ -60,6 +61,16 @@
       ],
       "owner": "Le/e/a/PlaylistCatalogD2;",
       "path": "patches/PlaylistCatalogD2.patch"
+    },
+    {
+      "after": "b0c765d5858281f811e6d49b97fa5223a3df482236683a8b2c3087be5a5dc6a7",
+      "before": "b4e74ec28eaaaf574a8ac5be7444353bf18718af8c08042145688bbabc5ab40b",
+      "member": "helper",
+      "methods": [
+        ".method enter()V"
+      ],
+      "owner": "Le/e/a/CatalogReorder98;",
+      "path": "patches/CatalogReorder98.patch"
     }
   ],
   "source_sha256": {}

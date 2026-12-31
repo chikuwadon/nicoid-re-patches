@@ -15,7 +15,7 @@ need,sha,run,census=base7.need,base7.sha,base7.run,base7.census
 BASE,BYTES,OLD,KEYS,M,BAK,SM=base7.BASE,base7.BYTES,base7.OLD,base7.KEYS,base7.M,base7.BAK,base7.SM
 prior,prev,base2,DEV2,DEV3,DEV4,DEV5=base7.prior,base7.prev,base7.base2,base7.DEV2,base7.DEV3,base7.DEV4,base7.DEV5
 inputs=base7.inputs;_previous_plan=base9.plan;_previous_overlays=base9.overlays
-_SCOPE={'helper':{'Le/e/a/SelectionD4;','Le/e/a/SelectionD4$Header;','Le/e/a/PlaylistCatalogD2;'},
+_SCOPE={'helper':{'Le/e/a/CatalogReorder98;','Le/e/a/SelectionD4;','Le/e/a/SelectionD4$Header;','Le/e/a/PlaylistCatalogD2;'},
         'material':{'Le/e/a/MyPageLayout298;'},'native':{'Le/e/a/v0;'}}
 def reviewed():
     p=json.loads((HERE/'revision-plan.json').read_text())

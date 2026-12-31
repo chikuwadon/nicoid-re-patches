@@ -20,9 +20,9 @@ def registry_audit(source,candidate,cache,area,root_pair):
     old.write_bytes(source.read(reg.REG+'.class'));after.write_bytes(candidate.read(reg.REG+'.class'));items.write_text('\n'.join(sorted(new))+'\n')
     run('java','-Xmx240m','-cp',cp,'JvmRegistryAudit',old,after,items)
     print('PASS both exact helper registries, native donor types excluded')
-def main(parent,cache,candidate):
+def main(parent,cache,candidate,lock_path=None):
     need(parent.stat().st_size==BYTES and sha(parent)==BASE,'public parent')
-    lock=json.loads((HERE/'candidate.json').read_text());need(sha(candidate)==lock['mpp'],'candidate SHA')
+    lock=json.loads((lock_path or HERE/'candidate.json').read_text());need(sha(candidate)==lock['mpp'],'candidate SHA')
     verify_members(parent,candidate,lock['members'])
     cp=prior.ensure(cache,full=False)
     with tempfile.TemporaryDirectory(dir=candidate.parent) as t:

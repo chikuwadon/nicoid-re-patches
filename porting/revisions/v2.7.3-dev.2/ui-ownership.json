@@ -1,0 +1,273 @@
+{
+  "accepted_candidate": "e44284a18aac08369f2c3fbf3a0a4bfc65553552428a8e725fb2ad934fa3cfba",
+  "definitions": {
+    "Le/e/a/AppBarMotion273;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "b265765306830268206db855e166c8ced03c835bc4e62f031236735d4d518859"
+    },
+    "Le/e/a/ControlChrome270$Glyph;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "05d368ed4ba7eccc365cd700a76aaf2dab1256156acb9551256242b3ab1f3eee"
+    },
+    "Le/e/a/ControlChrome270$Tip$0;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "eb6fee4aca810afffd7943f0e264932575a6adddd1b38eb7a608669bfccf3ccf"
+    },
+    "Le/e/a/ControlChrome270$Tip;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "9ea646d7473c226943119b8e47c315585b00936fac2c95c8d2c530bf8a84010f"
+    },
+    "Le/e/a/ControlChrome270;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "74bd0217d51175667444e65d0770a31c075af83a9d0d21a95061eb9c2f889481"
+    },
+    "Le/e/a/IconMotion265$0;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "214f843628da4b46530af1e008949360392e2665ce47d29d42371ec0f522d6cf"
+    },
+    "Le/e/a/IconMotion265$1;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "880357b1c0f4cff6d3d436087d8ada9dceeeafe73daaeb6e07ebccb5661de1d2"
+    },
+    "Le/e/a/IconMotion265$Track$1;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "0c5dc36adf1ba7dd05ce58d48731802fb5b5fbff64c5f4d7f16ade999d1db7e0"
+    },
+    "Le/e/a/IconMotion265$Track;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "883d17540a7336d8280a24f73087b86bac899680f3504e860cdf6fd3a3cd8b54"
+    },
+    "Le/e/a/IconMotion265;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "46898fe48417173d4dc6baf97e6ac6cb4dbe086039f52b912001c2c7b2d9b550"
+    },
+    "Le/e/a/ShortsChrome274$Anchor;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "ea934e77f8e2d81185ed379cb82dbff2b7ba35f02dcf50419edf7e16f2eef262"
+    },
+    "Le/e/a/ShortsChrome274$Clear;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "6aee1ed46b69cc1a5dce2e2006a460300fa926beb8ff5d64cee971432a779409"
+    },
+    "Le/e/a/ShortsChrome274$Overlay;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "aaf6a50d079b7ee0723389605b6ea76e0132e74466d198ce95686c16db650fb7"
+    },
+    "Le/e/a/ShortsChrome274;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "8f524a655ee14f692fa82f1ec0e286abb4752fc5ad0ded8cfb0eeb98d26f5091"
+    },
+    "Le/e/a/ShortsPlayer276$Layout;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "37c46256d0234ee942520ed1dc0013dd970d9d35232517345a64607f3c6d37f9"
+    },
+    "Le/e/a/ShortsPlayer276;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "feadc10f102bb7260476ad9137ffe58ee2761c35924b7564f0c2a0191a1ca802"
+    }
+  },
+  "historical_batches": {
+    "v2.7.1-dev.1": [
+      "CommentSearch268.java"
+    ],
+    "v2.7.1-dev.2": [
+      "CommentSearch268.java",
+      "ControlChrome270.java",
+      "IconMotion265.java"
+    ],
+    "v2.7.1-dev.3": [
+      "AppBarMotion273.java"
+    ],
+    "v2.7.1-dev.4": [
+      "ControlChrome270.java",
+      "ShortsCard274.java",
+      "ShortsChrome274.java"
+    ],
+    "v2.7.1-dev.5": [
+      "ControlChrome270.java",
+      "IconMotion265.java"
+    ],
+    "v2.7.1-dev.6": [
+      "ControlChrome270.java",
+      "ShortsCard274.java",
+      "ShortsChrome274.java",
+      "ShortsPlayer276.java"
+    ],
+    "v2.7.1-dev.7": [
+      "ShortsCard274.java",
+      "ShortsChrome274.java",
+      "ShortsPlayer276.java"
+    ]
+  },
+  "historical_security_sources": {
+    "v2.6.5-dev.16": [
+      "IconMotion265.java"
+    ],
+    "v2.6.5-dev.17": [
+      "IconMotion265.java"
+    ],
+    "v2.6.8-dev.15": [
+      "CommentSearch268.java",
+      "ControlChrome270.java"
+    ]
+  },
+  "program_classes": [
+    "e/e/a/AppBarMotion273.class",
+    "e/e/a/ControlChrome270$Glyph.class",
+    "e/e/a/ControlChrome270$Tip.class",
+    "e/e/a/ControlChrome270.class",
+    "e/e/a/IconMotion265$1.class",
+    "e/e/a/IconMotion265$Track$1.class",
+    "e/e/a/IconMotion265$Track.class",
+    "e/e/a/IconMotion265.class",
+    "e/e/a/ShortsChrome274$Anchor.class",
+    "e/e/a/ShortsChrome274$Clear.class",
+    "e/e/a/ShortsChrome274$Overlay.class",
+    "e/e/a/ShortsChrome274.class",
+    "e/e/a/ShortsPlayer276$Layout.class",
+    "e/e/a/ShortsPlayer276.class"
+  ],
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "sources": {
+    "AppBarMotion273": {
+      "historical_source": {
+        "path": "porting/revisions/v2.7.1-dev.3/java/e/e/a/AppBarMotion273.java",
+        "sha256": "50ebe582fd7fe2e99a7bf8274d086cc8c9b4ca9ce3c88f9285e68467b47c173b"
+      },
+      "source": {
+        "path": "porting/source-ownership/java/e/e/a/AppBarMotion273.java",
+        "sha256": "50ebe582fd7fe2e99a7bf8274d086cc8c9b4ca9ce3c88f9285e68467b47c173b"
+      }
+    },
+    "ControlChrome270": {
+      "historical_source": {
+        "path": "porting/revisions/v2.7.1-dev.6/java/e/e/a/ControlChrome270.java",
+        "sha256": "0f7a15b470a7532e02bf134ba4f7ad3beb2e9a5e7be422facc17d25223a233ea"
+      },
+      "source": {
+        "path": "porting/source-ownership/java/e/e/a/ControlChrome270.java",
+        "sha256": "0f7a15b470a7532e02bf134ba4f7ad3beb2e9a5e7be422facc17d25223a233ea"
+      }
+    },
+    "IconMotion265": {
+      "historical_source": {
+        "path": "porting/revisions/v2.7.1-dev.5/java/e/e/a/IconMotion265.java",
+        "sha256": "2cc138cb12ce6f7301b0504ace7261f16ba696ace61efd051a74916f362616f3"
+      },
+      "source": {
+        "path": "porting/source-ownership/java/e/e/a/IconMotion265.java",
+        "sha256": "2cc138cb12ce6f7301b0504ace7261f16ba696ace61efd051a74916f362616f3"
+      }
+    },
+    "ShortsChrome274": {
+      "historical_source": {
+        "path": "porting/revisions/v2.7.1-dev.7/java/e/e/a/ShortsChrome274.java",
+        "sha256": "6287816e37206c0a06f7fa4a3548e43be564410f38fa8372624fce0f82f51bb4"
+      },
+      "source": {
+        "path": "porting/source-ownership/java/e/e/a/ShortsChrome274.java",
+        "sha256": "6287816e37206c0a06f7fa4a3548e43be564410f38fa8372624fce0f82f51bb4"
+      }
+    },
+    "ShortsPlayer276": {
+      "historical_source": {
+        "path": "porting/revisions/v2.7.1-dev.7/java/e/e/a/ShortsPlayer276.java",
+        "sha256": "846310643596d7214182a7b07f6828be4961bf32e7f00d89ec1de76d48447238"
+      },
+      "source": {
+        "path": "porting/source-ownership/java/e/e/a/ShortsPlayer276.java",
+        "sha256": "846310643596d7214182a7b07f6828be4961bf32e7f00d89ec1de76d48447238"
+      }
+    }
+  },
+  "synthetic_aliases": {
+    "Le/e/a/ControlChrome270$Tip$1;": "Le/e/a/ControlChrome270$Tip$0;",
+    "Le/e/a/IconMotion265$2;": "Le/e/a/IconMotion265$0;"
+  },
+  "version": "2.7.3-dev.2"
+}

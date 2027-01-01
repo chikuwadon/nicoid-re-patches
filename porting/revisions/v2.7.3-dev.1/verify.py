@@ -14,19 +14,19 @@ def advance(lock,rows):
         need(old is None or old['after']==row['before'],'inherited owner mismatch '+owner)
         lock['owners']['helper'][owner]={'before':old['before'] if old else row['before'],'after':row['after']}
 
-def main(parent,cache,candidate):
+def main(parent,cache,candidate,*,version=VERSION,lock_path=None,extra_checks=()):
     need(sha(parent)==BASE,'wrong public stable parent')
-    lock=json.loads((HERE/'candidate.json').read_text())
+    lock=json.loads((lock_path or HERE/'candidate.json').read_text())
     need(sha(candidate)==lock['mpp'] and candidate.stat().st_size==lock['bytes'],'unreviewed candidate')
     need(set(lock['owners'])=={CARD,NEW,VER},'invalid mixed owner scope')
-    verify_members(parent,candidate)
+    verify_members(parent,candidate,version=version)
     cumulative=json.loads((REV/'v2.7.1-release/candidate.json').read_text())
     stable=json.loads((REV/'v2.7.2-release/verification-lock.json').read_text())
     need(stable['sha256']==BASE and set(stable['owners'])=={'Le/e/a/SettingsBackup;',VER},'wrong import fix baseline')
     advance(cumulative,stable['owners']);advance(cumulative,lock['owners'])
     cumulative['mpp']=lock['mpp']
     previous=module('accepted2710',REV/'v2.7.1-dev.10/reproduce.py')
-    previous.base4.VERSION=VERSION
+    previous.base4.VERSION=version
     accepted_plan=previous.plan
     def plan():
         p,native=accepted_plan()
@@ -40,7 +40,7 @@ def main(parent,cache,candidate):
     with tempfile.TemporaryDirectory(dir=candidate.parent) as t:
         path=Path(t)/'mixed-regression-lock.json';path.write_text(json.dumps(cumulative))
         verifier.main(ancestor,cache,candidate,lock_path=path,registry_stages=((NEW,),),
-            extra_checks=(HERE/'tests/verify_mixed.py',))
+            extra_checks=(HERE/'tests/verify_mixed.py',*extra_checks))
     projector=test_inputs(cache,json.loads(CACHE_MANIFEST.read_text()))
     run(sys.executable,'-B',REV/'v2.7.2-dev.1/tests/run.py',candidate,projector,cache)
     run(sys.executable,'-B',ROOT/'porting/source-ownership/test_owner.py')

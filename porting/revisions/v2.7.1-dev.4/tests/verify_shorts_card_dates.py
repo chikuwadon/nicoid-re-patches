@@ -80,12 +80,14 @@ with tempfile.TemporaryDirectory(dir=candidate.parent) as t:
     if is_zipfile(candidate):
         with ZipFile(candidate) as z:data=z.read('nicoid/helpers.mpe')
     else:data=candidate.read_bytes()
-    names=set()
-    for c in DexFile(data).classes:
+    names=set();kt='e/e/a/ShortsPostedTime272Kt';classes=DexFile(data).classes
+    names_in_dex={c.name.decode('ascii') for c in classes}
+    for c in classes:
         n=c.name.decode('ascii')
-        if n.split('$')[0]!='e/e/a/ShortsCard274':continue
+        if n.split('$')[0]!='e/e/a/ShortsCard274' and n!=kt:continue
         c.parseData();p=out/(n+'.class');p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(writeclass.toClassFile(c,options.NONE));names.add(n)
     expected={'e/e/a/ShortsCard274'+suffix for suffix in ('','$Grid','$BottomInk','$Thumbnail')}
+    if kt in names_in_dex:expected.add(kt)
     assert names==expected,(names,expected)
     api=cache/'deps/api28.jar'
     subprocess.run(['java','-jar',str(cache/'deps/ecj.jar'),'-8','-nowarn','-proc:none','-cp',str(out)+':'+str(api),'-d',str(test),str(src),str(boundary)],check=True)

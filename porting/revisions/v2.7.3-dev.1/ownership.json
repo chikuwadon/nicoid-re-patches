@@ -1,0 +1,52 @@
+{
+  "base": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+  "compile_only": [
+    "projected parent ABI",
+    "pinned host Kotlin stdlib",
+    "Android API28"
+  ],
+  "historical_java": "porting/revisions/v2.7.1-dev.7/java/e/e/a/ShortsCard274.java",
+  "java_authoritative_input": "java/e/e/a/ShortsCard274.java",
+  "kotlin_authoritative_input": "kotlin/e/e/a/ShortsPostedTime272.kt",
+  "new_registration": [
+    "Le/e/a/ShortsPostedTime272Kt;"
+  ],
+  "permitted_java_method_delta": [
+    "parse(Ljava/lang/String;)Ljava/lang/String;"
+  ],
+  "program": {
+    "Le/e/a/ShortsCard274$BottomInk;": {
+      "after": "f46ae059dda0ceff21c547e27dca5013f55972520321b8c5e0893fc9d232d6d9",
+      "before": "f46ae059dda0ceff21c547e27dca5013f55972520321b8c5e0893fc9d232d6d9"
+    },
+    "Le/e/a/ShortsCard274$Grid;": {
+      "after": "0911a3bf4a77b4518a9fb1b5a9d47198426487b376928000f4fcc8e62f114064",
+      "before": "0911a3bf4a77b4518a9fb1b5a9d47198426487b376928000f4fcc8e62f114064"
+    },
+    "Le/e/a/ShortsCard274$Thumbnail;": {
+      "after": "399a0721baad4cca85bf06eeaae81279eee3a673b4ac6838c22edff293b2c6c2",
+      "before": "399a0721baad4cca85bf06eeaae81279eee3a673b4ac6838c22edff293b2c6c2"
+    },
+    "Le/e/a/ShortsCard274;": {
+      "after": "5eef8fd012377a690cac009a5a79f22fab8a9dca5d5cf90fcb0d8fc356991c3f",
+      "before": "42aadabc1fe8507878257f220ac28886402434a6a1c06bbe866459ad53df77b5"
+    },
+    "Le/e/a/ShortsPostedTime272Kt;": {
+      "after": "e82a9d3396d93f7f293eea14be7e1f8c5ee34cd704c271e843c519c7a8fecc79",
+      "before": null
+    }
+  },
+  "registry_parent": {
+    "count": 1840,
+    "host": "007840ad19de7825472515260c363677df212956ae95ffe892ff68a8043b82f9",
+    "ops": 574,
+    "root": "08575b5eda503d38ec89326ae0f0a0edd6c0b690204f59fb1661a39efe085e72",
+    "set": "c69aba9fb00d67c9b0294257de1e2740336da0147114bc09c860beb8717a0811"
+  },
+  "schema": 1,
+  "sources": {
+    "java/e/e/a/ShortsCard274.java": "c66087a6a88fc316f73a830fb9baa04ec3fbc53187de4fb2e576e6b860b5b362",
+    "kotlin/e/e/a/ShortsPostedTime272.kt": "7c4185f695ba242e3b86acd25488364b12f152dcc9896c54f7210ea653b41e5d"
+  },
+  "version": "2.7.3-dev.1"
+}

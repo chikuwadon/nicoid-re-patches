@@ -4,14 +4,17 @@ owner=(Path(__file__).resolve().parent/'source-owner.txt').read_text().strip()
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'porting/revisions'/('v'+owner)))
 from reproduce import *
 
-def registry_audit(source,candidate,cache,area,root_pair):
+def registry_audit(source,candidate,cache,area,root_pair,append_stages=()):
     reg=module('strict274',DEV3/'registry_current.py')
     p,old_p=plan();new=set(p['helper_add'])|set(old_p['helper_add'])
     a,b=[(tree/(reg.REG+'.smali')).read_text() for tree in root_pair]
     original,op=reg.extract(a);final,fp=reg.extract(b)
     need(len(original)==1829 and op==563 and reg.hashset(original)==reg.SET and final==original|new and fp==op+len(new),'new helper registry mismatch')
     marker='    invoke-static {v0}, Ljava/util/Collections;->unmodifiableSet(Ljava/util/Set;)Ljava/util/Set;\n\n    move-result-object v0\n\n    sput-object v0, L'+reg.REG+';->ADDED221:Ljava/util/Set;'
-    insert=''.join('    const-string v3, "'+n+'"\n\n    invoke-virtual {v0, v3}, Ljava/util/TreeSet;->add(Ljava/lang/Object;)Z\n\n' for n in sorted(new))
+    later=[n for stage in append_stages for n in sorted(stage)]
+    need(len(later)==len(set(later)) and set(later)<=new,'unexpected additional registry stage')
+    order=sorted(new-set(later))+later
+    insert=''.join('    const-string v3, "'+n+'"\n\n    invoke-virtual {v0, v3}, Ljava/util/TreeSet;->add(Ljava/lang/Object;)Z\n\n' for n in order)
     need(a.count(marker)==1 and a.replace(marker,insert+marker)==b,'unexpected Manager registry edit')
     asm=module('asm_audit273',REV/'v2.6.4-dev.20/registry_asm.py')
     tool=area/'registry-audit';tool.mkdir()
@@ -20,7 +23,7 @@ def registry_audit(source,candidate,cache,area,root_pair):
     old.write_bytes(source.read(reg.REG+'.class'));after.write_bytes(candidate.read(reg.REG+'.class'));items.write_text('\n'.join(sorted(new))+'\n')
     run('java','-Xmx240m','-cp',cp,'JvmRegistryAudit',old,after,items)
     print('PASS both exact helper registries, native donor types excluded')
-def main(parent,cache,candidate,lock_path=None):
+def main(parent,cache,candidate,lock_path=None,*,registry_stages=(),extra_checks=()):
     need(parent.stat().st_size==BYTES and sha(parent)==BASE,'public parent')
     lock=json.loads((lock_path or HERE/'candidate.json').read_text());need(sha(candidate)==lock['mpp'],'candidate SHA')
     verify_members(parent,candidate,lock['members'])
@@ -45,7 +48,7 @@ def main(parent,cache,candidate,lock_path=None):
                 run('java','-Xmx300m','-cp',cp,BAK,'d','-a','26','-j','1',d,'-o',tree);root_pair.append(tree)
             ca,cb=map(census,root_pair)
             need(ca.keys()==cb.keys() and {k for k in ca if ca[k]!=cb[k]}=={pin.TYPE,'Lapp/nicoid/patches/LegacyOkHttpPrune262;'},'unrelated Manager loader changes')
-            registry_audit(source,z,cache,area,root_pair)
+            registry_audit(source,z,cache,area,root_pair,registry_stages)
         c=area/'comments';c.mkdir()
         run(sys.executable,'-B',DEV2/'verify_previous_comments.py',candidate,cache,c,after['helper'])
         for folder in (DEV2/'tests',DEV3/'tests',DEV4/'tests',DEV5/'tests',DEV6/'tests',DEV7/'tests',DEV8/'tests',PREV/'tests',HERE/'tests'):
@@ -60,5 +63,7 @@ def main(parent,cache,candidate,lock_path=None):
                 # updated 100/5 fixture and exact structural threshold gates.
                 if check.parent==DEV7/'tests' and check.name in ('verify_feed.py','verify_feed_host.py','verify_shorts_followup.py'):continue
                 run(sys.executable,'-B',check,parent,candidate,cache,after['helper'],after['material'],after['native'])
+        for check in extra_checks:
+            run(sys.executable,'-B',check,parent,candidate,cache,after['helper'],after['material'],after['native'])
     print('PASS integrated FPS and Shorts 100-item prefetch/feed/list/playback, shared motion, app-bar and inherited actual MPP behavior')
 if __name__=='__main__':main(*map(Path,sys.argv[1:]))

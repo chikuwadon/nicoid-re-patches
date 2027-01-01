@@ -1,5 +1,5 @@
 from pathlib import Path
-import os,sys
+import os,sys,shutil
 from reproduce import ROOT,DEV2,DEV3,run,inputs,prepare_sources,base2,prior,module,plan,shorts_overlays,abi_roots
 def main(work,android,previous,cache,javac):
     work.mkdir(parents=True,exist_ok=False)
@@ -18,7 +18,14 @@ def main(work,android,previous,cache,javac):
     new_stubs=sorted(x for x in (Path(__file__).resolve().parent/'compile-only').rglob('*.java'))
     sup=area/'supplemental';sup.mkdir();out=area/'compiled';out.mkdir()
     prefix=[javac,'-source','8','-target','8','-g:none','-encoding','UTF-8','-proc:none']
-    deps=[current,path,cache/'deps/api28.jar']
+    trace=module('mixed_source_trace',ROOT/'porting/source-ownership/mixed_trace.py')
+    new_sources,mixed=trace.select(ROOT,work,new_sources)
+    deps=([mixed] if mixed else [])+[current,path,cache/'deps/api28.jar']
     if new_stubs:run(*prefix,'-cp',os.pathsep.join(map(str,deps)),'-d',sup,*new_stubs)
     if new_sources:run(*prefix,'-cp',os.pathsep.join(map(str,[sup,*deps])),'-d',out,*new_sources)
+    if mixed:
+        for rel in sorted(trace.CLASSES):
+            target=out/rel;target.parent.mkdir(parents=True,exist_ok=True)
+            if target.exists():raise ValueError('competing historical Java owner')
+            shutil.copyfile(mixed/rel,target)
 if __name__=='__main__':main(*map(Path,sys.argv[1:]))

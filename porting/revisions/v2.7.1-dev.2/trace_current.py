@@ -18,7 +18,7 @@ def main(work,android,previous,cache,javac):
     if contract['version']=='2.7.1' or (recipe/'ownership.json').exists():
         selected=module('canonical_source_ownership',ROOT/'porting/source-ownership/owner.py').load(ROOT,recipe)
         selected.compile_search(compiler,cache,search,javac=javac)
-    elif contract['public_parent']['version']=='2.7.1':
+    elif contract['public_parent']['version'] in ('2.7.1','2.7.2'):
         selected=module('canonical_source_ownership',ROOT/'porting/source-ownership/owner.py').load(
             ROOT,ROOT/'porting/canonical/2.7.1',inherited=True)
         selected.compile_search(compiler,cache,search,javac=javac)

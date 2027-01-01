@@ -142,7 +142,7 @@ def source_files(directory='java'):
     need(all(p.resolve()==p and p.is_file() for p in files),'unsafe source path')
     return files
 
-def make_abi(roots,work):
+def make_abi(roots,work,*,constants=()):
     # Preserve all owners from each DEX and reject conflicting definitions.
     abi=work/'abi';abi.mkdir();seen=set()
     for key in KEYS:
@@ -160,7 +160,7 @@ def make_abi(roots,work):
             dest.parent.mkdir(parents=True,exist_ok=True)
             os.link(f,dest)
     stub=work/'compiler-only.jar'
-    run(sys.executable,'-B',REV/'v2.6.5-dev.12/compile_abi.py',ROOT/'porting/tools/helper_compile_stubs.py',abi,stub)
+    run(sys.executable,'-B',REV/'v2.6.5-dev.12/compile_abi.py',ROOT/'porting/tools/helper_compile_stubs.py',abi,stub,*constants)
     return stub
 
 def compile_sources(roots,work,cache,*,javac=None):

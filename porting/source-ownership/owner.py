@@ -71,9 +71,20 @@ class Ownership:
             # A later source recipe may inherit the published, verified family
             # without rebuilding or migrating its Java implementation.
             baseline = data["baseline"]
-            need(contract["public_parent"]["version"] == baseline["version"] == manifest.parent.name and
-                 contract["public_parent"]["sha256"] == baseline["mpp_sha256"],
-                 "inherited source ownership baseline drift")
+            need(baseline["version"] == manifest.parent.name, "invalid inherited source recipe")
+            parent = contract["public_parent"]
+            direct = parent["version"] == baseline["version"] and parent["sha256"] == baseline["mpp_sha256"]
+            if not direct:
+                # This reviewed stable bridge changes only SettingsBackup and
+                # the version owner. The mixed builder also independently
+                # checks the family definition hashes in the actual parent.
+                bridge = read_json(root / "porting/revisions/v2.7.2-release/verification-lock.json")
+                need(parent["version"] == "2.7.2" and baseline["version"] == "2.7.1" and
+                     bridge["sha256"] == parent["sha256"] and
+                     bridge["regression_parent"]["sha256"] == baseline["parent_sha256"] and
+                     set(bridge["owners"]) == {"Le/e/a/SettingsBackup;", "Le/e/a/PatchVersion237;"} and
+                     not set(bridge["owners"]) & set(data["types"]),
+                     "inherited source ownership baseline drift")
             contract = {"version": baseline["version"], "sha256": baseline["mpp_sha256"],
                         "public_parent": {"sha256": baseline["parent_sha256"]},
                         "source_owner": (manifest.parent / "source-owner.txt").read_text().strip()}

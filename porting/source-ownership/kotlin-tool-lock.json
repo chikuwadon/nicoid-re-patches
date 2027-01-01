@@ -1,0 +1,50 @@
+{
+  "annotations": {
+    "bytes": 17536,
+    "maven": "org/jetbrains/annotations/13.0/annotations-13.0.jar",
+    "official_checksum": "sha1:919f0dfe192fb4e063e7dacadee7f8bb9a2672a9",
+    "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+  },
+  "kotlin-build-tools-api": {
+    "bytes": 468126,
+    "maven": "org/jetbrains/kotlin/kotlin-build-tools-api/2.4.21/kotlin-build-tools-api-2.4.21.jar",
+    "official_checksum": "sha1:f5fd68c20ba38519b91ab2411b004a1730453d6f",
+    "sha256": "c5cd6a49bd072b529ae10809111c16a7aa0f92147e95d288354017fd65799461"
+  },
+  "kotlin-compiler-embeddable": {
+    "bytes": 58593291,
+    "maven": "org/jetbrains/kotlin/kotlin-compiler-embeddable/2.4.21/kotlin-compiler-embeddable-2.4.21.jar",
+    "official_checksum": "sha1:3cd9c37c505fb9879e03ebeaf91d9c9500ab6eca",
+    "sha256": "ef19419c765e7ac8404465fa026ca8fc4dbb8a822de0fc79aa53c8dce29f1d02"
+  },
+  "kotlin-daemon-embeddable": {
+    "bytes": 393410,
+    "maven": "org/jetbrains/kotlin/kotlin-daemon-embeddable/2.4.21/kotlin-daemon-embeddable-2.4.21.jar",
+    "official_checksum": "sha1:5d9b0394b3ff65cd3dd33c6c31a2956b1d59885a",
+    "sha256": "7b3ef24674e5bcffcadfc4e43202ea314194939ecbcdd90a4770b2f1b04e0d07"
+  },
+  "kotlin-reflect": {
+    "bytes": 3038560,
+    "maven": "org/jetbrains/kotlin/kotlin-reflect/1.6.10/kotlin-reflect-1.6.10.jar",
+    "official_checksum": "sha1:1cbe9c92c12a94eea200d23c2bbaedaf3daf5132",
+    "sha256": "3277ac102ae17aad10a55abec75ff5696c8d109790396434b496e75087854203"
+  },
+  "kotlin-script-runtime": {
+    "bytes": 46533,
+    "maven": "org/jetbrains/kotlin/kotlin-script-runtime/2.4.21/kotlin-script-runtime-2.4.21.jar",
+    "official_checksum": "sha1:abc7ff9f7e229cb6bdfadad81e93c871e6cdde41",
+    "sha256": "a658cf5902a1525a06c264a5e42b437e97a6679ddeef8ca641246f270cf6a013"
+  },
+  "kotlin-stdlib": {
+    "bytes": 1853315,
+    "maven": "org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.jar",
+    "official_checksum": "sha1:c343e135bd1e7dd94b7ed76b4159068d888d09db",
+    "sha256": "bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3"
+  },
+  "kotlinx-coroutines-core-jvm": {
+    "bytes": 1548360,
+    "maven": "org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar",
+    "official_checksum": "sha256:9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5",
+    "sha256": "9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5"
+  }
+}

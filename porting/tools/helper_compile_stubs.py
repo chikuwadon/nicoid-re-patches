@@ -37,7 +37,14 @@ with ZipFile(out,'w') as jar:
    if 'interface' in words:f|=0x600
    return f
   fields=[]
-  for access,fn,desc in re.findall(r'^\.field (.*?) ([^\s:]+):([^\s=]+)',s,re.M):fields.append(u2(flags(access.split()))+u2(utf(fn))+u2(utf(desc))+u2(0))
+  for access,fn,desc in re.findall(r'^\.field (.*?) ([^\s:]+):([^\s=]+)',s,re.M):
+   f=flags(access.split());attributes=[];constant=globals().get('reviewed_constants',{}).get((name,fn,desc))
+   if constant is not None:
+    # The caller validated the exact parent DEX static-final constant. The
+    # optional attribute restores only its compile-time semantics.
+    f|=0x10;value=add(('i',constant),b'\x03'+struct.pack('>i',constant))
+    attributes.append(u2(utf('ConstantValue'))+u4(2)+u2(value))
+   fields.append(u2(f)+u2(utf(fn))+u2(utf(desc))+u2(len(attributes))+b''.join(attributes))
   methods=[]
   for access,mn,desc in re.findall(r'^\.method (?:(.*?) )?([^\s(]+)(\([^\n]+)',s,re.M):
    if mn=='<clinit>':continue

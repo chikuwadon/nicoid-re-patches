@@ -26,15 +26,16 @@ def extract(body):
         getattr(names,op)(item)
     return names,len(ops)
 
-def edit_registry(z,add,cache,work,cp,cls,run):
+def edit_registry(z,add,cache,work,cp,cls,run,*,parent_pin=None):
+    pin=parent_pin or {"root":BASE_ROOT,"host":BASE_HOST,"count":1829,"ops":563,"set":SET}
     data=z.read('classes.dex');host=z.read(REG+'.class')
-    need(sha(data)==BASE_ROOT and sha(host)==BASE_HOST and add,'wrong registry parent')
+    need(sha(data)==pin["root"] and sha(host)==pin["host"] and add,'wrong registry parent')
     source=work/'root.dex';source.write_bytes(data)
     tree=work/'registry-donor';typ='L'+REG+';'
     run('java','-Xmx320m','-cp',cp,BAK,'d','-a','26','-j','1','--classes',typ,source,'-o',tree)
     f=tree/(REG+'.smali');s=f.read_text()
     names,ops=extract(s)
-    need(len(names)==1829 and ops==563 and hashset(names)==SET and names.isdisjoint(add),'registry input set drift')
+    need(len(names)==pin["count"] and ops==pin["ops"] and hashset(names)==pin["set"] and names.isdisjoint(add),'registry input set drift')
     wrap='    invoke-static {v0}, Ljava/util/Collections;->unmodifiableSet(Ljava/util/Set;)Ljava/util/Set;\n\n    move-result-object v0\n\n    sput-object v0, L'+REG+';->ADDED221:Ljava/util/Set;'
     need(s.count(wrap)==1,'ambiguous registry anchor')
     edited=s.replace(wrap,''.join('    const-string v3, "'+n+'"\n\n    invoke-virtual {v0, v3}, Ljava/util/TreeSet;->add(Ljava/lang/Object;)Z\n\n' for n in sorted(add))+wrap)
@@ -47,7 +48,7 @@ def edit_registry(z,add,cache,work,cp,cls,run):
     tool=asm.compile_tool(rev/'v2.6.4-dev.10/RegistryEditor.java',cache,cls,lambda *args:run('java',*args))
     before=work/'registry-old.class';after=work/'registry-new.class';lst=work/'registry-additions.txt'
     before.write_bytes(host);lst.write_text('\n'.join(sorted(add))+'\n')
-    run('java','-Xmx240m','-cp',tool,'RegistryEditor',before,after,lst,hashset(target),'1829','563',SET)
+    run('java','-Xmx240m','-cp',tool,'RegistryEditor',before,after,lst,hashset(target),str(pin['count']),str(pin['ops']),pin['set'])
     donor=work/'registry-donor.dex';output=work/'registry-output.dex';plan=work/'registry.tsv'
     plan.write_text(typ+'\treplace\n')
     run('java','-Xmx320m','-cp',cp,SM,'a','-a','26','-j','1',tree,'-o',donor)

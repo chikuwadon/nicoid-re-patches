@@ -1,7 +1,7 @@
 """Branch-only validation: immutable parent, no uploads, no promotion."""
-import argparse,json,tempfile
+import argparse,json,os
 from pathlib import Path
-from reproduce import ROOT,HERE,REV,base,base_raw,overlay,sha,need,previous,compile_bridge
+from reproduce import ROOT,HERE,REV,base,base_raw,overlay,sha,need,previous,run,ADDED
 from edit import controller,HELPER
 import importlib.util
 spec=importlib.util.spec_from_file_location("isolated_playback_verify",HERE/"verify_playback_tab.py")
@@ -19,9 +19,17 @@ def main(cache,work,javac=None):
         area=work/'public';area.mkdir()
         roots=previous.inputs(parent,area,cp)
         helper=roots['helper'][0]
-        donor=work/'donor';dest=donor/(HELPER+'.smali');dest.parent.mkdir(parents=True)
-        dest.write_text(controller((helper/(HELPER+'.smali')).read_text()))
-        compile_bridge(helper,donor,cache,work,cp,javac)
+        # Preserve the complete inherited ABI for javac, including both
+        # controller interfaces and their enclosing hierarchy. It remains
+        # compiler-only and must never be added to the candidate DEX.
+        controller_file=helper/(HELPER+'.smali')
+        controller_file.write_text(controller(controller_file.read_text()))
+        abi=previous.prior.make_abi(roots,work)
+        program=work/'program';program.mkdir()
+        run(javac,'--release','8','-g:none','-encoding','UTF-8','-proc:none',
+            '-cp',os.pathsep.join(map(str,[abi,cache/'deps/api28.jar'])),
+            '-d',program,HERE/'java/e/e/a/PlaybackTabReturn.java')
+        need({'L'+p.relative_to(program).as_posix()[:-6]+';' for p in program.rglob('*.class')}==ADDED,'unexpected traced program definitions')
         print('PASS playback-tab Java source traced')
         return
     accepted=base_raw(parent,cache,work/'accepted')

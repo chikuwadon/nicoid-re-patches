@@ -3,7 +3,10 @@ import argparse,json,tempfile
 from pathlib import Path
 from reproduce import ROOT,HERE,REV,base,base_raw,overlay,sha,need,previous,compile_bridge
 from edit import controller,HELPER
-from verify import verify
+import importlib.util
+spec=importlib.util.spec_from_file_location("isolated_playback_verify",HERE/"verify_playback_tab.py")
+verifier=importlib.util.module_from_spec(spec);spec.loader.exec_module(verifier)
+verify=verifier.verify
 
 def main(cache,work,javac=None):
     ci=base.module('isolated_tab_ci',ROOT/'porting/patcher-compat/ci/current_build.py')

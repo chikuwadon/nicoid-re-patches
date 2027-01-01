@@ -21,7 +21,8 @@ def require(ok, msg):
 def run(*args):
     subprocess.run(list(map(str,args)),check=True)
 
-def build(parent,cache,out):
+def build(parent,cache,out,*,version="2.7.2-dev.1",expected=CANDIDATE,dex_sha="07af29c6a7411e1b4778d2045b8bbebf4858e1c74f06db6e30591f43d59052c9",version_patch=None):
+    require(version in ("2.7.2-dev.1","2.7.2"),"invalid promotion version")
     require(sha(parent)==BASE,"incorrect public parent")
     require(not out.exists(),"candidate exists")
     pins=json.loads((REV/"v2.6.3-dev.4/inputs.json").read_text())
@@ -40,12 +41,12 @@ def build(parent,cache,out):
             run("java","-cp",cp,"com.android.tools.smali.baksmali.Main","d","-a","28","-j","1","--classes",types,old,"-o",before)
             for name in OWNERS:
                 rel=Path("e/e/a")/(name+".smali");dst=after/rel;dst.parent.mkdir(parents=True,exist_ok=True)
-                run("patch","--batch","--forward","--fuzz=0","--silent","-o",dst,before/rel,HERE/"patches"/(name+".patch"))
+                run("patch","--batch","--forward","--fuzz=0","--silent","-o",dst,before/rel,(version_patch if name=="PatchVersion237" and version_patch is not None else HERE/"patches"/(name+".patch")))
             run("java","-cp",cp,"com.android.tools.smali.smali.Main","a","-a","28","-j","1",after,"-o",donor)
             run("java","-jar",cache/"deps/ecj.jar","-17","-proc:none","-cp",cp,"-d",tool,REV/"v2.6.3-dev.9/OverlayDex9.java")
             plan=work/"plan.tsv";plan.write_text("".join("Le/e/a/"+n+";\treplace\n" for n in OWNERS))
             run("java","-Xmx512m","-cp",str(tool)+os.pathsep+cp,"OverlayDex9","28",old,donor,plan,new)
-            require(sha(new)=="07af29c6a7411e1b4778d2045b8bbebf4858e1c74f06db6e30591f43d59052c9","unexpected DEX")
+            require(sha(new)==dex_sha,"unexpected DEX")
             candidate=work/"candidate.mpp"
             with ZipFile(candidate,"w") as target:
                 for entry in source.infolist():
@@ -55,12 +56,12 @@ def build(parent,cache,out):
                     elif entry.filename==MANIFEST:
                         old_version=b"\r\nVersion: 2.7.1\r\n"
                         require(data.count(old_version)==1,"manifest version anchor")
-                        data=data.replace(old_version,b"\r\nVersion: 2.7.2-dev.1\r\n")
+                        data=data.replace(old_version,("\r\nVersion: "+version+"\r\n").encode())
                     target.writestr(copy.copy(entry),data)
             with ZipFile(candidate) as z:
                 require(z.testzip() is None and z.namelist()==source.namelist(),"candidate inventory")
                 require({n for n in z.namelist() if z.read(n)!=source.read(n)}=={MEMBER,MANIFEST},"unexpected payload edits")
-            require(sha(candidate)==CANDIDATE,"candidate hash mismatch")
+            require(sha(candidate)==expected,"candidate hash mismatch")
             os.replace(candidate,out)
     print("PASS local reproducible candidate",sha(out))
 

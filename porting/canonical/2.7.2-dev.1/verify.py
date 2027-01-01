@@ -15,8 +15,8 @@ def load(name,path):
     spec=importlib.util.spec_from_file_location(name,path)
     obj=importlib.util.module_from_spec(spec);spec.loader.exec_module(obj);return obj
 
-def main(parent,cache,candidate):
-    lock=json.loads((OWNER/'verification-lock.json').read_text())
+def main(parent,cache,candidate,*,verification_lock=None,version="2.7.2-dev.1"):
+    lock=json.loads((verification_lock or OWNER/'verification-lock.json').read_text())
     need(digest(candidate)==lock['sha256'],'unapproved private candidate')
     with ZipFile(parent) as a,ZipFile(candidate) as b:
         need(a.namelist()==b.namelist() and b.testzip() is None,'archive inventory')
@@ -31,7 +31,7 @@ def main(parent,cache,candidate):
         stable['owners']['helper'][owner]={'before':old['before'] if old else row['before'],'after':row['after']}
     stable['mpp']=lock['sha256']
     previous=load('approved2710',DEV/'reproduce.py')
-    previous.base4.VERSION='2.7.2-dev.1'
+    previous.base4.VERSION=version
     sys.modules['reproduce']=previous
     verifier=load('previous_verify',ROOT/'porting/canonical/2.7.1-dev.10/verify.py')
     grandparent=fetch(cache,lock['regression_parent'])

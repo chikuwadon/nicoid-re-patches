@@ -22,6 +22,18 @@ where p = c.getFile().getRelativePath() and
     p.matches("%/e/e/a/RuntimeLogic274.java") and
       (c.getName() = "randomRank" or c.getName() = "commentCount" or
        c.getName() = "folderMiddle" or c.getName() = "canMoveInto" or c.getName() = "wraps") or
+    p.matches("%/source-ownership/java/batch3/e/e/a/CommentSearchUi268.java") and
+      c.getDeclaringType().getName() = "Glyph" and c.getName() = "draw" or
+    p.matches("%/e/e/a/CatalogLogic275.java") and
+      (c.getName() = "fold" or c.getName() = "match" or c.getName() = "normalize" or
+       c.getName() = "outside" or c.getName() = "tailPadding" or c.getName() = "currentGroup" or c.getName() = "changed") or
+    p.matches("%/e/e/a/ShortsLogic275.java") and
+      (c.getName() = "thumbnail" or c.getName() = "nextAnchor") or
+    p.matches("%/source-ownership/fragments/batch3/java/e/e/a/ModernShorts.java") and
+      (c instanceof Constructor and
+        (c.getDeclaringType().getName() = "Item" or c.getDeclaringType().getName() = "Feed" or
+         c.getDeclaringType().getName() = "Home" or c.getDeclaringType().getName() = "State") or
+        c.getDeclaringType().getName() = "Result" and c.getName() = "done") or
     c instanceof Constructor and
       (p.matches("%/source-ownership/fragments/java/e/e/a/ModernShorts.java") and
         (c.getDeclaringType().getName() = "Item" or c.getDeclaringType().getName() = "Feed") or

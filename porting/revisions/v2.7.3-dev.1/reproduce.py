@@ -135,7 +135,7 @@ def raw(parent,cache,work,out,*,ui=None,extra_ui=(),leaves=None,version=VERSION,
     replacements={CARD,VER};additions={NEW}
     if leaves is not None:
         area=work/'runtime-leaves';area.mkdir()
-        leaves.apply(roots,donor,cache,area,cp,prior,run)
+        leaves.apply(roots,donor,cache,area,cp,prior,run,abi=abi)
         replacements|=leaves.replacements;additions|=leaves.additions
     for group in ui_groups:group.verify_donors((donor,))
     tool=work/'tool';tool.mkdir()

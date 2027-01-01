@@ -1,0 +1,132 @@
+{
+  "accepted_candidate": "79eb3d24b9cf9e67244b1463d9dc7bddf30b2a05421ab7efee6307c70097f2a6",
+  "definitions": {
+    "Le/e/a/CommentSearchUi268$0;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "3e62686cdc9e286240439e6baa740bf092aaa62ffca66f4867c4b84e9a651dec"
+    },
+    "Le/e/a/CommentSearchUi268$Glyph;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "5c22adb6269f3b377b178a185fcfed967a87e33cd43072b5697be97b4ffa0222"
+    },
+    "Le/e/a/CommentSearchUi268$State$0;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "b9fff1efe48059964f0e9f054dcbeb378d330fe0ea34452b9aef5cac637d2115"
+    },
+    "Le/e/a/CommentSearchUi268$State$1;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "abb752b2e239cb2cfa2897c876c4645bcc7737ae7753f939e30c334ba9bc083c"
+    },
+    "Le/e/a/CommentSearchUi268$State$2;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "348ebd9b3ea91fa9968fd77edf7f9043d96aaf4d56ed9d82c17e8ccf1e7213a7"
+    },
+    "Le/e/a/CommentSearchUi268$State;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "4d50446cdf243895e10144d16b54520f78f65076585e271415b406193ce5116d"
+    },
+    "Le/e/a/CommentSearchUi268;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "f219c74cfccce99713feaba5434e89ebf9fffc5a96779564327daccc53bfbb8a"
+    }
+  },
+  "generated_patches": {
+    "Le/e/a/CommentSearchUi268$State;": {
+      "after": "6886f3287e1e9a2755bb102420de3b186e1e832a659af81f0c653431115fed48",
+      "before": "3c0306a9ae112403aa0751d072b12cc519ccd355a676d782b37b40b392de3236",
+      "kind": "historical-smali-overlay",
+      "patch": {
+        "path": "porting/revisions/v2.7.1-dev.2/patches/helpers/CommentSearchUi268$State.patch",
+        "sha256": "eb2d800412aaf52f8d76199a21fe8576334b63db33c00bce0c9221200f867265"
+      }
+    }
+  },
+  "program_classes": [
+    "e/e/a/CommentSearchUi268$Glyph.class",
+    "e/e/a/CommentSearchUi268$State$1.class",
+    "e/e/a/CommentSearchUi268$State.class",
+    "e/e/a/CommentSearchUi268.class"
+  ],
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 3,
+  "sources": {
+    "CommentSearchUi268": {
+      "edits": [
+        {
+          "after": "    private static final class Glyph extends Drawable{\n        final Paint p=new Paint(3);final int color;boolean close;View owner;\n        Glyph(int color){this.color=color;}\n        public void draw(Canvas c) {\n            Rect b=getBounds();\n            float x=b.exactCenterX(),y=b.exactCenterY(),r=Math.min(b.width(),b.height())/3.8f;\n            float f=IconMotion265.fraction(owner,IconMotion265.SEARCH,close?1:0);\n            p.setColor(color);p.setStrokeWidth(Math.max(1f,r/5f));p.setStrokeCap(Paint.Cap.ROUND);p.setStyle(Paint.Style.STROKE);\n            if(f<=0f){c.drawCircle(x-r/3f,y-r/3f,r,p);c.drawLine(x+.4f*r,y+.4f*r,x+1.4f*r,y+1.4f*r,p);return;}\n            if(f>=1f){c.drawLine(x-r,y-r,x+r,y+r,p);c.drawLine(x+r,y-r,x-r,y+r,p);return;}\n            float remaining=1f-f,from=(.4f-1.4f*f)*r,to=(1f+remaining*.4f)*r;\n            float offset=r*remaining/3f,cx=x-offset,cy=y-offset,rad=(1f-.4f*f)*r;\n            p.setAlpha(Math.round((float)Color.alpha(color)*remaining));\n            c.drawArc(cx-rad,cy-rad,cx+rad,cy+rad,45f+70f*f,360f*remaining,false,p);\n            p.setColor(color);\n            c.drawLine(x+from,y+from,x+to,y+to,p);\n            if(f>.13f){float cross=r*(f-.13f)/.87f;c.drawLine(x+cross,y-cross,x-cross,y+cross,p);}\n        }\n        public void setAlpha(int a){p.setAlpha(a);}public void setColorFilter(ColorFilter f){p.setColorFilter(f);}public int getOpacity(){return PixelFormat.TRANSLUCENT;}\n    }\n",
+          "before": "    private static final class Glyph extends Drawable{\n        final Paint p=new Paint(3);final int color;boolean close;\n        Glyph(int color){this.color=color;}\n        public void draw(Canvas c){Rect b=getBounds();float x=b.exactCenterX(),y=b.exactCenterY(),r=Math.min(b.width(),b.height())/3.8f;p.setColor(color);p.setStrokeWidth(Math.max(1,r/5f));p.setStrokeCap(Paint.Cap.ROUND);p.setStyle(Paint.Style.STROKE);if(close){c.drawLine(x-r,y-r,x+r,y+r,p);c.drawLine(x+r,y-r,x-r,y+r,p);}else{c.drawCircle(x-r/3,y-r/3,r,p);c.drawLine(x+r*.4f,y+r*.4f,x+r*1.4f,y+r*1.4f,p);}}\n        public void setAlpha(int a){p.setAlpha(a);}public void setColorFilter(ColorFilter f){p.setColorFilter(f);}public int getOpacity(){return PixelFormat.TRANSLUCENT;}\n    }\n"
+        }
+      ],
+      "historical_source": {
+        "path": "porting/source-ownership/java/e/e/a/CommentSearchUi268.java",
+        "sha256": "37e579ded54ef6160876723d6209222287a61b98c169e06c6e94bbb8fd4e21bf"
+      },
+      "source": {
+        "path": "porting/source-ownership/java/batch3/e/e/a/CommentSearchUi268.java",
+        "sha256": "b2d27950e2f90389756504f1d14e7351f0b3e138fc2ea92c4a2bca699ffd584b"
+      }
+    }
+  },
+  "supplemental_classes": [
+    "androidx/fragment/app/Fragment.class",
+    "e/e/a/CommentSearch268$TextOf.class",
+    "e/e/a/CommentSearch268.class"
+  ],
+  "supplemental_sources": [
+    {
+      "path": "porting/source-ownership/java/e/e/a/CommentSearch268.java",
+      "sha256": "612a53d581b1d9097a7f8c43916bd0c8b9b74ba6188ac59c1ca3410efd8380bf"
+    },
+    {
+      "path": "porting/revisions/v2.6.7-dev.1/menu/compile-only/androidx/fragment/app/Fragment.java",
+      "sha256": "fb5eb94c45f7aa2288edad8b97ba70d13c5bd7e968a64fb751eb89a5b9f21468"
+    }
+  ],
+  "supplemental_trace_only_classes": {},
+  "synthetic_aliases": {
+    "Le/e/a/CommentSearchUi268$1;": "Le/e/a/CommentSearchUi268$0;",
+    "Le/e/a/CommentSearchUi268$State$3;": "Le/e/a/CommentSearchUi268$State$0;",
+    "Le/e/a/CommentSearchUi268$State$4;": "Le/e/a/CommentSearchUi268$State$2;"
+  },
+  "trace_only_classes": {},
+  "version": "2.7.3-dev.5"
+}

@@ -1,0 +1,51 @@
+{
+  "accepted_candidate": "79eb3d24b9cf9e67244b1463d9dc7bddf30b2a05421ab7efee6307c70097f2a6",
+  "compile_only_abi": [
+    "Le/e/a/ModernShorts$Feed;",
+    "Le/e/a/ModernShorts$Home;",
+    "Le/e/a/ModernShorts$Item;",
+    "Le/e/a/ModernShorts$State;"
+  ],
+  "generated_sha256": "86407af1a5da79202faed3e756aa9386899f9173be93ba27b649e7e082fe1681",
+  "methods": {
+    "Le/e/a/ModernShorts;": {
+      "thumbnail(Lorg/json/JSONObject;Lorg/json/JSONObject;)Ljava/lang/String;": {
+        "after": "833d5bda91392484c93ba86878861fce76ce1e3018b20ddedc16ddd937b85da3",
+        "before": "56a72d94ee7209752b9ea05dbfca172c67176204a839b6202df4c6604c45abee",
+        "bridge": ".method private static thumbnail(Lorg/json/JSONObject;Lorg/json/JSONObject;)Ljava/lang/String;\n    .registers 3\n\n    invoke-static {p0, p1}, Le/e/a/ShortsLogic275;->thumbnail(Lorg/json/JSONObject;Lorg/json/JSONObject;)Ljava/lang/String;\n\n    move-result-object v0\n\n    return-object v0\n.end method"
+      }
+    },
+    "Le/e/a/ShortsBrowser;": {
+      "nextAnchor(Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)Ljava/lang/String;": {
+        "after": "23fae81f8e3354fd14aaef360ba69be44fadc9b266edf558eb035afbe949e943",
+        "before": "8429d27aac2d537fbe9cd43153b73163b827fbcc9ffe2a06fd221bb2ef7efdc7",
+        "bridge": ".method static nextAnchor(Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)Ljava/lang/String;\n    .registers 3\n\n    invoke-static {p0, p1}, Le/e/a/ShortsLogic275;->nextAnchor(Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)Ljava/lang/String;\n\n    move-result-object v0\n\n    return-object v0\n.end method"
+      }
+    }
+  },
+  "new_registration": [
+    "Le/e/a/ShortsLogic275;"
+  ],
+  "owner": "Le/e/a/ShortsLogic275;",
+  "owners": {
+    "Le/e/a/ModernShorts;": {
+      "after": "dca45eab80cae1ab4822371d6c5e72c8b874c3f6ee5efa388983a848454b92f5",
+      "before": "9ca8cfe39cf1e4d409b68f7f5e7fa681bca24a26afe9a5ce5a21ee6e39f40451"
+    },
+    "Le/e/a/ShortsBrowser;": {
+      "after": "02c01be678cb4b9dd448d6679bbf4a15c96963044869669993239e6a612929e4",
+      "before": "69deff299b075990ca8ede6999c79bd89448ea9d4f642956caf92edfa737e38f"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 2,
+  "source": {
+    "path": "porting/source-ownership/java/e/e/a/ShortsLogic275.java",
+    "sha256": "e7d244f1bcf7407a20403848e3ad8774852b029c2d56aa7eb81b58ce14e2cb4f"
+  },
+  "version": "2.7.3-dev.5"
+}

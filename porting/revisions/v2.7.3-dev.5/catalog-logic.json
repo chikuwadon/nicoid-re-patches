@@ -1,0 +1,70 @@
+{
+  "accepted_candidate": "79eb3d24b9cf9e67244b1463d9dc7bddf30b2a05421ab7efee6307c70097f2a6",
+  "generated_sha256": "5700fbb9602d785845b2ffc293e3c97f4cf226f74df86121c10ebfbfcad86b34",
+  "methods": {
+    "Le/e/a/CatalogReorder98;": {
+      "changed()Z": {
+        "after": "413e8f93768daf61531e96d7a2923b8ef5c267451bab7f7265b8a3bda9bfdeb9",
+        "before": "d775bbfabfde37415fe338a65a84e12a703ca23f2f17b9a4fa91c60870e9d951",
+        "bridge": ".method changed()Z\n    .registers 4\n\n    .line 39\n    iget-object v0, p0, Le/e/a/CatalogReorder98;->moves:Ljava/util/LinkedHashMap;\n\n    iget-object v1, p0, Le/e/a/CatalogReorder98;->shown:Ljava/util/ArrayList;\n\n    iget-object v2, p0, Le/e/a/CatalogReorder98;->original:Ljava/util/ArrayList;\n\n    invoke-static {v0, v1, v2}, Le/e/a/CatalogLogic275;->changed(Ljava/util/LinkedHashMap;Ljava/util/ArrayList;Ljava/util/ArrayList;)Z\n\n    move-result v0\n\n    return v0\n.end method"
+      },
+      "currentGroup()Ljava/lang/String;": {
+        "after": "6802d362f23f6688bf453867e3a6cc7fbd49d3be96c7b246185599309918ad20",
+        "before": "fa7e389ef3c5baefd5a6cd99e3b481e1580543f887ea8b38cda334b6481053fb",
+        "bridge": ".method currentGroup()Ljava/lang/String;\n    .registers 2\n\n    .line 30\n    iget-object v0, p0, Le/e/a/CatalogReorder98;->owner:Ljava/lang/String;\n\n    invoke-static {v0}, Le/e/a/CatalogLogic275;->currentGroup(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    return-object v0\n.end method"
+      }
+    },
+    "Le/e/a/PlaylistCatalogD2;": {
+      "fold(Ljava/lang/String;)Ljava/lang/String;": {
+        "after": "960a232f06364a44021e38f30e2216cb7d9c6b7bb09c2c5e83f2f4061698ed26",
+        "before": "330691a41d55323282d07be71eed5da0baeffe76666f00463fbaf6605a88ab40",
+        "bridge": ".method static fold(Ljava/lang/String;)Ljava/lang/String;\n    .registers 2\n\n    .line 28\n    invoke-static {p0}, Le/e/a/CatalogLogic275;->fold(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    return-object v0\n.end method"
+      },
+      "match(Ljava/lang/String;Ljava/lang/String;)Z": {
+        "after": "3fe6b384dff6055fcad6ac4f1c3e4165316d116489a0c7ed32dfaaa702d4e1e3",
+        "before": "237f0880cf0f1e2e8396072b61acc31581891807028faba5baa402f1fe4f639d",
+        "bridge": ".method static match(Ljava/lang/String;Ljava/lang/String;)Z\n    .registers 3\n\n    .line 29\n    invoke-static {p0, p1}, Le/e/a/CatalogLogic275;->match(Ljava/lang/String;Ljava/lang/String;)Z\n\n    move-result v0\n\n    return v0\n.end method"
+      },
+      "normalize(Ljava/lang/String;)Ljava/lang/String;": {
+        "after": "739575427a957baaa6a63e36f8874b8ea61831bf4aacaa793df6ac4886928495",
+        "before": "d0abff73449e8cc564fb09b11a103e48241d6c3051a4c0e7ba0f2723c346e966",
+        "bridge": ".method static normalize(Ljava/lang/String;)Ljava/lang/String;\n    .registers 2\n\n    .line 19\n    invoke-static {p0}, Le/e/a/CatalogLogic275;->normalize(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    return-object v0\n.end method"
+      },
+      "outside(II)I": {
+        "after": "59ffa666da067577cbcd6badede411252e083e3b9cdb58bf2c95504d1ed0ae11",
+        "before": "9476d0a7934f8919a896726a0bb6b214b0e751608227c03ff2bfa3e8a3c17dda",
+        "bridge": ".method static outside(II)I\n    .registers 3\n\n    .line 103\n    invoke-static {p0, p1}, Le/e/a/CatalogLogic275;->outside(II)I\n\n    move-result v0\n\n    return v0\n.end method"
+      },
+      "tailPadding(IIIIZ)I": {
+        "after": "4c4b9235275f2603e8a80d7d7f831b71abc8d6510572d90e4ad59c6a35c2b292",
+        "before": "ea8c0bc2e4409dce22748a0fd0a5c63b437fffeac3300f776ef2050f82b3169a",
+        "bridge": ".method static tailPadding(IIIIZ)I\n    .registers 6\n\n    .line 105\n    invoke-static {p0, p1, p2, p3, p4}, Le/e/a/CatalogLogic275;->tailPadding(IIIIZ)I\n\n    move-result v0\n\n    return v0\n.end method"
+      }
+    }
+  },
+  "new_registration": [
+    "Le/e/a/CatalogLogic275;"
+  ],
+  "owner": "Le/e/a/CatalogLogic275;",
+  "owners": {
+    "Le/e/a/CatalogReorder98;": {
+      "after": "8d6445d8cfe8475d071c20b7da39ce0f155557c935efdd47c6f8e8d208258b0e",
+      "before": "ec2f198b23c756c979c408746ecd9fd5de9d3b8750ebbf30ba44d5b28111da5f"
+    },
+    "Le/e/a/PlaylistCatalogD2;": {
+      "after": "231db929376370311b195a26726b081d29e8b06f91c930a60e5bd8b67ccd4ee8",
+      "before": "ddcb8b3fc136ed1d914ecbf07ea57e6bd933fa9d06413362315cdf941031d486"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/java/e/e/a/CatalogLogic275.java",
+    "sha256": "49426d2802d342c49d0474fb3fbcefe7a64ce9054a881ead88c0068e527473e1"
+  },
+  "version": "2.7.3-dev.5"
+}

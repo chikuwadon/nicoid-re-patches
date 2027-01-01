@@ -63,3 +63,18 @@ annotations must match the accepted parent, and its final raw definition
 is retained. No additional runtime registration, libraries or classes
 are allowed. Future modifications require new reviewed ownership/definition
 pins, not disabling the existing comparisons.
+
+## Phase 4 batch 3 — disjoint leaf succession and nested owners
+
+[v2.7.3-dev.5](../revisions/v2.7.3-dev.5/README.md) extends the exact nested
+fragment declarations with the three Shorts data types and moves Glyph
+to a Java-only owner while retaining the explicitly pinned State patch.
+The current source paths replace the prior current owners rather than
+introduce duplicate traces. Independently owned pure leaf stages may
+share a surrounding Smali class only with disjoint method signatures,
+the exact preceding whole-class hash, and verification of every
+inherited/current method and final class. The compiler-only ABI for
+Shorts is limited to its four declared actual parent types, checked
+against the generated class references; it is never included in the
+program. The current build and actual CodeQL extraction consume the
+same reviewed owner contracts.

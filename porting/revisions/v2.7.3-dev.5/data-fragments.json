@@ -1,0 +1,80 @@
+{
+  "accepted_candidate": "79eb3d24b9cf9e67244b1463d9dc7bddf30b2a05421ab7efee6307c70097f2a6",
+  "definitions": {
+    "Le/e/a/CatalogReorder98$Item;": {
+      "dex": "helper",
+      "generated_sha256": "1063e7f6ba571d38356e0750b65072bc87212c64ae0f0ee1cdac5aff0f54f5e8",
+      "registration": "inherited-absent",
+      "sha256": "3449539be754d7370fcf882e5feeefb60c4ffb70702551507b152147cba379df",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/ModernShorts$Feed;": {
+      "dex": "helper",
+      "generated_sha256": "f1fe4abcacd95e082080bd6f5108422cb649eabcd06fe018783c02ea8186e75c",
+      "registration": "inherited-absent",
+      "sha256": "82e950f0178e2285631a24e9d463d844835676374a8847c73529f7b079963203",
+      "synthetic_constructor": "(Le/e/a/ModernShorts$Feed;)V"
+    },
+    "Le/e/a/ModernShorts$Home;": {
+      "dex": "helper",
+      "generated_sha256": "367bf47c098d9a189fcd7962f62f2d00c621b294a641eff8bc7f873278c1b056",
+      "registration": "inherited-absent",
+      "sha256": "1eea9c2fc984a7e6da8777cf151e2460b5e5b9e0ec0365e2c034b5dce9a0f6b7",
+      "synthetic_constructor": "(Le/e/a/ModernShorts$Home;)V"
+    },
+    "Le/e/a/ModernShorts$Item;": {
+      "dex": "helper",
+      "generated_sha256": "a96cfc63b61e2fd6265aa961bd8975f914ce1e19aca7fd09bf4db69bd9923994",
+      "registration": "inherited-absent",
+      "sha256": "e2e404a0bfd6b9d46195bf79aa12ce72ff1c81fa3411dafb8a44f765e88194d9",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/ModernShorts$Result;": {
+      "dex": "helper",
+      "generated_sha256": "f2ba2e4cdc74ed453a51b14a3f8c281cfe45ea12ea347f9d7d8348ed97ea7241",
+      "registration": "inherited-absent",
+      "sha256": "f2ba2e4cdc74ed453a51b14a3f8c281cfe45ea12ea347f9d7d8348ed97ea7241",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/ModernShorts$State;": {
+      "dex": "helper",
+      "generated_sha256": "68893d5c8ceb607b99df99836ca7963f0f4f8b9bd95561e3c5a2d5710788aaaa",
+      "registration": "inherited-absent",
+      "sha256": "3f08970e4dc82830f2815c87775828adee6ac2ce600083004ace7ecb1b93afc5",
+      "synthetic_constructor": "(Le/e/a/ModernShorts$State;)V"
+    },
+    "Le/e/a/PlaylistCatalogD2$Entry;": {
+      "dex": "helper",
+      "generated_sha256": "568ac2eca37ef5a6b38aac10f78aa0348f33cbbbb768e421ae3e0fc9054ce694",
+      "registration": "inherited-present",
+      "sha256": "e49f379b6cbe4570f49c6383e33db7efc49d850455c2d9d7fbc39245d73413c6",
+      "synthetic_constructor": ""
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "shell_classes": [
+    "e/e/a/CatalogReorder98.class",
+    "e/e/a/ModernShorts.class",
+    "e/e/a/PlaylistCatalogD2.class"
+  ],
+  "sources": {
+    "CatalogReorder98": {
+      "path": "porting/source-ownership/fragments/java/e/e/a/CatalogReorder98.java",
+      "sha256": "c365f886e470cb8eaed5c2fe328d8b1c4776881e2732b72fb50e7cb051331c28"
+    },
+    "ModernShorts": {
+      "path": "porting/source-ownership/fragments/batch3/java/e/e/a/ModernShorts.java",
+      "sha256": "669b3ac9b9c111cd32c08d11f59d7ab1f670c8354144b893b3e07ce615386a9b"
+    },
+    "PlaylistCatalogD2": {
+      "path": "porting/source-ownership/fragments/java/e/e/a/PlaylistCatalogD2.java",
+      "sha256": "80e96ded7bd68cd9b14d56a03909046ffdd2bced05a304f9ff89f6ced861d70b"
+    }
+  },
+  "version": "2.7.3-dev.5"
+}

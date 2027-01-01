@@ -23,8 +23,9 @@ class JavaFragments:
                  set(row)=={'sha256','generated_sha256','synthetic_constructor','dex','registration'} and
                  row['dex']=='helper' and row['registration'] in ('inherited-present','inherited-absent') and
                  all(re.fullmatch('[0-9a-f]{64}',row[x]) for x in ('sha256','generated_sha256')) and
-                 row['synthetic_constructor'] in ('', '(Le/e/a/ModernShorts$Feed;)V') and
-                 (not row['synthetic_constructor'] or typ=='Le/e/a/ModernShorts$Feed;'),
+                 (not row['synthetic_constructor'] or
+                  typ in {'Le/e/a/ModernShorts$Feed;','Le/e/a/ModernShorts$Home;','Le/e/a/ModernShorts$State;'} and
+                  row['synthetic_constructor']=='('+typ+')V'),
                  'invalid fragment definition '+typ)
         self.classes={smali_rel(n).removesuffix('.smali')+'.class' for n in self.defs}
         need(not self.classes&self.shells,'compile-only shell leaked into program')

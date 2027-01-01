@@ -1,0 +1,75 @@
+--- generated
++++ accepted
+@@ -188 +188 @@
+-    if-lt v1, v3, :cond_17d
++    if-lt v1, v3, :cond_17e
+@@ -210 +210,3 @@
+-    invoke-static {v3, v5, v4}, Le/e/a/IconMotion265;->baseline(Landroid/view/View;II)V
++    const/4 v6, 0x0
++
++    invoke-static {v3, v5, v6}, Le/e/a/IconMotion265;->baseline(Landroid/view/View;II)V
+@@ -376 +378 @@
+-    :goto_13f
++    :goto_140
+@@ -381 +383 @@
+-    if-lt p1, p2, :cond_147
++    if-lt p1, p2, :cond_148
+@@ -385,3 +387,3 @@
+-    goto :goto_153
+-
+-    :cond_147
++    goto :goto_154
++
++    :cond_148
+@@ -394 +396 @@
+-    if-eqz p3, :cond_17a
++    if-eqz p3, :cond_17b
+@@ -398,3 +400,3 @@
+-    if-nez p3, :cond_17a
+-
+-    :goto_153
++    if-nez p3, :cond_17b
++
++    :goto_154
+@@ -435 +437 @@
+-    :cond_17a
++    :cond_17b
+@@ -438,3 +440,3 @@
+-    goto :goto_13f
+-
+-    :cond_17d
++    goto :goto_140
++
++    :cond_17e
+@@ -447 +449 @@
+-    if-eqz v5, :cond_197
++    if-eqz v5, :cond_198
+@@ -465 +467 @@
+-    :cond_197
++    :cond_198
+@@ -741,9 +743,9 @@
+-    .registers 3
+-
+-    iget-object p1, p0, Le/e/a/CommentSearchUi268$State;->icon:Landroid/widget/ImageButton;
+-
+-    sget v0, Le/e/a/IconMotion265;->SEARCH:I
+-
+-    iget-boolean p0, p0, Le/e/a/CommentSearchUi268$State;->open:Z
+-
+-    invoke-static {p1, v0, p0}, Le/e/a/IconMotion265;->baseline(Landroid/view/View;II)V
++    .registers 5
++
++    iget-object v0, p0, Le/e/a/CommentSearchUi268$State;->icon:Landroid/widget/ImageButton;
++
++    sget v1, Le/e/a/IconMotion265;->SEARCH:I
++
++    iget-boolean v2, p0, Le/e/a/CommentSearchUi268$State;->open:Z
++
++    invoke-static {v0, v1, v2}, Le/e/a/IconMotion265;->baseline(Landroid/view/View;II)V
+@@ -1026,3 +1028,3 @@
+-    sget v1, Le/e/a/IconMotion265;->SEARCH:I
+-
+-    invoke-static {v0, v1, v2}, Le/e/a/IconMotion265;->state(Landroid/view/View;II)V
++    sget v3, Le/e/a/IconMotion265;->SEARCH:I
++
++    invoke-static {v0, v3, v2}, Le/e/a/IconMotion265;->state(Landroid/view/View;II)V

@@ -1,0 +1,58 @@
+{
+  "accepted_candidate": "bdad1e6bd745890719d4314d476940040ef2b5c0f35ed1856ac5480205817f9f",
+  "compile_only_abi": [
+    "Le/e/a/ModernShorts$Home;",
+    "Le/e/a/ModernShorts$State;"
+  ],
+  "generated_sha256": "c48ee04581435170f13d019f8a547ef1c23c4009d131c9892ce1ae25ed401b10",
+  "methods": {
+    "Le/e/a/ModernShorts;": {
+      "active(Landroid/app/Activity;)Z": {
+        "after": "d085bca4812a2fd4db23a99150677d3ae8765757e08a8e44ce6675e973b61cdb",
+        "before": "8a894ee487a08ce58be5ad84c0da4d275621503137d68fe54a3129fc1c66185e",
+        "bridge": ".method public static active(Landroid/app/Activity;)Z\n    .registers 3\n\n    sget-object v0, Le/e/a/ModernShorts;->STATES:Ljava/util/WeakHashMap;\n\n    invoke-static {v0, p0}, Le/e/a/ShortsViewLogic277;->active(Ljava/util/WeakHashMap;Landroid/app/Activity;)Z\n\n    move-result v0\n\n    return v0\n.end method"
+      },
+      "color(Landroid/content/Context;II)I": {
+        "after": "8c1f4a2a89f80a403daabbb74b118d0b03a725fb5e6fa00ea2e1533e76d63605",
+        "before": "9b110d60f375292803af0cc73e515a0742fb7302dd1b0b5e487a75baf45c83e9",
+        "bridge": ".method private static color(Landroid/content/Context;II)I\n    .registers 4\n\n    invoke-static {p0, p1, p2}, Le/e/a/ShortsViewLogic277;->color(Landroid/content/Context;II)I\n\n    move-result v0\n\n    return v0\n.end method"
+      },
+      "cooldown277(Le/e/a/ModernShorts$Home;)V": {
+        "after": "2660993f970099ddf76ea3c66e5c7538d8fba424d7fdcd07000f2ad0bf33208e",
+        "before": "6bd17dcb8450d6e0fbd4c124d35fb9f78a3e723c69f0c24f9436d7c5aa9864de",
+        "bridge": ".method private static cooldown277(Le/e/a/ModernShorts$Home;)V\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/ShortsViewLogic277;->cooldown(Le/e/a/ModernShorts$Home;)V\n\n    return-void\n.end method"
+      },
+      "dp(Landroid/content/Context;I)I": {
+        "after": "d21835a0c94367f0c9f5c48bb3ee386063f7baf7b8c12ac8f7a12fc056dcd4cf",
+        "before": "f167028420a00882d22adf1eeae15ad1a80a64f59d109fed149f0f2f4d569b7a",
+        "bridge": ".method private static dp(Landroid/content/Context;I)I\n    .registers 3\n\n    invoke-static {p0, p1}, Le/e/a/ShortsViewLogic277;->dp(Landroid/content/Context;I)I\n\n    move-result v0\n\n    return v0\n.end method"
+      },
+      "tint(Landroid/content/Context;Landroid/widget/ProgressBar;)V": {
+        "after": "87b3bf190b2282e19264e351f1b2d2767a995fe1a91a2d9be6236beaee62f296",
+        "before": "cd3a5dbc926611922432334c37f1ddcc4fca922deccffd553eee3ad31e106d77",
+        "bridge": ".method private static tint(Landroid/content/Context;Landroid/widget/ProgressBar;)V\n    .registers 2\n\n    invoke-static {p0, p1}, Le/e/a/ShortsViewLogic277;->tint(Landroid/content/Context;Landroid/widget/ProgressBar;)V\n\n    return-void\n.end method"
+      }
+    }
+  },
+  "new_registration": [
+    "Le/e/a/ShortsViewLogic277;"
+  ],
+  "owner": "Le/e/a/ShortsViewLogic277;",
+  "owners": {
+    "Le/e/a/ModernShorts;": {
+      "after": "dcef4e8316b118a2e9491afde6eb190b6dd8c5c593baf807ac69bea7319cda83",
+      "before": "eeb3feb78207d9701ec60e66daa99ea411a37d3ff202c9d875e79a3f3b12e960"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 2,
+  "source": {
+    "path": "porting/source-ownership/java/e/e/a/ShortsViewLogic277.java",
+    "sha256": "ad0e31d9c00cea6bcf94b903b69ff11b8be2821b342716466b071fe95f600aff"
+  },
+  "version": "2.7.3-dev.7"
+}

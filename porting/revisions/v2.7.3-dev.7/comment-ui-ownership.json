@@ -1,0 +1,152 @@
+{
+  "accepted_candidate": "bdad1e6bd745890719d4314d476940040ef2b5c0f35ed1856ac5480205817f9f",
+  "definitions": {
+    "Le/e/a/CommentSearchUi268$0;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "3e62686cdc9e286240439e6baa740bf092aaa62ffca66f4867c4b84e9a651dec"
+    },
+    "Le/e/a/CommentSearchUi268$Glyph;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "5c22adb6269f3b377b178a185fcfed967a87e33cd43072b5697be97b4ffa0222"
+    },
+    "Le/e/a/CommentSearchUi268$State$0;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "b9fff1efe48059964f0e9f054dcbeb378d330fe0ea34452b9aef5cac637d2115"
+    },
+    "Le/e/a/CommentSearchUi268$State$1;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "abb752b2e239cb2cfa2897c876c4645bcc7737ae7753f939e30c334ba9bc083c"
+    },
+    "Le/e/a/CommentSearchUi268$State$2;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "348ebd9b3ea91fa9968fd77edf7f9043d96aaf4d56ed9d82c17e8ccf1e7213a7"
+    },
+    "Le/e/a/CommentSearchUi268$State;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "4d50446cdf243895e10144d16b54520f78f65076585e271415b406193ce5116d"
+    },
+    "Le/e/a/CommentSearchUi268;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "f219c74cfccce99713feaba5434e89ebf9fffc5a96779564327daccc53bfbb8a"
+    }
+  },
+  "generated_patches": {
+    "Le/e/a/CommentSearchUi268$State;": {
+      "after": "4d50446cdf243895e10144d16b54520f78f65076585e271415b406193ce5116d",
+      "before": "5d3ac1dc00a0ef5d1e26acd099441c6cd5553fb210614c65a060b99562602a3c",
+      "kind": "register-or-debug-normalization",
+      "patch": {
+        "path": "porting/revisions/v2.7.3-dev.7/comment-state-registers.patch",
+        "sha256": "c3ae784cdf15800bb69e14cbdbaec107e0b7825c2c0cedd61a7297331386bff1"
+      },
+      "proof": {
+        "path": "porting/revisions/v2.7.3-dev.7/tests/verify_comment_state_registers.py",
+        "sha256": "943196d1f17b7a1b81768a013485bc42716a8093777423068c4d0ca22e142724"
+      }
+    }
+  },
+  "program_classes": [
+    "e/e/a/CommentSearchUi268$Glyph.class",
+    "e/e/a/CommentSearchUi268$State$1.class",
+    "e/e/a/CommentSearchUi268$State.class",
+    "e/e/a/CommentSearchUi268.class"
+  ],
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 3,
+  "sources": {
+    "CommentSearchUi268": {
+      "edits": [
+        {
+          "after": "icon=new ImageButton(c);glyph.owner=icon;int role=IconMotion265.SEARCH;IconMotion265.baseline(icon,role,0);icon.setImageDrawable(IconMotion265.wrap(icon,glyph,role));",
+          "before": "icon=new ImageButton(c);icon.setImageDrawable(IconMotion265.wrap(icon,glyph,IconMotion265.TAG));"
+        },
+        {
+          "after": "glyph.close=true;ImageButton target=icon;IconMotion265.state(target,IconMotion265.SEARCH,1);target.invalidate();",
+          "before": "glyph.close=true;icon.invalidate();"
+        },
+        {
+          "after": "glyph.close=false;ImageButton target=icon;IconMotion265.state(target,IconMotion265.SEARCH,0);target.invalidate();icon.setContentDescription(LocalNgUi268.tr(list.getContext(),\"\u30b3\u30e1\u30f3\u30c8\u691c\u7d22\",\"Search comments\",\"\u641c\u5c0b\u7559\u8a00\"));InputMethodManager",
+          "before": "glyph.close=false;icon.invalidate();icon.setContentDescription(LocalNgUi268.tr(list.getContext(),\"\u30b3\u30e1\u30f3\u30c8\u691c\u7d22\",\"Search comments\",\"\u641c\u5c0b\u7559\u8a00\"));InputMethodManager"
+        },
+        {
+          "after": "public void onViewAttachedToWindow(View v){IconMotion265.baseline(icon,IconMotion265.SEARCH,open?1:0);}",
+          "before": "public void onViewAttachedToWindow(View v){}"
+        },
+        {
+          "after": "glyph.close=false;ImageButton target=icon;IconMotion265.baseline(target,IconMotion265.SEARCH,0);target.invalidate();",
+          "before": "glyph.close=false;icon.invalidate();"
+        }
+      ],
+      "historical_source": {
+        "path": "porting/source-ownership/java/batch3/e/e/a/CommentSearchUi268.java",
+        "sha256": "b2d27950e2f90389756504f1d14e7351f0b3e138fc2ea92c4a2bca699ffd584b"
+      },
+      "source": {
+        "path": "porting/source-ownership/java/batch5/e/e/a/CommentSearchUi268.java",
+        "sha256": "42702f4b91b51890e93ed50344df643dd8ab763ce494aa733c3df986713189ae"
+      }
+    }
+  },
+  "supplemental_classes": [
+    "androidx/fragment/app/Fragment.class",
+    "e/e/a/CommentSearch268$TextOf.class",
+    "e/e/a/CommentSearch268.class"
+  ],
+  "supplemental_sources": [
+    {
+      "path": "porting/source-ownership/java/e/e/a/CommentSearch268.java",
+      "sha256": "612a53d581b1d9097a7f8c43916bd0c8b9b74ba6188ac59c1ca3410efd8380bf"
+    },
+    {
+      "path": "porting/revisions/v2.6.7-dev.1/menu/compile-only/androidx/fragment/app/Fragment.java",
+      "sha256": "fb5eb94c45f7aa2288edad8b97ba70d13c5bd7e968a64fb751eb89a5b9f21468"
+    }
+  ],
+  "supplemental_trace_only_classes": {},
+  "synthetic_aliases": {
+    "Le/e/a/CommentSearchUi268$1;": "Le/e/a/CommentSearchUi268$0;",
+    "Le/e/a/CommentSearchUi268$State$3;": "Le/e/a/CommentSearchUi268$State$0;",
+    "Le/e/a/CommentSearchUi268$State$4;": "Le/e/a/CommentSearchUi268$State$2;"
+  },
+  "trace_only_classes": {},
+  "version": "2.7.3-dev.7"
+}

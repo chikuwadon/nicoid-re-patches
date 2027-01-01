@@ -19,6 +19,9 @@ class JavaFamilies:
                 'definitions','program_classes','trace_only_classes','synthetic_aliases'}
         expected=common|({'historical_batches','historical_security_sources'} if d.get('schema')==1 else
                          {'generated_patches','supplemental_sources','supplemental_classes','supplemental_trace_only_classes'} if d.get('schema')==3 else set())
+        if 'source_debug' in d:
+            need(d['schema']==3 and d['source_debug'] is True and set(d['sources'])=={'SelectionSurface263'},'unreviewed Java debug source owner')
+            expected.add('source_debug')
         need(set(d) == expected and d['schema'] in (1,2,3) and d['public_parent'] == parent and d['accepted_candidate'] == accepted,
              'Java family baseline drift')
         self.sources = []
@@ -75,11 +78,14 @@ class JavaFamilies:
         for typ,row in sorted(self.patches.items()):
             fields={'before','after','patch','kind'}
             if row.get('kind')=='register-or-debug-normalization':fields.add('proof')
+            if row.get('kind')=='historical-overlay-chain':
+                need(typ=='Le/e/a/SelectionSurface263;' and d.get('source_debug') is True,'unreviewed historical chain owner')
+                fields.remove('patch');fields.add('proof')
             need(typ not in self.aliases and set(row)==fields and
-                 row['kind'] in ('historical-smali-overlay','register-or-debug-normalization') and
+                 row['kind'] in ('historical-smali-overlay','register-or-debug-normalization','historical-overlay-chain') and
                  row['before']!=row['after'] and all(re.fullmatch('[0-9a-f]{64}',row[x]) for x in ('before','after')),
                  'invalid scoped generated patch '+typ)
-            checked_file(root,row['patch'])
+            if 'patch' in row:checked_file(root,row['patch'])
             if 'proof' in row:checked_file(root,row['proof'])
         self.supplemental=[checked_file(root,row) for row in d.get('supplemental_sources',[])]
         self.supplemental_classes=set(d.get('supplemental_classes',[]))
@@ -97,7 +103,7 @@ class JavaFamilies:
         need(not (trace_abi or supplemental_reuse) or javac is not None,'trace-only ABI forbidden for production')
         out=work/'program';out.mkdir()
         prefix=[javac,'-source','8','-target','8'] if javac else ['java','-jar',cache/'deps/ecj.jar','-8','-nowarn']
-        args=(*prefix,'-g:none','-encoding','UTF-8','-proc:none')
+        args=(*prefix,'-g:lines,source' if self.data.get('source_debug') else '-g:none','-encoding','UTF-8','-proc:none')
         self.compiled_abi=()
         if self.supplemental:
             supplement=work/'supplemental';supplement.mkdir()
@@ -140,7 +146,7 @@ class JavaFamilies:
             for name,h in self.trace_only.items():
                 need(digest(out/name)==h,'trace-only synthetic definition drift '+name)
 
-    def verify_generated(self, decoded, parent, *, runner=None, canonicalize=None):
+    def verify_generated(self, decoded, parent, *, runner=None, canonicalize=None, cache=None):
         files={f.relative_to(decoded).as_posix() for f in decoded.rglob('*.smali')}
         need(files=={smali_rel(t) for t in (self.defs.keys()-self.aliases.values())|self.aliases.keys()},
              'unexpected generated Java family inventory')
@@ -160,9 +166,13 @@ class JavaFamilies:
             for typ,row in sorted(self.patches.items()):
                 g=decoded/smali_rel(typ);dest=g.with_suffix('.patched')
                 need(digest(g)==row['before'] and not dest.exists(),'generated patch base drift '+typ)
-                if 'proof' in row:
-                    runner(sys.executable,'-B',checked_file(self.root,row['proof']),g,parent/smali_rel(typ))
-                runner('patch','--batch','--forward','--silent','--fuzz=0','-o',dest,g,checked_file(self.root,row['patch']))
+                if row['kind']=='historical-overlay-chain':
+                    need(cache is not None,'missing checked history tool cache')
+                    runner(sys.executable,'-B',checked_file(self.root,row['proof']),g,parent/smali_rel(typ),self.root,cache,dest)
+                else:
+                    if 'proof' in row:
+                        runner(sys.executable,'-B',checked_file(self.root,row['proof']),g,parent/smali_rel(typ))
+                    runner('patch','--batch','--forward','--silent','--fuzz=0','-o',dest,g,checked_file(self.root,row['patch']))
                 need(digest(dest)==row['after'],'generated patch result drift '+typ)
                 dest.replace(g)
             decoded=canonicalize(decoded)

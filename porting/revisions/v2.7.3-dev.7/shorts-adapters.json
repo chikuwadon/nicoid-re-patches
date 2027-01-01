@@ -1,0 +1,63 @@
+{
+  "accepted_candidate": "bdad1e6bd745890719d4314d476940040ef2b5c0f35ed1856ac5480205817f9f",
+  "adapter_proof": {
+    "path": "porting/revisions/v2.7.3-dev.7/tests/verify_glyph_trace.py",
+    "sha256": "c0a42e1fdf5431b1bb3851273cb9cd3e5787c4bcebcc0ea6fc0b4036918d074b"
+  },
+  "definitions": {
+    "Le/e/a/ShortsBrowser$1;": {
+      "comparison": "adapter-trace",
+      "dex": "helper",
+      "generated_sha256": "a8fe761b90832fb6eb83785c5cf1cc265363e3237793f22c0fbac303672ac917",
+      "registration": "inherited-absent",
+      "sha256": "8ab44ccfa09e036e0b0926f47f16d97a54c20dc717049229333dff0288bb2ea1",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/ShortsBrowser$Cards;": {
+      "comparison": "adapter-trace",
+      "dex": "helper",
+      "generated_sha256": "3bd152196369402a08ec55780b006832ccfac882f803e08752cdf36c46b2a848",
+      "registration": "inherited-absent",
+      "sha256": "d2bd68df731e282963d1be7f1ba54b1f6c496395b08bd2875d79daefb04d4da5",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/ShortsBrowser$OrderRows;": {
+      "comparison": "adapter-trace",
+      "dex": "helper",
+      "generated_sha256": "f86f3cb9c64767483ddbe9b264430e4dbbde75cafe5ce4b5fa795e611c04a3e8",
+      "registration": "inherited-absent",
+      "sha256": "b6226c0908c17a8d0cd38158e9f7aa618427589d8a6800cbaad14fc45b8e5739",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/ShortsBrowser$SearchGlyph;": {
+      "comparison": "adapter-trace",
+      "dex": "helper",
+      "generated_sha256": "8369d34b614de7ab8198ec26e1e0c363463eeb4fa8788712628c2df4eda99fed",
+      "registration": "inherited-absent",
+      "sha256": "74a19fb522b34cc76c145cc4881e1aa9978e45b894e93e7015a5dc5cac3a46e4",
+      "synthetic_constructor": ""
+    }
+  },
+  "extra_shell_classes": [
+    "e/e/a/ShortsBrowser$Card.class",
+    "e/e/a/ShortsBrowser$OrderRow.class"
+  ],
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 2,
+  "shell_classes": [
+    "e/e/a/ShortsBrowser.class",
+    "e/e/a/ShortsBrowser$Card.class",
+    "e/e/a/ShortsBrowser$OrderRow.class"
+  ],
+  "sources": {
+    "ShortsBrowser": {
+      "path": "porting/source-ownership/fragments/batch5/java/e/e/a/ShortsBrowser.java",
+      "sha256": "f9a19d4a22556c357cc6075d79ca52a92dbbff7af029183792eb7db57a884e3a"
+    }
+  },
+  "version": "2.7.3-dev.7"
+}

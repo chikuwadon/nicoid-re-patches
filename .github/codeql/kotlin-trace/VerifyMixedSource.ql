@@ -46,6 +46,26 @@ where p = c.getFile().getRelativePath() and
        (c.getDeclaringType().getName() = "Cards" or c.getDeclaringType().getName() = "OrderRows")) or
     p.matches("%/source-ownership/fragments/batch4/java/e/e/a/ShortsBrowser.java") and
       (c.getName() = "onScroll" or c.getName() = "onScrollStateChanged") or
+    p.matches("%/source-ownership/java/batch5/e/e/a/CommentSearchUi268.java") and
+      (c.getDeclaringType().getName() = "Glyph" and c.getName() = "draw" or
+       c.getDeclaringType().getName() = "State" and
+         (c.getName() = "open" or c.getName() = "close" or c.getName() = "onViewDetachedFromWindow")) or
+    p.matches("%/source-ownership/java/e/e/a/SelectionSurface263.java") and
+      (c.getName() = "source" or c.getName() = "draw" or c.getName() = "wrap") or
+    p.matches("%/e/e/a/ShortsViewLogic277.java") and
+      (c.getName() = "active" or c.getName() = "cooldown" or c.getName() = "dp" or c.getName() = "color" or c.getName() = "tint") or
+    c instanceof Constructor and
+      (p.matches("%/source-ownership/fragments/batch5/java/e/e/a/CatalogReorder98.java") and c.getDeclaringType().getName() = "Item" or
+       p.matches("%/source-ownership/fragments/batch5/java/e/e/a/PlaylistCatalogD2.java") and
+         (c.getDeclaringType().getName() = "Entry" or c.getDeclaringType().getName() = "Cover" or c.getDeclaringType().getName() = "Labels") or
+       p.matches("%/source-ownership/fragments/batch5/java/e/e/a/ShortsBrowser.java") and
+         (c.getDeclaringType().getName() = "Cards" or c.getDeclaringType().getName() = "OrderRows" or c.getDeclaringType().getName() = "SearchGlyph")) or
+    p.matches("%/source-ownership/fragments/batch5/java/e/e/a/CatalogReorder98.java") and
+      (c.getName() = "onItemSelected" or c.getName() = "onNothingSelected") or
+    p.matches("%/source-ownership/fragments/batch5/java/e/e/a/PlaylistCatalogD2.java") and
+      (c.getName() = "onClick" or c.getName() = "onTextChanged" or c.getName() = "onEditorAction") or
+    p.matches("%/source-ownership/fragments/batch5/java/e/e/a/ShortsBrowser.java") and
+      (c.getName() = "onScroll" or c.getName() = "onScrollStateChanged" or c.getDeclaringType().getName() = "SearchGlyph" and c.getName() = "draw") or
     c instanceof Constructor and
       (p.matches("%/source-ownership/fragments/java/e/e/a/ModernShorts.java") and
         (c.getDeclaringType().getName() = "Item" or c.getDeclaringType().getName() = "Feed") or

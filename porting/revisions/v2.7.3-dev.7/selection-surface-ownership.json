@@ -1,0 +1,54 @@
+{
+  "accepted_candidate": "bdad1e6bd745890719d4314d476940040ef2b5c0f35ed1856ac5480205817f9f",
+  "definitions": {
+    "Le/e/a/SelectionSurface263;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "756ebb43e09b4cd91e86dbab560cec5cb844a3b990887c1fc041207bac327231"
+    }
+  },
+  "generated_patches": {
+    "Le/e/a/SelectionSurface263;": {
+      "after": "756ebb43e09b4cd91e86dbab560cec5cb844a3b990887c1fc041207bac327231",
+      "before": "08957bc84d9a3852ae025dccec4ac91bc84da4c541144e176a62842e97337596",
+      "kind": "historical-overlay-chain",
+      "proof": {
+        "path": "porting/revisions/v2.7.3-dev.7/tests/verify_selection_surface_provenance.py",
+        "sha256": "36ae4ee69d41bc0f1c6add8c9dc592825d1e42d1d06603162cdc3c338f885e80"
+      }
+    }
+  },
+  "program_classes": [
+    "e/e/a/SelectionSurface263.class"
+  ],
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 3,
+  "source_debug": true,
+  "sources": {
+    "SelectionSurface263": {
+      "edits": [],
+      "historical_source": {
+        "path": "porting/revisions/v2.6.3-dev.5/ui/SelectionSurface263.java",
+        "sha256": "3315c37bea1e20cdb6f0c3ad33bf3d406b538c53b7cdd5a3eb542b2b8ae4a94e"
+      },
+      "source": {
+        "path": "porting/source-ownership/java/e/e/a/SelectionSurface263.java",
+        "sha256": "3315c37bea1e20cdb6f0c3ad33bf3d406b538c53b7cdd5a3eb542b2b8ae4a94e"
+      }
+    }
+  },
+  "supplemental_classes": [],
+  "supplemental_sources": [],
+  "supplemental_trace_only_classes": {},
+  "synthetic_aliases": {},
+  "trace_only_classes": {},
+  "version": "2.7.3-dev.7"
+}

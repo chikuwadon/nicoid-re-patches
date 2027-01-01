@@ -1,0 +1,242 @@
+{
+  "accepted_candidate": "bdad1e6bd745890719d4314d476940040ef2b5c0f35ed1856ac5480205817f9f",
+  "binding_sha256": "9387d2de6beed7581043438985b4f1bc427e30f0ec1a54277bba77cce68298d9",
+  "class_sha256": "1f1676baa428ad78ee3a8dab7e9cec41f286e45e79f2b45f864a9f25eff55485",
+  "definitions": {
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda0;": {
+      "binding": {
+        "factory_proto": "(Landroid/app/Activity;Le/e/a/ModernShorts$Home;Le/e/a/ModernShorts$State;)Landroid/view/View$OnClickListener;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Landroid/view/View;)V",
+        "sam": "onClick(Landroid/view/View;)V",
+        "target": "Le/e/a/ShortsBrowser;->lambda$attach$4(Landroid/app/Activity;Le/e/a/ModernShorts$Home;Le/e/a/ModernShorts$State;Landroid/view/View;)V"
+      },
+      "generated": "ShortsCallbackFactories$5",
+      "generated_sha256": "6ac7619888cb51837493c5f35a434c260487f69dfd2236d781fbfd7f904bb05a",
+      "role": "attachButton",
+      "sha256": "f003e85bc0e1ecd98fe0b7252cfda7e1234b8dcf08342c0085960b9412f0dddc",
+      "target_sha256": "75f0615a6397300ab04d172744a439b4807e9bc42d951900c035b4e5a4f98309"
+    },
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda10;": {
+      "binding": {
+        "factory_proto": "(Ljava/util/ArrayList;Landroid/app/Activity;Le/e/a/ModernShorts$Home;Le/e/a/ModernShorts$State;)Landroid/content/DialogInterface$OnClickListener;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Landroid/content/DialogInterface;I)V",
+        "sam": "onClick(Landroid/content/DialogInterface;I)V",
+        "target": "Le/e/a/ShortsBrowser;->lambda$showOrder$9(Ljava/util/ArrayList;Landroid/app/Activity;Le/e/a/ModernShorts$Home;Le/e/a/ModernShorts$State;Landroid/content/DialogInterface;I)V"
+      },
+      "generated": "ShortsCallbackFactories$8",
+      "generated_sha256": "a6eb68cce78e2449bc5b5267821f995fc92257d5751b9bc41a22de5758dffcc0",
+      "role": "saveOrder",
+      "sha256": "f345f67ec52c57d4678e48b901b21d753ab5e93f599d45a22740ba9a6ce63275",
+      "target_sha256": "9b4ea44380419fb936869154878a243fae975c4e618f9d79c021144935d68d62"
+    },
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda11;": {
+      "binding": {
+        "factory_proto": "(Ljava/util/ArrayList;Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ShortsBrowser$OrderRows;Landroid/widget/ListView;Landroid/widget/TextView;[Ljava/lang/String;)Landroid/widget/PopupMenu$OnMenuItemClickListener;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Landroid/view/MenuItem;)Z",
+        "sam": "onMenuItemClick(Landroid/view/MenuItem;)Z",
+        "target": "Le/e/a/ShortsBrowser;->lambda$showOrder$7(Ljava/util/ArrayList;Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ShortsBrowser$OrderRows;Landroid/widget/ListView;Landroid/widget/TextView;[Ljava/lang/String;Landroid/view/MenuItem;)Z"
+      },
+      "generated": "ShortsCallbackFactories$13",
+      "generated_sha256": "1ebe5cca74fc47a7a29ee1513b9b2231fdd8edf2cf5c7dab6c927d8c8c725de2",
+      "role": "orderChoice",
+      "sha256": "a87e095789370d02824709ee004143af805ebc02b9931f20fd04241fb15f30f7",
+      "target_sha256": "3ecc723bc069ffe64b552b8d1e8dab371179aac50c07ff117be24f6b42629ff3"
+    },
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda1;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/ModernShorts$Home;Landroid/app/Activity;Le/e/a/ModernShorts$State;)Landroid/widget/PopupMenu$OnMenuItemClickListener;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Landroid/view/MenuItem;)Z",
+        "sam": "onMenuItemClick(Landroid/view/MenuItem;)Z",
+        "target": "Le/e/a/ShortsBrowser;->lambda$attach$3(Le/e/a/ModernShorts$Home;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/MenuItem;)Z"
+      },
+      "generated": "ShortsCallbackFactories$14",
+      "generated_sha256": "ea8c399363aca88364520485f60d253eb1c3d480657dc890a5da1356cd0ea943",
+      "role": "attachMenu",
+      "sha256": "7577a87b7b6bf43155b31a689036c2cb96f98d9f88aaf983fc634780d8d5e086",
+      "target_sha256": "dc5b5e2fed4352820ef5b9d015093c472deaa43af6820a092a768dd1d5b474f5"
+    },
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda2;": {
+      "binding": {
+        "factory_proto": "(Ljava/util/HashMap;)Ljava/util/function/ToIntFunction;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Le/e/a/ModernShorts$Item;)I",
+        "sam": "applyAsInt(Ljava/lang/Object;)I",
+        "target": "Le/e/a/ShortsBrowser;->lambda$applyOrder$11(Ljava/util/HashMap;Le/e/a/ModernShorts$Item;)I"
+      },
+      "generated": "ShortsCallbackFactories$10",
+      "generated_sha256": "89d53fbfbd77da2b871d32961be73d6f68fba6d327657abe6f5eb3db4410bd93",
+      "role": "savedRank",
+      "sha256": "ebc825deec78f2ef493a2c2990714d115e2813ba119ee6c8c9e8451e390a2628",
+      "target_sha256": "0045e5844f89da8e076c98f3efde9cea9943a496bac884e2cd1be5ca1c61aebe"
+    },
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda3;": {
+      "binding": {
+        "factory_proto": "()Ljava/util/function/ToIntFunction;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Le/e/a/ModernShorts$Item;)I",
+        "sam": "applyAsInt(Ljava/lang/Object;)I",
+        "target": "Le/e/a/ShortsBrowser;->lambda$static$0(Le/e/a/ModernShorts$Item;)I"
+      },
+      "generated": "ShortsCallbackFactories$9",
+      "generated_sha256": "c5a94aafea8dd76620bc1ea13f3d47652ba7bd3f263fab171d19120080044477",
+      "role": "viewsSortKey",
+      "sha256": "f1a1acc5addf88493f297f72e927f4f03065d71b75ffe9993d1625e0a27dcf61",
+      "target_sha256": "7dab47e79cf2a13d247ca93fba27a2aa3289bd75d1ae57486becc895cf3409f0"
+    },
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda4;": {
+      "binding": {
+        "factory_proto": "()Ljava/util/function/ToIntFunction;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Le/e/a/ModernShorts$Item;)I",
+        "sam": "applyAsInt(Ljava/lang/Object;)I",
+        "target": "Le/e/a/ShortsBrowser;->lambda$static$1(Le/e/a/ModernShorts$Item;)I"
+      },
+      "generated": "ShortsCallbackFactories$7",
+      "generated_sha256": "ecf9a3616eac902ab392445fae8e5d794e60e30c6713921d54920e6acc25b4be",
+      "role": "likesSortKey",
+      "sha256": "26d2c8785e877f840cfb505081815ba02a6ec55c0789dce8cb6f1cbda8926c65",
+      "target_sha256": "8c83abd6b4b54c5d4154bf83e7c0dce733d04a8345fa41151334781cff8bd60f"
+    },
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda5;": {
+      "binding": {
+        "factory_proto": "()Ljava/util/function/Function;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Le/e/a/ModernShorts$Item;)Ljava/lang/String;",
+        "sam": "apply(Ljava/lang/Object;)Ljava/lang/Object;",
+        "target": "Le/e/a/ShortsBrowser;->lambda$static$2(Le/e/a/ModernShorts$Item;)Ljava/lang/String;"
+      },
+      "generated": "ShortsCallbackFactories$11",
+      "generated_sha256": "c904bbbaa6408f67b7e77300a666ef5a007fd4186647849b10c4b0181ba6cc4e",
+      "role": "postedSortKey",
+      "sha256": "338a02bbba14cd0367bc6920836914b7c9b694cafa7d286c7b973337d74d0f48",
+      "target_sha256": "51994c78d7844594cbeb3bb31bd6978393b99206737795e5ef34570c37fdee2b"
+    },
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda6;": {
+      "binding": {
+        "factory_proto": "(J)Ljava/util/function/ToLongFunction;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Le/e/a/ModernShorts$Item;)J",
+        "sam": "applyAsLong(Ljava/lang/Object;)J",
+        "target": "Le/e/a/ShortsBrowser;->lambda$sort$10(JLe/e/a/ModernShorts$Item;)J"
+      },
+      "generated": "ShortsCallbackFactories$4",
+      "generated_sha256": "b34ecb256c5bc16f5f3595ae356fc339b0413e12227c40b1c5d9f18511a605e3",
+      "role": "randomSortKey",
+      "sha256": "daad87b68d696c2a3dca64a0ca50e47dbd3cc91baa2267acfbc13417c84a79f0",
+      "target_sha256": "95d7b829527249a049e210dc42748a29cd512913f5819b6828581dcac260ae23"
+    },
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda7;": {
+      "binding": {
+        "factory_proto": "()Ljava/util/function/Function;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Le/e/a/ModernShorts$Home;)Ljava/lang/Long;",
+        "sam": "apply(Ljava/lang/Object;)Ljava/lang/Object;",
+        "target": "Le/e/a/ShortsBrowser;->lambda$render$5(Le/e/a/ModernShorts$Home;)Ljava/lang/Long;"
+      },
+      "generated": "ShortsCallbackFactories$1",
+      "generated_sha256": "c50543ea43d31806b496e771d8107aa886c4efd01cca70ec73663566c72d77a3",
+      "role": "homeRank",
+      "sha256": "0c5578a9d314600c3c122a1fbb59c42d00cfeb7ea7f0492ba761fe0de27e69cf",
+      "target_sha256": "7dc8f31d52842a56c44042c6fd65d2cc4f154d765c5cda17d18b482985c054df"
+    },
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda8;": {
+      "binding": {
+        "factory_proto": "(Landroid/app/Activity;Landroid/widget/ListView;Ljava/util/ArrayList;Le/e/a/ShortsBrowser$OrderRows;)Landroid/view/View$OnDragListener;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Landroid/view/View;Landroid/view/DragEvent;)Z",
+        "sam": "onDrag(Landroid/view/View;Landroid/view/DragEvent;)Z",
+        "target": "Le/e/a/ShortsBrowser;->lambda$showOrder$6(Landroid/app/Activity;Landroid/widget/ListView;Ljava/util/ArrayList;Le/e/a/ShortsBrowser$OrderRows;Landroid/view/View;Landroid/view/DragEvent;)Z"
+      },
+      "generated": "ShortsCallbackFactories$6",
+      "generated_sha256": "1b283b3ca4727da08d2bc1cd60fc558d243953dc16cfbec72d1427a016e65603",
+      "role": "reorderDrag",
+      "sha256": "cd7d4ef1f4537fa3e59f03e039b5b0f66be235b4283ad5cb5e47cb3559bbc586",
+      "target_sha256": "145a5e5bd4be55f2ccbc41a38d85ceab815ae12505c7be2695dbed02b9d40a56"
+    },
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda9;": {
+      "binding": {
+        "factory_proto": "(Landroid/app/Activity;Landroid/widget/TextView;[Ljava/lang/String;Ljava/util/ArrayList;Le/e/a/ModernShorts$State;Le/e/a/ShortsBrowser$OrderRows;Landroid/widget/ListView;)Landroid/view/View$OnClickListener;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Landroid/view/View;)V",
+        "sam": "onClick(Landroid/view/View;)V",
+        "target": "Le/e/a/ShortsBrowser;->lambda$showOrder$8(Landroid/app/Activity;Landroid/widget/TextView;[Ljava/lang/String;Ljava/util/ArrayList;Le/e/a/ModernShorts$State;Le/e/a/ShortsBrowser$OrderRows;Landroid/widget/ListView;Landroid/view/View;)V"
+      },
+      "generated": "ShortsCallbackFactories$2",
+      "generated_sha256": "e5b8861cf76707620d97b6850acbaffa645f45d860ff5bf916d405245b566ccd",
+      "role": "reorderOptions",
+      "sha256": "c7d8af97d6330c6529fd4a0c15ef8528ef71a7bb3e001bb70e990cffe2188b74",
+      "target_sha256": "a9e4e3e8842d2a52c4f7fb4f2d2f38b671effb60e24b79caa9f69efa9f539e0f"
+    },
+    "Le/e/a/ShortsBrowser$Card$$ExternalSyntheticLambda0;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/ShortsBrowser$Card;Landroid/app/Activity;)Landroid/view/View$OnClickListener;",
+        "handle_kind": 5,
+        "instantiated_sam": "(Landroid/view/View;)V",
+        "sam": "onClick(Landroid/view/View;)V",
+        "target": "Le/e/a/ShortsBrowser$Card;->lambda$new$0$e-e-a-ShortsBrowser$Card(Landroid/app/Activity;Landroid/view/View;)V"
+      },
+      "generated": "ShortsCallbackFactories$3",
+      "generated_sha256": "4eba9e7416043056828c34dc7c345c1c688d4e4adf909fe655583946812cd22e",
+      "role": "clickCard",
+      "sha256": "10b7bec504bb1734fbce3f46bac46894f7d4f8e48ae5b1b900d8e7bd14e29a2a",
+      "target_sha256": "db9dd2e79805f822efa356b474c970961b2ee0326cfec691c5910e059857477b"
+    },
+    "Le/e/a/ShortsBrowser$Card$$ExternalSyntheticLambda1;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/ShortsBrowser$Card;Landroid/app/Activity;)Landroid/view/View$OnLongClickListener;",
+        "handle_kind": 5,
+        "instantiated_sam": "(Landroid/view/View;)Z",
+        "sam": "onLongClick(Landroid/view/View;)Z",
+        "target": "Le/e/a/ShortsBrowser$Card;->lambda$new$1$e-e-a-ShortsBrowser$Card(Landroid/app/Activity;Landroid/view/View;)Z"
+      },
+      "generated": "ShortsCallbackFactories$0",
+      "generated_sha256": "2ce7495f829ea22c10771ea6f77bb049b019b223fe456408ac2ae33193e6b986",
+      "role": "longClickCard",
+      "sha256": "68938eed2bb9bc0b0d07ee93f720fdb9ce86a2e0c1ebc03d630679dc5f3f33f2",
+      "target_sha256": "283530b696b9ec388007a23a3b6a0fa537711db20a26103763b444ae02f22fce"
+    },
+    "Le/e/a/ShortsBrowser$Card$$ExternalSyntheticLambda2;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/ShortsBrowser$Card;Landroid/app/Activity;Le/e/a/ModernShorts$State;)Landroid/view/View$OnClickListener;",
+        "handle_kind": 5,
+        "instantiated_sam": "(Landroid/view/View;)V",
+        "sam": "onClick(Landroid/view/View;)V",
+        "target": "Le/e/a/ShortsBrowser$Card;->lambda$new$2$e-e-a-ShortsBrowser$Card(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V"
+      },
+      "generated": "ShortsCallbackFactories$15",
+      "generated_sha256": "58d293fb19c544a59cda52376881683f169c66334d0a6a39ec5fe220c1122f57",
+      "role": "cardMenu",
+      "sha256": "af2ee0af70c48b81569effe9285680bcf45a2b9f2d1f16a972d00cbace8e409e",
+      "target_sha256": "c556b52b0889afe261dbcc663446477ed12bb0f1184d43fe661670a22500bd56"
+    },
+    "Le/e/a/ShortsBrowser$OrderRow$$ExternalSyntheticLambda0;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/ShortsBrowser$OrderRow;)Landroid/view/View$OnTouchListener;",
+        "handle_kind": 5,
+        "instantiated_sam": "(Landroid/view/View;Landroid/view/MotionEvent;)Z",
+        "sam": "onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z",
+        "target": "Le/e/a/ShortsBrowser$OrderRow;->lambda$new$0$e-e-a-ShortsBrowser$OrderRow(Landroid/view/View;Landroid/view/MotionEvent;)Z"
+      },
+      "generated": "ShortsCallbackFactories$12",
+      "generated_sha256": "d222fe9f29a59a251689bb4027829fd19b9ac012b23b439cbd6a43a15c4de5ed",
+      "role": "touchOrderRow",
+      "sha256": "9065b375a72ec49581378ded12312381854bebfc0212b32933a8285d7246816d",
+      "target_sha256": "2306bb5b5418dfdf59fe177374aa0a72bb65782451c5243477d839b9391f4b7e"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/java/batch5/e/e/a/ShortsCallbackFactories.java",
+    "sha256": "5d62708867f6855563e099a8b06b208da17644bb05f6b8a64a4a00fc05c71659"
+  },
+  "version": "2.7.3-dev.7"
+}

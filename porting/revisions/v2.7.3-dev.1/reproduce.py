@@ -85,7 +85,8 @@ def verify_generated(roots,decoded,plan):
          and 'Lorg/jetbrains/' not in body and 'Lkotlinx/' not in body,'Kotlin runtime closure drift')
 def raw(parent,cache,work,out,*,ui=None,extra_ui=(),leaves=None,version=VERSION,inherited_leaves=False,callbacks=()):
     ui_groups=([ui] if ui is not None else [])+list(extra_ui)
-    need(version==VERSION or any(version==g.data['version'] for g in ui_groups),'unexpected successor version')
+    need(version==VERSION or any(version==g.data['version'] for g in ui_groups) or
+         (inherited_leaves and leaves is not None and version==leaves.data['version']),'unexpected successor version')
     need(not inherited_leaves or leaves is not None,'missing inherited leaf owner')
     if leaves is not None:
         need(version==leaves.data['version'] or (inherited_leaves and
@@ -123,7 +124,7 @@ def raw(parent,cache,work,out,*,ui=None,extra_ui=(),leaves=None,version=VERSION,
             run('java','-Xmx300m','-cp',cp,'com.android.tools.smali.smali.Main','a','-a','28','-j','1',tree,'-o',dex)
             run('java','-Xmx300m','-cp',cp,prior.BAK,'d','-a','28','-j','1',dex,'-o',result)
             return result
-        group.verify_generated(ui_decoded,roots['helper'][0],runner=run,canonicalize=canonicalize)
+        group.verify_generated(ui_decoded,roots['helper'][0],runner=run,canonicalize=canonicalize,cache=cache)
     donor=work/'donor';donor.mkdir()
     old,dex=roots['helper']
     for owner in (CARD,NEW,VER):

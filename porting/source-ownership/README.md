@@ -105,3 +105,18 @@ The two additional explicit leaf sources extend the existing disjoint
 method succession. The actual old returned results, state and boundary
 call order are verified against both the new bridge and current helper.
 All source, parent, generated, and emitted definitions remain pinned.
+
+## Phase 4 batch 5 — exact UI effects, historical chain, typed factories
+
+[Current dev.7](../revisions/v2.7.3-dev.7/README.md) extends actual nested
+Java ownership and replaces the historical CommentSearch UI State behavior
+patch with current Java and an explicitly proved register-only normalization.
+The SelectionSurface owner is intentionally composite: replay the original
+three checked historical transformations in their real dependency order,
+rather than duplicate historical patch lines in a new cumulative patch.
+The original accepted definition is retained. All remaining generated
+ShortsBrowser adapters now have reviewed typed lambda factories; only the
+real D8-generated adapter output is compared/accepted, not the compile-only
+factory or target stubs. Every target method still has its exact live owner.
+The view leaf path extends the original disjoint method sequence; all
+previous and new runtime and registration pins remain enforced.

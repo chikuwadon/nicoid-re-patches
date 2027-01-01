@@ -1,0 +1,140 @@
+{
+  "accepted_candidate": "bdad1e6bd745890719d4314d476940040ef2b5c0f35ed1856ac5480205817f9f",
+  "adapter_proof": {
+    "path": "porting/revisions/v2.7.3-dev.7/tests/verify_adapter_trace.py",
+    "sha256": "99e88a1d070c12a9fa05862dc2926a41a262bc718055535562fef317024c7c63"
+  },
+  "definitions": {
+    "Le/e/a/CatalogReorder98$1;": {
+      "comparison": "adapter-trace",
+      "dex": "helper",
+      "generated_sha256": "f4d000bdd38093198abf9672036281e7bca38eb46f8479b9f224a752bc5a89e2",
+      "registration": "inherited-absent",
+      "sha256": "8fc510c9b4ff5e9978e778a1bde991b52445f6088497118ed3ed3a786d763f9d",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/CatalogReorder98$Item;": {
+      "dex": "helper",
+      "generated_sha256": "e4cf9a29e1a7cdad921382665ffa75306360c35c20c6d95a0525161095c6c4bc",
+      "registration": "inherited-absent",
+      "sha256": "3449539be754d7370fcf882e5feeefb60c4ffb70702551507b152147cba379df",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/ModernShorts$Feed;": {
+      "dex": "helper",
+      "generated_sha256": "f1fe4abcacd95e082080bd6f5108422cb649eabcd06fe018783c02ea8186e75c",
+      "registration": "inherited-absent",
+      "sha256": "82e950f0178e2285631a24e9d463d844835676374a8847c73529f7b079963203",
+      "synthetic_constructor": "(Le/e/a/ModernShorts$Feed;)V"
+    },
+    "Le/e/a/ModernShorts$Home;": {
+      "dex": "helper",
+      "generated_sha256": "367bf47c098d9a189fcd7962f62f2d00c621b294a641eff8bc7f873278c1b056",
+      "registration": "inherited-absent",
+      "sha256": "1eea9c2fc984a7e6da8777cf151e2460b5e5b9e0ec0365e2c034b5dce9a0f6b7",
+      "synthetic_constructor": "(Le/e/a/ModernShorts$Home;)V"
+    },
+    "Le/e/a/ModernShorts$Item;": {
+      "dex": "helper",
+      "generated_sha256": "a96cfc63b61e2fd6265aa961bd8975f914ce1e19aca7fd09bf4db69bd9923994",
+      "registration": "inherited-absent",
+      "sha256": "e2e404a0bfd6b9d46195bf79aa12ce72ff1c81fa3411dafb8a44f765e88194d9",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/ModernShorts$Result;": {
+      "dex": "helper",
+      "generated_sha256": "f2ba2e4cdc74ed453a51b14a3f8c281cfe45ea12ea347f9d7d8348ed97ea7241",
+      "registration": "inherited-absent",
+      "sha256": "f2ba2e4cdc74ed453a51b14a3f8c281cfe45ea12ea347f9d7d8348ed97ea7241",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/ModernShorts$State;": {
+      "dex": "helper",
+      "generated_sha256": "68893d5c8ceb607b99df99836ca7963f0f4f8b9bd95561e3c5a2d5710788aaaa",
+      "registration": "inherited-absent",
+      "sha256": "3f08970e4dc82830f2815c87775828adee6ac2ce600083004ace7ecb1b93afc5",
+      "synthetic_constructor": "(Le/e/a/ModernShorts$State;)V"
+    },
+    "Le/e/a/PlaylistCatalogD2$1;": {
+      "comparison": "adapter-trace",
+      "dex": "helper",
+      "generated_sha256": "269c231db02a7230333c4b0bcf175f28df786be1f2b28790142bb52eb4b82bb5",
+      "registration": "inherited-present",
+      "sha256": "7e571dc26a3aa5144b1596e11d53a8398c0da237c0cf13545964ff6dfb8e3bd0",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/PlaylistCatalogD2$2;": {
+      "comparison": "adapter-trace",
+      "dex": "helper",
+      "generated_sha256": "a2907e1446bee9a36ccfc06e0b1f6cab37a7ce0788aed0de683b727247eff846",
+      "registration": "inherited-present",
+      "sha256": "6566bb9a277606d9ea95f3fcdbf4b1d82807414f570ad1a7e1ab99b86711be84",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/PlaylistCatalogD2$3;": {
+      "comparison": "adapter-trace",
+      "dex": "helper",
+      "generated_sha256": "f03347d5a148259a377836d49a823594b6978ad461c127613c6ddfc017b90d1f",
+      "registration": "inherited-present",
+      "sha256": "d047d5408773e9288a53069528294833bb95fad7147e0d72a3ad599c9f554083",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/PlaylistCatalogD2$4;": {
+      "comparison": "adapter-trace",
+      "dex": "helper",
+      "generated_sha256": "cda34f051c9d3df1c8aa6180bf3236a5df1363bd786a809cfd961d62b09771a1",
+      "registration": "inherited-present",
+      "sha256": "8a53102324ab9209d898144e6cc54ae75ce8288404473b502bfd8f2d43d9d7ce",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/PlaylistCatalogD2$Cover;": {
+      "dex": "helper",
+      "generated_sha256": "a6132222137682c5eb7fb35d873585e5d2d3ca8b4bffa59b5c67ac062d4a5f0d",
+      "registration": "inherited-present",
+      "sha256": "80980e6fcf10225207442d07a9cd48ca51301b4d7d949d559dd6a6e9b72b5aa0",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/PlaylistCatalogD2$Entry;": {
+      "dex": "helper",
+      "generated_sha256": "e8f728a44c99edb61c7ba098fe6cd239620399c8c4030631f4a719b8f4c8d143",
+      "registration": "inherited-present",
+      "sha256": "e49f379b6cbe4570f49c6383e33db7efc49d850455c2d9d7fbc39245d73413c6",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/PlaylistCatalogD2$Labels;": {
+      "comparison": "adapter-trace",
+      "dex": "helper",
+      "generated_sha256": "7319ef84a3da5331457f16d592a61e635d109eecb9ef4f34ffaa07786f0258c7",
+      "registration": "inherited-present",
+      "sha256": "a60e1073f1f108155815b2353ba893f2aff28bcb35baff3b8971710dab0730dd",
+      "synthetic_constructor": ""
+    }
+  },
+  "extra_shell_classes": [],
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 2,
+  "shell_classes": [
+    "e/e/a/CatalogReorder98.class",
+    "e/e/a/ModernShorts.class",
+    "e/e/a/PlaylistCatalogD2.class"
+  ],
+  "sources": {
+    "CatalogReorder98": {
+      "path": "porting/source-ownership/fragments/batch5/java/e/e/a/CatalogReorder98.java",
+      "sha256": "8778a768816ba3099bf538e009275c8ec3e01a13d6afb85b48a11f61613b930c"
+    },
+    "ModernShorts": {
+      "path": "porting/source-ownership/fragments/batch3/java/e/e/a/ModernShorts.java",
+      "sha256": "669b3ac9b9c111cd32c08d11f59d7ab1f670c8354144b893b3e07ce615386a9b"
+    },
+    "PlaylistCatalogD2": {
+      "path": "porting/source-ownership/fragments/batch5/java/e/e/a/PlaylistCatalogD2.java",
+      "sha256": "3d4745ea9fda63e13f9362c15ccf43d773bddc56d0af31926eb546819896faef"
+    }
+  },
+  "version": "2.7.3-dev.7"
+}

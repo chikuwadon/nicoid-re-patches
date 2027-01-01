@@ -51,7 +51,7 @@ buildscript {
             classpath("net.java.dev.jna:jna:5.19.1")
             classpath("net.java.dev.jna:jna-platform:5.19.1")
             classpath("com.google.protobuf:protobuf-java:3.25.9")
-            classpath("com.google.protobuf:protobuf-java-util:3.25.9")
+            classpath("com.google.protobuf:protobuf-java-util:4.37.1")
             classpath("com.squareup:javawriter:2.5.1")
             classpath("commons-codec:commons-codec:1.23.0")
             classpath("commons-io:commons-io:2.22.0")

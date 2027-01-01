@@ -2,7 +2,7 @@ name: Private patch build
 
 on:
   push:
-    branches: [dev]
+    branches: [dev, fix/playback-tab-return]
   workflow_dispatch:
 
 permissions:
@@ -509,3 +509,27 @@ jobs:
             local) [[ "$HOST_PIN" == verified-in-source-job ]] ;;
             *) exit 1 ;;
           esac
+
+
+  isolated-playback-tab:
+    name: Isolated playback tab private build
+    if: github.ref == 'refs/heads/fix/playback-tab-return'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+          check-latest: true
+      - name: Verify workflow safeguards and Java runtime
+        run: |
+          python3 porting/tests/VerifyGithubActionsSecurity.py
+          python3 .github/scripts/verify-java25-cspu.py
+      - name: Recreate approved base, build and verify isolated candidate
+        run: python3 -B porting/revisions/v2.7.3-dev.100/isolated_ci.py "$RUNNER_TEMP/playback-cache" "$RUNNER_TEMP/playback-candidate"

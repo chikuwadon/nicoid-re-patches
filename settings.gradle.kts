@@ -63,7 +63,7 @@ buildscript {
             classpath("org.ow2.asm:asm-commons:9.11.1")
             classpath("org.ow2.asm:asm-tree:9.11.1")
             classpath("org.ow2.asm:asm-util:9.11.1")
-            classpath("org.slf4j:slf4j-api:1.7.36")
+            classpath("org.slf4j:slf4j-api:2.0.20")
             classpath("org.bitbucket.b_c:jose4j:0.9.7")
             classpath("org.jdom:jdom2:2.0.6.1")
             classpath("org.junit:junit-bom:6.1.3")

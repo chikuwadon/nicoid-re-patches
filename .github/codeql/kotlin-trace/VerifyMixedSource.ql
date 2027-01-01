@@ -11,6 +11,12 @@ where p = c.getFile().getRelativePath() and
     c.getName() = "wrap" and p.matches("%/e/e/a/IconMotion265.java") or
     c.getName() = "bindImage" and p.matches("%/e/e/a/ControlChrome270.java") or
     c.getName() = "prepareQuery" and p.matches("%/e/e/a/ShortsChrome274.java") or
-    c.getName() = "install" and p.matches("%/e/e/a/ShortsPlayer276.java")
+    c.getName() = "install" and p.matches("%/e/e/a/ShortsPlayer276.java") or
+    c.getName() = "connectedAction" and p.matches("%/e/e/a/NgWidgets269.java") or
+    c.getName() = "generation" and p.matches("%/e/e/a/SeriesProgress268.java") or
+    c.getName() = "watch" and p.matches("%/e/e/a/SeriesProgressUi268.java") or
+    p.matches("%/e/e/a/RuntimeLogic274.java") and
+      (c.getName() = "randomRank" or c.getName() = "commentCount" or
+       c.getName() = "folderMiddle" or c.getName() = "canMoveInto" or c.getName() = "wraps")
   )
-select p
+select p, c.getName()

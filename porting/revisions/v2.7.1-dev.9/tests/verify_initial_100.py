@@ -22,5 +22,10 @@ with tempfile.TemporaryDirectory(dir=Path(sys.argv[2]).parent) as t:
     anchor='repo=Path(__file__).resolve().parents[4]'
     assert s.count(anchor)==1
     host.write_text(s.replace(anchor,'repo=Path('+repr(str(REPO))+')'))
+    helper=Path(sys.argv[4])
+    if (helper/'e/e/a/RuntimeLogic274.smali').is_file():
+        current=REPO/'porting/revisions/v2.7.3-dev.3'
+        subprocess.run([sys.executable,'-B',current/'tests/adapt_runtime_logic_tests.py',
+                        area,helper,current/'runtime-logic.json'],check=True)
     for name in ('verify_feed.py','verify_feed_host.py','verify_shorts_followup.py'):
         subprocess.run([sys.executable,'-B',str(area/name),*sys.argv[1:]],check=True)

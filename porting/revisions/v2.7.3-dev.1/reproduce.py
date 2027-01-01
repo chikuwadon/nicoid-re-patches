@@ -83,8 +83,16 @@ def verify_generated(roots,decoded,plan):
     body=(decoded/(NEW[1:-1]+'.smali')).read_text()
     need(set(re.findall(r'Lkotlin/[^;\s]+;',body))=={'Lkotlin/Metadata;'}
          and 'Lorg/jetbrains/' not in body and 'Lkotlinx/' not in body,'Kotlin runtime closure drift')
-def raw(parent,cache,work,out,*,ui=None,version=VERSION):
-    need(version==VERSION or (ui is not None and version==ui.data['version']),'unexpected successor version')
+def raw(parent,cache,work,out,*,ui=None,extra_ui=(),leaves=None,version=VERSION):
+    ui_groups=([ui] if ui is not None else [])+list(extra_ui)
+    need(version==VERSION or any(version==g.data['version'] for g in ui_groups),'unexpected successor version')
+    if leaves is not None:need(version==leaves.data['version'],'unexpected leaf successor version')
+    owner_sets=[set(g.defs) for g in ui_groups]
+    if leaves is not None:owner_sets.append(leaves.additions|leaves.replacements)
+    seen=set(PROGRAM)|{VER}
+    for group in owner_sets:
+        need(not seen&group,'competing current source owners')
+        seen|=group
     plan=load();cp=prior.ensure(cache);roots=inputs(parent,work,cp);check_inherited_owners(roots)
     area=work/'mixed';area.mkdir();program,abi,stdlib=compile_sources(roots,area,cache)
     jar=area/'program.jar';prior.engine.jar_folder(program,jar)
@@ -95,9 +103,9 @@ def raw(parent,cache,work,out,*,ui=None,version=VERSION):
     decoded=area/'decoded'
     run('java','-Xmx300m','-cp',cp,prior.BAK,'d','-a','26','-j','1',d8/'classes.dex','-o',decoded)
     verify_generated(roots,decoded,plan)
-    if ui is not None:
-        check=work/'ui';check.mkdir()
-        ui_program=ui.compile(abi,cache,check,run)
+    for index,group in enumerate(ui_groups):
+        check=work/('ui' if index==0 else 'ui-'+str(index));check.mkdir()
+        ui_program=group.compile(abi,cache,check,run)
         ui_jar=check/'program.jar';prior.engine.jar_folder(ui_program,ui_jar)
         ui_d8=check/'d8';ui_d8.mkdir()
         run('java','-Xmx640m','-cp',cache/'deps/r8.jar','com.android.tools.r8.D8','--release','--min-api','26',
@@ -105,7 +113,7 @@ def raw(parent,cache,work,out,*,ui=None,version=VERSION):
             '--classpath',abi,'--output',ui_d8,ui_jar)
         ui_decoded=check/'decoded'
         run('java','-Xmx300m','-cp',cp,prior.BAK,'d','-a','26','-j','1',ui_d8/'classes.dex','-o',ui_decoded)
-        ui.verify_generated(ui_decoded,roots['helper'][0])
+        group.verify_generated(ui_decoded,roots['helper'][0])
     donor=work/'donor';donor.mkdir()
     old,dex=roots['helper']
     for owner in (CARD,NEW,VER):
@@ -114,32 +122,38 @@ def raw(parent,cache,work,out,*,ui=None,version=VERSION):
             s=(old/rel).read_text();needle='"'+OLD+'"';need(s.count(needle)==1,'version anchor')
             p.write_text(s.replace(needle,'"'+version+'"'))
         else:shutil.copyfile(decoded/rel,p)
-    if ui is not None:ui.verify_donors((donor,))
+    replacements={CARD,VER};additions={NEW}
+    if leaves is not None:
+        area=work/'runtime-leaves';area.mkdir()
+        leaves.apply(roots,donor,cache,area,cp,prior,run)
+        replacements|=leaves.replacements;additions|=leaves.additions
+    for group in ui_groups:group.verify_donors((donor,))
     tool=work/'tool';tool.mkdir()
     run('java','-jar',cache/'deps/ecj.jar','-17','-nowarn','-proc:none','-cp',cp,'-d',tool,REV/'v2.6.3-dev.9/OverlayDex9.java')
     overlay=work/'overlay-helper';overlay.mkdir()
-    data=prior.engine.dex_set(dex,old,overlay,donor,{CARD,VER},{NEW},cp,tool)
+    data=prior.engine.dex_set(dex,old,overlay,donor,replacements,additions,cp,tool)
     need(all(int.from_bytes(data[i:i+4],'little')<=65536-8192 for i in (64,80,88)),'DEX capacity')
     before,after=census(old),census(overlay/'after')
-    if ui is not None:ui.verify_final(overlay/'after')
-    need(not set(before)-set(after) and {n for n in after if before.get(n)!=after[n]}=={CARD,VER,NEW},'unexpected actual helper delta')
-    pins={n:{'before':before.get(n),'after':after[n]} for n in sorted({CARD,NEW,VER})}
+    for group in ui_groups:group.verify_final(overlay/'after')
+    if leaves is not None:leaves.verify_final(overlay/'after')
+    need(not set(before)-set(after) and {n for n in after if before.get(n)!=after[n]}==replacements|additions,'unexpected actual helper delta')
+    pins={n:{'before':before.get(n),'after':after[n]} for n in sorted(replacements|additions)}
     with ZipFile(parent) as source,ZipFile(out,'x') as dest:
-        changes=reg.edit_registry(source,{NEW},cache,work,cp,tool,run,parent_pin=plan['registry_parent'])
+        changes=reg.edit_registry(source,additions,cache,work,cp,tool,run,parent_pin=plan['registry_parent'])
         mf=source.read(M);needle=('\r\nVersion: '+OLD+'\r\n').encode()
         need(mf.count(needle)==1,'manifest version anchor')
         changes.update({H:data,M:mf.replace(needle,('\r\nVersion: '+version+'\r\n').encode())})
         dest.comment=source.comment
         for i in source.infolist():dest.writestr(copy.copy(i),changes.get(i.filename,source.read(i)),compresslevel=9)
     return pins
-def verify_members(parent,candidate,*,version=VERSION):
+def verify_members(parent,candidate,*,version=VERSION,extra_additions=()):
     with ZipFile(parent) as a,ZipFile(candidate) as b:
         need(a.namelist()==b.namelist() and b.testzip() is None,'archive shape')
         need({k for k in a.namelist() if a.read(k)!=b.read(k)}==MEMBERS,'unreviewed archive scope')
         need(len(a.namelist())==156 and len(set(a.namelist()))==156,'archive member count')
         need(b.read(M)==a.read(M).replace(('\r\nVersion: '+OLD+'\r\n').encode(),('\r\nVersion: '+version+'\r\n').encode()),'unexpected manifest change')
         ca,cb=map(Counter,(prior.bundle_definitions(a),prior.bundle_definitions(b)))
-        need(not ca-cb and cb-ca==Counter({NEW:1}) and cb[NEW]==1,'program/registration inventory drift')
+        need(not ca-cb and cb-ca==Counter({t:1 for t in {NEW}|set(extra_additions)}) and all(cb[t]==1 for t in {NEW}|set(extra_additions)),'program/registration inventory drift')
 def build(parent,cache,out,initialize=False):
     need(out.resolve()==out and not out.exists() and not out.is_relative_to(cache),'unsafe output')
     with tempfile.TemporaryDirectory(dir=out.parent) as td:

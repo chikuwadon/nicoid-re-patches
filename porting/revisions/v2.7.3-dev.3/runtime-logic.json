@@ -1,0 +1,66 @@
+{
+  "accepted_candidate": "d809d36a034a719bdfe94b7564e5d73423f35d44d1f800111e56bfb2dd1ceb19",
+  "generated_sha256": "5637d51f37599a92af1f484912d1adf8d4fa9ae45157ec15587341c4ae7367a2",
+  "methods": {
+    "Le/e/a/CatalogReorder98;": {
+      "canMoveInto(II)Z": {
+        "after": "6037ad01bd693340e1de7666aacb0ea4772ff87d6f7cf6c3de759d8f409caa4f",
+        "before": "aa43e3af4d02e4207284cff2d28f56d5ab9806fdb54b5fbe813c1aede1896e08",
+        "bridge": ".method static canMoveInto(II)Z\n    .registers 3\n\n    invoke-static {p0, p1}, Le/e/a/RuntimeLogic274;->canMoveInto(II)Z\n\n    move-result v0\n\n    return v0\n.end method"
+      },
+      "folderMiddle(FI)Z": {
+        "after": "2e43dc203278acf72ae7c1bbd68239968f82ad303026ef25aaa0606222f2e1a5",
+        "before": "00933ec0fbbb0842289373f8ba77cf550c0eb5868695642d192b59fe25418799",
+        "bridge": ".method static folderMiddle(FI)Z\n    .registers 3\n\n    invoke-static {p0, p1}, Le/e/a/RuntimeLogic274;->folderMiddle(FI)Z\n\n    move-result v0\n\n    return v0\n.end method"
+      }
+    },
+    "Le/e/a/PlaylistCatalogD2;": {
+      "wraps(IIII)Z": {
+        "after": "b52cf63aae331f8a09b0335d13c74c424c920cec068533d255ff5d4d86f51416",
+        "before": "c19e746907967779feaaa6cf3dec624e41396abf56639ee4260ca9f7fe927810",
+        "bridge": ".method static wraps(IIII)Z\n    .registers 5\n\n    invoke-static {p0, p1, p2, p3}, Le/e/a/RuntimeLogic274;->wraps(IIII)Z\n\n    move-result v0\n\n    return v0\n.end method"
+      }
+    },
+    "Le/e/a/ShortsBrowser;": {
+      "commentCount277(Le/e/a/ModernShorts$Item;Lorg/json/JSONObject;Lorg/json/JSONObject;)V": {
+        "after": "55eac254efe652632d262b7fa783f967461f8d97e60dd13ce6f213a2bb9f710e",
+        "before": "9e66884e449b1f9fd3b858279d0385a5c4edd6be2a278ca64e69b0828befab5a",
+        "bridge": ".method private static commentCount277(Le/e/a/ModernShorts$Item;Lorg/json/JSONObject;Lorg/json/JSONObject;)V\n    .registers 4\n\n    invoke-static {p1, p2}, Le/e/a/RuntimeLogic274;->commentCount(Lorg/json/JSONObject;Lorg/json/JSONObject;)I\n\n    move-result v0\n\n    iput v0, p0, Le/e/a/ModernShorts$Item;->comments:I\n\n    return-void\n.end method"
+      },
+      "randomRank(Ljava/lang/String;J)J": {
+        "after": "093a2b4a99798d10ad84d9b35f297d49cbf20d81dc664c5aff8590edc16d3194",
+        "before": "0494db5e31f51aecc708e5b7e9dbb4f10e8db0483e30fbe63bb15c0c89cf15d9",
+        "bridge": ".method static randomRank(Ljava/lang/String;J)J\n    .registers 5\n\n    invoke-static {p0, p1, p2}, Le/e/a/RuntimeLogic274;->randomRank(Ljava/lang/String;J)J\n\n    move-result-wide v0\n\n    return-wide v0\n.end method"
+      }
+    }
+  },
+  "new_registration": [
+    "Le/e/a/RuntimeLogic274;"
+  ],
+  "owner": "Le/e/a/RuntimeLogic274;",
+  "owners": {
+    "Le/e/a/CatalogReorder98;": {
+      "after": "ec2f198b23c756c979c408746ecd9fd5de9d3b8750ebbf30ba44d5b28111da5f",
+      "before": "7d688b5f841b31176ad72fd3bbb30781b7f36c98ac9457c65c5ec22a02ecaffd"
+    },
+    "Le/e/a/PlaylistCatalogD2;": {
+      "after": "ddcb8b3fc136ed1d914ecbf07ea57e6bd933fa9d06413362315cdf941031d486",
+      "before": "03216f39c9f8bd2357677a6caf32f90266d9ddb71d6f2ed2978ee30f1b5731d3"
+    },
+    "Le/e/a/ShortsBrowser;": {
+      "after": "69deff299b075990ca8ede6999c79bd89448ea9d4f642956caf92edfa737e38f",
+      "before": "d4c6b6aa5b99322ea6ea380d7cf1dc05637db2d8a1aa87d02af13f8ec28d6a93"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/java/e/e/a/RuntimeLogic274.java",
+    "sha256": "01b335ae760b1677a6962df6bbf6e72dd806c962dc88df35a282be224841a929"
+  },
+  "version": "2.7.3-dev.3"
+}

@@ -4,8 +4,9 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 OWNER='2.7.3-dev.1'
 PHASE3='2.7.3-dev.2'
+PHASE4='2.7.3-dev.3'
 contract=json.loads((ROOT/'porting/current-build.json').read_text())
-if contract['source_owner'] not in (OWNER,PHASE3):
+if contract['source_owner'] not in (OWNER,PHASE3,PHASE4):
     print('No phase-2 current trace contract on this revision')
     raise SystemExit(0)
 def need(ok,msg):
@@ -19,12 +20,23 @@ expected={f'porting/revisions/v{OWNER}/java/e/e/a/ShortsCard274.java',
           f'porting/revisions/v{OWNER}/kotlin/e/e/a/ShortsPostedTime272.kt'}
 ui_expected=set()
 older=set()
-if contract['source_owner']==PHASE3:
+if contract['source_owner'] in (PHASE3,PHASE4):
     manifest=json.loads((ROOT/'porting/revisions'/('v'+PHASE3)/'ui-ownership.json').read_text())
     ui_expected={r['source']['path'] for r in manifest['sources'].values()}
     ui_expected.add('porting/source-ownership/java/e/e/a/CommentSearch268.java')
     older={f'porting/revisions/{batch}/java/e/e/a/{name}'
            for batch,names in manifest['historical_security_sources'].items() for name in names}
+leaf_path=None
+extra_names={'NgWidgets269.java','SeriesProgress268.java','SeriesProgressUi268.java','RuntimeLogic274.java'}
+if contract['source_owner']==PHASE4:
+    recipe=ROOT/'porting/revisions'/('v'+PHASE4)
+    for name in ('ng','series'):
+        family=json.loads((recipe/(name+'-ownership.json')).read_text())
+        for row in family['sources'].values():
+            ui_expected.add(row['source']['path'])
+            older.add(row['historical_source']['path'])
+    leaf_path=json.loads((recipe/'runtime-logic.json').read_text())['source']['path']
+    ui_expected.add(leaf_path)
 with tempfile.TemporaryDirectory() as temp:
     bqrs=Path(temp)/'proof.bqrs';rows=Path(temp)/'proof.csv'
     # Use the same official CodeQL bundle and already installed library packs
@@ -32,7 +44,11 @@ with tempfile.TemporaryDirectory() as temp:
     subprocess.run([path,'query','run','--database',java[0],'--output',bqrs,query],check=True,cwd=ROOT)
     subprocess.run([path,'bqrs','decode','--format=csv','--output',rows,bqrs],check=True)
     with rows.open(newline='') as f:
-        values={row[0] for row in list(csv.reader(f))[1:] if row}
+        results=[row for row in list(csv.reader(f))[1:] if row]
+        need(all(len(row)==2 for row in results),'invalid actual extraction proof shape')
+        values={row[0] for row in results}
+        if contract['source_owner']!=PHASE4:
+            values={v for v in values if Path(v).name not in extra_names}
     if contract['source_owner']==OWNER:
         values={v for v in values if v.endswith(('/ShortsCard274.java','/ShortsPostedTime272.kt'))}
         need(values==expected,'actual Kotlin/Java extraction or historical-owner drift: '+str(sorted(values)))
@@ -41,5 +57,10 @@ with tempfile.TemporaryDirectory() as temp:
         # Accept only those explicit audit paths, never current superseded
         # v2.7.1 variants; all authoritative current callables are mandatory.
         need(values-older==expected|ui_expected,'current source/extraction owner drift: '+str(sorted(values)))
+        if leaf_path is not None:
+            need({row[1] for row in results if row[0]==leaf_path}==
+                 {'randomRank','commentCount','folderMiddle','canMoveInto','wraps'},
+                 'current leaf callable inventory drift')
+            print('PASS CodeQL actual Java runtime five leaf callables and 3 current UI/data sources',flush=True)
         print('PASS CodeQL actual current Java UI/CommentSearch callables; earlier audit paths',len(values&older),flush=True)
     print('PASS CodeQL actual parse callables extracted from both authoritative current sources',flush=True)

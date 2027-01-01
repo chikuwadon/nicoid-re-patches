@@ -12,19 +12,30 @@ class JavaFamilies:
     def __init__(self, root, manifest, *, parent, accepted, competing=()):
         self.root = root
         self.data = d = read_json(manifest)
-        need(set(d) == {'schema','version','public_parent','accepted_candidate','sources',
-             'definitions','program_classes','trace_only_classes','synthetic_aliases','historical_batches','historical_security_sources'}
-             and d['schema'] == 1 and d['public_parent'] == parent and d['accepted_candidate'] == accepted,
+        common={'schema','version','public_parent','accepted_candidate','sources',
+                'definitions','program_classes','trace_only_classes','synthetic_aliases'}
+        expected=common|({'historical_batches','historical_security_sources'} if d.get('schema')==1 else set())
+        need(set(d) == expected and d['schema'] in (1,2) and d['public_parent'] == parent and d['accepted_candidate'] == accepted,
              'Java family baseline drift')
         self.sources = []
         self.names = set(d['sources'])
         need(self.names and all(re.fullmatch(r'[A-Za-z0-9_]+', n) for n in self.names), 'invalid Java family')
         for name, row in sorted(d['sources'].items()):
-            need(set(row) == {'source','historical_source'}, 'invalid source owner row')
+            need(set(row) == ({'source','historical_source'}|({'edits'} if d['schema']==2 else set())), 'invalid source owner row')
             source = checked_file(root,row['source'])
             prior = checked_file(root,row['historical_source'])
-            need(source != prior and source.name == prior.name == name+'.java' and
-                 source.read_bytes() == prior.read_bytes(), 'historical/current Java source drift '+name)
+            need(source != prior and source.name == prior.name == name+'.java','invalid source path '+name)
+            reviewed=prior.read_bytes()
+            # The phase-4 identity migration incorporates reviewed, exact
+            # downstream Smali edits in the original Java. Validate the
+            # declared source edits as well as every emitted parent byte.
+            for edit in row.get('edits',()):
+                need(set(edit)=={'before','after'} and edit['before']!=edit['after'],
+                     'invalid reviewed Java edit '+name)
+                before,after=(edit[x].encode() for x in ('before','after'))
+                need(before and reviewed.count(before)==1,'nonunique historical Java edit '+name)
+                reviewed=reviewed.replace(before,after)
+            need(source.read_bytes()==reviewed,'historical/current Java source drift '+name)
             self.sources.append(source)
         need(len(set(self.sources)) == len(self.names), 'duplicate program source')
         self.defs = d['definitions']
@@ -56,11 +67,12 @@ class JavaFamilies:
             need(src.rsplit('$',1)[0]==dst.rsplit('$',1)[0], 'synthetic family drift')
         self.aliases=aliases
 
-    def compile(self, abi, cache, work, runner, *, javac=None):
+    def compile(self, abi, cache, work, runner, *, javac=None, trace_abi=()):
+        need(not trace_abi or javac is not None,'trace-only ABI forbidden for production')
         out=work/'program';out.mkdir()
         prefix=[javac,'-source','8','-target','8'] if javac else ['java','-jar',cache/'deps/ecj.jar','-8','-nowarn']
         runner(*prefix,'-g:none','-encoding','UTF-8','-proc:none','-cp',
-               os.pathsep.join(map(str,(abi,cache/'deps/api28.jar'))),'-d',out,*self.sources)
+               os.pathsep.join(map(str,(abi,*trace_abi,cache/'deps/api28.jar'))),'-d',out,*self.sources)
         self.verify_classes(out,trace=javac is not None)
         return out
 

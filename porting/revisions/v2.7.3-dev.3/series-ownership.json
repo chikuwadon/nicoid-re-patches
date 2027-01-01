@@ -1,0 +1,396 @@
+{
+  "accepted_candidate": "d809d36a034a719bdfe94b7564e5d73423f35d44d1f800111e56bfb2dd1ceb19",
+  "definitions": {
+    "Le/e/a/SeriesProgress268$0;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "a725d2ebc990a4e37e5a56293bdbec6d4000339f576b5d664fe5e8bfa9b89739"
+    },
+    "Le/e/a/SeriesProgress268$Arm;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "a37e36a599a7f10ae7a9ea89c2a74e0ebdf7b1e6645ef160ff05b0b965ebc6d5"
+    },
+    "Le/e/a/SeriesProgress268$Catalog;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "06d7269a9cdf7f62c753b84ea60f06abf8e5d20b9f1019dccaabd71b75cda3e5"
+    },
+    "Le/e/a/SeriesProgress268$Ep;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "977c3811a4c09995d1a417fcb15561ff019a3c070d0ee0af8ee2bcbafed49d00"
+    },
+    "Le/e/a/SeriesProgress268$Row;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "e4e77af62d7bf08a1849bff2f44001081dad23269c70c5f0354c8db58a8c8e91"
+    },
+    "Le/e/a/SeriesProgress268$Saved;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "41a86182dfcc0cd6adec4847e5900e5a2b77e1bb0342b928875a53e5d81cd402"
+    },
+    "Le/e/a/SeriesProgress268$ViewState;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "2bda017f2af516c79c8ab24eb1188729057fcb93f3229ceec329441da51bcb4e"
+    },
+    "Le/e/a/SeriesProgress268;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "30da9dfd6737ec312fb79bef3c58456282549673edb0d8d04c69ef916e452693"
+    },
+    "Le/e/a/SeriesProgressUi268$0;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "d68a7bbd28f3f4b8855380653d191ea3fdc52c26c738d022662257170022e190"
+    },
+    "Le/e/a/SeriesProgressUi268$Meta;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "67714317d03bcdc5aa9bddcc9bea5c4bb2ae6b046d4dff69439c091c9328e656"
+    },
+    "Le/e/a/SeriesProgressUi268$RowUi$0;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "eb68a40371fb6326e5f5407573bb5554a2541e726e6211945e25431aad29b852"
+    },
+    "Le/e/a/SeriesProgressUi268$RowUi$1;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "41f72065f55620fb9ab63419237511ade9c565891dd7694605dec6d88ac4231d"
+    },
+    "Le/e/a/SeriesProgressUi268$RowUi$2;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "07947013e57291044e469ec17b1ddaca978f98e7fa39330e0fe24f6f431f7be4"
+    },
+    "Le/e/a/SeriesProgressUi268$RowUi$3;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "0e9c561b91eed28726916cba2375f25537dce4833d26e07def771465cd253f36"
+    },
+    "Le/e/a/SeriesProgressUi268$RowUi;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "2991bf3e53542687e5a96d1ff2c85ee188c85e0cf4721d5cf8f8f1237e552f28"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$0;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "81a5cc0b564795484cbf4108d9472343995b5b7db5ae94b2a2229f6121d3574e"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$10;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "38e60fc3798cbf1c544d5a93a10da896882aed44ab9b14e4483402dbecf81dc1"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$11;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "603b8932585d5ccc253b2b829d7b84cc50b02fc2131ecca8fddd4893f1752e79"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$12;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "c5e441f3682fe9be4568576ffd8d89ec2afffed0a4b6d51d4042554e08858fbd"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$13;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "910f762f57f481c9a12a9475ddc072347c93479d8bf1f0b1e0c6780e7f1e9d5a"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$14;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "528ff79a93703b307418d6f44115b5a62d1ea8b56465f9281b82ae2d6ed3f389"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$15;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "e801272be24666a7e3620c3bf3df1b0d8569a4511a9ec6c76a6088044bbb60d5"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$16;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "d4bb960a4039f6e37648740c6bc0ddf5e63eac29aa5f853c7ff42f4c99223a47"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$17;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "0bb01e05af0dd4df539f47056eb149b15df14f7127b800e3bd6204d44b15a0d0"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$1;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "60e6e1eb74e5969c466219d86961196b4c0158c8b6d3bd44d5a34c51e5646cd3"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$2;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "1521ea61ae0f1044c459ebbce4a9aea0581ed5f3fb24a23e399c125c91378093"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$3;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "40d6a315f6e50c3a652cca67401826801a0b1925e21ead9cf60434350faff823"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$4;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "957b1d03e689c17ebf977310f1198da8384f61953eb434f3c43fa7e1a942028a"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$5;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "302413503011ad48029ab83f4c86ace4dd9b2ade68bc2bc818be0dc1beb96d33"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$6;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "950838ea9be49d995380687443b02042f366b3a91f942a243a96b93f9e59929a"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$7;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "0ff6f9f7c41e3fb90623dcd19a417bb9fa6b6e087c7b6df6872e60b6cd0a206a"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$8;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "3c2e28bba624856288d6f9907d67d71e78b6b58e07aeb3d274ed294876014899"
+    },
+    "Le/e/a/SeriesProgressUi268$Section$9;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "a9fe2ca1abad5c6ae97e586088c13323a2fd86d7583bd5d41edf402fcc03e13c"
+    },
+    "Le/e/a/SeriesProgressUi268$Section;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "0619432b1c4a08aee242e2f276354f8659fbb9e93be8b5fa70ca8263ac613f74"
+    },
+    "Le/e/a/SeriesProgressUi268;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "a02448f153b303ae55f6527838601930ba568208267e31c0723dd3c8486285f5"
+    }
+  },
+  "program_classes": [
+    "e/e/a/SeriesProgress268$Arm.class",
+    "e/e/a/SeriesProgress268$Catalog.class",
+    "e/e/a/SeriesProgress268$Ep.class",
+    "e/e/a/SeriesProgress268$Row.class",
+    "e/e/a/SeriesProgress268$Saved.class",
+    "e/e/a/SeriesProgress268$ViewState.class",
+    "e/e/a/SeriesProgress268.class",
+    "e/e/a/SeriesProgressUi268$Meta.class",
+    "e/e/a/SeriesProgressUi268$RowUi.class",
+    "e/e/a/SeriesProgressUi268$Section.class",
+    "e/e/a/SeriesProgressUi268.class"
+  ],
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 2,
+  "sources": {
+    "SeriesProgress268": {
+      "edits": [],
+      "historical_source": {
+        "path": "porting/revisions/v2.6.8-dev.15/java/e/e/a/SeriesProgress268.java",
+        "sha256": "3cadf850bdf935c77ca380b9f966f27ea98bc898305219ad3b1a51ae75a77947"
+      },
+      "source": {
+        "path": "porting/source-ownership/java/e/e/a/SeriesProgress268.java",
+        "sha256": "3cadf850bdf935c77ca380b9f966f27ea98bc898305219ad3b1a51ae75a77947"
+      }
+    },
+    "SeriesProgressUi268": {
+      "edits": [
+        {
+          "after": "list=button(c,action(c,0));ShortsPlayer276.seriesAction(box,list);cont=button(c,action(c,1));",
+          "before": "list=button(c,action(c,0));cont=button(c,action(c,1));"
+        }
+      ],
+      "historical_source": {
+        "path": "porting/revisions/v2.6.8-dev.15/java/e/e/a/SeriesProgressUi268.java",
+        "sha256": "d0d3328b66ed48bc94fd95ac485e5efd8598a372b52fdbdcf8bb50b6b0b78c02"
+      },
+      "source": {
+        "path": "porting/source-ownership/java/e/e/a/SeriesProgressUi268.java",
+        "sha256": "89ad2557960f3cadcb959a278450949c6930a5e172e1f4779663af3af547e5dc"
+      }
+    }
+  },
+  "synthetic_aliases": {
+    "Le/e/a/SeriesProgress268$1;": "Le/e/a/SeriesProgress268$0;",
+    "Le/e/a/SeriesProgressUi268$1;": "Le/e/a/SeriesProgressUi268$0;",
+    "Le/e/a/SeriesProgressUi268$RowUi$4;": "Le/e/a/SeriesProgressUi268$RowUi$0;",
+    "Le/e/a/SeriesProgressUi268$RowUi$5;": "Le/e/a/SeriesProgressUi268$RowUi$1;",
+    "Le/e/a/SeriesProgressUi268$RowUi$6;": "Le/e/a/SeriesProgressUi268$RowUi$2;",
+    "Le/e/a/SeriesProgressUi268$RowUi$7;": "Le/e/a/SeriesProgressUi268$RowUi$3;",
+    "Le/e/a/SeriesProgressUi268$Section$18;": "Le/e/a/SeriesProgressUi268$Section$0;",
+    "Le/e/a/SeriesProgressUi268$Section$19;": "Le/e/a/SeriesProgressUi268$Section$1;",
+    "Le/e/a/SeriesProgressUi268$Section$20;": "Le/e/a/SeriesProgressUi268$Section$2;",
+    "Le/e/a/SeriesProgressUi268$Section$21;": "Le/e/a/SeriesProgressUi268$Section$3;",
+    "Le/e/a/SeriesProgressUi268$Section$22;": "Le/e/a/SeriesProgressUi268$Section$4;",
+    "Le/e/a/SeriesProgressUi268$Section$23;": "Le/e/a/SeriesProgressUi268$Section$5;",
+    "Le/e/a/SeriesProgressUi268$Section$24;": "Le/e/a/SeriesProgressUi268$Section$6;",
+    "Le/e/a/SeriesProgressUi268$Section$25;": "Le/e/a/SeriesProgressUi268$Section$7;",
+    "Le/e/a/SeriesProgressUi268$Section$26;": "Le/e/a/SeriesProgressUi268$Section$8;",
+    "Le/e/a/SeriesProgressUi268$Section$27;": "Le/e/a/SeriesProgressUi268$Section$9;",
+    "Le/e/a/SeriesProgressUi268$Section$28;": "Le/e/a/SeriesProgressUi268$Section$10;",
+    "Le/e/a/SeriesProgressUi268$Section$29;": "Le/e/a/SeriesProgressUi268$Section$11;",
+    "Le/e/a/SeriesProgressUi268$Section$30;": "Le/e/a/SeriesProgressUi268$Section$12;",
+    "Le/e/a/SeriesProgressUi268$Section$31;": "Le/e/a/SeriesProgressUi268$Section$13;",
+    "Le/e/a/SeriesProgressUi268$Section$32;": "Le/e/a/SeriesProgressUi268$Section$14;",
+    "Le/e/a/SeriesProgressUi268$Section$33;": "Le/e/a/SeriesProgressUi268$Section$15;",
+    "Le/e/a/SeriesProgressUi268$Section$34;": "Le/e/a/SeriesProgressUi268$Section$16;",
+    "Le/e/a/SeriesProgressUi268$Section$35;": "Le/e/a/SeriesProgressUi268$Section$17;"
+  },
+  "trace_only_classes": {},
+  "version": "2.7.3-dev.3"
+}

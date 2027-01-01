@@ -58,7 +58,7 @@ def declarations(path):
 
 
 class Ownership:
-    def __init__(self, root, manifest):
+    def __init__(self, root, manifest, *, inherited=False):
         self.root = root
         self.manifest = manifest
         data = read_json(manifest)
@@ -67,6 +67,16 @@ class Ownership:
              and data["schema"] == 1 and data["family"] == "CommentSearch268",
              "unknown source ownership schema")
         contract = read_json(root / "porting/current-build.json")
+        if inherited:
+            # A later source recipe may inherit the published, verified family
+            # without rebuilding or migrating its Java implementation.
+            baseline = data["baseline"]
+            need(contract["public_parent"]["version"] == baseline["version"] == manifest.parent.name and
+                 contract["public_parent"]["sha256"] == baseline["mpp_sha256"],
+                 "inherited source ownership baseline drift")
+            contract = {"version": baseline["version"], "sha256": baseline["mpp_sha256"],
+                        "public_parent": {"sha256": baseline["parent_sha256"]},
+                        "source_owner": (manifest.parent / "source-owner.txt").read_text().strip()}
         need(data["baseline"] == {"version": contract["version"],
                                   "mpp_sha256": contract["sha256"],
                                   "parent_sha256": contract["public_parent"]["sha256"]},
@@ -175,8 +185,8 @@ class Ownership:
         print("PASS source-owned definitions", len(self.types), flush=True)
 
 
-def load(root, recipe):
+def load(root, recipe, *, inherited=False):
     root = root.resolve()
     recipe = recipe.resolve()
     need(recipe.parent == root / "porting/canonical", "invalid canonical recipe")
-    return Ownership(root, path_at(root, str((recipe / "ownership.json").relative_to(root))))
+    return Ownership(root, path_at(root, str((recipe / "ownership.json").relative_to(root))), inherited=inherited)

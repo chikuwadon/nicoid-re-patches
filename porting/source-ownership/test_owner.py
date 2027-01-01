@@ -13,7 +13,8 @@ RECIPE = ROOT / "porting/canonical/2.7.1"
 
 class OwnershipTests(unittest.TestCase):
     def setUp(self):
-        self.owner = load(ROOT, RECIPE)
+        contract = json.loads((ROOT / "porting/current-build.json").read_text())
+        self.owner = load(ROOT, RECIPE, inherited=contract["version"] != RECIPE.name)
         self.data = json.loads((RECIPE / "ownership.json").read_text())
 
     def test_duplicate_key(self):

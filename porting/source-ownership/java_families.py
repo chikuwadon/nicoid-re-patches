@@ -13,7 +13,7 @@ class JavaFamilies:
         self.root = root
         self.data = d = read_json(manifest)
         need(set(d) == {'schema','version','public_parent','accepted_candidate','sources',
-             'definitions','program_classes','synthetic_aliases','historical_batches','historical_security_sources'}
+             'definitions','program_classes','trace_only_classes','synthetic_aliases','historical_batches','historical_security_sources'}
              and d['schema'] == 1 and d['public_parent'] == parent and d['accepted_candidate'] == accepted,
              'Java family baseline drift')
         self.sources = []
@@ -41,6 +41,12 @@ class JavaFamilies:
         need(len(self.classes)==len(d['program_classes']) and
              all(re.fullmatch(r'e/e/a/[A-Za-z0-9_$]+\.class', n) for n in self.classes) and
              {'L'+n[:-6]+';' for n in self.classes} <= self.defs.keys(), 'unreviewed program classes')
+        self.trace_only=d['trace_only_classes']
+        need(isinstance(self.trace_only,dict) and not set(self.trace_only)&self.classes and
+             all(re.fullmatch(r'e/e/a/[A-Za-z0-9_]+\$[0-9]+\.class',n) and
+                 n.split('/')[-1].split('$')[0] in self.names and
+                 'L'+n[:-6]+';' not in self.defs and re.fullmatch('[0-9a-f]{64}',h)
+                 for n,h in self.trace_only.items()),'unreviewed trace-only synthetic')
         aliases=d['synthetic_aliases']
         need(len(set(aliases.values()))==len(aliases) and
              set(aliases.values())==self.defs.keys()-{'L'+n[:-6]+';' for n in self.classes} and
@@ -55,9 +61,20 @@ class JavaFamilies:
         prefix=[javac,'-source','8','-target','8'] if javac else ['java','-jar',cache/'deps/ecj.jar','-8','-nowarn']
         runner(*prefix,'-g:none','-encoding','UTF-8','-proc:none','-cp',
                os.pathsep.join(map(str,(abi,cache/'deps/api28.jar'))),'-d',out,*self.sources)
-        need({f.relative_to(out).as_posix() for f in out.rglob('*.class')}==self.classes,
-             'Java family class inventory or stub leak')
+        self.verify_classes(out,trace=javac is not None)
         return out
+
+    def verify_classes(self,out,*,trace=False):
+        actual={f.relative_to(out).as_posix() for f in out.rglob('*.class')}
+        expected=self.classes | (set(self.trace_only) if trace else set())
+        need(actual==expected,'Java family class inventory or stub leak: missing='+
+             str(sorted(expected-actual))+' unexpected='+str(sorted(actual-expected)))
+        # javac target-8 creates a code-free synthetic private-constructor
+        # marker. ECJ does not. Only this explicit, reviewed class is allowed
+        # in source-trace output; the production JAR still has precisely 14.
+        if trace:
+            for name,h in self.trace_only.items():
+                need(digest(out/name)==h,'trace-only synthetic definition drift '+name)
 
     def verify_generated(self, decoded, parent):
         files={f.relative_to(decoded).as_posix() for f in decoded.rglob('*.smali')}

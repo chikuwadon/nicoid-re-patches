@@ -7,7 +7,11 @@ layout, animation, runtime library, registry, resource or SDK changes.
 The authoritative current Java paths under `porting/source-ownership/java`
 cover AppBarMotion273, IconMotion265, ControlChrome270, ShortsChrome274 and
 ShortsPlayer276: 5 source files, 14 ECJ classes, 16 D8 definitions including
-2 existing normalized synthetics. The manifest pins both the previous
+2 existing normalized synthetics. The separate javac target-8 extraction path
+produces one additional 163-byte synthetic private-constructor marker
+(`ControlChrome270$1.class`, no fields or methods). Its exact trace-only
+class inventory and hash are independently checked; it is never a program
+input to D8. The production ECJ inventory stays exactly 14 classes. The manifest pins both the previous
 effective source and its new identical source; the parent and generated
 full-definition SHA/bytes must match. Program-class inventory, registry
 continuity, competing donors and final DEX definitions are checked. Identical

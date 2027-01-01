@@ -40,6 +40,23 @@ class Owners(unittest.TestCase):
             with self.assertRaises((ValueError,FileNotFoundError)):self.original.verify_final(p)
     def test_illicit_historical_source(self):
         self.rejected(lambda d:d['historical_security_sources'].__setitem__('v2.7.1-dev.5',['IconMotion265.java']))
+    def test_trace_boundary(self):
+        # No production program may contain the javac-only marker; a trace
+        # must contain its exact reviewed bytes, never an arbitrary class.
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for name in self.original.classes:
+                p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.touch()
+            self.original.verify_classes(root)
+            with self.assertRaisesRegex(ValueError,'missing='):
+                self.original.verify_classes(root,trace=True)
+            for name in self.original.trace_only:(root/name).touch()
+            with self.assertRaisesRegex(ValueError,'unexpected='):
+                self.original.verify_classes(root)
+            with self.assertRaisesRegex(ValueError,'trace-only synthetic definition drift'):
+                self.original.verify_classes(root,trace=True)
+    def test_trace_owner_collision(self):
+        self.rejected(lambda d:d['trace_only_classes'].__setitem__('e/e/a/IconMotion265$1.class','0'*64))
     def test_parent_mismatch(self):
         self.rejected(lambda d:d['public_parent'].__setitem__('sha256','0'*64))
 if __name__=='__main__':unittest.main()

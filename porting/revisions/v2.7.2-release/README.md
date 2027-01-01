@@ -8,5 +8,8 @@
 - Release notes and Morphe metadata preview prepared; the notes contract is intentionally **not authorized**.
 - Before publication: complete dev CI, approve release notes/date and publication explicitly, advance main to the reviewed stable preparation, complete all four exact-main CI checks, then use only the dedicated fixed gate. No tag, release, or feed update before approval.
 
-## Existing security finding (2027-01-01)
-Dependabot #18 (GHSA-2xrw-5p2q-h55j / CVE-2026-162278) is an existing High-severity alert opened 2026-12-31: js-yaml 4.3.2, development-only transitive npm dependency from cosmiconfig, patched version 4.3.3. No dependency manifests were modified by this repair. It is not an Android runtime dependency, but affects availability of relevant developer/release tooling. Per scope, this preparation does not update it or dismiss the alert. Review and decide separately before publication; the notes contract remains unauthorized.
+## Development dependency remediation (2027-01-01)
+
+Dependabot #18 (GHSA-2xrw-5p2q-h55j / CVE-2026-162278) concerns the release tooling only. The old forced js-yaml 4.3.2 is replaced by the owning cosmiconfig-compatible 5.6.2; strict lockfile installation and the no-publish tools pass, and npm's advisory audit found no issues at verification time. This does not dismiss the default-branch alert before the authorized main update. The settings/plugin classpath now uses Protobuf 4.37.1 (core and util together) and SLF4J API 2.0.20 after scoped compatibility testing. These changes do not alter the reviewed MPP. Kotlin 2.4.21 and independent plugin/runtime pins remain for compatibility. Refer to the dependency security and toolchain compatibility documents for scope.
+
+The shared MPP validator also rejects a stable candidate unless its exact reviewed digest and package member count match. The notes contract and release approval gate remain unauthorized.

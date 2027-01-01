@@ -15,8 +15,17 @@ where p = c.getFile().getRelativePath() and
     c.getName() = "connectedAction" and p.matches("%/e/e/a/NgWidgets269.java") or
     c.getName() = "generation" and p.matches("%/e/e/a/SeriesProgress268.java") or
     c.getName() = "watch" and p.matches("%/e/e/a/SeriesProgressUi268.java") or
+    c.getName() = "bindRow" and p.matches("%/e/e/a/BookmarkUi268.java") or
+    c.getName() = "validateBackup" and p.matches("%/e/e/a/Bookmarks268.java") or
+    c.getName() = "cached" and p.matches("%/e/e/a/BookmarkMeta269.java") or
+    c.getName() = "highlight" and p.matches("%/e/e/a/CommentSearchUi268.java") or
     p.matches("%/e/e/a/RuntimeLogic274.java") and
       (c.getName() = "randomRank" or c.getName() = "commentCount" or
-       c.getName() = "folderMiddle" or c.getName() = "canMoveInto" or c.getName() = "wraps")
+       c.getName() = "folderMiddle" or c.getName() = "canMoveInto" or c.getName() = "wraps") or
+    c instanceof Constructor and
+      (p.matches("%/source-ownership/fragments/java/e/e/a/ModernShorts.java") and
+        (c.getDeclaringType().getName() = "Item" or c.getDeclaringType().getName() = "Feed") or
+       p.matches("%/source-ownership/fragments/java/e/e/a/CatalogReorder98.java") and c.getDeclaringType().getName() = "Item" or
+       p.matches("%/source-ownership/fragments/java/e/e/a/PlaylistCatalogD2.java") and c.getDeclaringType().getName() = "Entry")
   )
-select p, c.getName()
+select p, c.getName(), c.getDeclaringType().getName()

@@ -39,3 +39,27 @@ v2.7.3-dev.1 は正式 v2.7.2 を親とし、実機承認済みインポート�
 ## フェーズ4 / 既存実装の段階移管（第1バッチ）
 
 [v2.7.3-dev.3](../revisions/v2.7.3-dev.3/README.md) は実機承認済みdev.2を基準とする。NG共通UIおよびシリーズの最新Java正本3ファイル（61実型）は過去Javaへ実後段の修正を厳密反映し、親・生成・最終の全定義が完全一致するまで所有権を認めない。5独立のShorts/選択・カタログ計算は新Java正本へ移管し、既存SmaliのABI橋のみを維持。全旧method pin、限定差分、両登録、実DEX比較、独立行動試験、実CodeQL抽出を必須とする。大量の依存・未移管typeを無断再コンパイルしない。今回の対象外は別段階で実装と端末回帰を行う。
+
+## Phase 4 batch 2 — composite sources and real nested data fragments
+
+A schema-3 Java family can retain an exact historical Smali patch only when
+its source, pre-patch generated definition, patch file, post-patch text and
+canonicalized final definition are pinned. The generated patch cannot
+touch another owner. Register-only normalization also requires its pinned
+independent semantic proof (all local conditional paths and suffix live-in
+checks for the Bookmark Cell); this is not a general permission to change
+registers or replace the current definition. Compilation-only supplementary
+sources are separately compiled, inventory-checked and excluded from the
+program. Historical motion overlays on CommentSearchUi268 Glyph/State
+remain explicitly composite rather than being represented as pure Java.
+
+The fragment contract deliberately owns only the selected nested classes,
+not the enclosing classes still implemented in Smali. The enclosing
+Java shells are compiled for genuine InnerClass/EnclosingClass metadata
+and immediately removed before program packing, with exact inventories.
+Line-table differences only and the one existing Feed synthetic constructor
+flag are normalized on comparison; all other instructions, ABI and
+annotations must match the accepted parent, and its final raw definition
+is retained. No additional runtime registration, libraries or classes
+are allowed. Future modifications require new reviewed ownership/definition
+pins, not disabling the existing comparisons.

@@ -1,0 +1,72 @@
+"""Java fragments for existing nested data types, never their enclosing shells."""
+import os,re
+from owner import checked_file,digest,need,read_json,smali_rel
+
+class JavaFragments:
+    def __init__(self,root,manifest,*,parent,accepted,competing=()):
+        self.root=root; self.data=d=read_json(manifest)
+        need(set(d)=={'schema','version','public_parent','accepted_candidate','sources','shell_classes','definitions'} and
+             d['schema']==1 and d['public_parent']==parent and d['accepted_candidate']==accepted,'fragment baseline drift')
+        self.names=set(d['sources'])
+        self.sources=[checked_file(root,row) for _,row in sorted(d['sources'].items())]
+        need(self.names and {p.stem for p in self.sources}==self.names and
+             all(re.fullmatch('[A-Za-z0-9_]+',n) for n in self.names),'invalid fragment sources')
+        self.shells=set(d['shell_classes'])
+        need(len(self.shells)==len(d['shell_classes']) and
+             self.shells=={'e/e/a/'+n+'.class' for n in self.names},'invalid compile-only enclosing shell inventory')
+        self.defs=d['definitions'];self.compiled_abi=()
+        need(not set(self.defs)&set(competing) and self.defs,'competing fragment owner')
+        for typ,row in self.defs.items():
+            smali_rel(typ)
+            name=typ[1:-1].split('/')[-1]
+            need('$' in name and name.split('$')[0] in self.names and
+                 set(row)=={'sha256','generated_sha256','synthetic_constructor','dex','registration'} and
+                 row['dex']=='helper' and row['registration'] in ('inherited-present','inherited-absent') and
+                 all(re.fullmatch('[0-9a-f]{64}',row[x]) for x in ('sha256','generated_sha256')) and
+                 row['synthetic_constructor'] in ('', '(Le/e/a/ModernShorts$Feed;)V') and
+                 (not row['synthetic_constructor'] or typ=='Le/e/a/ModernShorts$Feed;'),
+                 'invalid fragment definition '+typ)
+        self.classes={smali_rel(n).removesuffix('.smali')+'.class' for n in self.defs}
+        need(not self.classes&self.shells,'compile-only shell leaked into program')
+
+    def compile(self,abi,cache,work,runner,*,javac=None,trace_abi=()):
+        need(not trace_abi,'unexpected fragment trace ABI')
+        out=work/'program';out.mkdir()
+        prefix=[javac,'-source','8','-target','8'] if javac else ['java','-jar',cache/'deps/ecj.jar','-8','-nowarn']
+        runner(*prefix,'-g:lines,source','-encoding','UTF-8','-proc:none','-cp',
+               os.pathsep.join(map(str,(abi,cache/'deps/api28.jar'))),'-d',out,*self.sources)
+        actual={f.relative_to(out).as_posix() for f in out.rglob('*.class')}
+        need(actual==self.classes|self.shells,'fragment class or shell inventory drift')
+        for n in self.shells:(out/n).unlink()
+        need({f.relative_to(out).as_posix() for f in out.rglob('*.class')}==self.classes,'shell removal drift')
+        return out
+
+    @staticmethod
+    def non_debug(text):
+        # Ignore only line table entries and empty lines, not instructions,
+        # class/member ABI, source name, labels, annotations or comments.
+        return [line for line in text.splitlines() if line.strip() and not re.fullmatch(r'\s*\.line \d+',line)]
+
+    def verify_generated(self,decoded,parent,**_):
+        need({f.relative_to(decoded).as_posix() for f in decoded.rglob('*.smali')}==
+             {smali_rel(t) for t in self.defs},'fragment D8 program scope drift')
+        for typ,row in self.defs.items():
+            g=decoded/smali_rel(typ);p=parent/smali_rel(typ)
+            need(digest(g)==row['generated_sha256'] and digest(p)==row['sha256'],'fragment generated or accepted hash drift '+typ)
+            text=g.read_text()
+            if row['synthetic_constructor']:
+                # ECJ intentionally sees a normal explicit delegating ctor;
+                # preserve the existing binary-only synthetic access flag.
+                signature=row['synthetic_constructor']
+                old='.method constructor <init>'+signature
+                need(text.count(old+'\n')==1,'fragment synthetic constructor flag drift')
+                text=text.replace(old+'\n','.method synthetic constructor <init>'+signature+'\n')
+            need(self.non_debug(text)==self.non_debug(p.read_text()),'fragment opcode/ABI/annotation drift '+typ)
+        print('PASS existing nested Java fragment definitions',len(self.defs),'(exact non-debug body and ABI; preserved line tables)',flush=True)
+
+    def verify_donors(self,donors):
+        need(not any((d/smali_rel(t)).exists() for d in donors for t in self.defs),'competing fragment donor')
+
+    def verify_final(self,final):
+        for typ,row in self.defs.items():need(digest(final/smali_rel(typ))==row['sha256'],'final fragment drift '+typ)
+        print('PASS final Java fragment identity',len(self.defs),flush=True)

@@ -1,0 +1,613 @@
+{
+  "accepted_candidate": "11071d850b78b0ea01545e0d3b9b47221b7f376a99dac9a6078fc62366cadb73",
+  "definitions": {
+    "Le/e/a/BookmarkMeta269$0;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "9a6d697d1c7666745395c5c55b774b62fc4602493f355fefb5c999b8560dca01"
+    },
+    "Le/e/a/BookmarkMeta269$1;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "c21503ae3ecda9825010765f3b704218270678847258f4ca5ab7fd65d8365923"
+    },
+    "Le/e/a/BookmarkMeta269;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "26b5418505984d0045cdfb8cde3580df022ffaff856b76fc9fea392de8392434"
+    },
+    "Le/e/a/BookmarkUi268$0;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "6476cc8e3db8e0c4f3de7405e674c9cc4f04af1fc9df4a0acb9f173c908642c4"
+    },
+    "Le/e/a/BookmarkUi268$1;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "514b3a6bc0c8ab559f7468eb31535a948a6bdc175a592e34a3f98aac1648fbed"
+    },
+    "Le/e/a/BookmarkUi268$2;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "c6c902b3b1145e6bad533fd2cc6c27f045215a6f95e2d2e6968bf332b6f52500"
+    },
+    "Le/e/a/BookmarkUi268$3;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "421c3a24b7cd60b25fb1dd6fa31ddda1fa3655836993ccca341be0c31fa17cd4"
+    },
+    "Le/e/a/BookmarkUi268$4;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "89651b19941da6cef32031a88e004fff8bf5aa19e3746d5cebbb1cb69e88ffdb"
+    },
+    "Le/e/a/BookmarkUi268$Pane$0;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "64485a1eae438ddca9c4c442479c2fd5394f2b38508d46ae8eb8f48b2f845e9a"
+    },
+    "Le/e/a/BookmarkUi268$Pane$10;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "e2d21d3536bc5a528d90175e781bf3d08b451dd3b2dd10c804f82da38f0d0e4a"
+    },
+    "Le/e/a/BookmarkUi268$Pane$11;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "4162813fada7efe3054ccc06afde779ff4d6af6d3fe031e0de7a15fc12dc33e5"
+    },
+    "Le/e/a/BookmarkUi268$Pane$12;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "a3ea90c56ce7b865199f8c6294b4e9ab5ccbe5f9faa1a0dc57849497ba815c5f"
+    },
+    "Le/e/a/BookmarkUi268$Pane$13;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "74dbdb6e7fd12d2d72f584aee83b2f617129398ddec6abeab2bdaa08d025b2d6"
+    },
+    "Le/e/a/BookmarkUi268$Pane$14;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "b7e595cbfd817dc9297f65c4204c2deced4605691812b49949fd791f598c593d"
+    },
+    "Le/e/a/BookmarkUi268$Pane$15;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "834832360390eb6c80e07481749a273b5a4d7f2fc344a6adddba4a1c51ea0125"
+    },
+    "Le/e/a/BookmarkUi268$Pane$16;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "4fd3adfb6e17ad98689feeda5747b33cd07c1666f28954f67feb12c08d7178a5"
+    },
+    "Le/e/a/BookmarkUi268$Pane$17;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "b752890c35b8e65f01fdf13d53ac50706e15a22a19b18e4f96be7bb43250bbf4"
+    },
+    "Le/e/a/BookmarkUi268$Pane$1;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "e61c98bdd5d809736220e9f717a5e377db234b04e73a902408176f2dbebc4d66"
+    },
+    "Le/e/a/BookmarkUi268$Pane$2;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "b170359de97a1c096800935daa5886ff7952de3f8656588f539d9567e2250930"
+    },
+    "Le/e/a/BookmarkUi268$Pane$3;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "2e6eb210ecc9c81af1d8afd4d4020bebcc09bac77969b8f2e21ef666f730efef"
+    },
+    "Le/e/a/BookmarkUi268$Pane$4;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "48eccb5742663f72746294729f522eb6e2e118477b497c64b9b8e2b060569eaa"
+    },
+    "Le/e/a/BookmarkUi268$Pane$5;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "12444846efd0a1f5c14c98ef17df3d0d653c4f6516f652c30e061d5c56e8160c"
+    },
+    "Le/e/a/BookmarkUi268$Pane$6;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "c8382e7707cf8f42d4a25bd05af7f320336b4c29fd48c9417c83b2e16db24157"
+    },
+    "Le/e/a/BookmarkUi268$Pane$7;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "9f32b00b98bfd75a5a25b5798741bc5575e6fe4d2302f1cc2949e68b63bbab72"
+    },
+    "Le/e/a/BookmarkUi268$Pane$8;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "199bbb2f25ec831f663118889ba4bef50d6c7b2ee1558462e407b3e2ac5efcd8"
+    },
+    "Le/e/a/BookmarkUi268$Pane$9;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "7741d63a97db9c7c2b1ae221826254144338388d34b84d0c63641a4536967f0d"
+    },
+    "Le/e/a/BookmarkUi268$Pane$Cell$0;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "07e30eb686002c433fae440351c327a20804c769003bc6cc8d22bc535458e4f2"
+    },
+    "Le/e/a/BookmarkUi268$Pane$Cell$1;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "d129cab14ce1ea38066a6d5beec35dc6f67378dd33e805708a82ccdfb0784d71"
+    },
+    "Le/e/a/BookmarkUi268$Pane$Cell$2;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "9bcf5aa749e44b2dd65013264f2706db0f4d24ab14302f2a6b2cddd54ab83a34"
+    },
+    "Le/e/a/BookmarkUi268$Pane$Cell$3;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "22a1f2773896139be5dc6577adf1e9758f16af98a11a5b8c6e35791e3f68e86e"
+    },
+    "Le/e/a/BookmarkUi268$Pane$Cell$4;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "756bc122c4897bb1b22b2c16ce2ce0ce905bc32a33e48f1c922ba3433c830897"
+    },
+    "Le/e/a/BookmarkUi268$Pane$Cell$5;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "5d378ddc99cf760e6775d916927ac8b7abfb864cf3dd21b51ae9111c0961f0d6"
+    },
+    "Le/e/a/BookmarkUi268$Pane$Cell$6;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "a49d9466216a57be686a336dd31306e8d801b1184b01720ad005410bed63c8db"
+    },
+    "Le/e/a/BookmarkUi268$Pane$Cell;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "f897418efb8abc571030f7e7935a9005edca6241b471d548acce70498d44d203"
+    },
+    "Le/e/a/BookmarkUi268$Pane$Rows;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "00445bc4cdf352f7264619875f917be73f090f30bd375a010db43059ca48cdab"
+    },
+    "Le/e/a/BookmarkUi268$Pane;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "b6308993d803049d23bb239abaf5aaee97e3d8374a87f4ceaef650611262bcda"
+    },
+    "Le/e/a/BookmarkUi268$Row;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "5ae3b5ee4522b29d6f2e81d98e6d05ed062473ce668adb1bc83ef318e468d4c0"
+    },
+    "Le/e/a/BookmarkUi268;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "a5d1a4b74485b5e7f464c6fcddc7e5e1cb2dad47119cc49bc655a17754747fde"
+    },
+    "Le/e/a/Bookmarks268$0;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "ff55fdb31ce63f2835c17a4a5355915aed8925198aa217d2feb7939e5eab17b9"
+    },
+    "Le/e/a/Bookmarks268$1;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "87a7e3f1c6d9503cd11c59cd79466ddb6bbe9971167c3008d78b7bb2bde4ff28"
+    },
+    "Le/e/a/Bookmarks268$2;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "d351c447effabfe960af5df2293a442b2b7292079259e52ef897a34d62c4b50a"
+    },
+    "Le/e/a/Bookmarks268$3;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "ef55c1b481be0e405f37b503df26a3248a23b20f104ff6cd7f097c3dca8bf86f"
+    },
+    "Le/e/a/Bookmarks268$4;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "f8ee921e0381038501039e44295126cdf7fdf8b0d61ff102d7edcd46bec963f4"
+    },
+    "Le/e/a/Bookmarks268$5;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "1973caea03ac5c7661b7d859d45753d87f061a0c9207ed5bef0bf5be713c2246"
+    },
+    "Le/e/a/Bookmarks268$6;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "0883d362ae67d6a108c58dbf4c00d36b921bfdc795aa5eb1b134431d8152e8f2"
+    },
+    "Le/e/a/Bookmarks268$7;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "9202362eed2405d5ab3cd6363afaee9c1610739efaa1dba0d5a29d985b4ff8e9"
+    },
+    "Le/e/a/Bookmarks268$8;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "9cbdf4dd0e1f11f70fa5c324740074a38085b93fa9a0af58d75f6fea0ef24f0f"
+    },
+    "Le/e/a/Bookmarks268$Group;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "6069e64d398724377612b5afcc3858a37efb2c06f32a9eca627854eabb47b7c4"
+    },
+    "Le/e/a/Bookmarks268$Mark;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "31a9362b421969d653fbb3b2203649a3b2c89728d3af2cdfe3398477dd4768d8"
+    },
+    "Le/e/a/Bookmarks268$Reply;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "f5b07cfffef01e21d18544e2ddc0fc419c3fa88c4e47b37bd49b1621ff5cc3b1"
+    },
+    "Le/e/a/Bookmarks268$Result;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "cffcbb03cd9beae3f138fbb281bae0d8976a66c8342007aa24a5a7cedfb6f275"
+    },
+    "Le/e/a/Bookmarks268$Work;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "4f1b2c9378cbfc5eae7143090ace92dae37bb0ca4241e50f9a0235609f5fe1a3"
+    },
+    "Le/e/a/Bookmarks268;": {
+      "dex": "helper",
+      "mode": "inherited-unchanged",
+      "registration": {
+        "jvm": "inherited",
+        "manager": "inherited"
+      },
+      "sha256": "0b09d9e7100c4f4a8888ffa7a3b42608ac6aff3302c820a4e397163d8e6461e1"
+    }
+  },
+  "generated_patches": {
+    "Le/e/a/BookmarkUi268$Pane$Cell;": {
+      "after": "f897418efb8abc571030f7e7935a9005edca6241b471d548acce70498d44d203",
+      "before": "3fb4e9cc34d940a040ea0a01f836f914cab326c78f811a4bba711117a897c822",
+      "kind": "register-or-debug-normalization",
+      "patch": {
+        "path": "porting/revisions/v2.7.3-dev.4/patches/BookmarkUi268-Pane-Cell-registers.patch",
+        "sha256": "898feffab33b37277ca99b797b03474510d6d359b8ab70bc1371290a89877745"
+      },
+      "proof": {
+        "path": "porting/revisions/v2.7.3-dev.4/tests/verify_bookmark_registers.py",
+        "sha256": "0c8d00a4baf1eebf548049494351768b564e6da187c569fa579f120ca628a7c6"
+      }
+    }
+  },
+  "program_classes": [
+    "e/e/a/BookmarkMeta269.class",
+    "e/e/a/BookmarkUi268$Pane$1.class",
+    "e/e/a/BookmarkUi268$Pane$Cell.class",
+    "e/e/a/BookmarkUi268$Pane$Rows.class",
+    "e/e/a/BookmarkUi268$Pane.class",
+    "e/e/a/BookmarkUi268$Row.class",
+    "e/e/a/BookmarkUi268.class",
+    "e/e/a/Bookmarks268$Group.class",
+    "e/e/a/Bookmarks268$Mark.class",
+    "e/e/a/Bookmarks268$Reply.class",
+    "e/e/a/Bookmarks268$Result.class",
+    "e/e/a/Bookmarks268$Work.class",
+    "e/e/a/Bookmarks268.class"
+  ],
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 3,
+  "sources": {
+    "BookmarkMeta269": {
+      "edits": [],
+      "historical_source": {
+        "path": "porting/revisions/v2.6.8-dev.15/java/e/e/a/BookmarkMeta269.java",
+        "sha256": "77d3e0f7d992546d430517f7dd1837a2c261d3503baa05d28307c72eee025cd2"
+      },
+      "source": {
+        "path": "porting/source-ownership/java/e/e/a/BookmarkMeta269.java",
+        "sha256": "77d3e0f7d992546d430517f7dd1837a2c261d3503baa05d28307c72eee025cd2"
+      }
+    },
+    "BookmarkUi268": {
+      "edits": [
+        {
+          "after": "bound=r;overflow.setVisibility",
+          "before": "bound=r;overflow.animate().cancel();overflow.setVisibility"
+        },
+        {
+          "after": "                    if(!same||changed){Button control=overflow;ControlChrome270.glyph(control,open?\"up\":\"down\");int role=IconMotion265.EXPAND;if(!same)IconMotion265.baseline(control,role,open?1:0);else IconMotion265.state(control,role,open?1:0);}\n                    Button control=overflow; Activity context=a;control.setContentDescription(open?tr(context,\"\u6298\u308a\u305f\u305f\u3080\",\"Collapse\",\"\u6536\u5408\"):tr(context,\"\u5c55\u958b\",\"Expand\",\"\u5c55\u958b\"));",
+          "before": "                    if(!same)NgWidgets269.glyph(overflow,false);\n                    overflow.setContentDescription(open?tr(a,\"\u6298\u308a\u305f\u305f\u3080\",\"Collapse\",\"\u6536\u5408\"):tr(a,\"\u5c55\u958b\",\"Expand\",\"\u5c55\u958b\"));\n                    float angle=open?180:0;\n                    if(changed&&ExpressiveMotion264.startEnabled(overflow))overflow.animate().rotation(angle).setDuration(250).setInterpolator(ExpressiveMotion264.fastSpatial()).start();\n                    else overflow.setRotation(angle);"
+        },
+        {
+          "after": "ControlChrome270.glyph(overflow,\"\u22ee\");",
+          "before": "overflow.setRotation(0);ControlChrome270.glyph(overflow,\"\u22ee\");"
+        }
+      ],
+      "historical_source": {
+        "path": "porting/revisions/v2.6.8-dev.15/java/e/e/a/BookmarkUi268.java",
+        "sha256": "c29f8ab81aa38c6507465da1638eb337fb89247c6f50cfe4959f636b06ded715"
+      },
+      "source": {
+        "path": "porting/source-ownership/java/e/e/a/BookmarkUi268.java",
+        "sha256": "d5b9a22d962aa2870b3c18ac9d44a1358309daaa7e8d0b8cf8c733c2ae662936"
+      }
+    },
+    "Bookmarks268": {
+      "edits": [],
+      "historical_source": {
+        "path": "porting/revisions/v2.6.8-dev.15/java/e/e/a/Bookmarks268.java",
+        "sha256": "165d8c01dd27bfc62657a961d234d081083014aa32b32e20a056073f3a23bfae"
+      },
+      "source": {
+        "path": "porting/source-ownership/java/e/e/a/Bookmarks268.java",
+        "sha256": "165d8c01dd27bfc62657a961d234d081083014aa32b32e20a056073f3a23bfae"
+      }
+    }
+  },
+  "supplemental_classes": [],
+  "supplemental_sources": [],
+  "supplemental_trace_only_classes": {},
+  "synthetic_aliases": {
+    "Le/e/a/BookmarkMeta269$2;": "Le/e/a/BookmarkMeta269$0;",
+    "Le/e/a/BookmarkMeta269$3;": "Le/e/a/BookmarkMeta269$1;",
+    "Le/e/a/BookmarkUi268$5;": "Le/e/a/BookmarkUi268$0;",
+    "Le/e/a/BookmarkUi268$6;": "Le/e/a/BookmarkUi268$1;",
+    "Le/e/a/BookmarkUi268$7;": "Le/e/a/BookmarkUi268$2;",
+    "Le/e/a/BookmarkUi268$8;": "Le/e/a/BookmarkUi268$3;",
+    "Le/e/a/BookmarkUi268$9;": "Le/e/a/BookmarkUi268$4;",
+    "Le/e/a/BookmarkUi268$Pane$18;": "Le/e/a/BookmarkUi268$Pane$0;",
+    "Le/e/a/BookmarkUi268$Pane$19;": "Le/e/a/BookmarkUi268$Pane$2;",
+    "Le/e/a/BookmarkUi268$Pane$20;": "Le/e/a/BookmarkUi268$Pane$3;",
+    "Le/e/a/BookmarkUi268$Pane$21;": "Le/e/a/BookmarkUi268$Pane$4;",
+    "Le/e/a/BookmarkUi268$Pane$22;": "Le/e/a/BookmarkUi268$Pane$5;",
+    "Le/e/a/BookmarkUi268$Pane$23;": "Le/e/a/BookmarkUi268$Pane$6;",
+    "Le/e/a/BookmarkUi268$Pane$24;": "Le/e/a/BookmarkUi268$Pane$7;",
+    "Le/e/a/BookmarkUi268$Pane$25;": "Le/e/a/BookmarkUi268$Pane$8;",
+    "Le/e/a/BookmarkUi268$Pane$26;": "Le/e/a/BookmarkUi268$Pane$9;",
+    "Le/e/a/BookmarkUi268$Pane$27;": "Le/e/a/BookmarkUi268$Pane$10;",
+    "Le/e/a/BookmarkUi268$Pane$28;": "Le/e/a/BookmarkUi268$Pane$11;",
+    "Le/e/a/BookmarkUi268$Pane$29;": "Le/e/a/BookmarkUi268$Pane$12;",
+    "Le/e/a/BookmarkUi268$Pane$30;": "Le/e/a/BookmarkUi268$Pane$13;",
+    "Le/e/a/BookmarkUi268$Pane$31;": "Le/e/a/BookmarkUi268$Pane$14;",
+    "Le/e/a/BookmarkUi268$Pane$32;": "Le/e/a/BookmarkUi268$Pane$15;",
+    "Le/e/a/BookmarkUi268$Pane$33;": "Le/e/a/BookmarkUi268$Pane$16;",
+    "Le/e/a/BookmarkUi268$Pane$34;": "Le/e/a/BookmarkUi268$Pane$17;",
+    "Le/e/a/BookmarkUi268$Pane$Cell$10;": "Le/e/a/BookmarkUi268$Pane$Cell$3;",
+    "Le/e/a/BookmarkUi268$Pane$Cell$11;": "Le/e/a/BookmarkUi268$Pane$Cell$4;",
+    "Le/e/a/BookmarkUi268$Pane$Cell$12;": "Le/e/a/BookmarkUi268$Pane$Cell$5;",
+    "Le/e/a/BookmarkUi268$Pane$Cell$13;": "Le/e/a/BookmarkUi268$Pane$Cell$6;",
+    "Le/e/a/BookmarkUi268$Pane$Cell$7;": "Le/e/a/BookmarkUi268$Pane$Cell$0;",
+    "Le/e/a/BookmarkUi268$Pane$Cell$8;": "Le/e/a/BookmarkUi268$Pane$Cell$1;",
+    "Le/e/a/BookmarkUi268$Pane$Cell$9;": "Le/e/a/BookmarkUi268$Pane$Cell$2;",
+    "Le/e/a/Bookmarks268$10;": "Le/e/a/Bookmarks268$1;",
+    "Le/e/a/Bookmarks268$11;": "Le/e/a/Bookmarks268$2;",
+    "Le/e/a/Bookmarks268$12;": "Le/e/a/Bookmarks268$3;",
+    "Le/e/a/Bookmarks268$13;": "Le/e/a/Bookmarks268$4;",
+    "Le/e/a/Bookmarks268$14;": "Le/e/a/Bookmarks268$5;",
+    "Le/e/a/Bookmarks268$15;": "Le/e/a/Bookmarks268$6;",
+    "Le/e/a/Bookmarks268$16;": "Le/e/a/Bookmarks268$7;",
+    "Le/e/a/Bookmarks268$17;": "Le/e/a/Bookmarks268$8;",
+    "Le/e/a/Bookmarks268$9;": "Le/e/a/Bookmarks268$0;"
+  },
+  "trace_only_classes": {},
+  "version": "2.7.3-dev.4"
+}

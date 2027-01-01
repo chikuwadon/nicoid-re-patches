@@ -1,0 +1,89 @@
+--- generated/BookmarkUi268$Pane$Cell.smali
++++ normalized/BookmarkUi268$Pane$Cell.smali
+@@ -911,7 +911,7 @@
+     if-eqz v5, :cond_1c4
+ 
+     :cond_1ad
+-    iget-object v2, p0, Le/e/a/BookmarkUi268$Pane$Cell;->overflow:Landroid/widget/Button;
++    iget-object v6, p0, Le/e/a/BookmarkUi268$Pane$Cell;->overflow:Landroid/widget/Button;
+ 
+     if-eqz v1, :cond_1b4
+ 
+@@ -923,52 +923,52 @@
+     const-string v4, "down"
+ 
+     :goto_1b6
+-    invoke-static {v2, v4}, Le/e/a/ControlChrome270;->glyph(Landroid/widget/Button;Ljava/lang/String;)V
++    invoke-static {v6, v4}, Le/e/a/ControlChrome270;->glyph(Landroid/widget/Button;Ljava/lang/String;)V
+ 
+     sget v4, Le/e/a/IconMotion265;->EXPAND:I
+ 
+     if-nez v3, :cond_1c1
+ 
+-    invoke-static {v2, v4, v1}, Le/e/a/IconMotion265;->baseline(Landroid/view/View;II)V
++    invoke-static {v6, v4, v1}, Le/e/a/IconMotion265;->baseline(Landroid/view/View;II)V
+ 
+     goto :goto_1c4
+ 
+     :cond_1c1
+-    invoke-static {v2, v4, v1}, Le/e/a/IconMotion265;->state(Landroid/view/View;II)V
++    invoke-static {v6, v4, v1}, Le/e/a/IconMotion265;->state(Landroid/view/View;II)V
+ 
+     :cond_1c4
+     :goto_1c4
+-    iget-object v2, p0, Le/e/a/BookmarkUi268$Pane$Cell;->overflow:Landroid/widget/Button;
+-
+-    iget-object v3, p0, Le/e/a/BookmarkUi268$Pane$Cell;->this$1:Le/e/a/BookmarkUi268$Pane;
+-
+-    iget-object v3, v3, Le/e/a/BookmarkUi268$Pane;->a:Landroid/app/Activity;
++    iget-object v3, p0, Le/e/a/BookmarkUi268$Pane$Cell;->overflow:Landroid/widget/Button;
++
++    iget-object v4, p0, Le/e/a/BookmarkUi268$Pane$Cell;->this$1:Le/e/a/BookmarkUi268$Pane;
++
++    iget-object v4, v4, Le/e/a/BookmarkUi268$Pane;->a:Landroid/app/Activity;
+ 
+     if-eqz v1, :cond_1d7
+ 
+-    const-string v1, "Collapse"
+-
+-    const-string v4, "\u6536\u5408"
+-
+-    const-string v5, "\u6298\u308a\u305f\u305f\u3080"
+-
+-    invoke-static {v3, v5, v1, v4}, Le/e/a/BookmarkUi268;->tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v1
++    const-string v6, "Collapse"
++
++    const-string v7, "\u6536\u5408"
++
++    const-string v8, "\u6298\u308a\u305f\u305f\u3080"
++
++    invoke-static {v4, v8, v6, v7}, Le/e/a/BookmarkUi268;->tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v4
+ 
+     goto :goto_1df
+ 
+     :cond_1d7
+-    const-string v1, "Expand"
+-
+-    const-string v4, "\u5c55\u958b"
+-
+-    invoke-static {v3, v4, v1, v4}, Le/e/a/BookmarkUi268;->tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v1
++    const-string v6, "Expand"
++
++    const-string v7, "\u5c55\u958b"
++
++    invoke-static {v4, v7, v6, v7}, Le/e/a/BookmarkUi268;->tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v4
+ 
+     :goto_1df
+-    invoke-virtual {v2, v1}, Landroid/widget/Button;->setContentDescription(Ljava/lang/CharSequence;)V
++    invoke-virtual {v3, v4}, Landroid/widget/Button;->setContentDescription(Ljava/lang/CharSequence;)V
+ 
+     iget-object v1, p0, Le/e/a/BookmarkUi268$Pane$Cell;->overflow:Landroid/widget/Button;
+ 

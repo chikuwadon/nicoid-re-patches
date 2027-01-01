@@ -1,0 +1,59 @@
+{
+  "accepted_candidate": "11071d850b78b0ea01545e0d3b9b47221b7f376a99dac9a6078fc62366cadb73",
+  "definitions": {
+    "Le/e/a/CatalogReorder98$Item;": {
+      "dex": "helper",
+      "generated_sha256": "1063e7f6ba571d38356e0750b65072bc87212c64ae0f0ee1cdac5aff0f54f5e8",
+      "registration": "inherited-absent",
+      "sha256": "3449539be754d7370fcf882e5feeefb60c4ffb70702551507b152147cba379df",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/ModernShorts$Feed;": {
+      "dex": "helper",
+      "generated_sha256": "f1fe4abcacd95e082080bd6f5108422cb649eabcd06fe018783c02ea8186e75c",
+      "registration": "inherited-absent",
+      "sha256": "82e950f0178e2285631a24e9d463d844835676374a8847c73529f7b079963203",
+      "synthetic_constructor": "(Le/e/a/ModernShorts$Feed;)V"
+    },
+    "Le/e/a/ModernShorts$Item;": {
+      "dex": "helper",
+      "generated_sha256": "a96cfc63b61e2fd6265aa961bd8975f914ce1e19aca7fd09bf4db69bd9923994",
+      "registration": "inherited-absent",
+      "sha256": "e2e404a0bfd6b9d46195bf79aa12ce72ff1c81fa3411dafb8a44f765e88194d9",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/PlaylistCatalogD2$Entry;": {
+      "dex": "helper",
+      "generated_sha256": "568ac2eca37ef5a6b38aac10f78aa0348f33cbbbb768e421ae3e0fc9054ce694",
+      "registration": "inherited-present",
+      "sha256": "e49f379b6cbe4570f49c6383e33db7efc49d850455c2d9d7fbc39245d73413c6",
+      "synthetic_constructor": ""
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "shell_classes": [
+    "e/e/a/CatalogReorder98.class",
+    "e/e/a/ModernShorts.class",
+    "e/e/a/PlaylistCatalogD2.class"
+  ],
+  "sources": {
+    "CatalogReorder98": {
+      "path": "porting/source-ownership/fragments/java/e/e/a/CatalogReorder98.java",
+      "sha256": "c365f886e470cb8eaed5c2fe328d8b1c4776881e2732b72fb50e7cb051331c28"
+    },
+    "ModernShorts": {
+      "path": "porting/source-ownership/fragments/java/e/e/a/ModernShorts.java",
+      "sha256": "e81be8e030dc224e0a57616fdec5d8f49291a987fab0417044aabb512d9d6653"
+    },
+    "PlaylistCatalogD2": {
+      "path": "porting/source-ownership/fragments/java/e/e/a/PlaylistCatalogD2.java",
+      "sha256": "80e96ded7bd68cd9b14d56a03909046ffdd2bced05a304f9ff89f6ced861d70b"
+    }
+  },
+  "version": "2.7.3-dev.4"
+}

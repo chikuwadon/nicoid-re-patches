@@ -6,6 +6,9 @@ explicitly introduce a replacement contract, not change the accepted hash alone.
 """
 import os
 import re
+import sys
+import shutil
+from zipfile import ZipFile
 from owner import checked_file, digest, need, read_json, smali_rel
 
 class JavaFamilies:
@@ -14,14 +17,15 @@ class JavaFamilies:
         self.data = d = read_json(manifest)
         common={'schema','version','public_parent','accepted_candidate','sources',
                 'definitions','program_classes','trace_only_classes','synthetic_aliases'}
-        expected=common|({'historical_batches','historical_security_sources'} if d.get('schema')==1 else set())
-        need(set(d) == expected and d['schema'] in (1,2) and d['public_parent'] == parent and d['accepted_candidate'] == accepted,
+        expected=common|({'historical_batches','historical_security_sources'} if d.get('schema')==1 else
+                         {'generated_patches','supplemental_sources','supplemental_classes','supplemental_trace_only_classes'} if d.get('schema')==3 else set())
+        need(set(d) == expected and d['schema'] in (1,2,3) and d['public_parent'] == parent and d['accepted_candidate'] == accepted,
              'Java family baseline drift')
         self.sources = []
         self.names = set(d['sources'])
         need(self.names and all(re.fullmatch(r'[A-Za-z0-9_]+', n) for n in self.names), 'invalid Java family')
         for name, row in sorted(d['sources'].items()):
-            need(set(row) == ({'source','historical_source'}|({'edits'} if d['schema']==2 else set())), 'invalid source owner row')
+            need(set(row) == ({'source','historical_source'}|({'edits'} if d['schema']>=2 else set())), 'invalid source owner row')
             source = checked_file(root,row['source'])
             prior = checked_file(root,row['historical_source'])
             need(source != prior and source.name == prior.name == name+'.java','invalid source path '+name)
@@ -66,13 +70,61 @@ class JavaFamilies:
             smali_rel(src);smali_rel(dst)
             need(src.rsplit('$',1)[0]==dst.rsplit('$',1)[0], 'synthetic family drift')
         self.aliases=aliases
+        self.patches=d.get('generated_patches',{})
+        need(isinstance(self.patches,dict) and set(self.patches)<=self.defs.keys(),'patch outside Java family')
+        for typ,row in sorted(self.patches.items()):
+            fields={'before','after','patch','kind'}
+            if row.get('kind')=='register-or-debug-normalization':fields.add('proof')
+            need(typ not in self.aliases and set(row)==fields and
+                 row['kind'] in ('historical-smali-overlay','register-or-debug-normalization') and
+                 row['before']!=row['after'] and all(re.fullmatch('[0-9a-f]{64}',row[x]) for x in ('before','after')),
+                 'invalid scoped generated patch '+typ)
+            checked_file(root,row['patch'])
+            if 'proof' in row:checked_file(root,row['proof'])
+        self.supplemental=[checked_file(root,row) for row in d.get('supplemental_sources',[])]
+        self.supplemental_classes=set(d.get('supplemental_classes',[]))
+        self.supplemental_trace=d.get('supplemental_trace_only_classes',{})
+        need(len(self.supplemental)==len(set(self.supplemental)) and
+             len(self.supplemental_classes)==len(d.get('supplemental_classes',[])) and
+             bool(self.supplemental)==bool(self.supplemental_classes) and
+             not (self.supplemental_classes|self.supplemental_trace.keys()) & (self.classes|self.trace_only.keys()) and
+             all(re.fullmatch(r'(?:[A-Za-z0-9_]+/)+[A-Za-z0-9_$]+\.class',n)
+                 for n in self.supplemental_classes|self.supplemental_trace.keys()) and
+             all(re.fullmatch('[0-9a-f]{64}',h) for h in self.supplemental_trace.values()),'supplemental classpath scope drift')
+        self.compiled_abi=()
 
-    def compile(self, abi, cache, work, runner, *, javac=None, trace_abi=()):
-        need(not trace_abi or javac is not None,'trace-only ABI forbidden for production')
+    def compile(self, abi, cache, work, runner, *, javac=None, trace_abi=(), supplemental_reuse=None):
+        need(not (trace_abi or supplemental_reuse) or javac is not None,'trace-only ABI forbidden for production')
         out=work/'program';out.mkdir()
         prefix=[javac,'-source','8','-target','8'] if javac else ['java','-jar',cache/'deps/ecj.jar','-8','-nowarn']
-        runner(*prefix,'-g:none','-encoding','UTF-8','-proc:none','-cp',
-               os.pathsep.join(map(str,(abi,*trace_abi,cache/'deps/api28.jar'))),'-d',out,*self.sources)
+        args=(*prefix,'-g:none','-encoding','UTF-8','-proc:none')
+        self.compiled_abi=()
+        if self.supplemental:
+            supplement=work/'supplemental';supplement.mkdir()
+            inputs=list(self.supplemental)
+            if supplemental_reuse:
+                source,compiled=supplemental_reuse
+                need(source in inputs and compiled.is_dir(),'unreviewed reused trace ABI')
+                classes={f.relative_to(compiled).as_posix() for f in compiled.rglob('*.class')}
+                need(classes and classes<=self.supplemental_classes and
+                     all(n.rsplit('/',1)[-1].split('.')[0].split('$')[0]==source.stem for n in classes),
+                     'reused trace ABI class scope drift')
+                inputs.remove(source)
+                for n in classes:
+                    dest=supplement/n;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(compiled/n,dest)
+            if inputs:runner(*args,'-cp',os.pathsep.join(map(str,(supplement,abi,*trace_abi,cache/'deps/api28.jar'))),
+                             '-d',supplement,*inputs)
+            expected=self.supplemental_classes|(set(self.supplemental_trace) if javac else set())
+            actual={f.relative_to(supplement).as_posix() for f in supplement.rglob('*.class')}
+            need(actual==expected,'supplemental compile-only inventory drift')
+            if javac:
+                for n,h in self.supplemental_trace.items():need(digest(supplement/n)==h,'supplemental trace-only drift')
+            supp=work/'supplemental.jar'
+            with ZipFile(supp,'w') as z:
+                for n in sorted(actual):z.write(supplement/n,n)
+            self.compiled_abi=(supp,)
+        runner(*args,'-cp',os.pathsep.join(map(str,(*self.compiled_abi,abi,*trace_abi,cache/'deps/api28.jar'))),
+               '-d',out,*self.sources)
         self.verify_classes(out,trace=javac is not None)
         return out
 
@@ -88,7 +140,7 @@ class JavaFamilies:
             for name,h in self.trace_only.items():
                 need(digest(out/name)==h,'trace-only synthetic definition drift '+name)
 
-    def verify_generated(self, decoded, parent):
+    def verify_generated(self, decoded, parent, *, runner=None, canonicalize=None):
         files={f.relative_to(decoded).as_posix() for f in decoded.rglob('*.smali')}
         need(files=={smali_rel(t) for t in (self.defs.keys()-self.aliases.values())|self.aliases.keys()},
              'unexpected generated Java family inventory')
@@ -103,6 +155,19 @@ class JavaFamilies:
             src,dst=(decoded/smali_rel(t) for t in (a,b))
             need(not dst.exists(),'duplicate normalized synthetic')
             src.rename(dst)
+        if self.patches:
+            need(runner is not None and canonicalize is not None,'missing scoped patch canonicalizer')
+            for typ,row in sorted(self.patches.items()):
+                g=decoded/smali_rel(typ);dest=g.with_suffix('.patched')
+                need(digest(g)==row['before'] and not dest.exists(),'generated patch base drift '+typ)
+                if 'proof' in row:
+                    runner(sys.executable,'-B',checked_file(self.root,row['proof']),g,parent/smali_rel(typ))
+                runner('patch','--batch','--forward','--silent','--fuzz=0','-o',dest,g,checked_file(self.root,row['patch']))
+                need(digest(dest)==row['after'],'generated patch result drift '+typ)
+                dest.replace(g)
+            decoded=canonicalize(decoded)
+            need({f.relative_to(decoded).as_posix() for f in decoded.rglob('*.smali')}==
+                 {smali_rel(t) for t in self.defs},'canonicalized family inventory drift')
         for typ,row in self.defs.items():
             p=parent/smali_rel(typ);g=decoded/smali_rel(typ)
             need(digest(p)==row['sha256']==digest(g) and p.read_bytes()==g.read_bytes(),

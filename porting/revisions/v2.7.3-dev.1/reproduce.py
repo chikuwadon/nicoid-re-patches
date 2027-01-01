@@ -83,10 +83,14 @@ def verify_generated(roots,decoded,plan):
     body=(decoded/(NEW[1:-1]+'.smali')).read_text()
     need(set(re.findall(r'Lkotlin/[^;\s]+;',body))=={'Lkotlin/Metadata;'}
          and 'Lorg/jetbrains/' not in body and 'Lkotlinx/' not in body,'Kotlin runtime closure drift')
-def raw(parent,cache,work,out,*,ui=None,extra_ui=(),leaves=None,version=VERSION):
+def raw(parent,cache,work,out,*,ui=None,extra_ui=(),leaves=None,version=VERSION,inherited_leaves=False):
     ui_groups=([ui] if ui is not None else [])+list(extra_ui)
     need(version==VERSION or any(version==g.data['version'] for g in ui_groups),'unexpected successor version')
-    if leaves is not None:need(version==leaves.data['version'],'unexpected leaf successor version')
+    need(not inherited_leaves or leaves is not None,'missing inherited leaf owner')
+    if leaves is not None:
+        need(version==leaves.data['version'] or (inherited_leaves and
+             any(version==g.data['version'] and g.data['accepted_candidate']!=leaves.data['accepted_candidate'] for g in ui_groups)),
+             'unexpected leaf successor version')
     owner_sets=[set(g.defs) for g in ui_groups]
     if leaves is not None:owner_sets.append(leaves.additions|leaves.replacements)
     seen=set(PROGRAM)|{VER}
@@ -110,10 +114,16 @@ def raw(parent,cache,work,out,*,ui=None,extra_ui=(),leaves=None,version=VERSION)
         ui_d8=check/'d8';ui_d8.mkdir()
         run('java','-Xmx640m','-cp',cache/'deps/r8.jar','com.android.tools.r8.D8','--release','--min-api','26',
             '--lib',cache/'deps/api28.jar','--lib',Path(shutil.which('java')).resolve().parents[1],
+            *[v for p in group.compiled_abi for v in ('--classpath',p)],
             '--classpath',abi,'--output',ui_d8,ui_jar)
         ui_decoded=check/'decoded'
         run('java','-Xmx300m','-cp',cp,prior.BAK,'d','-a','26','-j','1',ui_d8/'classes.dex','-o',ui_decoded)
-        group.verify_generated(ui_decoded,roots['helper'][0])
+        def canonicalize(tree):
+            dex=check/'canonicalized.dex';result=check/'canonicalized'
+            run('java','-Xmx300m','-cp',cp,'com.android.tools.smali.smali.Main','a','-a','28','-j','1',tree,'-o',dex)
+            run('java','-Xmx300m','-cp',cp,prior.BAK,'d','-a','28','-j','1',dex,'-o',result)
+            return result
+        group.verify_generated(ui_decoded,roots['helper'][0],runner=run,canonicalize=canonicalize)
     donor=work/'donor';donor.mkdir()
     old,dex=roots['helper']
     for owner in (CARD,NEW,VER):

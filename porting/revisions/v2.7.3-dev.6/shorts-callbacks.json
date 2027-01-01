@@ -1,0 +1,214 @@
+{
+  "accepted_candidate": "eb45129339b9415ae3bc75f149b01e056750645f4dae23b137fbb1d46a4efd37",
+  "definitions": {
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda0;": {
+      "generated": "ModernShorts$0",
+      "generated_sha256": "05af634a643914a8a004687a51a751cbd9f1de63014cf5df98cbce35a9d26bf8",
+      "sha256": "ef608e0293a8939d9a10d19311955b6a699c4f1844391bb7d5a521fc1e1000d7",
+      "target": "lambda$30(Le/e/a/NetworkTask;Ljava/lang/String;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda10;": {
+      "generated": "ModernShorts$12",
+      "generated_sha256": "2ea8b6fcc64781fc2d927c092f2203cec02b7216a4e51c2dd2d60f0ce7bdd1db",
+      "sha256": "88378da2264164f95b1b05f5e79e3eb5562d1d0f6b6b534056127c636eb8de44",
+      "target": "lambda$12(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;Ljava/util/ArrayList;Ljava/lang/Exception;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda11;": {
+      "generated": "ModernShorts$13",
+      "generated_sha256": "3533cc0810504ee16d701051bc464c6f4e3c83b28d20dfc50da7524ff080902b",
+      "sha256": "a1aeb8b2c1020d9ae7409e213990b9b03544a5ff0a85907adca52144815133b5",
+      "target": "lambda$31(ILandroid/app/Activity;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda12;": {
+      "generated": "ModernShorts$14",
+      "generated_sha256": "454ac5c714902c58c64ebd97de9348188f9d19f47508baee4a833ddb7fe47f2d",
+      "sha256": "559f0f4d0fae7353c8d072b81334b1d89fb68e9d0e5cf5478458f5174ccf15f5",
+      "target": "lambda$0([J[ILandroid/preference/PreferenceActivity;Landroid/preference/Preference;)Z"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda13;": {
+      "generated": "ModernShorts$15",
+      "generated_sha256": "878b19519cbe0f9bf2c4b8cea67631f9d90d423544b891c949b7d7e1054bda0f",
+      "sha256": "a9dad53be41f5dbeae76535da90f46bccf98a4e45c74945d9d1626ab9a7dc37e",
+      "target": "lambda$1(Landroid/preference/PreferenceActivity;Landroid/preference/Preference;)Z"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda14;": {
+      "generated": "ModernShorts$16",
+      "generated_sha256": "eaaeb9a9885aa0eec698eb0f87924381476b3bacf5d08f4b1c421e2f5f726e7a",
+      "sha256": "9bdc6fdcc98c41d8eb158a129d20a5398c3615699387ba9d5eb3ee89105f43d9",
+      "target": "lambda$13(Landroid/app/Activity;Le/e/a/ModernShorts$State;I)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda15;": {
+      "generated": "ModernShorts$17",
+      "generated_sha256": "b18d8f8b43478d84476178976f132d2f2fb6d11c12d541bdbae830da5e12f249",
+      "sha256": "39f4a3ad830e2cc99251a88178b2a46c6cc68b14b31edf925663b67e9be03d05",
+      "target": "lambda$14(Landroid/app/Activity;Landroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda16;": {
+      "generated": "ModernShorts$18",
+      "generated_sha256": "18dfc0a6daf1e5480f76c8f5d5f46ff1daae65811f24e1d6736ab2920c101314",
+      "sha256": "db65304ebbe0d66f5ba71834694aa1205c43f9120121ec54a6c6152ba78c405e",
+      "target": "lambda$15(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda17;": {
+      "generated": "ModernShorts$19",
+      "generated_sha256": "183d6d528e3c28501e2b68fd514250ee00ee29901c1cd25f6de52e7a5ef12291",
+      "sha256": "7ddc8bc369305ba67945f4f9d7818bca483cee2fb5ffc9af32265bf4af5259bf",
+      "target": "lambda$16(Landroid/app/Activity;Landroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda18;": {
+      "generated": "ModernShorts$20",
+      "generated_sha256": "274be90059eafaca653bd9f1eb5058e754ace98e45197ee8c7e622b57313abf2",
+      "sha256": "646f6c1d3b056f077f3e3116f94c69c41fc5a543076d1b22994702353d64fee8",
+      "target": "lambda$17(Landroid/app/Activity;Landroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda19;": {
+      "generated": "ModernShorts$21",
+      "generated_sha256": "b68489cbee8344743b499edf7f33fde12ccdb577bd4403978810d5656adb559c",
+      "sha256": "612469936fae9e962c63f720f2bcd0ba22ece908cede58b31846e7ad3fec1cc0",
+      "target": "lambda$18(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda1;": {
+      "generated": "ModernShorts$3",
+      "generated_sha256": "0bd815f5f66cd6ca6012d4aca8ea17d8909df0aff6ea00a72568e0fe8bb0d63b",
+      "sha256": "443e97db2619d3bfb83a0143a338e1d4065e605c9e150c8351839114c42677ac",
+      "target": "lambda$7(Landroid/app/Activity;Landroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda20;": {
+      "generated": "ModernShorts$22",
+      "generated_sha256": "246db120518f3b062aaa3f28ea0e2e899e5098aad227ad1ece154ab5fde8a818",
+      "sha256": "502d669f7471d811b8b1bd3f18ec6dd04ed2c90bc7fe63de911e51fa0f40ea4f",
+      "target": "lambda$19(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda21;": {
+      "generated": "ModernShorts$23",
+      "generated_sha256": "7bc92d83bc35e10a0ba1df09bf5e5ef954cb0f2bd5fa89bdb3255ddb72d9f4eb",
+      "sha256": "9138b2afa9581e0dff299ecb72d7340f3ae312be82cf8fb9c06d09778f09c5d5",
+      "target": "lambda$20(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/widget/LinearLayout;)Z"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda22;": {
+      "generated": "ModernShorts$24",
+      "generated_sha256": "514d35acd663d8487442ccaddb78763140747cb52ccad120094e23f735381724",
+      "sha256": "94fff8dd01f1d53c7b5a67521c61381153feaeb2117aa5b314c9976a8c77dea6",
+      "target": "lambda$22(Le/e/a/ModernShorts$State;Landroid/app/Activity;Landroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda23;": {
+      "generated": "ModernShorts$25",
+      "generated_sha256": "7cc5844a2dae3be62d5553779756700fa5d82d9710d82293e07656c107d35280",
+      "sha256": "590e37fca33092ae00828b18ec6890950002b54c64cec25d7b6be1d5324fffe8",
+      "target": "lambda$2(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda24;": {
+      "generated": "ModernShorts$26",
+      "generated_sha256": "753b5cbbd23d9c5630b2d1ba0c6adcffaaf6a0c83151530793e04d55b6c34595",
+      "sha256": "b5261b9edb3f74f8ca11516a56a887ab54c1501068f0957e8dd34f2d9180d0f3",
+      "target": "lambda$3(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda25;": {
+      "generated": "ModernShorts$27",
+      "generated_sha256": "c60642d53cad60dc5370819d03ef42bc1fdac0be6d2066b61e9d1be4b870d35f",
+      "sha256": "8227b8719fa2259231572aaaca4c67e4df2ad1893fe9769cb79126d831b68da2",
+      "target": "lambda$4(Le/e/a/ModernShorts$Home;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda26;": {
+      "generated": "ModernShorts$28",
+      "generated_sha256": "1954569387b66fc9afee4c63817326d6f966adceeb579ff7c286dd16d6590174",
+      "sha256": "0deaceda6a780d794f411b6242fbb31db788660c134ce2ecb11ee20f9c8a5662",
+      "target": "lambda$5(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda27;": {
+      "generated": "ModernShorts$29",
+      "generated_sha256": "9998b70aa05f21e5520ca22c72811155120d613ed220face63095b9f4c6a0457",
+      "sha256": "823a135d1a46f4bb372607d4a3144e6d40769debba048f03e1e15759a65aefd7",
+      "target": "lambda$6(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda28;": {
+      "generated": "ModernShorts$30",
+      "generated_sha256": "19858689ba368159ea7b9816cebcf8a2d6188e7dfee87598ab422bd5b7f02a4d",
+      "sha256": "a46d1cf4ecfa0fe4c27d04da8692f43ffc6ed34721fbf685c62b13c6d275e8b9",
+      "target": "lambda$8(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Z)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda29;": {
+      "generated": "ModernShorts$31",
+      "generated_sha256": "2d2413108ae7f12862723b4fccc022dab49877a4a6238341a684693e68e78ccd",
+      "sha256": "c9acd0824926238090ff6a71df0b5642537eab7cdc83c50902c5cd12676089ce",
+      "target": "lambda$9(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;ZLjava/util/ArrayList;Ljava/lang/Exception;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda2;": {
+      "generated": "ModernShorts$4",
+      "generated_sha256": "d84478d72c6933cf2355f9964fc40d222380595d5bd0ec84599f506f16434c15",
+      "sha256": "55005c262fe058220ffadf253c64c9207cb36e0b0bc0856eff3ee8f91f429582",
+      "target": "lambda$21(Landroid/app/Activity;Landroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda30;": {
+      "generated": "ModernShorts$32",
+      "generated_sha256": "518efd5d67a5d116053f0854fc633070a5c420833140d77aabc02507ea16e780",
+      "sha256": "d44fbdd03d027eb668fdaaa8d50376abcfecd95ee533481038cf62ac56911f5f",
+      "target": "lambda$26(Landroid/app/Activity;Le/e/a/ModernShorts$State;Ljava/lang/String;Z)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda31;": {
+      "generated": "ModernShorts$33",
+      "generated_sha256": "c6cd4b11ef465fd9ef1ea12dde90fdee6f5caafe87a6efb8560376f866b22198",
+      "sha256": "d3616db1dbbc230647273a0733bf398be70713cfccf75082ed70af3438127353",
+      "target": "lambda$27(Le/e/a/ModernShorts$State;Landroid/app/Activity;ZLjava/util/ArrayList;Ljava/lang/Exception;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda3;": {
+      "generated": "ModernShorts$5",
+      "generated_sha256": "a932eb8f04fc1165b832df236a6e6c5024eb7906dc646d60fa03f4aa49c1c288",
+      "sha256": "e25813f1f06ed45bf23bfe2c7d5d18a940eaab3c3c817e1812280a989c837154",
+      "target": "lambda$10(Landroid/app/Activity;Le/e/a/ModernShorts$State;ILandroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda4;": {
+      "generated": "ModernShorts$6",
+      "generated_sha256": "0859c2143fa18daa8378200d685fe41f64665df6708b607c9aae7589c519ae45",
+      "sha256": "a655c4cbae764db0e5deeb8b35ed65ecaa71b43b9f62b87d5d2a31547288e79b",
+      "target": "lambda$23(Landroid/app/AlertDialog;ILe/e/a/ModernShorts$State;Landroid/app/Activity;Landroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda5;": {
+      "generated": "ModernShorts$7",
+      "generated_sha256": "ec5d6bb22b38cfef82dafb54885c52b0616dfb2cf9d8b25e76bd9aedf1527e7e",
+      "sha256": "1aac4fc06f675d21c021249635fef6422f1c1a11a66054de58fd4994c2ecc9b3",
+      "target": "lambda$24(Landroid/app/AlertDialog;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda6;": {
+      "generated": "ModernShorts$8",
+      "generated_sha256": "af661e1dfdb4ab3176bb16699688912e0a9eb3623bd948b6b982d33871486015",
+      "sha256": "b59797b5cbe93561808dbca08fd98cf603986f247db7140e4f09e547ab3ed481",
+      "target": "lambda$25(Landroid/app/AlertDialog;Landroid/view/View;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda7;": {
+      "generated": "ModernShorts$9",
+      "generated_sha256": "16ab871d4f1e3c2a96b91ba807890a678ec7d36cce69f19997ac252829eda6d8",
+      "sha256": "c4d89e98983c93704adc88be53f77795c1f606a76e9d483fad058a24d184080b",
+      "target": "lambda$29(Le/e/a/NetworkTask;Ljava/lang/String;Ljava/lang/String;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda8;": {
+      "generated": "ModernShorts$10",
+      "generated_sha256": "9507287902dc067e35c09be70aa2e2b6f7dc52dd3e95a0d9812f970193f349a9",
+      "sha256": "c3dbf5fde6f2ce39c6f92c2775018d42679cb321725db645a93f2d2079c721f6",
+      "target": "lambda$28(Le/e/a/NetworkTask;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;Ljava/util/ArrayList;Ljava/lang/Exception;)V"
+    },
+    "Le/e/a/ModernShorts$$ExternalSyntheticLambda9;": {
+      "generated": "ModernShorts$11",
+      "generated_sha256": "f7f5e8acb69ce28598fb21f9fca8665471a968fcdcca0164b205f993de0fac35",
+      "sha256": "500b43203b6e392f76bab4ac3545bc213168298420563f7a6dea14f53a11cd52",
+      "target": "lambda$11(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "sources": [
+    {
+      "path": "extensions/extension/src/main/java/e/e/a/ModernShorts.java",
+      "sha256": "fe81c23ac1b58c5515e4baeb19ede1e25cf0cf69b5621854add09bdb660fecb1"
+    },
+    {
+      "path": "extensions/extension/src/main/java/e/e/a/ShortsRules.java",
+      "sha256": "425e98c9c0ada4bca45a428c3fba43287f62b6f364f602483a67e49cd5400f68"
+    }
+  ],
+  "version": "2.7.3-dev.6"
+}

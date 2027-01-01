@@ -1,0 +1,55 @@
+{
+  "bytes": 11697192,
+  "mpp": "bdad1e6bd745890719d4314d476940040ef2b5c0f35ed1856ac5480205817f9f",
+  "owners": {
+    "Le/e/a/CatalogLogic275;": {
+      "after": "5700fbb9602d785845b2ffc293e3c97f4cf226f74df86121c10ebfbfcad86b34",
+      "before": null
+    },
+    "Le/e/a/CatalogOrder276;": {
+      "after": "78d026db518891d7d4a4646ca7a1d323c85485cc84ca0def680bee10862c9318",
+      "before": null
+    },
+    "Le/e/a/CatalogReorder98;": {
+      "after": "1efbf301b8248652d35ef9e54f9fcba8a75d2e3e871fc28c91e16cc8d52e11be",
+      "before": "7d688b5f841b31176ad72fd3bbb30781b7f36c98ac9457c65c5ec22a02ecaffd"
+    },
+    "Le/e/a/ModernShorts;": {
+      "after": "eeb3feb78207d9701ec60e66daa99ea411a37d3ff202c9d875e79a3f3b12e960",
+      "before": "9ca8cfe39cf1e4d409b68f7f5e7fa681bca24a26afe9a5ce5a21ee6e39f40451"
+    },
+    "Le/e/a/PatchVersion237;": {
+      "after": "295e06f888ad432e2431da80b8a4fe60384711387b428b68d8a3a1049ffb209d",
+      "before": "a63c6f18a59bdddb0526d29db03b59f4ef3f1458eb080da2806b43dcc4d5622a"
+    },
+    "Le/e/a/PlaylistCatalogD2;": {
+      "after": "721fc170c3f37bc573e438487988d89dc8093b7ce48d63d67628f4ba68609197",
+      "before": "03216f39c9f8bd2357677a6caf32f90266d9ddb71d6f2ed2978ee30f1b5731d3"
+    },
+    "Le/e/a/RuntimeLogic274;": {
+      "after": "5637d51f37599a92af1f484912d1adf8d4fa9ae45157ec15587341c4ae7367a2",
+      "before": null
+    },
+    "Le/e/a/ShortsBrowser;": {
+      "after": "1767d2fba0adf2523dba9cd22c6960f2951efd8b5a0f37db7046a2f08c54fd0f",
+      "before": "d4c6b6aa5b99322ea6ea380d7cf1dc05637db2d8a1aa87d02af13f8ec28d6a93"
+    },
+    "Le/e/a/ShortsCard274;": {
+      "after": "5eef8fd012377a690cac009a5a79f22fab8a9dca5d5cf90fcb0d8fc356991c3f",
+      "before": "42aadabc1fe8507878257f220ac28886402434a6a1c06bbe866459ad53df77b5"
+    },
+    "Le/e/a/ShortsFlow276;": {
+      "after": "7b8aecd36ed409082b6b633dc203a31476dbc64b0a2ad15da027582e272863bc",
+      "before": null
+    },
+    "Le/e/a/ShortsLogic275;": {
+      "after": "86407af1a5da79202faed3e756aa9386899f9173be93ba27b649e7e082fe1681",
+      "before": null
+    },
+    "Le/e/a/ShortsPostedTime272Kt;": {
+      "after": "e82a9d3396d93f7f293eea14be7e1f8c5ee34cd704c271e843c519c7a8fecc79",
+      "before": null
+    }
+  },
+  "raw": "704fda217360834b8415b702df53e61fdcef7f9bf90d558821e45eeaf7734706"
+}

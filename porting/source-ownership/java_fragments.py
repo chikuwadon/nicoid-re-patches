@@ -1,26 +1,40 @@
 """Java fragments for existing nested data types, never their enclosing shells."""
-import os,re
+import os,re,importlib.util
 from owner import checked_file,digest,need,read_json,smali_rel
 
 class JavaFragments:
     def __init__(self,root,manifest,*,parent,accepted,competing=()):
         self.root=root; self.data=d=read_json(manifest)
-        need(set(d)=={'schema','version','public_parent','accepted_candidate','sources','shell_classes','definitions'} and
-             d['schema']==1 and d['public_parent']==parent and d['accepted_candidate']==accepted,'fragment baseline drift')
+        fields={'schema','version','public_parent','accepted_candidate','sources','shell_classes','definitions'}
+        if d.get('schema')==2:fields|={'adapter_proof','extra_shell_classes'}
+        need(set(d)==fields and d['schema'] in (1,2) and d['public_parent']==parent and d['accepted_candidate']==accepted,'fragment baseline drift')
+        self.proof=None
+        if d['schema']==2:
+            path=checked_file(root,d['adapter_proof'])
+            spec=importlib.util.spec_from_file_location('exact_fragment_trace',path)
+            self.proof=importlib.util.module_from_spec(spec);spec.loader.exec_module(self.proof)
         self.names=set(d['sources'])
         self.sources=[checked_file(root,row) for _,row in sorted(d['sources'].items())]
         need(self.names and {p.stem for p in self.sources}==self.names and
              all(re.fullmatch('[A-Za-z0-9_]+',n) for n in self.names),'invalid fragment sources')
         self.shells=set(d['shell_classes'])
+        extra=set(d.get('extra_shell_classes',[]))
+        need(len(extra)==len(d.get('extra_shell_classes',[])) and
+             (not extra or ('ShortsBrowser' in self.names and extra=={'e/e/a/ShortsBrowser$Card.class','e/e/a/ShortsBrowser$OrderRow.class'})),
+             'unreviewed compile-only nested shell scope')
         need(len(self.shells)==len(d['shell_classes']) and
-             self.shells=={'e/e/a/'+n+'.class' for n in self.names},'invalid compile-only enclosing shell inventory')
+             self.shells=={'e/e/a/'+n+'.class' for n in self.names}|extra,'invalid compile-only enclosing shell inventory')
         self.defs=d['definitions'];self.compiled_abi=()
         need(not set(self.defs)&set(competing) and self.defs,'competing fragment owner')
         for typ,row in self.defs.items():
             smali_rel(typ)
             name=typ[1:-1].split('/')[-1]
+            keys={'sha256','generated_sha256','synthetic_constructor','dex','registration'}
+            if row.get('comparison')=='adapter-trace':
+                need(self.proof is not None and typ in self.proof.SCOPE and not row['synthetic_constructor'],'unreviewed adapter trace')
+                keys.add('comparison')
             need('$' in name and name.split('$')[0] in self.names and
-                 set(row)=={'sha256','generated_sha256','synthetic_constructor','dex','registration'} and
+                 set(row)==keys and
                  row['dex']=='helper' and row['registration'] in ('inherited-present','inherited-absent') and
                  all(re.fullmatch('[0-9a-f]{64}',row[x]) for x in ('sha256','generated_sha256')) and
                  (not row['synthetic_constructor'] or
@@ -54,6 +68,8 @@ class JavaFragments:
         for typ,row in self.defs.items():
             g=decoded/smali_rel(typ);p=parent/smali_rel(typ)
             need(digest(g)==row['generated_sha256'] and digest(p)==row['sha256'],'fragment generated or accepted hash drift '+typ)
+            if row.get('comparison')=='adapter-trace':
+                self.proof.verify(g,p,typ);continue
             text=g.read_text()
             if row['synthetic_constructor']:
                 # ECJ intentionally sees a normal explicit delegating ctor;

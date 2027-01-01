@@ -1,0 +1,55 @@
+{
+  "accepted_candidate": "eb45129339b9415ae3bc75f149b01e056750645f4dae23b137fbb1d46a4efd37",
+  "adapter_proof": {
+    "path": "porting/revisions/v2.7.3-dev.6/tests/verify_adapter_trace.py",
+    "sha256": "2d2e1009016557207b2309e33810515f0acf06d5719c623af2340dd18da2a080"
+  },
+  "definitions": {
+    "Le/e/a/ShortsBrowser$1;": {
+      "comparison": "adapter-trace",
+      "dex": "helper",
+      "generated_sha256": "efbccb4ebe1f8a1dac27bff7f170fad720c1bb1c2940be62f66d904e06e1df45",
+      "registration": "inherited-absent",
+      "sha256": "8ab44ccfa09e036e0b0926f47f16d97a54c20dc717049229333dff0288bb2ea1",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/ShortsBrowser$Cards;": {
+      "comparison": "adapter-trace",
+      "dex": "helper",
+      "generated_sha256": "f31f9ccf1af495b3d7c5338bcf944cc594c2cb20bb8aec84569f45487539e72b",
+      "registration": "inherited-absent",
+      "sha256": "d2bd68df731e282963d1be7f1ba54b1f6c496395b08bd2875d79daefb04d4da5",
+      "synthetic_constructor": ""
+    },
+    "Le/e/a/ShortsBrowser$OrderRows;": {
+      "comparison": "adapter-trace",
+      "dex": "helper",
+      "generated_sha256": "b1ba0e6bbdd6169d40072161b6445f3a88a59cfc871df00f6179d754340ebf19",
+      "registration": "inherited-absent",
+      "sha256": "b6226c0908c17a8d0cd38158e9f7aa618427589d8a6800cbaad14fc45b8e5739",
+      "synthetic_constructor": ""
+    }
+  },
+  "extra_shell_classes": [
+    "e/e/a/ShortsBrowser$Card.class",
+    "e/e/a/ShortsBrowser$OrderRow.class"
+  ],
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 2,
+  "shell_classes": [
+    "e/e/a/ShortsBrowser.class",
+    "e/e/a/ShortsBrowser$Card.class",
+    "e/e/a/ShortsBrowser$OrderRow.class"
+  ],
+  "sources": {
+    "ShortsBrowser": {
+      "path": "porting/source-ownership/fragments/batch4/java/e/e/a/ShortsBrowser.java",
+      "sha256": "85da874982b7f79ad1d36b406a2a6fd9f51663644d869f0c517600acc1d4acf5"
+    }
+  },
+  "version": "2.7.3-dev.6"
+}

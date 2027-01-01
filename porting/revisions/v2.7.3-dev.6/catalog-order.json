@@ -1,0 +1,48 @@
+{
+  "accepted_candidate": "eb45129339b9415ae3bc75f149b01e056750645f4dae23b137fbb1d46a4efd37",
+  "compile_only_abi": [
+    "Le/e/a/CatalogReorder98;"
+  ],
+  "generated_sha256": "78d026db518891d7d4a4646ca7a1d323c85485cc84ca0def680bee10862c9318",
+  "methods": {
+    "Le/e/a/CatalogReorder98;": {
+      "validateOrder(Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)V": {
+        "after": "ffa87104796471989fa16c432b3958a109c257acc1700f1d6f29a45024ae404f",
+        "before": "214271975f57de05d7c3c948a7b9deabc4235755c3e7cdcda605357caa39331b",
+        "bridge": ".method static validateOrder(Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)V\n    .registers 4\n    .annotation system Ldalvik/annotation/Signature;\n        value = {\n            \"(\",\n            \"Lorg/json/JSONArray;\",\n            \"Ljava/util/List<\",\n            \"Ljava/lang/String;\",\n            \">;\",\n            \"Ljava/util/List<\",\n            \"Ljava/lang/String;\",\n            \">;\",\n            \"Ljava/lang/String;\",\n            \")V\"\n        }\n    .end annotation\n\n    .annotation system Ldalvik/annotation/Throws;\n        value = {\n            Lorg/json/JSONException;\n        }\n    .end annotation\n\n    .line 53\n    invoke-static {p0, p1, p2, p3}, Le/e/a/CatalogOrder276;->validateOrder(Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)V\n\n    return-void\n.end method"
+      }
+    },
+    "Le/e/a/PlaylistCatalogD2;": {
+      "normal(Le/e/a/CatalogReorder98;)Z": {
+        "after": "1783aa41834c3e4a26f8c66f557ca26776f017b28e28b0bf15a35f27d6578512",
+        "before": "99ca801e3571ce8c4d40673e392fadfcbb73ae2fde4552114e62e959e695b479",
+        "bridge": ".method static normal(Le/e/a/CatalogReorder98;)Z\n    .registers 2\n\n    .line 34\n    invoke-static {p0}, Le/e/a/CatalogOrder276;->normal(Le/e/a/CatalogReorder98;)Z\n\n    move-result v0\n\n    return v0\n.end method"
+      }
+    }
+  },
+  "new_registration": [
+    "Le/e/a/CatalogOrder276;"
+  ],
+  "owner": "Le/e/a/CatalogOrder276;",
+  "owners": {
+    "Le/e/a/CatalogReorder98;": {
+      "after": "1efbf301b8248652d35ef9e54f9fcba8a75d2e3e871fc28c91e16cc8d52e11be",
+      "before": "8d6445d8cfe8475d071c20b7da39ce0f155557c935efdd47c6f8e8d208258b0e"
+    },
+    "Le/e/a/PlaylistCatalogD2;": {
+      "after": "721fc170c3f37bc573e438487988d89dc8093b7ce48d63d67628f4ba68609197",
+      "before": "231db929376370311b195a26726b081d29e8b06f91c930a60e5bd8b67ccd4ee8"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 2,
+  "source": {
+    "path": "porting/source-ownership/java/e/e/a/CatalogOrder276.java",
+    "sha256": "eb3c3e6f7b0b2798594f07e0fd08c74939fc2afc22d07b751b8455dcfb35b18c"
+  },
+  "version": "2.7.3-dev.6"
+}

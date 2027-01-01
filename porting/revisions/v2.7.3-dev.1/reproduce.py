@@ -83,7 +83,7 @@ def verify_generated(roots,decoded,plan):
     body=(decoded/(NEW[1:-1]+'.smali')).read_text()
     need(set(re.findall(r'Lkotlin/[^;\s]+;',body))=={'Lkotlin/Metadata;'}
          and 'Lorg/jetbrains/' not in body and 'Lkotlinx/' not in body,'Kotlin runtime closure drift')
-def raw(parent,cache,work,out,*,ui=None,extra_ui=(),leaves=None,version=VERSION,inherited_leaves=False):
+def raw(parent,cache,work,out,*,ui=None,extra_ui=(),leaves=None,version=VERSION,inherited_leaves=False,callbacks=()):
     ui_groups=([ui] if ui is not None else [])+list(extra_ui)
     need(version==VERSION or any(version==g.data['version'] for g in ui_groups),'unexpected successor version')
     need(not inherited_leaves or leaves is not None,'missing inherited leaf owner')
@@ -91,7 +91,7 @@ def raw(parent,cache,work,out,*,ui=None,extra_ui=(),leaves=None,version=VERSION,
         need(version==leaves.data['version'] or (inherited_leaves and
              any(version==g.data['version'] and g.data['accepted_candidate']!=leaves.data['accepted_candidate'] for g in ui_groups)),
              'unexpected leaf successor version')
-    owner_sets=[set(g.defs) for g in ui_groups]
+    owner_sets=[set(g.defs) for g in ui_groups]+[set(c.defs) for c in callbacks]
     if leaves is not None:owner_sets.append(leaves.additions|leaves.replacements)
     seen=set(PROGRAM)|{VER}
     for group in owner_sets:
@@ -138,6 +138,7 @@ def raw(parent,cache,work,out,*,ui=None,extra_ui=(),leaves=None,version=VERSION,
         leaves.apply(roots,donor,cache,area,cp,prior,run,abi=abi)
         replacements|=leaves.replacements;additions|=leaves.additions
     for group in ui_groups:group.verify_donors((donor,))
+    need(not any((donor/(typ[1:-1]+'.smali')).exists() for cb in callbacks for typ in cb.defs),'competing callback donor')
     tool=work/'tool';tool.mkdir()
     run('java','-jar',cache/'deps/ecj.jar','-17','-nowarn','-proc:none','-cp',cp,'-d',tool,REV/'v2.6.3-dev.9/OverlayDex9.java')
     overlay=work/'overlay-helper';overlay.mkdir()
@@ -146,6 +147,8 @@ def raw(parent,cache,work,out,*,ui=None,extra_ui=(),leaves=None,version=VERSION,
     before,after=census(old),census(overlay/'after')
     for group in ui_groups:group.verify_final(overlay/'after')
     if leaves is not None:leaves.verify_final(overlay/'after')
+    for index,cb in enumerate(callbacks):
+        cb.verify(abi,cache,work/('callback-'+str(index)),old,overlay/'after',run,cp)
     need(not set(before)-set(after) and {n for n in after if before.get(n)!=after[n]}==replacements|additions,'unexpected actual helper delta')
     pins={n:{'before':before.get(n),'after':after[n]} for n in sorted(replacements|additions)}
     with ZipFile(parent) as source,ZipFile(out,'x') as dest:

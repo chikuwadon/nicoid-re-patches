@@ -78,3 +78,30 @@ Shorts is limited to its four declared actual parent types, checked
 against the generated class references; it is never included in the
 program. The current build and actual CodeQL extraction consume the
 same reviewed owner contracts.
+
+## Phase 4 batch 4 — real nested adapters and generated callback provenance
+
+[Current dev.6](../revisions/v2.7.3-dev.6/README.md) gives the five actual
+nested UI/adapter definitions current Java ownership. Compare the exact
+old/generated class and member definitions and the approved small acyclic
+adapter call/field/branch/return traces. The narrowly reviewed anonymous
+capture access/signature metadata and Collections.emptyList D8 rewrite are
+compiler normalization boundaries only; preserve the accepted final raw
+definitions and reject any other runtime or ABI difference. Explicit outer,
+Card and OrderRow shells are excluded from shipping and never replace
+their live implementation.
+
+Thirty-two ModernShorts callback types are reproducible D8-generated
+adapters from the real historical lambda captures. This owns generation of
+those adapter classes only: neither the old enclosing implementation nor
+its compile-only support classes/debug annotation is a current runtime
+owner. Require exact parent/generated/final class bytes after the single
+verified synthetic alias and D8 debugger metadata projection, verify the
+actual target methods and reject foreign donor replacement. Existing
+canonical Gradle Java extraction already covers those lambda expressions;
+do not compile the historical source twice for CodeQL.
+
+The two additional explicit leaf sources extend the existing disjoint
+method succession. The actual old returned results, state and boundary
+call order are verified against both the new bridge and current helper.
+All source, parent, generated, and emitted definitions remain pinned.

@@ -34,6 +34,18 @@ where p = c.getFile().getRelativePath() and
         (c.getDeclaringType().getName() = "Item" or c.getDeclaringType().getName() = "Feed" or
          c.getDeclaringType().getName() = "Home" or c.getDeclaringType().getName() = "State") or
         c.getDeclaringType().getName() = "Result" and c.getName() = "done") or
+    p.matches("%/e/e/a/CatalogOrder276.java") and
+      (c.getName() = "validateOrder" or c.getName() = "normal") or
+    p.matches("%/e/e/a/ShortsFlow276.java") and
+      (c.getName() = "append" or c.getName() = "savedRank" or c.getName() = "containsPreferenceKey" or
+       c.getName() = "moveShortPreview" or c.getName() = "resetShortPreview") or
+    c instanceof Constructor and
+      (p.matches("%/source-ownership/fragments/batch4/java/e/e/a/PlaylistCatalogD2.java") and
+       (c.getDeclaringType().getName() = "Entry" or c.getDeclaringType().getName() = "Cover" or c.getDeclaringType().getName() = "Labels") or
+       p.matches("%/source-ownership/fragments/batch4/java/e/e/a/ShortsBrowser.java") and
+       (c.getDeclaringType().getName() = "Cards" or c.getDeclaringType().getName() = "OrderRows")) or
+    p.matches("%/source-ownership/fragments/batch4/java/e/e/a/ShortsBrowser.java") and
+      (c.getName() = "onScroll" or c.getName() = "onScrollStateChanged") or
     c instanceof Constructor and
       (p.matches("%/source-ownership/fragments/java/e/e/a/ModernShorts.java") and
         (c.getDeclaringType().getName() = "Item" or c.getDeclaringType().getName() = "Feed") or

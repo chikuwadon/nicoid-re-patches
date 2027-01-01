@@ -1,0 +1,68 @@
+{
+  "accepted_candidate": "eb45129339b9415ae3bc75f149b01e056750645f4dae23b137fbb1d46a4efd37",
+  "compile_only_abi": [
+    "Le/e/a/ContentFilter$Rules;",
+    "Le/e/a/ContentFilter;",
+    "Le/e/a/ModernShorts$Feed;",
+    "Le/e/a/ModernShorts$Item;",
+    "Le/e/a/ModernShorts$State;",
+    "Le/e/a/ShortsBrowser;"
+  ],
+  "generated_sha256": "7b8aecd36ed409082b6b633dc203a31476dbc64b0a2ad15da027582e272863bc",
+  "methods": {
+    "Le/e/a/ModernShorts;": {
+      "append(Landroid/content/Context;Le/e/a/ModernShorts$Feed;Ljava/util/ArrayList;)I": {
+        "after": "bb2a349ccdd919210cda498505552519e36f76035d03da8a99e5846b8e580fa0",
+        "before": "43f29cd73c372b3b88a70c94e2a6a1d92b3f4b70893504f7e751c35d537f3fac",
+        "bridge": ".method static append(Landroid/content/Context;Le/e/a/ModernShorts$Feed;Ljava/util/ArrayList;)I\n    .registers 4\n    .annotation system Ldalvik/annotation/Signature;\n        value = {\n            \"(\",\n            \"Landroid/content/Context;\",\n            \"Le/e/a/ModernShorts$Feed;\",\n            \"Ljava/util/ArrayList<\",\n            \"Le/e/a/ModernShorts$Item;\",\n            \">;)I\"\n        }\n    .end annotation\n\n    invoke-static {p0, p1, p2}, Le/e/a/ShortsFlow276;->append(Landroid/content/Context;Le/e/a/ModernShorts$Feed;Ljava/util/ArrayList;)I\n\n    move-result v0\n\n    return v0\n.end method"
+      },
+      "containsPreferenceKey(Landroid/preference/Preference;Ljava/lang/String;)Z": {
+        "after": "220e381228a1fdc94071a1c4b282ebc5c6c5f75e92a05e9348a3fdba1efee5b1",
+        "before": "da0753a1feaff78f7e3ce8b62907b88db30afb1c08582ab355077eafd4b469eb",
+        "bridge": ".method private static containsPreferenceKey(Landroid/preference/Preference;Ljava/lang/String;)Z\n    .registers 3\n\n    invoke-static {p0, p1}, Le/e/a/ShortsFlow276;->containsPreferenceKey(Landroid/preference/Preference;Ljava/lang/String;)Z\n\n    move-result v0\n\n    return v0\n.end method"
+      },
+      "moveShortPreview(Le/e/a/ModernShorts$State;F)V": {
+        "after": "028a72db26f6174936c11c999e5a71a17383ab9f0781b00264432ca0c5a943f8",
+        "before": "67b305e6406d4f94a64ca03a56fdb72f8bdc7de05bb034fea2ef34b44c54528e",
+        "bridge": ".method private static moveShortPreview(Le/e/a/ModernShorts$State;F)V\n    .registers 2\n\n    invoke-static {p0, p1}, Le/e/a/ShortsFlow276;->moveShortPreview(Le/e/a/ModernShorts$State;F)V\n\n    return-void\n.end method"
+      },
+      "resetShortPreview(Le/e/a/ModernShorts$State;)V": {
+        "after": "2bd0e236094c8c0a0fe5810f427d6b41c8c4b0818bf350e87117052e554226ac",
+        "before": "b6ac3c6d38d32391ff1b1cc76ced390178d1447db09d54572dfc420d5443b03b",
+        "bridge": ".method private static resetShortPreview(Le/e/a/ModernShorts$State;)V\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/ShortsFlow276;->resetShortPreview(Le/e/a/ModernShorts$State;)V\n\n    return-void\n.end method"
+      }
+    },
+    "Le/e/a/ShortsBrowser;": {
+      "lambda$applyOrder$11(Ljava/util/HashMap;Le/e/a/ModernShorts$Item;)I": {
+        "after": "0045e5844f89da8e076c98f3efde9cea9943a496bac884e2cd1be5ca1c61aebe",
+        "before": "63a9ca5f31cff4ce6cba6e1c40924ef28adbe95d4b17fd7b0a3ba4f37503e2c9",
+        "bridge": ".method static synthetic lambda$applyOrder$11(Ljava/util/HashMap;Le/e/a/ModernShorts$Item;)I\n    .registers 3\n\n    invoke-static {p0, p1}, Le/e/a/ShortsFlow276;->savedRank(Ljava/util/HashMap;Le/e/a/ModernShorts$Item;)I\n\n    move-result v0\n\n    return v0\n.end method"
+      }
+    }
+  },
+  "new_registration": [
+    "Le/e/a/ShortsFlow276;"
+  ],
+  "owner": "Le/e/a/ShortsFlow276;",
+  "owners": {
+    "Le/e/a/ModernShorts;": {
+      "after": "eeb3feb78207d9701ec60e66daa99ea411a37d3ff202c9d875e79a3f3b12e960",
+      "before": "dca45eab80cae1ab4822371d6c5e72c8b874c3f6ee5efa388983a848454b92f5"
+    },
+    "Le/e/a/ShortsBrowser;": {
+      "after": "1767d2fba0adf2523dba9cd22c6960f2951efd8b5a0f37db7046a2f08c54fd0f",
+      "before": "02c01be678cb4b9dd448d6679bbf4a15c96963044869669993239e6a612929e4"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 2,
+  "source": {
+    "path": "porting/source-ownership/java/e/e/a/ShortsFlow276.java",
+    "sha256": "8e2f6d8e0a1b1b9e4824b77a0ce5ed159a42d9262d71df82d63f5bbdded7fba5"
+  },
+  "version": "2.7.3-dev.6"
+}

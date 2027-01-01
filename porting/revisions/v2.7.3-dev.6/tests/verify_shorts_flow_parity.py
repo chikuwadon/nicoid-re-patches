@@ -47,6 +47,13 @@ def main():
         return folder
     def project(inp,work,new,old_support=None):
         inventory=set(methods)|({HELPER} if new else set())
+        list_helper='ShortsList278'
+        if inp.suffix=='.dex':raw=inp.read_bytes()
+        else:
+            with ZipFile(inp) as z:raw=z.read('nicoid/helpers.mpe')
+        successor=new and b'Le/e/a/ShortsList278;' in raw
+        del raw
+        if successor:inventory.add(list_helper)
         actual=extract(inp,work/'raw',inventory|(set() if old_support else SUPPORT))
         support=old_support or actual
         reduced=work/'slice/e/e/a';reduced.mkdir(parents=True)
@@ -66,6 +73,13 @@ def main():
             (reduced/f.name).write_text(class_head(s,name)+'\n'+'\n'.join(fields)+'\n\n'+'\n\n'.join(selected(s,wants).values())+'\n')
         if new:
             f=actual/(HELPER+'.smali');need(sha(f)==manifest['generated_sha256'],'new helper hash');(reduced/f.name).write_bytes(f.read_bytes())
+        if successor:
+            spec=json.loads((repo/'porting/revisions/v2.7.3-dev.8/shorts-list.json').read_text())
+            f=actual/(list_helper+'.smali');need(sha(f)==spec['generated_sha256'],'successor filters helper hash')
+            bs=(actual/'ShortsBrowser.smali').read_text();bridge=selected(bs,{'filters(IIII)V'})['filters(IIII)V']
+            need(bridge==spec['methods']['Le/e/a/ShortsBrowser;']['filters(IIII)V']['bridge'],'successor filter bridge')
+            s=f.read_text();body=selected(s,{'filters(IIII)V'})['filters(IIII)V']
+            (reduced/f.name).write_text(class_head(s,list_helper)+'\n\n'+body+'\n')
         dex=work/'slice.dex';run('java','-Xmx220m','-cp',str(cache/'new/*'),'com.android.tools.smali.smali.Main','a','-a','26','-j','1',work/'slice','-o',dex)
         sys.path.insert(0,str(projector))
         from enjarify.parsedex import DexFile

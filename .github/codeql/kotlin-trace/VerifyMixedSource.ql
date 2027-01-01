@@ -66,6 +66,22 @@ where p = c.getFile().getRelativePath() and
       (c.getName() = "onClick" or c.getName() = "onTextChanged" or c.getName() = "onEditorAction") or
     p.matches("%/source-ownership/fragments/batch5/java/e/e/a/ShortsBrowser.java") and
       (c.getName() = "onScroll" or c.getName() = "onScrollStateChanged" or c.getDeclaringType().getName() = "SearchGlyph" and c.getName() = "draw") or
+    p.matches("%/e/e/a/ShortsList278.java") and
+      (c.getName() = "appended" or c.getName() = "filters" or c.getName() = "storedOrder" or
+       c.getName() = "sortNames" or c.getName() = "round" or c.getName() = "text" or
+       c.getName() = "showCounts" or c.getName() = "bindThumbnail" or c.getName() = "bindOrderRow") or
+    c instanceof Constructor and
+      (p.matches("%/source-ownership/fragments/batch6/java/e/e/a/CatalogReorder98.java") and c.getDeclaringType().getName() = "Item" or
+       p.matches("%/source-ownership/fragments/batch6/java/e/e/a/PlaylistCatalogD2.java") and
+         (c.getDeclaringType().getName() = "Entry" or c.getDeclaringType().getName() = "Cover" or c.getDeclaringType().getName() = "Labels" or c.getDeclaringType().getName() = "Tail") or
+       p.matches("%/source-ownership/fragments/batch6/java/e/e/a/SelectionD4.java") and c.getDeclaringType().getName() = "Mark") or
+    p.matches("%/source-ownership/fragments/batch6/java/e/e/a/CatalogReorder98.java") and
+      (c.getName() = "onItemSelected" or c.getName() = "onNothingSelected") or
+    p.matches("%/source-ownership/fragments/batch6/java/e/e/a/PlaylistCatalogD2.java") and
+      (c.getName() = "onClick" or c.getName() = "onTextChanged" or c.getName() = "onEditorAction" or
+       c.getDeclaringType().getName() = "Tail" and (c.getName() = "update" or c.getName() = "onApplyWindowInsets")) or
+    p.matches("%/source-ownership/fragments/batch6/java/e/e/a/SelectionD4.java") and
+      c.getDeclaringType().getName() = "Mark" and c.getName() = "draw" or
     c instanceof Constructor and
       (p.matches("%/source-ownership/fragments/java/e/e/a/ModernShorts.java") and
         (c.getDeclaringType().getName() = "Item" or c.getDeclaringType().getName() = "Feed") or

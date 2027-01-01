@@ -39,5 +39,9 @@ with tempfile.TemporaryDirectory(dir=Path(sys.argv[2]).parent) as t:
         current=REPO/'porting/revisions/v2.7.3-dev.7'
         subprocess.run([sys.executable,'-B',current/'tests/adapt_shorts_view_tests.py',
                         area,helper,current/'shorts-view-logic.json'],check=True)
+    if (helper/'e/e/a/ShortsList278.smali').is_file():
+        current=REPO/'porting/revisions/v2.7.3-dev.8'
+        subprocess.run([sys.executable,'-B',current/'tests/adapt_shorts_list_tests.py',
+                        area,helper,current/'shorts-list.json'],check=True)
     for name in ('verify_feed.py','verify_feed_host.py','verify_shorts_followup.py'):
         subprocess.run([sys.executable,'-B',str(area/name),*sys.argv[1:]],check=True)

@@ -1,0 +1,67 @@
+{
+  "bytes": 11697594,
+  "mpp": "80e4dbc8acd42e41f52c547206928fcbfd4945b10ca954f4a35326297ad96847",
+  "owners": {
+    "Le/e/a/CatalogLogic275;": {
+      "after": "5700fbb9602d785845b2ffc293e3c97f4cf226f74df86121c10ebfbfcad86b34",
+      "before": null
+    },
+    "Le/e/a/CatalogOrder276;": {
+      "after": "78d026db518891d7d4a4646ca7a1d323c85485cc84ca0def680bee10862c9318",
+      "before": null
+    },
+    "Le/e/a/CatalogReorder98;": {
+      "after": "1efbf301b8248652d35ef9e54f9fcba8a75d2e3e871fc28c91e16cc8d52e11be",
+      "before": "7d688b5f841b31176ad72fd3bbb30781b7f36c98ac9457c65c5ec22a02ecaffd"
+    },
+    "Le/e/a/ModernShorts;": {
+      "after": "dcef4e8316b118a2e9491afde6eb190b6dd8c5c593baf807ac69bea7319cda83",
+      "before": "9ca8cfe39cf1e4d409b68f7f5e7fa681bca24a26afe9a5ce5a21ee6e39f40451"
+    },
+    "Le/e/a/PatchVersion237;": {
+      "after": "868e72a22a95d61e662bb3c48b84965cada858d5a18b1c258e2fb5f2891ab3c3",
+      "before": "a63c6f18a59bdddb0526d29db03b59f4ef3f1458eb080da2806b43dcc4d5622a"
+    },
+    "Le/e/a/PlaylistCatalogD2;": {
+      "after": "721fc170c3f37bc573e438487988d89dc8093b7ce48d63d67628f4ba68609197",
+      "before": "03216f39c9f8bd2357677a6caf32f90266d9ddb71d6f2ed2978ee30f1b5731d3"
+    },
+    "Le/e/a/RuntimeLogic274;": {
+      "after": "5637d51f37599a92af1f484912d1adf8d4fa9ae45157ec15587341c4ae7367a2",
+      "before": null
+    },
+    "Le/e/a/ShortsBrowser$OrderRow;": {
+      "after": "75dcf39b7a96efe209be942ecb19848bced8070a1cca0eeca612495f93416593",
+      "before": "c39b713d02fafb9c757a3240be0652fec33531c1178cafc01b0da2cf252a4952"
+    },
+    "Le/e/a/ShortsBrowser;": {
+      "after": "6ff12dd4f151702c50224c9da533bdc11f900be0f3b326cebfc6640e63f9494f",
+      "before": "d4c6b6aa5b99322ea6ea380d7cf1dc05637db2d8a1aa87d02af13f8ec28d6a93"
+    },
+    "Le/e/a/ShortsCard274;": {
+      "after": "5eef8fd012377a690cac009a5a79f22fab8a9dca5d5cf90fcb0d8fc356991c3f",
+      "before": "42aadabc1fe8507878257f220ac28886402434a6a1c06bbe866459ad53df77b5"
+    },
+    "Le/e/a/ShortsFlow276;": {
+      "after": "7b8aecd36ed409082b6b633dc203a31476dbc64b0a2ad15da027582e272863bc",
+      "before": null
+    },
+    "Le/e/a/ShortsList278;": {
+      "after": "e5657d0548c4d567b9bf2fe5927867caedefb9f6fdc590fd8283abbd12ec6db2",
+      "before": null
+    },
+    "Le/e/a/ShortsLogic275;": {
+      "after": "86407af1a5da79202faed3e756aa9386899f9173be93ba27b649e7e082fe1681",
+      "before": null
+    },
+    "Le/e/a/ShortsPostedTime272Kt;": {
+      "after": "e82a9d3396d93f7f293eea14be7e1f8c5ee34cd704c271e843c519c7a8fecc79",
+      "before": null
+    },
+    "Le/e/a/ShortsViewLogic277;": {
+      "after": "c48ee04581435170f13d019f8a547ef1c23c4009d131c9892ce1ae25ed401b10",
+      "before": null
+    }
+  },
+  "raw": "a09aed1aed0b82d122532ac6287f80a3628b64ccde52879054762ad2bc40ad75"
+}

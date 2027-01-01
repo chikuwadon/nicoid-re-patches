@@ -30,7 +30,11 @@ has('ShortsBrowser$Card','bind','ShortsCard274;->bindDate(','ShortsBrowser;->acc
 has('ShortsBrowser$Card','onMeasure','ShortsCard274;->cardHeight(')
 has('ShortsBrowser$Card','lambda$new$0$e-e-a-ShortsBrowser$Card','ShortsVideoMenu;->onLongClick(Landroid/view/View;)Z')
 has('ShortsBrowser','date','ShortsCard274;->posted(')
-has('ShortsBrowser','showCounts','ShortsCard274;->counts(')
+if (helper/'e/e/a/ShortsList278.smali').is_file():
+    has('ShortsBrowser','showCounts','ShortsList278;->showCounts(')
+    has('ShortsList278','showCounts','ShortsCard274;->counts(')
+else:
+    has('ShortsBrowser','showCounts','ShortsCard274;->counts(')
 has('ShortsCard274','info','ShortsCard274$BottomInk;')
 has('ShortsCard274','title','->setMaxLines(I)V','->setEllipsize(')
 has('ShortsCard274','dateStyle','->setMaxLines(I)V','->setEllipsize(','->setHorizontallyScrolling(Z)V')

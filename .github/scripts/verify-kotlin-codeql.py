@@ -9,8 +9,9 @@ BATCH2='2.7.3-dev.4'
 BATCH3='2.7.3-dev.5'
 BATCH4='2.7.3-dev.6'
 BATCH5='2.7.3-dev.7'
+BATCH6='2.7.3-dev.8'
 contract=json.loads((ROOT/'porting/current-build.json').read_text())
-if contract['source_owner'] not in (OWNER,PHASE3,PHASE4,BATCH2,BATCH3,BATCH4,BATCH5):
+if contract['source_owner'] not in (OWNER,PHASE3,PHASE4,BATCH2,BATCH3,BATCH4,BATCH5,BATCH6):
     print('No phase-2 current trace contract on this revision')
     raise SystemExit(0)
 def need(ok,msg):
@@ -24,7 +25,7 @@ expected={f'porting/revisions/v{OWNER}/java/e/e/a/ShortsCard274.java',
           f'porting/revisions/v{OWNER}/kotlin/e/e/a/ShortsPostedTime272.kt'}
 ui_expected=set()
 older=set()
-if contract['source_owner'] in (PHASE3,PHASE4,BATCH2,BATCH3,BATCH4,BATCH5):
+if contract['source_owner'] in (PHASE3,PHASE4,BATCH2,BATCH3,BATCH4,BATCH5,BATCH6):
     manifest=json.loads((ROOT/'porting/revisions'/('v'+PHASE3)/'ui-ownership.json').read_text())
     ui_expected={r['source']['path'] for r in manifest['sources'].values()}
     ui_expected.add('porting/source-ownership/java/e/e/a/CommentSearch268.java')
@@ -32,7 +33,7 @@ if contract['source_owner'] in (PHASE3,PHASE4,BATCH2,BATCH3,BATCH4,BATCH5):
            for batch,names in manifest['historical_security_sources'].items() for name in names}
 leaf_path=None
 extra_names={'NgWidgets269.java','SeriesProgress268.java','SeriesProgressUi268.java','RuntimeLogic274.java'}
-if contract['source_owner'] in (PHASE4,BATCH2,BATCH3,BATCH4,BATCH5):
+if contract['source_owner'] in (PHASE4,BATCH2,BATCH3,BATCH4,BATCH5,BATCH6):
     recipe=ROOT/'porting/revisions'/('v'+PHASE4)
     for name in ('ng','series'):
         family=json.loads((recipe/(name+'-ownership.json')).read_text())
@@ -43,7 +44,7 @@ if contract['source_owner'] in (PHASE4,BATCH2,BATCH3,BATCH4,BATCH5):
     ui_expected.add(leaf_path)
 batch2_names={'BookmarkUi268.java','Bookmarks268.java','BookmarkMeta269.java','CommentSearchUi268.java','ModernShorts.java','CatalogReorder98.java','PlaylistCatalogD2.java'}
 fragments={}
-if contract['source_owner'] in (BATCH2,BATCH3,BATCH4,BATCH5):
+if contract['source_owner'] in (BATCH2,BATCH3,BATCH4,BATCH5,BATCH6):
     recipe=ROOT/'porting/revisions'/('v'+BATCH2)
     for name in ('bookmark','comment-ui'):
         family=json.loads((recipe/(name+'-ownership.json')).read_text())
@@ -52,42 +53,48 @@ if contract['source_owner'] in (BATCH2,BATCH3,BATCH4,BATCH5):
             # authoritative composite Java source is superseded in batch 3,
             # and it must not be extracted a second time.
             path_name=row['source']['path']
-            if name=='comment-ui' and contract['source_owner'] in (BATCH3,BATCH4,BATCH5):
-                successor_version=BATCH5 if contract['source_owner']==BATCH5 else BATCH3
+            if name=='comment-ui' and contract['source_owner'] in (BATCH3,BATCH4,BATCH5,BATCH6):
+                successor_version=BATCH5 if contract['source_owner'] in (BATCH5,BATCH6) else BATCH3
                 successor=json.loads((ROOT/'porting/revisions'/('v'+successor_version)/'comment-ui-ownership.json').read_text())
                 path_name=successor['sources']['CommentSearchUi268']['source']['path']
             ui_expected.add(path_name)
             older.add(row['historical_source']['path'])
     fragment_recipe=ROOT/'porting/revisions'/('v'+contract['source_owner'])
-    fragment_names=['data-fragments']+(['shorts-adapters'] if contract['source_owner'] in (BATCH4,BATCH5) else [])
+    fragment_names=['data-fragments']+(['shorts-adapters'] if contract['source_owner'] in (BATCH4,BATCH5,BATCH6) else [])
     for filename in fragment_names:
-        fragment=json.loads((fragment_recipe/(filename+'.json')).read_text())
+        recipe_path=ROOT/'porting/revisions'/('v'+BATCH5) if filename=='shorts-adapters' and contract['source_owner']==BATCH6 else fragment_recipe
+        fragment=json.loads((recipe_path/(filename+'.json')).read_text())
         for name,row in fragment['sources'].items():
             path_name=row['path'];ui_expected.add(path_name)
             fragments[path_name]={t.rsplit('$',1)[1][:-1] for t in fragment['definitions']
                                   if t.split('/')[-1].startswith(name+'$') and not t.rsplit('$',1)[1][:-1].isdigit()}
 new_names={'CatalogLogic275.java','ShortsLogic275.java'}
 new_helpers={}
-if contract['source_owner'] in (BATCH3,BATCH4,BATCH5):
+if contract['source_owner'] in (BATCH3,BATCH4,BATCH5,BATCH6):
     recipe=ROOT/'porting/revisions'/('v'+BATCH3)
     for name,callables in [('catalog',{'fold','match','normalize','outside','tailPadding','currentGroup','changed'}),
                            ('shorts',{'thumbnail','nextAnchor'})]:
         path_name=json.loads((recipe/(name+'-logic.json')).read_text())['source']['path']
         ui_expected.add(path_name);new_helpers[path_name]=callables
 batch4_names={'CatalogOrder276.java','ShortsFlow276.java','ShortsBrowser.java'}
-if contract['source_owner'] in (BATCH4,BATCH5):
+if contract['source_owner'] in (BATCH4,BATCH5,BATCH6):
     recipe=ROOT/'porting/revisions'/('v'+BATCH4)
     for filename,callables in [('catalog-order',{'validateOrder','normal'}),
                                ('shorts-flow',{'append','savedRank','containsPreferenceKey','moveShortPreview','resetShortPreview'})]:
         path_name=json.loads((recipe/(filename+'.json')).read_text())['source']['path']
         ui_expected.add(path_name);new_helpers[path_name]=callables
 batch5_names={'SelectionSurface263.java','ShortsViewLogic277.java'}
-if contract['source_owner']==BATCH5:
+if contract['source_owner'] in (BATCH5,BATCH6):
     recipe=ROOT/'porting/revisions'/('v'+BATCH5)
     path_name=json.loads((recipe/'shorts-view-logic.json').read_text())['source']['path']
     ui_expected.add(path_name);new_helpers[path_name]={'active','cooldown','dp','color','tint'}
     surface=json.loads((recipe/'selection-surface-ownership.json').read_text())['sources']['SelectionSurface263']['source']['path']
     ui_expected.add(surface)
+batch6_names={'ShortsList278.java','SelectionD4.java'}
+if contract['source_owner']==BATCH6:
+    recipe6=ROOT/'porting/revisions'/('v'+BATCH6)
+    path_name=json.loads((recipe6/'shorts-list.json').read_text())['source']['path']
+    ui_expected.add(path_name);new_helpers[path_name]={'appended','filters','storedOrder','sortNames','round','text','showCounts','bindThumbnail','bindOrderRow'}
 with tempfile.TemporaryDirectory() as temp:
     bqrs=Path(temp)/'proof.bqrs';rows=Path(temp)/'proof.csv'
     # Use the same official CodeQL bundle and already installed library packs
@@ -98,16 +105,18 @@ with tempfile.TemporaryDirectory() as temp:
         results=[row for row in list(csv.reader(f))[1:] if row]
         need(all(len(row)==3 for row in results),'invalid actual extraction proof shape')
         values={row[0] for row in results}
-        if contract['source_owner'] not in (PHASE4,BATCH2,BATCH3,BATCH4,BATCH5):
+        if contract['source_owner'] not in (PHASE4,BATCH2,BATCH3,BATCH4,BATCH5,BATCH6):
             values={v for v in values if Path(v).name not in extra_names}
-        if contract['source_owner'] not in (BATCH2,BATCH3,BATCH4,BATCH5):
+        if contract['source_owner'] not in (BATCH2,BATCH3,BATCH4,BATCH5,BATCH6):
             values={v for v in values if Path(v).name not in batch2_names}
-        if contract['source_owner'] not in (BATCH3,BATCH4,BATCH5):
+        if contract['source_owner'] not in (BATCH3,BATCH4,BATCH5,BATCH6):
             values={v for v in values if Path(v).name not in new_names}
-        if contract['source_owner'] not in (BATCH4,BATCH5):
+        if contract['source_owner'] not in (BATCH4,BATCH5,BATCH6):
             values={v for v in values if Path(v).name not in batch4_names}
-        if contract['source_owner']!=BATCH5:
+        if contract['source_owner'] not in (BATCH5,BATCH6):
             values={v for v in values if Path(v).name not in batch5_names}
+        if contract['source_owner']!=BATCH6:
+            values={v for v in values if Path(v).name not in batch6_names}
     if contract['source_owner']==OWNER:
         values={v for v in values if v.endswith(('/ShortsCard274.java','/ShortsPostedTime272.kt'))}
         need(values==expected,'actual Kotlin/Java extraction or historical-owner drift: '+str(sorted(values)))
@@ -129,25 +138,31 @@ with tempfile.TemporaryDirectory() as temp:
         for path_name,names in new_helpers.items():
             need({row[1] for row in results if row[0]==path_name}==names,'current successor leaf extraction drift '+path_name)
         if new_helpers:
-            glyph_path='porting/source-ownership/java/'+('batch5' if contract['source_owner']==BATCH5 else 'batch3')+'/e/e/a/CommentSearchUi268.java'
+            glyph_path='porting/source-ownership/java/'+('batch5' if contract['source_owner'] in (BATCH5,BATCH6) else 'batch3')+'/e/e/a/CommentSearchUi268.java'
             need(any(row==[glyph_path,'draw','Glyph'] for row in results),'actual current Glyph Java extraction missing')
             print('PASS CodeQL actual Catalog/Shorts successor leaf callables',sum(map(len,new_helpers.values())),flush=True)
-        if contract['source_owner'] in (BATCH4,BATCH5):
-            browser='porting/source-ownership/fragments/'+('batch5' if contract['source_owner']==BATCH5 else 'batch4')+'/java/e/e/a/ShortsBrowser.java'
+        if contract['source_owner'] in (BATCH4,BATCH5,BATCH6):
+            browser='porting/source-ownership/fragments/'+('batch5' if contract['source_owner'] in (BATCH5,BATCH6) else 'batch4')+'/java/e/e/a/ShortsBrowser.java'
             need({row[1] for row in results if row[0]==browser and row[1] in {'onScroll','onScrollStateChanged'}}==
                  {'onScroll','onScrollStateChanged'},'actual scroll callback source extraction drift')
             print('PASS CodeQL actual new nested adapter constructors/scroll callback and seven Java flow/order methods',flush=True)
             from verify_captured_callbacks import verify
             verify(ROOT,path,java[0],ROOT/'porting/revisions'/('v'+BATCH4)/'shorts-callbacks.json')
-        if contract['source_owner']==BATCH5:
+        if contract['source_owner'] in (BATCH5,BATCH6):
             need({r[1] for r in results if r[0]==glyph_path and r[2]=='State'}=={'open','close','onViewDetachedFromWindow'},'current Java State callable proof')
             need({r[1] for r in results if r[0]==surface}=={'source','draw','wrap'},'historical surface Java extraction')
-            prefix='porting/source-ownership/fragments/batch5/java/e/e/a/'
+            prefix='porting/source-ownership/fragments/'+('batch6' if contract['source_owner']==BATCH6 else 'batch5')+'/java/e/e/a/'
             for file,names in [('CatalogReorder98.java',{'onItemSelected','onNothingSelected'}),('PlaylistCatalogD2.java',{'onClick','onTextChanged','onEditorAction'})]:
                 need({r[1] for r in results if r[0]==prefix+file and r[1] in names}==names,'catalog anonymous callable extraction')
             need([browser,'draw','SearchGlyph'] in results,'current SearchGlyph extraction')
             from verify_shorts_factories import verify as verify_factories
-            verify_factories(ROOT,path,java[0],recipe/'shorts-browser-callbacks.json')
+            verify_factories(ROOT,path,java[0],ROOT/'porting/revisions'/('v'+BATCH5)/'shorts-browser-callbacks.json')
             print('PASS CodeQL actual five view leaves, State, drawable, current catalog callbacks and composite surface',flush=True)
+        if contract['source_owner']==BATCH6:
+            need([prefix+'SelectionD4.java','draw','Mark'] in results,'current Mark drawable extraction')
+            need({r[1] for r in results if r[0]==prefix+'PlaylistCatalogD2.java' and r[2]=='Tail' and r[1] in {'update','onApplyWindowInsets'}}=={'update','onApplyWindowInsets'},'current Tail layout source extraction')
+            from verify_list_factories import verify as verify_lists
+            verify_lists(ROOT,path,java[0],recipe6/'list-callbacks.json')
+            print('PASS CodeQL actual nine list leaves, Mark and Tail current source and 25 captured list callbacks',flush=True)
         print('PASS CodeQL actual current Java UI/CommentSearch callables; earlier audit paths',len(values&older),flush=True)
     print('PASS CodeQL actual parse callables extracted from both authoritative current sources',flush=True)

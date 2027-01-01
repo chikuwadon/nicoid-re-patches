@@ -15,7 +15,11 @@ def has(owner,name,*tokens):
     for t in tokens:require(t in m,owner+'.'+name+' missing '+t)
     return m
 # Real same-response metadata reaches actual card owner, not a new request.
-has('ShortsBrowser','showCounts','ModernShorts$Item;->views:I','ModernShorts$Item;->comments:I','ModernShorts$Item;->likes:I','ShortsCard274;->counts(Landroid/widget/TextView;III)V')
+if (helper/'e/e/a/ShortsList278.smali').is_file():
+    has('ShortsBrowser','showCounts','ShortsList278;->showCounts(')
+    has('ShortsList278','showCounts','ModernShorts$Item;->views:I','ModernShorts$Item;->comments:I','ModernShorts$Item;->likes:I','ShortsCard274;->counts(Landroid/widget/TextView;III)V')
+else:
+    has('ShortsBrowser','showCounts','ModernShorts$Item;->views:I','ModernShorts$Item;->comments:I','ModernShorts$Item;->likes:I','ShortsCard274;->counts(Landroid/widget/TextView;III)V')
 has('ShortsBrowser$Card','bind','->access$400(','->bindDate(')
 has('ShortsCard274','counts','UiDialogs;->accent(Landroid/content/Context;)I','->setContentDescription(','->setVisibility(I)V')
 require(body('ShortsCard274','counts').count('ShortsCard274;->appendCount(')==3,'three known count roles')

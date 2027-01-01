@@ -1,0 +1,29 @@
+{
+  "baseline_mpp_sha256": "0d214212bd22e1b742f231a51e52c61ccf0f087b45a50a1b83279712db07cddb",
+  "method_delta_sha256": "1be4184c78370ea997a152c7a1ebf9e29df2e202b4691a103cc7dcb944c2fb14",
+  "registered_jvm": 18,
+  "registered_manager": 18,
+  "reserved_family_counts": {
+    "DirectBackground235": 22,
+    "MiniSession225": 30,
+    "NicoidVideoFragment": 12,
+    "PlaybackTransfer221": 5,
+    "PopupReturn244": 6,
+    "QueueSession265": 5,
+    "TabKeepD7": 2,
+    "VideoTabInlineController248": 11
+  },
+  "schema": 1,
+  "scope_counts": {
+    "direct_resolved_targets": 1334,
+    "direct_target_unresolved_or_inherited": 601,
+    "frozen": 93,
+    "incoming_hooks": 358
+  },
+  "scope_sha256": {
+    "direct_resolved_targets": "88fa1ecdebaff1c0533060f27a2ffc82af1f77f003f5de283a1136f38d778333",
+    "direct_target_unresolved_or_inherited": "bfdf95a6a9063a7f74f9d906c335d8f0c294c2e6cc6b557e950811665844dfec",
+    "frozen": "b2083e7b4a0e3d0a40c14116bd1884c95b58b9f7084b97ce4b54063f002bf780",
+    "incoming_hooks": "03b46a856b0e800a1255ad71f340b01cbcb0bdcd67547b42ee28300eecc782fb"
+  }
+}

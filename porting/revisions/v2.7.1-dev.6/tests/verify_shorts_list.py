@@ -36,7 +36,11 @@ has('ShortsCard274$BottomInk','onBoundsChange','LinearGradient;')
 require('LinearGradient;' not in body('ShortsCard274$BottomInk','draw'),'gradient allocation during draw')
 # L05 parent remains rounded and child-only preference uses same original cache.
 has('ShortsBrowser$Card','<init>','0x10','->setClipToOutline(Z)V')
-s=has('ShortsBrowser','bindThumbnail','ThumbnailCorners;->apply(Landroid/view/View;)V','ShortImages;->load(')
+if (helper/'e/e/a/ShortsList278.smali').is_file():
+    has('ShortsBrowser','bindThumbnail','ShortsList278;->bindThumbnail(')
+    s=has('ShortsList278','bindThumbnail','ThumbnailCorners;->apply(Landroid/view/View;)V','ShortImages;->load(')
+else:
+    s=has('ShortsBrowser','bindThumbnail','ThumbnailCorners;->apply(Landroid/view/View;)V','ShortImages;->load(')
 require('ThumbnailCorners;->applyWithParent(' not in s and 'ModernShorts;->loadThumbnail(' not in s,'parent outline may be overridden by generic thumbnail corner code')
 # L07,L08,L10 one shared blur per band and dynamic measured reserve, preserved
 # stationary grid and original first/restored position path. No per-card blur.

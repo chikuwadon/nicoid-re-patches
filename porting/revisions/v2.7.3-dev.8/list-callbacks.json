@@ -1,0 +1,368 @@
+{
+  "accepted_candidate": "0d214212bd22e1b742f231a51e52c61ccf0f087b45a50a1b83279712db07cddb",
+  "binding_sha256": "1588de91a6a402ee848fbdcf7e609814de1e538690dbc3b5319add5d713f2fc5",
+  "class_sha256": "b120103b74a00135efb3a48e81c19c9728a695dcddefb5917fce843257a429fa",
+  "definitions": {
+    "Le/e/a/CatalogReorder98$0;": {
+      "binding": {
+        "factory_proto": "(Ljava/lang/Runnable;)Landroid/view/View$OnClickListener;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Landroid/view/View;)V",
+        "sam": "onClick(Landroid/view/View;)V",
+        "target": "Le/e/a/CatalogReorder98;->lambda$addSelectionButton$12(Ljava/lang/Runnable;Landroid/view/View;)V"
+      },
+      "generated": "ListCallbackFactories$10",
+      "generated_sha256": "a502a006e38529bd1a91dba5ad1945990eafa282eeef5c61bc376d7f0164500d",
+      "role": "selectionButton",
+      "sha256": "3f4a4374439fb3c014ab9e2c595efb9b928f56aa81dfd1b95bcd3e3af141353c",
+      "target_sha256": "9573c7a35f8c434492b17eea25ac75f8126c8c1c52b0d1fb8f8e5c08b3ce9feb"
+    },
+    "Le/e/a/CatalogReorder98$10;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/CatalogReorder98;)Ljava/util/function/Consumer;",
+        "handle_kind": 5,
+        "instantiated_sam": "(Ljava/lang/Boolean;)V",
+        "sam": "accept(Ljava/lang/Object;)V",
+        "target": "Le/e/a/CatalogReorder98;->lambda$save$14$e-e-a-CatalogReorder98(Ljava/lang/Boolean;)V"
+      },
+      "generated": "ListCallbackFactories$13",
+      "generated_sha256": "ced35c3e836b74515d5cccbb6952113fcdde8f13f3cb7fa2bb1dd9b3866d53f7",
+      "role": "saveResult",
+      "sha256": "cf55c65898e3ec286c8616f1a2f4d6a5a0e0ca05f9c9b731f6ea3ccce615dc36",
+      "target_sha256": "9b1e8e48867ec6e35eb3f37f78fb9ed1ba48a7d051a618588d49082e96dc3c50"
+    },
+    "Le/e/a/CatalogReorder98$11;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/CatalogReorder98;Ljava/text/Collator;)Ljava/util/Comparator;",
+        "handle_kind": 5,
+        "instantiated_sam": "(Landroid/view/View;Landroid/view/View;)I",
+        "sam": "compare(Ljava/lang/Object;Ljava/lang/Object;)I",
+        "target": "Le/e/a/CatalogReorder98;->lambda$applySort$2$e-e-a-CatalogReorder98(Ljava/text/Collator;Landroid/view/View;Landroid/view/View;)I"
+      },
+      "generated": "ListCallbackFactories$23",
+      "generated_sha256": "51113840e229da64122da06a922e4f17a1ac23ae73c2af51b48e4a54f721567a",
+      "role": "sortViews",
+      "sha256": "83babebb555dcd4884b0d62080c6633b79a21e7ae20f986ace1e7ef165ce54ef",
+      "target_sha256": "988b153df7e721355ae2682379028d8ebaa63cc83d1fc3a31c97d88a3486865e"
+    },
+    "Le/e/a/CatalogReorder98$12;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/CatalogReorder98;)Landroid/content/DialogInterface$OnClickListener;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Landroid/content/DialogInterface;I)V",
+        "sam": "onClick(Landroid/content/DialogInterface;I)V",
+        "target": "Le/e/a/CatalogReorder98;->lambda$back$0(Le/e/a/CatalogReorder98;Landroid/content/DialogInterface;I)V"
+      },
+      "generated": "ListCallbackFactories$16",
+      "generated_sha256": "86572d52fc128cc3119d2ffc0528b86b4fdc7f714d927c24bdc155aad6926d36",
+      "role": "confirmExit",
+      "sha256": "a0bf72002e66ade1c514fc39c9a4082f34e40a2da1d23073c9ef21c4ccadd1f0",
+      "target_sha256": "93d700f4f8f471d436ac726e11623a8a6aec50bbab4aea0819b956cdafa54b6f"
+    },
+    "Le/e/a/CatalogReorder98$13;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/CatalogReorder98;Le/e/a/CatalogReorder98$Item;Landroid/view/View;Landroid/widget/ImageButton;)Landroid/view/View$OnTouchListener;",
+        "handle_kind": 5,
+        "instantiated_sam": "(Landroid/view/View;Landroid/view/MotionEvent;)Z",
+        "sam": "onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z",
+        "target": "Le/e/a/CatalogReorder98;->lambda$enter$3$e-e-a-CatalogReorder98(Le/e/a/CatalogReorder98$Item;Landroid/view/View;Landroid/widget/ImageButton;Landroid/view/View;Landroid/view/MotionEvent;)Z"
+      },
+      "generated": "ListCallbackFactories$22",
+      "generated_sha256": "e123722e6185178f967fdf3533c22f341a9c1d866d919b987bfc45dbe6ad4426",
+      "role": "startDrag",
+      "sha256": "e854c82da088b52d2072347b9c54e21b10c8090253d57acc5f4770a61eb85852",
+      "target_sha256": "0e928567d0b3c4a70162cf3653e0d29f89407ecbf9d3e5536b76012e7f80a474"
+    },
+    "Le/e/a/CatalogReorder98$14;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/CatalogReorder98;Le/e/a/CatalogReorder98$Item;Landroid/view/View;)Landroid/view/View$OnDragListener;",
+        "handle_kind": 5,
+        "instantiated_sam": "(Landroid/view/View;Landroid/view/DragEvent;)Z",
+        "sam": "onDrag(Landroid/view/View;Landroid/view/DragEvent;)Z",
+        "target": "Le/e/a/CatalogReorder98;->lambda$enter$4$e-e-a-CatalogReorder98(Le/e/a/CatalogReorder98$Item;Landroid/view/View;Landroid/view/View;Landroid/view/DragEvent;)Z"
+      },
+      "generated": "ListCallbackFactories$1",
+      "generated_sha256": "fc2b8f4c46ac442c06313175ae63f1b2ac539344c5efd4e43fc8b1671e805ee0",
+      "role": "dragToRow",
+      "sha256": "13f10bdc9f362f7c2820088b78a78d5aad2391dac58cf6c4af3afd6ccea476f6",
+      "target_sha256": "4345b1f2f1959bd4e9c839dc158d8ce773f252a6f0c4cab781243cce960e5777"
+    },
+    "Le/e/a/CatalogReorder98$15;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/CatalogReorder98;)Landroid/view/View$OnDragListener;",
+        "handle_kind": 5,
+        "instantiated_sam": "(Landroid/view/View;Landroid/view/DragEvent;)Z",
+        "sam": "onDrag(Landroid/view/View;Landroid/view/DragEvent;)Z",
+        "target": "Le/e/a/CatalogReorder98;->lambda$installUnfiled$5$e-e-a-CatalogReorder98(Landroid/view/View;Landroid/view/DragEvent;)Z"
+      },
+      "generated": "ListCallbackFactories$8",
+      "generated_sha256": "6cc6ad5484d1b92d9feb65cb4ee03b2c2b6cf3fcca17251422def9cad01e6e78",
+      "role": "dragToUnfiled",
+      "sha256": "d77022c624625f4c03df703b8ae2d80f3840743ef8a93507f18074c2485ed060",
+      "target_sha256": "24275556509cad79ec3d55fba9d96ace99b586415925e52695f27cee147fd346"
+    },
+    "Le/e/a/CatalogReorder98$2;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/CatalogReorder98;Le/e/a/CatalogReorder98$Item;)Landroid/widget/CompoundButton$OnCheckedChangeListener;",
+        "handle_kind": 5,
+        "instantiated_sam": "(Landroid/widget/CompoundButton;Z)V",
+        "sam": "onCheckedChanged(Landroid/widget/CompoundButton;Z)V",
+        "target": "Le/e/a/CatalogReorder98;->lambda$toggleSelection$6$e-e-a-CatalogReorder98(Le/e/a/CatalogReorder98$Item;Landroid/widget/CompoundButton;Z)V"
+      },
+      "generated": "ListCallbackFactories$12",
+      "generated_sha256": "f60e7b306fd029ea3c6ffb1b1e691496e205fe9e2ab8cd88fb2b6000afcbbdb6",
+      "role": "selectionChanged",
+      "sha256": "ed9bfdad8c84578a814a27011101433b6644821d8dbdfe1c6fb5b42984767b57",
+      "target_sha256": "9842febfe0a098b3075bdb558397054cdc25a75e1cd88b0fa1d72155440dcda9"
+    },
+    "Le/e/a/CatalogReorder98$3;": {
+      "binding": {
+        "factory_proto": "(Landroid/widget/CheckBox;)Landroid/view/View$OnClickListener;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Landroid/view/View;)V",
+        "sam": "onClick(Landroid/view/View;)V",
+        "target": "Le/e/a/CatalogReorder98;->lambda$toggleSelection$7(Landroid/widget/CheckBox;Landroid/view/View;)V"
+      },
+      "generated": "ListCallbackFactories$17",
+      "generated_sha256": "be282df9312fd12951855184f711c09fb55e6d50328fcd7d5ac0276b005ffa85",
+      "role": "toggleCheckbox",
+      "sha256": "3079750b46044cb28bd18b340e893a5e4c21496418a7877ca86bfc6a22274422",
+      "target_sha256": "c854d89b9352575e41d5d23d088ba22b043bcb22e5b4c49682d5dc4aeaa4d79a"
+    },
+    "Le/e/a/CatalogReorder98$4;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/CatalogReorder98;)Ljava/lang/Runnable;",
+        "handle_kind": 5,
+        "instantiated_sam": "()V",
+        "sam": "run()V",
+        "target": "Le/e/a/CatalogReorder98;->lambda$toggleSelection$8$e-e-a-CatalogReorder98()V"
+      },
+      "generated": "ListCallbackFactories$21",
+      "generated_sha256": "16e4517faea3b138049bec4b1a0b13400d4ac97b7b46ef81ae398b8ca4f382b4",
+      "role": "selectAll",
+      "sha256": "5a2d4cbc04993cbd8fc18bf0899e1edd2ad3270c62b8eafbb6f65bddfa75ced7",
+      "target_sha256": "05eb05d9346f7e6cd86c8859440abc7457ed00219f599d313bac4dccd92326f5"
+    },
+    "Le/e/a/CatalogReorder98$5;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/CatalogReorder98;)Ljava/lang/Runnable;",
+        "handle_kind": 5,
+        "instantiated_sam": "()V",
+        "sam": "run()V",
+        "target": "Le/e/a/CatalogReorder98;->lambda$toggleSelection$9$e-e-a-CatalogReorder98()V"
+      },
+      "generated": "ListCallbackFactories$9",
+      "generated_sha256": "d9c929420ca31bbbf33259677a2587279c7948403408798fb79527a07c5e281d",
+      "role": "clearSelection",
+      "sha256": "cdd9c6113f6778108a8f85cf0dea744b5940c43ac8f22521524b82707f74119a",
+      "target_sha256": "51e5326504eec8151b9fef9f4290b79db4b4dd34762c005dacc7560610420e4a"
+    },
+    "Le/e/a/CatalogReorder98$6;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/CatalogReorder98;)Ljava/lang/Runnable;",
+        "handle_kind": 5,
+        "instantiated_sam": "()V",
+        "sam": "run()V",
+        "target": "Le/e/a/CatalogReorder98;->lambda$toggleSelection$10$e-e-a-CatalogReorder98()V"
+      },
+      "generated": "ListCallbackFactories$14",
+      "generated_sha256": "ef789b765309dcdecc4ef9215f1c931568d8954605609dce24c06399c129f964",
+      "role": "moveSelection",
+      "sha256": "bfa9157561f3805e50d6a07326ba0760a2fd55276a534c2ad1cba2fff8b2b71a",
+      "target_sha256": "be144eb4d8611fadbada3b4a50b1dc9f341d42b55ea89f4c0be759f904de97cf"
+    },
+    "Le/e/a/CatalogReorder98$7;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/CatalogReorder98;)Ljava/lang/Runnable;",
+        "handle_kind": 5,
+        "instantiated_sam": "()V",
+        "sam": "run()V",
+        "target": "Le/e/a/CatalogReorder98;->lambda$toggleSelection$11$e-e-a-CatalogReorder98()V"
+      },
+      "generated": "ListCallbackFactories$2",
+      "generated_sha256": "292f2533ce54205e367a3190db87277c8d3fca464fc1c1fc90b4e6328a7e445a",
+      "role": "finishSelection",
+      "sha256": "697c61210e812878c2c458ddcee1cf4193d816b0120059d8d24a097911ed1d93",
+      "target_sha256": "586c4b1bc6bf151df750b99eb772ce8d6658c5abe94d2e3fdf7c15360f733a11"
+    },
+    "Le/e/a/CatalogReorder98$8;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/CatalogReorder98;)Landroid/view/View$OnClickListener;",
+        "handle_kind": 5,
+        "instantiated_sam": "(Landroid/view/View;)V",
+        "sam": "onClick(Landroid/view/View;)V",
+        "target": "Le/e/a/CatalogReorder98;->lambda$new$1$e-e-a-CatalogReorder98(Landroid/view/View;)V"
+      },
+      "generated": "ListCallbackFactories$24",
+      "generated_sha256": "cb097a0ba6600201c9f4a2177e33828855e27448752c01a3c7364653aefa9ab7",
+      "role": "editOrSave",
+      "sha256": "e9ca2f01cb6f3d07a86cca8ae5fce04eb6430629e817de558dbd1e10daa1d588",
+      "target_sha256": "23166a6c6771b84701fe4ed97f28c7522705bde77263419e1d4a27aadc09149a"
+    },
+    "Le/e/a/CatalogReorder98$9;": {
+      "binding": {
+        "factory_proto": "(Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/lang/String;Ljava/util/LinkedHashMap;)Le/e/a/LocalPlaylists$Edit;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Le/e/a/LocalPlaylistData;)V",
+        "sam": "apply(Le/e/a/LocalPlaylistData;)V",
+        "target": "Le/e/a/CatalogReorder98;->lambda$save$13(Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/lang/String;Ljava/util/LinkedHashMap;Le/e/a/LocalPlaylistData;)V"
+      },
+      "generated": "ListCallbackFactories$20",
+      "generated_sha256": "c2c62bca7b267e108e1aed7aa02d0b97bc03e6b575534f5c497db9b6dbf5b92f",
+      "role": "commitCatalog",
+      "sha256": "4b443dec7d522b5e512f1e80bc6a82f3d8308a01f6340bce8dc5d5df6c4e2a1b",
+      "target_sha256": "df64802d17e2cd320b7bea939c723cf7216639238f559536b26715dc52f1cf54"
+    },
+    "Le/e/a/SelectionD4$0;": {
+      "binding": {
+        "factory_proto": "(Landroid/app/Activity;Ljava/lang/Object;)Landroid/view/View$OnClickListener;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Landroid/view/View;)V",
+        "sam": "onClick(Landroid/view/View;)V",
+        "target": "Le/e/a/SelectionD4;->lambda$1(Landroid/app/Activity;Ljava/lang/Object;Landroid/view/View;)V"
+      },
+      "generated": "ListCallbackFactories$4",
+      "generated_sha256": "bb57763f9a8a501105586b1f5874704b2460dbdd31fff98dab24363e1c70dfe0",
+      "role": "chooseBulkAction",
+      "sha256": "c2962cfbed194e3be806e3fc74c40ec74532f6655a262b47f972f99e594aef6d",
+      "target_sha256": "03bb13a03fad3120efa3f9740cb9b988de2e60ddccf26ac707a856ee704eb7c9"
+    },
+    "Le/e/a/SelectionD4$1;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/LocalPlaylists$Page;)Ljava/lang/Runnable;",
+        "handle_kind": 6,
+        "instantiated_sam": "()V",
+        "sam": "run()V",
+        "target": "Le/e/a/SelectionD4;->lambda$2(Le/e/a/LocalPlaylists$Page;)V"
+      },
+      "generated": "ListCallbackFactories$18",
+      "generated_sha256": "658b86439d36d236a0107456dcfc183552f609d54099138d2482e09040188a8b",
+      "role": "pageSelectionFirst",
+      "sha256": "e0931261d42090637594cad116bf9f761313990ddf3dca7cc63f13917fea3619",
+      "target_sha256": "b2e7362020c7780e0d5fb4213987d1b94df400c47e58ad51f946629d62456634"
+    },
+    "Le/e/a/SelectionD4$2;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/LocalPlaylists$Page;)Ljava/lang/Runnable;",
+        "handle_kind": 6,
+        "instantiated_sam": "()V",
+        "sam": "run()V",
+        "target": "Le/e/a/SelectionD4;->lambda$3(Le/e/a/LocalPlaylists$Page;)V"
+      },
+      "generated": "ListCallbackFactories$7",
+      "generated_sha256": "31311ab559c6c142c795773c7c44b5eca19edb2dd413473348f2afe1d72ff2e6",
+      "role": "pageSelectionSecond",
+      "sha256": "4ebff5428ad62248516dbdf4000bed54b5f2a65e5b2ddba25ecd742d247d0e0f",
+      "target_sha256": "ecd0a18ee6ed85d065f8b5e4e5f940a63bf586a737f5e1e59f98e732dee0b402"
+    },
+    "Le/e/a/SelectionD4$3;": {
+      "binding": {
+        "factory_proto": "(Le/e/a/LocalPlaylists$Page;Landroid/widget/LinearLayout;)Ljava/lang/Runnable;",
+        "handle_kind": 6,
+        "instantiated_sam": "()V",
+        "sam": "run()V",
+        "target": "Le/e/a/SelectionD4;->lambda$4(Le/e/a/LocalPlaylists$Page;Landroid/widget/LinearLayout;)V"
+      },
+      "generated": "ListCallbackFactories$5",
+      "generated_sha256": "fbbcbb8183c77946ad840b03190a8a192972d340a40e7a4afa890b2d37ec0b5e",
+      "role": "pageSelectionAction",
+      "sha256": "9a4feccabb34ac5c41980362d7a10f74d4811bb09a4192714b75cf8c96859e7f",
+      "target_sha256": "3f3bfd3edb320bd9f2ac267157aa7c31f43c3df614d0707656f4e1510c2f34b7"
+    },
+    "Le/e/a/SelectionD4$4;": {
+      "binding": {
+        "factory_proto": "(Ljava/lang/Object;)Ljava/lang/Runnable;",
+        "handle_kind": 6,
+        "instantiated_sam": "()V",
+        "sam": "run()V",
+        "target": "Le/e/a/SelectionD4;->lambda$0(Ljava/lang/Object;)V"
+      },
+      "generated": "ListCallbackFactories$19",
+      "generated_sha256": "c73e8918eeab51b7238039da182431fdcb152dc62bdf85836cbd71d621c30bdc",
+      "role": "finishBulkSelection",
+      "sha256": "5850a5f56a46d5db3e973d83949beba859ca627e7e61b24bc68a3b5ce81e5533",
+      "target_sha256": "b3889fb69b2961e5368b603b47d46bae928f992a1c6da3ba6ce3816235a100cd"
+    },
+    "Le/e/a/SelectionD4$5;": {
+      "binding": {
+        "factory_proto": "(Landroid/view/View;)Ljava/lang/Runnable;",
+        "handle_kind": 6,
+        "instantiated_sam": "()V",
+        "sam": "run()V",
+        "target": "Le/e/a/SelectionD4;->lambda$5(Landroid/view/View;)V"
+      },
+      "generated": "ListCallbackFactories$15",
+      "generated_sha256": "21edede7fc54d072c299df439ab9a4b1879f7b612d885be9d1c46b3071fcc420",
+      "role": "firstViewAction",
+      "sha256": "dbaa449969810bf1b672b258efacc553c03b9a5ebfc128101c95974bc091ad8c",
+      "target_sha256": "34d1938eafe67a8223b29a3292c92354c03ce441f5a08ad3bd497f7b07df682e"
+    },
+    "Le/e/a/SelectionD4$6;": {
+      "binding": {
+        "factory_proto": "(Landroid/view/View;)Ljava/lang/Runnable;",
+        "handle_kind": 6,
+        "instantiated_sam": "()V",
+        "sam": "run()V",
+        "target": "Le/e/a/SelectionD4;->lambda$6(Landroid/view/View;)V"
+      },
+      "generated": "ListCallbackFactories$3",
+      "generated_sha256": "89012703099dae19e01a0d93369556e86abe31a86a9f2fe96bccef7a3f2c9f9b",
+      "role": "secondViewAction",
+      "sha256": "c81e9e045f06cd10bdad7c0d3e94db9a457bdf2afaa7cae79cce8a258c304764",
+      "target_sha256": "311f2a803fcd2406a85c83aa1a89b27bb66780c253d911b5ed0f3e749f90f4a6"
+    },
+    "Le/e/a/SelectionD4$7;": {
+      "binding": {
+        "factory_proto": "(Landroid/view/View;)Ljava/lang/Runnable;",
+        "handle_kind": 6,
+        "instantiated_sam": "()V",
+        "sam": "run()V",
+        "target": "Le/e/a/SelectionD4;->lambda$7(Landroid/view/View;)V"
+      },
+      "generated": "ListCallbackFactories$6",
+      "generated_sha256": "ad09b698e19514af98ef48f83418fc1a50d1c7b85c25e263f46bf333e1dd68a7",
+      "role": "thirdViewAction",
+      "sha256": "b1e43c4d16e5d2a0e0c8c0ccca4b5ceab35f98ee52ff5f64c48a558e8ff0c5a5",
+      "target_sha256": "257813571d39a2663c5a5c22f9587e12258b2e55edea52a683adea827e707afb"
+    },
+    "Le/e/a/SelectionD4$Header$0;": {
+      "binding": {
+        "factory_proto": "(Ljava/lang/Runnable;)Landroid/view/View$OnClickListener;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Landroid/view/View;)V",
+        "sam": "onClick(Landroid/view/View;)V",
+        "target": "Le/e/a/SelectionD4$Header;->lambda$1(Ljava/lang/Runnable;Landroid/view/View;)V"
+      },
+      "generated": "ListCallbackFactories$0",
+      "generated_sha256": "969e5715efe8efb6805fc1c651f3d796bb0c31f2c52e73a4fc8ba64e2fec9137",
+      "role": "headerFirst",
+      "sha256": "7c867d8c850fa059a62226ac3c79078623a819f7c0b25d1fffed9ac26437a7b9",
+      "target_sha256": "61d82698a0514bed3bec555b1cc32ac0436ba23d2cf6e25b8b4cc73b58c4444d"
+    },
+    "Le/e/a/SelectionD4$Header$1;": {
+      "binding": {
+        "factory_proto": "(Ljava/lang/Runnable;)Landroid/view/View$OnClickListener;",
+        "handle_kind": 6,
+        "instantiated_sam": "(Landroid/view/View;)V",
+        "sam": "onClick(Landroid/view/View;)V",
+        "target": "Le/e/a/SelectionD4$Header;->lambda$0(Ljava/lang/Runnable;Landroid/view/View;)V"
+      },
+      "generated": "ListCallbackFactories$11",
+      "generated_sha256": "a1cd0c9b1048438f8f1b6a5cd9009596bf7d996707b0edf153e6fc47cdaf66d6",
+      "role": "headerSecond",
+      "sha256": "ae4c32bf5cd7360312f4215bb72d787473a1ab620c2672dd7e8f1e931a485ad3",
+      "target_sha256": "f04f7ea73aceb02eed3c5b7a9f41381e0ba83e8fa20b6164e8b341e50a301e66"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/java/batch6/e/e/a/ListCallbackFactories.java",
+    "sha256": "168d26c0957455e19888055e2353ba01345c96fc0c0031555d0b5f0199d7a27c"
+  },
+  "version": "2.7.3-dev.8"
+}

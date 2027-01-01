@@ -120,3 +120,16 @@ real D8-generated adapter output is compared/accepted, not the compile-only
 factory or target stubs. Every target method still has its exact live owner.
 The view leaf path extends the original disjoint method sequence; all
 previous and new runtime and registration pins remain enforced.
+
+## Phase 4 batch 6 — exact Mark/Tail, generated list adapters and list leaves
+
+[Current dev.8](../revisions/v2.7.3-dev.8/README.md) keeps runtime playback
+and tab/session ownership frozen while the independent fix is under review.
+The selection Mark drawing and playlist Tail layout/insets are accepted
+only by their whole accepted definition and scoped behavioral proof.
+The existing 25 numeric synthetic callback definitions, identified by
+actual D8 metadata rather than their names alone, now have typed Java
+factory provenance. Their existing target implementations and registration
+remain unchanged. The new list helper adds nine presentation leaves to the
+disjoint existing owner sequence; all previous and new method bridges
+and whole-definition transitions remain pinned.

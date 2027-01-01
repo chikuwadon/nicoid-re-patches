@@ -56,7 +56,7 @@ def ret(kind):
     return 0xb0 if kind[0] in 'L[' else 0xb1 if kind=='V' else 0xad if kind=='J' else 0xac
 
 class ClassFile:
-    def __init__(self,data):
+    def __init__(self,data,*,factory=FACTORY):
         self.b=data;need(data[:8]==bytes.fromhex('cafebabe00000034'),'not expected Java 8 classfile')
         self.cp=[None]; p=10
         for i in range(1,g2(data,8)):
@@ -67,7 +67,7 @@ class ClassFile:
             self.cp.append((tag,data[p:p+size],start));p+=size
             if tag in (5,6):self.cp.append(None)
         self.end=p;self.appended=[]
-        self.tail=data[p:];need(self.cls(g2(data,p+2))==FACTORY,'unexpected proof class')
+        self.tail=data[p:];need(self.cls(g2(data,p+2))==factory,'unexpected proof class')
         p+=6; n=g2(data,p);p+=2+2*n
         fields,p=self.members(p);need(not fields,'unexpected state in compiler-only factory')
         self.methods,p=self.members(p)
@@ -112,9 +112,9 @@ class ClassFile:
             cp[pos-10+1:pos-10+4]=bytes([kind])+u2(ref)
         return self.b[:8]+u2(len(self.cp))+cp+b''.join(self.appended)+self.tail
 
-def bind(data):
-    c=ClassFile(data)
-    bs=c.attrs['BootstrapMethods'];n=g2(bs,0);need(n==len(ROLES)==16,'bootstrap inventory mismatch')
+def bind(data,*,factory=FACTORY,roles=ROLES,aliases=ALIASES,static_owners=None):
+    c=ClassFile(data,factory=factory)
+    bs=c.attrs['BootstrapMethods'];n=g2(bs,0);need(n==len(roles),'bootstrap inventory mismatch')
     bindings=[];p=2
     for _ in range(n):
         ref=g2(bs,p);count=g2(bs,p+2);p+=4
@@ -125,11 +125,11 @@ def bind(data):
         ) and count==3,'unexpected JVM lambda bootstrap')
         sam,impl,inst=(g2(bs,p+i*2) for i in range(count));p+=2*count
         h=c.item(impl,15);need(h[0]==6,'not a static lambda forwarding body')
-        target=c.method(g2(h,1));need(target[0]==FACTORY,'unexpected lambda body owner')
+        target=c.method(g2(h,1));need(target[0]==factory,'unexpected lambda body owner')
         bindings.append((impl,target,c.utf(g2(c.item(sam,16),0)),c.utf(g2(c.item(inst,16),0))))
     need(p==len(bs),'trailing bootstrap data')
     seen=set();updates={};evidence={}
-    for role,alias in ROLES.items():
+    for role,alias in roles.items():
         choices=[(p,f) for (name,p),f in c.methods.items() if name==role];need(len(choices)==1,'missing source factory '+role)
         proto=choices[0][0];args,samtype=types(proto);prefix,slots=loads(args)
         code,locals=c.code(role,proto,flags=8)
@@ -146,13 +146,13 @@ def bind(data):
         ref=g2(body,len(prefix)+1);owner,name,target_proto=c.method(ref)
         need(name==alias and target_proto==wrapped_proto,'wrong source lambda delegation '+role)
         kind=6
-        if alias in ALIASES:
-            need(owner==FACTORY,'virtual bridge owner mismatch')
-            real_owner,real_name=ALIASES[alias]
+        if alias in aliases:
+            need(owner==factory,'virtual bridge owner mismatch')
+            real_owner,real_name=aliases[alias]
             need(args[0]=='L'+real_owner+';','virtual bridge receiver mismatch '+role)
             target_proto='('+''.join(wargs[1:])+')'+wret;owner,name=real_owner,real_name
             ref=c.intern_method(owner,name,target_proto);kind=5
-        else:need(owner==OUTER,'wrong static callback owner')
+        else:need(owner==(OUTER if static_owners is None else static_owners[role]),'wrong static callback owner')
         need(handle not in updates,'duplicate lambda implementation handle')
         updates[handle]=(kind,ref)
         evidence[role]={'handle_kind':kind,'target':'L'+owner+';->'+name+target_proto,'sam':sam+erased,

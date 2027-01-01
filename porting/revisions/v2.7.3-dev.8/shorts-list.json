@@ -1,0 +1,88 @@
+{
+  "accepted_candidate": "0d214212bd22e1b742f231a51e52c61ccf0f087b45a50a1b83279712db07cddb",
+  "compile_only_abi": [
+    "Le/e/a/ModernShorts$Item;",
+    "Le/e/a/PanelUi;",
+    "Le/e/a/ShortImages;",
+    "Le/e/a/ShortsBrowser$OrderRow;",
+    "Le/e/a/ShortsCard274;",
+    "Le/e/a/ThumbnailCorners;"
+  ],
+  "generated_sha256": "e5657d0548c4d567b9bf2fe5927867caedefb9f6fdc590fd8283abbd12ec6db2",
+  "methods": {
+    "Le/e/a/ShortsBrowser$OrderRow;": {
+      "bind(Le/e/a/ModernShorts$Item;)V": {
+        "after": "5af88043e8d7c41691119efbb5e8e40922d9ce8c835b499554885757d8313c65",
+        "before": "9642bbdf1929100008f57794d3b8e39e2e2538dc043c1e9614206006b08e1162",
+        "bridge": ".method bind(Le/e/a/ModernShorts$Item;)V\n    .registers 2\n\n    invoke-static {p0, p1}, Le/e/a/ShortsList278;->bindOrderRow(Le/e/a/ShortsBrowser$OrderRow;Le/e/a/ModernShorts$Item;)V\n\n    return-void\n.end method"
+      }
+    },
+    "Le/e/a/ShortsBrowser;": {
+      "appended(Ljava/util/ArrayList;I)V": {
+        "after": "7252f201f241c5d255395370ff58ccd62c14213dc62d9940a730367e73197d4b",
+        "before": "0f47431b1cc77575a95528ae924355bca4e8457e067c88e47b123388f171bdae",
+        "bridge": ".method static appended(Ljava/util/ArrayList;I)V\n    .registers 2\n    .annotation system Ldalvik/annotation/Signature;\n        value = {\n            \"(\",\n            \"Ljava/util/ArrayList<\",\n            \"Le/e/a/ModernShorts$Item;\",\n            \">;I)V\"\n        }\n    .end annotation\n\n    invoke-static {p0, p1}, Le/e/a/ShortsList278;->appended(Ljava/util/ArrayList;I)V\n\n    return-void\n.end method"
+      },
+      "bindThumbnail(Landroid/widget/ImageView;Le/e/a/ModernShorts$Item;)V": {
+        "after": "4b779863e4e5fd1b9699480439117d00fa34ed67c4a9b4a2904ca707601cc53d",
+        "before": "1d1dce4c1d320783fac701cbd9afeb111313647a90733bfb435d07d67e08d278",
+        "bridge": ".method private static bindThumbnail(Landroid/widget/ImageView;Le/e/a/ModernShorts$Item;)V\n    .registers 2\n\n    invoke-static {p0, p1}, Le/e/a/ShortsList278;->bindThumbnail(Landroid/widget/ImageView;Le/e/a/ModernShorts$Item;)V\n\n    return-void\n.end method"
+      },
+      "filters(IIII)V": {
+        "after": "2b5cede2fd90742000577769872f598c74d3f04c1f743d86477c1aefc60131fc",
+        "before": "5730f35bea3c1c968d76cf01a6a7870ccef3965994ebd7f5c5c640b95c3c4871",
+        "bridge": ".method static filters(IIII)V\n    .registers 4\n\n    invoke-static {p0, p1, p2, p3}, Le/e/a/ShortsList278;->filters(IIII)V\n\n    return-void\n.end method"
+      },
+      "round(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;": {
+        "after": "053999e9adbb4ad6c1b63d7506d43c17b4c7fcf4aecdf89b409f448e3e72671b",
+        "before": "8b1786d1e4114baf7187e1d6501e2bd4826cf4bdb59e1aff95b4be6e2df41cae",
+        "bridge": ".method private static round(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;\n    .registers 4\n\n    invoke-static {p0, p1, p2}, Le/e/a/ShortsList278;->round(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;\n\n    move-result-object v0\n\n    return-object v0\n.end method"
+      },
+      "showCounts(Landroid/widget/TextView;Le/e/a/ModernShorts$Item;)V": {
+        "after": "6a84f74f89eabbba2187ad6c1edde9765e7cd6a9ef5c2679853408169a176fc4",
+        "before": "28af8bf62fa12eb743fbff608d033283073c9193da12133e3e7437bc402b3d69",
+        "bridge": ".method private static showCounts(Landroid/widget/TextView;Le/e/a/ModernShorts$Item;)V\n    .registers 2\n\n    invoke-static {p0, p1}, Le/e/a/ShortsList278;->showCounts(Landroid/widget/TextView;Le/e/a/ModernShorts$Item;)V\n\n    return-void\n.end method"
+      },
+      "sortNames(Landroid/content/Context;)[Ljava/lang/String;": {
+        "after": "bd64ffe20db803f5834c400fb53fbaab210ef95916addd7e19b40017ef76d95d",
+        "before": "71a3092d5e6acd287df2c6bc44fd7cd9e7781e43e0d9416772d989ab83d9d920",
+        "bridge": ".method private static sortNames(Landroid/content/Context;)[Ljava/lang/String;\n    .registers 2\n\n    invoke-static {p0}, Le/e/a/ShortsList278;->sortNames(Landroid/content/Context;)[Ljava/lang/String;\n\n    move-result-object v0\n\n    return-object v0\n.end method"
+      },
+      "storedOrder(Landroid/content/Context;)Ljava/util/List;": {
+        "after": "5e75c963b5980a1d00772594cc29103acc06fcf72e527e312bb8d0c20c8f0ac3",
+        "before": "8f7956f1ec89a84c9f0636b0f98db35e261c165f438a3d807d34516013a99031",
+        "bridge": ".method private static storedOrder(Landroid/content/Context;)Ljava/util/List;\n    .registers 2\n    .annotation system Ldalvik/annotation/Signature;\n        value = {\n            \"(\",\n            \"Landroid/content/Context;\",\n            \")\",\n            \"Ljava/util/List<\",\n            \"Ljava/lang/String;\",\n            \">;\"\n        }\n    .end annotation\n\n    invoke-static {p0}, Le/e/a/ShortsList278;->storedOrder(Landroid/content/Context;)Ljava/util/List;\n\n    move-result-object v0\n\n    return-object v0\n.end method"
+      },
+      "text(Landroid/content/Context;II)Landroid/widget/TextView;": {
+        "after": "7999c546d580d1bb9e5144410ea4fd72c7c3e38aa42b87ae3c3ba4944e2d36d9",
+        "before": "f21c99d4e24d775a5059c7b5ab52824e44da9690e33cc62f88479edcaf2b72bf",
+        "bridge": ".method private static text(Landroid/content/Context;II)Landroid/widget/TextView;\n    .registers 4\n\n    invoke-static {p0, p1, p2}, Le/e/a/ShortsList278;->text(Landroid/content/Context;II)Landroid/widget/TextView;\n\n    move-result-object v0\n\n    return-object v0\n.end method"
+      }
+    }
+  },
+  "new_registration": [
+    "Le/e/a/ShortsList278;"
+  ],
+  "owner": "Le/e/a/ShortsList278;",
+  "owners": {
+    "Le/e/a/ShortsBrowser$OrderRow;": {
+      "after": "75dcf39b7a96efe209be942ecb19848bced8070a1cca0eeca612495f93416593",
+      "before": "c39b713d02fafb9c757a3240be0652fec33531c1178cafc01b0da2cf252a4952"
+    },
+    "Le/e/a/ShortsBrowser;": {
+      "after": "6ff12dd4f151702c50224c9da533bdc11f900be0f3b326cebfc6640e63f9494f",
+      "before": "1767d2fba0adf2523dba9cd22c6960f2951efd8b5a0f37db7046a2f08c54fd0f"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 2,
+  "source": {
+    "path": "porting/source-ownership/java/e/e/a/ShortsList278.java",
+    "sha256": "f6ba2ef5d234b6a96147c2f82afd9030ca457900bed760744a0003020821ec6c"
+  },
+  "version": "2.7.3-dev.8"
+}

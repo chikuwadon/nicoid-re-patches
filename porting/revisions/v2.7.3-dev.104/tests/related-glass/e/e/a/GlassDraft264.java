@@ -1,0 +1,1 @@
+package e.e.a; public class GlassDraft264 {static boolean bool(android.content.SharedPreferences p,String k,boolean d){return p.getBoolean(k,d);}}

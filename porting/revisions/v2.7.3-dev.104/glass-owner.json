@@ -1,0 +1,35 @@
+{
+  "accepted_raw": "84a053bec4e8912a5ed67f04813de1dee4125b1fff1b727c9890736867752225",
+  "accepted_source_checkpoint": "18e8fc4fdf1a95732dc170a9124d6085917681271e089ae11eca2783f7524560",
+  "after_method": "c71560781e5594461811aa1a705c405ca4c659bc8762ca7dd57631c4cb074e32",
+  "after_owner": "3c20d5d8a6801df03391c39ff9f9266b09535254ec89ab2264f24ad1e0fdabe0",
+  "before_method": "b4e145e61fffc9bd38c337a3bf6e17b518bf1ac24fbb14ae88909a1397532ba5",
+  "before_normalized": "576c5f3ac33f5cae0970e08b1bad92dd0bb0aa0c8ed80ac837637c21a299c85e",
+  "before_owner": "cbe47592f93369de635a60fc1e8abbfedbd1ebe052409298f69b6b303adbec68",
+  "donor_sha256": "bc2fe61d6af0ce51464f63ef77f009cde218bc1f3e362820bee9a9a16f1b915e",
+  "generated_sha256": "2253405566ecb01ea023b6bcfa854c0e08816094abcce0790cfaa3c376d9b0ca",
+  "helper": "Le/e/a/RelatedTabGlass280;",
+  "method": "glassTabInset33(Landroid/app/Activity;Landroid/view/View;II)I",
+  "new_registration": [
+    "Le/e/a/RelatedTabGlass280;"
+  ],
+  "owner": "Le/e/a/UiDialogs;",
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "registry_parent": {
+    "count": 1852,
+    "host": "94f9c4f725ddcfe225aa3c10ab85fea0faf52a13c94c7eba8a9100abf60b6c59",
+    "ops": 586,
+    "root": "2fc89d43554a2f208e6ce58824d978df080068abf8addfd839381389f986b0f5",
+    "set": "8bc433f5251def91da05d23d25a2f1a6be64ad9fb18baae7dfb9a75f6ff5c3f7"
+  },
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/java/e/e/a/RelatedTabGlass280.java",
+    "sha256": "1e1eb04b1048d957597cb49bd57f34716c92f5aaf63b8f0a38b32290489527bd"
+  },
+  "version": "2.7.3-dev.104"
+}

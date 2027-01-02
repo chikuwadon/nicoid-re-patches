@@ -1,0 +1,1 @@
+package com.sauzask.nicoid; public class OtherActivity extends android.app.Activity {public OtherActivity(android.view.View v){super(v);}}

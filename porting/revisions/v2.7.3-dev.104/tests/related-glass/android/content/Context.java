@@ -1,0 +1,2 @@
+package android.content;
+public class Context {public boolean glass=true;public int theme; public boolean inlineActive,switching; public Object fragment;public android.widget.Button info;public android.view.ViewGroup playlistSource;public int playlistExtra;public android.view.ViewGroup playlistOwned; }

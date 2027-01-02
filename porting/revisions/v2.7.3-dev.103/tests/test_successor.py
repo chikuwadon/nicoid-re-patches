@@ -11,7 +11,13 @@ class Test(unittest.TestCase):
     lock=json.loads((HERE/'candidate.json').read_text());cfg=json.loads((ROOT/'porting/current-build.json').read_text())
     old_pin=json.loads((REV/'v2.7.3-dev.102/candidate.json').read_text())
     self.assertEqual(old_pin['mpp'],ACCEPTED)
-    self.assertEqual(cfg['source_owner'],VERSION);self.assertEqual(cfg['version'],VERSION);self.assertEqual(cfg['sha256'],lock['mpp'])
+    if cfg['source_owner']==VERSION:
+        self.assertEqual(cfg['version'],VERSION);self.assertEqual(cfg['sha256'],lock['mpp'])
+    else:
+        self.assertEqual(cfg['source_owner'],'2.7.3-dev.104')
+        self.assertEqual(cfg['version'],'2.7.3-dev.104')
+        new=json.loads((REV/'v2.7.3-dev.104/glass-owner.json').read_text())
+        self.assertEqual(new['accepted_source_checkpoint'],lock['mpp']);self.assertEqual(new['accepted_raw'],lock['raw'])
     self.assertEqual(cfg['public_parent'],PARENT);self.assertEqual([len(g.defs) for g in inherited[1]],[26,35,53,7,18,4,1,1])
     self.assertEqual(sum(sum(map(len,g.data['methods'].values())) for g in seq.stages),53)
     self.assertEqual(len(lock['owners']),7)

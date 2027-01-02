@@ -11,7 +11,8 @@ BATCH4='2.7.3-dev.6'
 BATCH5='2.7.3-dev.7'
 BATCH6='2.7.3-dev.8'
 contract=json.loads((ROOT/'porting/current-build.json').read_text())
-successor=contract['source_owner']=='2.7.3-dev.103'
+glass_fix=contract['source_owner']=='2.7.3-dev.104'
+successor=contract['source_owner']=='2.7.3-dev.103' or glass_fix
 integrated=contract['source_owner']=='2.7.3-dev.102' or successor
 playback_source='porting/revisions/v2.7.3-dev.102/java/e/e/a/PlaybackTabReturn.java'
 # The integrated owner inherits the complete batch6 extraction inventory;
@@ -113,6 +114,9 @@ if successor:
     selection=json.loads((recipe7/'data-fragments.json').read_text())['sources']['SelectionD4']
     ui_expected.add(glyph['path']);new_sources[glyph['path']]=glyph['sha256']
     new_sources[selection['path']]=selection['sha256']
+    if glass_fix:
+        glass=json.loads((ROOT/'porting/revisions/v2.7.3-dev.104/glass-owner.json').read_text())['source']
+        ui_expected.add(glass['path']);new_sources[glass['path']]=glass['sha256']
 if integrated:ui_expected.add(playback_source)
 with tempfile.TemporaryDirectory() as temp:
     bqrs=Path(temp)/'proof.bqrs';rows=Path(temp)/'proof.csv'
@@ -136,6 +140,8 @@ with tempfile.TemporaryDirectory() as temp:
             values={v for v in values if Path(v).name not in batch5_names}
         if contract['source_owner']!=BATCH6:
             values={v for v in values if Path(v).name not in batch6_names}
+        if not glass_fix:
+            values={v for v in values if not v.endswith('/RelatedTabGlass280.java')}
     if contract['source_owner']==OWNER:
         values={v for v in values if v.endswith(('/ShortsCard274.java','/ShortsPostedTime272.kt'))}
         need(values==expected,'actual Kotlin/Java extraction or historical-owner drift: '+str(sorted(values)))
@@ -188,6 +194,8 @@ with tempfile.TemporaryDirectory() as temp:
                  {'draw','scratch','getIntrinsicHeight','getIntrinsicWidth','getOpacity','setAlpha','setColorFilter'},'actual scratch-cached glyph source')
             for name,methods in [('Anchor',{'clear','position','onLayoutChange'}),('State30',{'get','set'})]:
                 need({r[1] for r in results if r[0]==selection['path'] and r[2]==name and r[1] in methods}==methods,'actual Selection '+name+' callable extraction')
+            if glass_fix:
+                need({r[1] for r in results if r[0]==glass['path']}=={'visible'},'actual related-list glass owner callable')
             from zipfile import ZipFile
             with ZipFile(java[0]/'src.zip') as z:
                 for source_name,source_hash in new_sources.items():
@@ -196,6 +204,7 @@ with tempfile.TemporaryDirectory() as temp:
                     members=[n for n in z.namelist() if n==source_name or n.endswith('/'+source_name)]
                     need(len(members)==1 and z.read(members[0])==raw,'actual source archive bytes '+source_name)
             print('PASS actual 18 list/Shorts runtime leaf callables, Anchor/State30 and scratch-cached glyph source archive',flush=True)
+            if glass_fix:print('PASS actual related-list glass selector callable and manifest-pinned source archive',flush=True)
         if integrated:
             from zipfile import ZipFile
             owner=json.loads((ROOT/'porting/revisions/v2.7.3-dev.102/integration-ownership.json').read_text())

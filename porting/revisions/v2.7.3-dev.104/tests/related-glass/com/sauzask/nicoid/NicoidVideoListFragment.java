@@ -1,0 +1,1 @@
+package com.sauzask.nicoid; public class NicoidVideoListFragment {public android.widget.ListView b0;public NicoidVideoListFragment(android.widget.ListView v){b0=v;}}

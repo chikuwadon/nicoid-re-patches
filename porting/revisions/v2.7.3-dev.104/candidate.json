@@ -1,0 +1,19 @@
+{
+  "bytes": 11702024,
+  "mpp": "b9ce082a1576c08bf650d237ea4f4dbc8e305aa92e44f359e476e624603ac7ff",
+  "owners": {
+    "Le/e/a/PatchVersion237;": {
+      "after": "434a80252b266212e633741125a85fae6f0e24accefd917c167e933f9395ad64",
+      "before": "11817a64688bd0a2b32a835e7cae220bbcc0427fbf8c1e639e7317b14339e127"
+    },
+    "Le/e/a/RelatedTabGlass280;": {
+      "after": "2253405566ecb01ea023b6bcfa854c0e08816094abcce0790cfaa3c376d9b0ca",
+      "before": null
+    },
+    "Le/e/a/UiDialogs;": {
+      "after": "3c20d5d8a6801df03391c39ff9f9266b09535254ec89ab2264f24ad1e0fdabe0",
+      "before": "cbe47592f93369de635a60fc1e8abbfedbd1ebe052409298f69b6b303adbec68"
+    }
+  },
+  "raw": "822d334c4edcd26e530752e8a3248d9a57565e479e56f60fda08c4d3e519f048"
+}

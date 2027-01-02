@@ -1,0 +1,1 @@
+package android.view; public class Window {public final View decor;public Window(View v){decor=v;}public View getDecorView(){return decor;}}

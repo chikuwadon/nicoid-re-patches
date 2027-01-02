@@ -96,6 +96,7 @@ where p = c.getFile().getRelativePath() and
        c.getDeclaringType().getName() = "Mark" and c.getName() = "draw" or
        c.getDeclaringType().getName() = "Anchor" and (c.getName() = "clear" or c.getName() = "position" or c.getName() = "onLayoutChange") or
        c.getDeclaringType().getName() = "State30" and (c.getName() = "get" or c.getName() = "set")) or
+    p = "porting/source-ownership/java/e/e/a/RelatedTabGlass280.java" and c.getName() = "visible" or
     p = "porting/revisions/v2.7.3-dev.102/java/e/e/a/PlaybackTabReturn.java" and
       (c.getDeclaringType().getName() = "PlaybackTabReturn" and
         (c.getName() = "started" or c.getName() = "destroyed" or c.getName() = "matches" or c.getName() = "install" or c.getName() = "isPassive") or

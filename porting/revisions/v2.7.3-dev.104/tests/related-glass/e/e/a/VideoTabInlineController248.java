@@ -1,0 +1,2 @@
+package e.e.a;import android.app.Activity;import android.widget.Button;import com.sauzask.nicoid.NicoidVideoListFragment;
+class VideoTabInlineController248 {static boolean videoChromeActive(Activity a){return a.inlineActive;}static Button infoGlassButton35(Activity a){return a.info;}static Object activeList263(Activity a){return a.inlineActive&&!a.switching&&a.fragment instanceof NicoidVideoListFragment?a.fragment:null;}}

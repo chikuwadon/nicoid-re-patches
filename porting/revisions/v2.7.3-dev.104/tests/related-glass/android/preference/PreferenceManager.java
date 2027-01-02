@@ -1,0 +1,1 @@
+package android.preference;import android.content.*;public class PreferenceManager {public static SharedPreferences getDefaultSharedPreferences(final Context c){return new SharedPreferences(){public boolean getBoolean(String k,boolean d){return k.equals("nicoid_glass_main_bars")?c.glass:d;}};}}

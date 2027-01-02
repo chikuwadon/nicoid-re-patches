@@ -1,0 +1,1 @@
+package com.sauzask.nicoid; public class NicoidUserVideoListActivity extends android.app.Activity {public NicoidUserVideoListActivity(android.view.View v){super(v);}}

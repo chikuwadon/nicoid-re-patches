@@ -1,0 +1,1 @@
+package com.sauzask.nicoid; public class NicoidNicorepoActivity extends android.app.Activity {public NicoidNicorepoActivity(android.view.View v){super(v);}}

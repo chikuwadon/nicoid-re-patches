@@ -1,0 +1,1 @@
+package android.app;import android.content.*;import android.view.*;public class Activity extends ContextWrapper {public Window window;public Activity(View v){window=new Window(v);}public Window getWindow(){return window;}}

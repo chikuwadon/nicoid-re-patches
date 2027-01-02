@@ -224,14 +224,18 @@ with tempfile.TemporaryDirectory() as temp:
         if contract['source_owner'] in (BATCH5,BATCH6):
             need({r[1] for r in results if r[0]==glyph_path and r[2]=='State'}=={'open','close','onViewDetachedFromWindow'},'current Java State callable proof')
             if batch10:
-                expected_names={k.split('(',1)[0] for k in surface_doc['methods']}
-                actual_names={'<init>' if r[1]=='SelectionSurface263' else r[1] for r in results if r[0]==surface and r[2]=='SelectionSurface263'}
-                need(actual_names==expected_names and len(actual_names)==22 and not any(r[0]==surface and r[2]!='SelectionSurface263' for r in results),'current complete surface 22 callable extraction')
+                # The real surface has instance field initializers too.
+                # Do not treat those extractor-generated Callable entities
+                # as distinct declared DEX methods: prove every named real
+                # method and its constructor, exactly as for SelectionD4.
+                expected_names={k.split('(',1)[0] for k in surface_doc['methods']} - {'<init>'}
+                actual_names={r[1] for r in results if r[0]==surface and r[2]=='SelectionSurface263'}
+                need(len(expected_names)==21 and expected_names<=actual_names and actual_names-expected_names in ({'SelectionSurface263'},{'<init>'}) and not any(r[0]==surface and r[2]!='SelectionSurface263' for r in results),'current complete surface 22 declared callable extraction: seen '+str(sorted(actual_names))+' missing '+str(sorted(expected_names-actual_names)))
                 print('PASS actual complete current SelectionSurface 22 Java callables, superseded composite not extracted',flush=True)
                 for n,row in catalog_doc['sources'].items():
                     methods={sig.split('(',1)[0] for sig in row['selected']} - {'<clinit>'}
                     actual={r[1] for r in results if r[0]==row['path'] and r[2]==n}
-                    need(actual==methods,'current partial catalog real declared methods '+n+str(sorted(actual-methods)))
+                    need(actual==methods,'current partial catalog real declared methods '+n+' extra '+str(sorted(actual-methods))+' missing '+str(sorted(methods-actual)))
                 print('PASS actual Catalog/Playlist 57 explicitly declared selected callables plus pinned static initialization and 11 predecessor nested sources',flush=True)
             else:need({r[1] for r in results if r[0]==surface}=={'source','draw','wrap'},'historical surface Java extraction')
             prefix='porting/source-ownership/fragments/'+('batch6' if contract['source_owner']==BATCH6 else 'batch5')+'/java/e/e/a/'
@@ -261,7 +265,7 @@ with tempfile.TemporaryDirectory() as temp:
                 need({r[1] for r in results if r[0]==lifecycle['path']}=={'onActivityCreated','onActivityStarted','onActivityResumed','onActivityPaused','onActivityStopped','onActivitySaveInstanceState','onActivityDestroyed'},'actual current lifecycle')
                 expected_short={'date','firstIndex277','merge','prefs','label','applyOrder','sort'}
                 if batch10:expected_short|={'attach','render','showOrder','dp','sortNames','text','round','showCounts','bindThumbnail'}
-                need({r[1] for r in results if r[0]==current_card['path'] and r[2]=='ShortsBrowser'}==expected_short,'actual selected Shorts methods')
+                need({r[1] for r in results if r[0]==current_card['path'] and r[2]=='ShortsBrowser'}==expected_short,'actual selected Shorts methods '+str(sorted({r[1] for r in results if r[0]==current_card['path'] and r[2]=='ShortsBrowser'})))
                 cards_actual={(r[2],r[1]) for r in results if r[0]==current_card['path'] and r[1] in {'bind','onMeasure'}}
                 need(cards_actual=={('Card','bind'),('Card','onMeasure'),('OrderRow','bind')},'actual Shorts Card/OrderRow '+str(sorted(cards_actual)))
                 print('PASS combined source current three Card/OrderRow actual methods and earlier four adapter definitions',flush=True)

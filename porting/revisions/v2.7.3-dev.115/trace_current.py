@@ -54,10 +54,11 @@ def main(work,android,history,cache,javac):
     base=work/'phase5-playback-current';base.mkdir();sdk=playback.sdk_abi(cache,base/'sdk-abi',run)
     omit={'SessionOrder265','QueueSession265','PlaybackPresentation','PlaybackTransfer221','PopupReturn244','VideoTabInlineController248'}
     sources=[ROOT/x for x in data['sources'] if Path(x).stem not in omit]
-    out=base/'data';out.mkdir()
-    run(javac,'-source','8','-target','8','-g:lines,source','-encoding','UTF-8','-proc:none','-cp',os.pathsep.join(map(str,[abi,cache/'deps/api28.jar'])),'-d',out,*sources)
+    # All prior data sources now have explicit successor trace routes.
+    # Fail closed if the exact earlier data inventory changes rather than
+    # invoking javac with no input or silently omitting an additional class.
     expected={x for x in data['classes'] if Path(x).stem.split('$',1)[0] not in omit}
-    need({p.relative_to(out).as_posix() for p in out.rglob('*.class')}==expected,'actual retained data trace scope')
+    need(not sources and not expected and {Path(x).stem for x in data['sources']}==omit,'all six prior data source owners explicitly superseded/reused')
     # The current exact successor emits the old Alignment and all inset leaves;
     # the old partial source is not compiled twice. The inline successor also
     # includes the exact prior Parked/Request declarations.

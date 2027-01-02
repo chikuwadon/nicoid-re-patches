@@ -1,0 +1,202 @@
+{
+  "ambientTab37(Landroid/app/Activity;Landroid/view/View;)Landroid/view/View;": {
+    "generation": "release",
+    "result": [
+      "loop-cut",
+      10,
+      0
+    ],
+    "actual_sha256": "3246e5dc556ff3cab10af9f5d15c19a335decaae88fdb4242daf160e7693c6d8",
+    "generated_sha256": "47d0ccb70149ed88c6bc1e60b37d10cfde649148d859d7338f3ad8ba235b07ef"
+  },
+  "decodeInfo248(Le/e/a/d0;Ljava/lang/String;Lorg/json/JSONObject;)Landroid/os/Bundle;": {
+    "generation": "debug",
+    "result": [
+      "effects",
+      592,
+      0
+    ],
+    "actual_sha256": "1e1d9997d8074284969f98ebbe7b18c21aabb4d107b930efe098c0398d7171d8",
+    "generated_sha256": "eb17890f42cfe0ebcc661d8efd0d40409195a8318cfcab724254213650a5b3ca"
+  },
+  "fitInlineChrome(Landroid/app/Activity;Landroid/view/View;Landroid/view/View;[II)V": {
+    "generation": "release",
+    "result": [
+      "effects",
+      7,
+      0
+    ],
+    "actual_sha256": "950f6e83410b25565faa22f089d72ef9e7ed02c25040ce7fe65aa73fbc2e2f62",
+    "generated_sha256": "eaa8d979dcecf156063ab2a85de44e4fb510fecf769d6dfecba598886b644776"
+  },
+  "fromFeed257(Le/e/a/MultiTabs227$Host;Le/e/a/SavedTabs227$Tab;)Z": {
+    "generation": "debug",
+    "result": [
+      "effects-multicatch",
+      27,
+      27
+    ],
+    "actual_sha256": "fc59ee74f7d55f3f5faa743d4c627d3bf5c37b36c32b291bd67340d5bbbdf848",
+    "generated_sha256": "210427d2d5119c35fc8a34f775d278737dc1d546cfae0403c6ba6aa461cb6209"
+  },
+  "inlinePlayerView(Landroid/view/View;)Z": {
+    "generation": "release",
+    "result": [
+      "two-loop-cut",
+      27,
+      16
+    ],
+    "actual_sha256": "6d6506c5949ea69a47f3d3c865d9516e1987088e05e7c4f6e71de459fcee413e",
+    "generated_sha256": "586e171445cb9bf9764c09a2e3f52ff714542c0976e50a7d3ab96cf7788d9660"
+  },
+  "onTitle248(Landroid/app/Activity;Ljava/lang/Object;Ljava/lang/String;Landroid/os/Bundle;)V": {
+    "generation": "release",
+    "result": [
+      "effects-multicatch",
+      26,
+      102
+    ],
+    "actual_sha256": "adf6d95f5cc56e84c9dd94648e6dcced194aa1b405df84213c4986a8c9fa0b77",
+    "generated_sha256": "13d6d90d06e52e249276f9710cc10a420a0640240a96ac6ebb67762d57ce865e"
+  },
+  "pendingAnchor313()Landroid/view/View;": {
+    "generation": "release",
+    "result": [
+      "effects-multicatch",
+      49,
+      120
+    ],
+    "actual_sha256": "38a467a9bc967968781fd12df607e0bda9e9b32341f62028152abd9c35ab3d3e",
+    "generated_sha256": "ed360a5fc5c857496ecec869b724826bef81d7c08483c97f61e93d0de3a55218"
+  },
+  "relatedListHost279(Landroid/app/Activity;)Landroid/app/Activity;": {
+    "generation": "debug",
+    "result": [
+      "host-loop-cut",
+      22,
+      0
+    ],
+    "actual_sha256": "4f09aaa4403e7c2ab8e6b15efa3ee0eceb624f7f507eeb4ef42cf226799caa0f",
+    "generated_sha256": "0a5e2e1ef2318afa2c8f6cb572ad6a00860a36bace7fb428061b9515b92d0c8c"
+  },
+  "relatedSnapshot279(Landroid/app/Activity;)[Ljava/lang/Object;": {
+    "generation": "debug",
+    "result": [
+      "object-array-exact-effects",
+      16,
+      0
+    ],
+    "actual_sha256": "b8c2c7a15caa9b51ce58ca8dd0bd60df7ae21458a2e74c6998bfa98618300b8e",
+    "generated_sha256": "69644289f976cb2b918617a9830f1e19ca2e198151a8d715f8ca4332c22b0e41"
+  },
+  "showInfoLoading266(Landroid/app/Activity;)Landroid/view/View;": {
+    "generation": "release",
+    "result": [
+      "effects",
+      4,
+      46
+    ],
+    "actual_sha256": "31b215a9971bfaaa31e2410f8c1cf241c8aaa3dc17850db5c7691adab2782491",
+    "generated_sha256": "255cf77f73ae1a437d0d0d8bbf7782b173cfb3aa2652c1e937c54f260932cf49"
+  },
+  "snapshot(Z)V": {
+    "generation": "debug",
+    "result": [
+      "complete-typed-effects",
+      55,
+      448
+    ],
+    "actual_sha256": "973e88f59cda7c97ca07a476b93e7510e998cc59cb5fb5ce8678d5b9d81e30d9",
+    "generated_sha256": "4e64e9d4488a51c98d7cab30ee81e92120117cc526258303f17c713d0cacf079"
+  },
+  "startup248(Landroid/app/Activity;Le/e/a/SavedTabs227$Tab;Le/e/a/SavedTabs227;)Landroid/content/Intent;": {
+    "generation": "debug",
+    "result": [
+      "api26-list-loop-cut",
+      17,
+      0
+    ],
+    "actual_sha256": "bf9e5998f1b4aa367040657167461bc717ee55a1d95d1e22fd7bdc54a7f2a7fa",
+    "generated_sha256": "655dc058ced9853d0a32c37ed75f92c9ee4f119c81bb099583cfe8c7e7d85443"
+  },
+  "updateInlineViewport(Ljava/lang/Object;)Z": {
+    "generation": "release",
+    "result": [
+      "complete-typed-effects",
+      106,
+      458
+    ],
+    "actual_sha256": "91f784b455279595e798ee87754cffe417646dcb8eec514ce8ffbfdf620ecad2",
+    "generated_sha256": "d759b47ff7b1f0f8062cb37698aad5075f91e8964b76cb2d496e011ac0499d3f"
+  },
+  "valid248(Le/e/a/VideoTabInlineController248$Parked;)Z": {
+    "generation": "debug",
+    "result": [
+      "effects-multicatch",
+      20,
+      34
+    ],
+    "actual_sha256": "dbb9953d8373b520c0b57b42e9f9ff4162fc9fb9a3cd999b658b2f6b1d779ef4",
+    "generated_sha256": "cd47588eae71bc2487aa627807b58788d0a824896815ff24c55a572f64f31002"
+  },
+  "uniqueReturnHost248(Landroid/app/Activity;Landroid/app/Activity;)Z": {
+    "generation": "release",
+    "result": [
+      "host-loop-cut",
+      20,
+      0
+    ],
+    "actual_sha256": "f6ad6c998d37df4cededd206fb0c08104de15f3aa681dcda698197cc86e631db",
+    "generated_sha256": "6511d625444abb89ed10038f4d118e4ec10490285e33d7cbfbc378dae1e53ce3"
+  },
+  "predictiveLabel312(Le/e/a/VideoTabHistory248$Entry;Landroid/widget/TextView;)Landroid/widget/TextView;": {
+    "generation": "release",
+    "result": [
+      "complete-typed-effects",
+      230,
+      0
+    ],
+    "actual_sha256": "0e8fcea7dd5ab4a178ccc8f86dabfe88a1fc7353e047ee1fd5b273120bfda3ce",
+    "generated_sha256": "05c03c72bb9a1730dc8f34076998c279a7f2a22dcaa84e055dcc2a22e841213e"
+  },
+  "tablet()Z": {
+    "generation": "release",
+    "result": [
+      "effects",
+      9,
+      0
+    ],
+    "actual_sha256": "8d6c73e12da21dcbd45efdbfaebfc141dc35b739a0f9badc47d69f5c0b6c9f19",
+    "generated_sha256": "7528efb8b2dab97e4cd5a65a67152e2ecb8d809e629868bc1d973c11b4a4413c"
+  },
+  "ensureArea()V": {
+    "generation": "debug",
+    "result": [
+      "api26-unreachable-guard",
+      15,
+      0
+    ],
+    "actual_sha256": "a6d3ae65c2f2077fc0ea3ed2ec897de2d52da07c07301a30c2ce8a26dac730be",
+    "generated_sha256": "8f9c13822591b26c3c8fbfd06fd54e84973fede65b5dcc4f0a80803dec150c17"
+  },
+  "dispatchInfo311(Le/e/a/VideoTabInlineController248$Request;)V": {
+    "generation": "release",
+    "result": [
+      "effects",
+      1,
+      0
+    ],
+    "actual_sha256": "e203ef93c5e03d04073bb97db4729927203b325db83665664dc0cf547bef8d6a",
+    "generated_sha256": "726ef36d1f28ed9efa3786b67edf99369bce3c0bcf05b51560d812c4589f7b3e"
+  },
+  "loadInfo(Le/e/a/VideoTabInlineController248$Request;)V": {
+    "generation": "release",
+    "result": [
+      "effects",
+      4,
+      2
+    ],
+    "actual_sha256": "89c9c71fdd3cd87332962ea093aba44480215f523198e2e3e6e81ee45f192bfc",
+    "generated_sha256": "eb3b2de76003f2ce697cfd3b2e958ec19a5ee4cba28df73de8bb9f393b463521"
+  }
+}

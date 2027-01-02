@@ -6,6 +6,7 @@ where
   path = "porting/source-ownership/fragments/phase5-batch5-inline/java/e/e/a/VideoTabInlineController248.java"
   or path = "porting/source-ownership/fragments/phase5-batch6-inline/java/e/e/a/VideoTabInlineController248.java"
   or path = "porting/source-ownership/fragments/phase5-batch7-inline/java/e/e/a/VideoTabInlineController248.java"
+  or path = "porting/source-ownership/fragments/phase5-batch8-inline/java/e/e/a/VideoTabInlineController248.java"
   or path = "extensions/extension/src/main/java/e/e/a/UiDialogs.java"
  ) and
  exists(Callable c |

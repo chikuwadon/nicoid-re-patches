@@ -1,0 +1,410 @@
+{
+  "accepted_candidate": "58f8532aa4e2494c5ea5b10486e7a0978cc9fc34da245ebfb648ce36ba7642ab",
+  "full_types_added": 1,
+  "groups": [
+    {
+      "classes": {
+        "e/e/a/PlaybackTransfer221$1.class": "86870a6f299e32d031186e75634bba1411f03ef15f291d7704694869aa343d95",
+        "e/e/a/PlaybackTransfer221$2.class": "c93c7ba14cb2cb3daf3c8e11d323b60353a7d979dc45011746aa0b3fdd1848d0",
+        "e/e/a/PlaybackTransfer221$3.class": "9972c58e927a5e8cd662b0df1281c3b75c287595fb53ba06f722d5276a1ab501",
+        "e/e/a/PlaybackTransfer221$Transfer.class": "8759a6f11c478eed7661a7fcbab55db8921d0c9cb6bcc2cd93a5ad96805f775e",
+        "e/e/a/PlaybackTransfer221.class": "83d8628d6182d28e6266aab1f9fc7830cbbfafa30989fcb5b47f87001b904dc1",
+        "e/e/a/PopupReturn244$Pending.class": "4143b47fb37c0856b9fd2bc24dc880fedab522be364e872ffac5ef70b49eadcc",
+        "e/e/a/PopupReturn244.class": "106810c617977b877a1bbaa06fd7649b17d839bbe0ca6a6f8ed3a6861b72059a",
+        "e/e/a/TabKeepD7$Held.class": "ec8483ef1093ce26f54030c8f4932ff9c214693479c0b8eaa957fa0816f5bc1b",
+        "e/e/a/TabKeepD7.class": "72f3514633d1c5215f4e6612a67c29660ffa89551a23401cf7a1b065a607b890"
+      },
+      "dex_sha256": "8c8096d90239173a1246bf37c2292b9a7e5890b645da22400fcd1481a87976df",
+      "generated": {
+        "e/e/a/PlaybackTransfer221$1.smali": "55357823c83ec24b997b9e2104fdf91048a5c2c803f4c776049506411314cf95",
+        "e/e/a/PlaybackTransfer221$2.smali": "fd3034bb5b30234e1cae2a4bd59171688ff6db866679f5621f7398abcd431786",
+        "e/e/a/PlaybackTransfer221$3.smali": "870c7851596939075e4c3b5224df9aec74d6601dd0a101d4fe59bfb3619cedab",
+        "e/e/a/PlaybackTransfer221$Transfer.smali": "804bbfd5f20f1d49ab594c74e9cc133d8e8e2e2a8d7f99b2853a45a2e47e57b7",
+        "e/e/a/PlaybackTransfer221.smali": "f087fe171f0bc1419edc4509e1831a248ecbbba0203a33c8ec6c786ca0634702",
+        "e/e/a/PopupReturn244$Pending.smali": "4625534e196cde687844b0b96380f9d8ac8ff0d1fa59b3b8467bab58735718d3",
+        "e/e/a/PopupReturn244.smali": "9d31298a4627e6df352913d70638d96576f9e1f340c49f4ae68e66a0a9a0f5bc",
+        "e/e/a/TabKeepD7$Held.smali": "e32d8b10fcd865f13401b9ffa01c33eff4d4958943ba760f55ddad83ce9d421f",
+        "e/e/a/TabKeepD7.smali": "c261ec7b2595a3af9efa5d48c388e276756a4331fa190ed9db5cb2264fa9be29"
+      },
+      "id": "state",
+      "owners": {
+        "PlaybackTransfer221": {
+          "actual_count": 28,
+          "actual_sha256": "1b178a04c607fdbca8439b67c06cee10dda95250ad61dd4454786985785b40fe",
+          "complete": false,
+          "generated": "PlaybackTransfer221",
+          "generated_sha256": "f087fe171f0bc1419edc4509e1831a248ecbbba0203a33c8ec6c786ca0634702",
+          "methods": {
+            "allowStart(Ljava/lang/Object;)Z": {
+              "actual_sha256": "300c1462b4f32a216624efe8b0af5f6a63524a5275f0e86321df50e2685edea2",
+              "generated_sha256": "53d50de597d74a168f6c4219202a2d6dfb87f29fa59cf285aa3834e7bdf4cec6",
+              "mode": "effects",
+              "proof": [
+                221,
+                790
+              ]
+            }
+          },
+          "prior_methods": [
+            "<clinit>()V",
+            "<init>()V",
+            "access$0()Le/e/a/PlaybackTransfer221$Transfer;",
+            "awaitStart(Le/e/a/PlaybackTransfer221$Transfer;I)V",
+            "bindService(Ljava/lang/Object;Landroid/content/Intent;)V",
+            "call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;",
+            "cancel(Le/e/a/PlaybackTransfer221$Transfer;)V",
+            "capture(Ljava/lang/Object;Z)Le/e/a/PlaybackTransfer221$Transfer;",
+            "complete(Le/e/a/PlaybackTransfer221$Transfer;)V",
+            "destroyed(Ljava/lang/Object;)V",
+            "get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;",
+            "id(Ljava/lang/Object;Z)Ljava/lang/String;",
+            "isPlaying(Ljava/lang/Object;)Z",
+            "keepPopupModel(Ljava/lang/Object;)Ljava/lang/Object;",
+            "matches(Le/e/a/PlaybackTransfer221$Transfer;Ljava/lang/Object;Z)Z",
+            "policy(Ljava/lang/Object;Z)I",
+            "popupControls(Ljava/lang/Object;)V",
+            "portrait(Ljava/lang/Object;)V",
+            "position(Ljava/lang/Object;)J",
+            "retaining(Landroid/app/Activity;)Z",
+            "serviceIntent(Landroid/content/Context;Le/e/a/PlaybackTransfer221$Transfer;Z)Landroid/content/Intent;",
+            "set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V",
+            "stopService(Landroid/content/Context;Landroid/content/Intent;)Z",
+            "valid(Le/e/a/PlaybackTransfer221$Transfer;)Z"
+          ],
+          "unproven": [
+            "popup(Ljava/lang/Object;Z)Z",
+            "prepared(Ljava/lang/Object;Z)V",
+            "restore(Ljava/lang/Object;Z)Z"
+          ]
+        },
+        "PopupReturn244": {
+          "actual_count": 18,
+          "actual_sha256": "95fd248ac60a51244a9abd86921aab4af96a80e8ef0454b6864161ce9ce67390",
+          "complete": false,
+          "generated": "PopupReturn244",
+          "generated_sha256": "9d31298a4627e6df352913d70638d96576f9e1f340c49f4ae68e66a0a9a0f5bc",
+          "methods": {
+            "finishNativeCancel252(Le/e/a/PopupReturn244$Pending;)V": {
+              "actual_sha256": "1121fed40668577d06ec757b6ce3b278a91d5cb8c9d8e7802e081c626ea5263c",
+              "generated_sha256": "c613f9221b1ce7d395bdc854aa1c47a3fdd92d7cd2c643a7bbbe52cfbcfac51d",
+              "mode": "effects",
+              "proof": [
+                13,
+                14
+              ]
+            }
+          },
+          "prior_methods": [
+            "<clinit>()V",
+            "<init>()V",
+            "created(Ljava/lang/Object;)V",
+            "deliverMetadata(Le/e/a/PopupReturn244$Pending;Ljava/lang/Object;)V",
+            "keep(Ljava/lang/Object;)Ljava/lang/Object;",
+            "matches(Landroid/app/Activity;)Z",
+            "restore(Ljava/lang/Object;)Z",
+            "retainedLoader(Ljava/lang/Object;)Z",
+            "retaining(Landroid/content/Context;Landroid/content/Intent;)Z",
+            "reuseLoader(Ljava/lang/Object;)Z"
+          ],
+          "unproven": [
+            "adopt(Ljava/lang/Object;)Z",
+            "adoptNativeSurface(Le/e/a/PopupReturn244$Pending;Ljava/lang/Object;)Z",
+            "cancel(Le/e/a/PopupReturn244$Pending;)V",
+            "lambda$0(Le/e/a/PopupReturn244$Pending;)V",
+            "lambda$1(Le/e/a/PopupReturn244$Pending;Ljava/lang/Object;)V",
+            "ready(Ljava/lang/Object;)V",
+            "start(Landroid/app/Service;)Z"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "path": "porting/source-ownership/fragments/phase5-batch8-playback/state/java/e/e/a/PlaybackTransfer221.java",
+          "prior_path": "porting/source-ownership/fragments/phase5-batch7-playback/state/java/e/e/a/PlaybackTransfer221.java",
+          "prior_sha256": "8d5efdbc3a2aaf2cade264b9bba1a6aaa83d04a9f54f69905c28f300c5d08015",
+          "sha256": "32496811c775a3f8e1514729959a670a4bb6177945153b58b09921a7262a568c"
+        },
+        {
+          "path": "porting/source-ownership/fragments/phase5-batch8-playback/state/java/e/e/a/PopupReturn244.java",
+          "prior_path": "porting/source-ownership/fragments/phase5-batch7-playback/state/java/e/e/a/PopupReturn244.java",
+          "prior_sha256": "3aea4247b4b11294b50c488807e9ead88814dd897f391fc15f708e314c6db98f",
+          "sha256": "70708fcf3cb8090eb90fd96daf355c73759343ed794333248c14ffcb74b42339"
+        },
+        {
+          "path": "porting/source-ownership/fragments/phase5-batch7-playback/state/java/e/e/a/TabKeepD7.java",
+          "prior_path": "porting/source-ownership/fragments/phase5-batch7-playback/state/java/e/e/a/TabKeepD7.java",
+          "prior_sha256": "374654164dc995ebb6ed76e60a9b465d57a51f957f94d76f588e59b177673aba",
+          "sha256": "374654164dc995ebb6ed76e60a9b465d57a51f957f94d76f588e59b177673aba"
+        }
+      ]
+    },
+    {
+      "classes": {
+        "e/e/a/PlaybackPresentation$PortraitMode.class": "4672740561b90973fca55da3a78b96b1e539c1023cba55479ccd488c39ae8c2c",
+        "e/e/a/PlaybackPresentation$RankingButton.class": "51dcc20cf6509850f88fbe83d4ff1f8d7a0c3fcc010be7cc5f41c60cd3682df1",
+        "e/e/a/PlaybackPresentation.class": "ecf578f8948f7a83f461fcdf573bfd21038b8154c855f69082a55d455c58543d"
+      },
+      "dex_sha256": "5d6da362cf7f3d18bc599e7e23ae69e29fdc37e6b32685febded9070a0d064da",
+      "generated": {
+        "e/e/a/PlaybackPresentation$0.smali": "8cd751737dbf8fc05e7371fa1f9074cd1ae6fff2590ea8daab0f1d6c332166ea",
+        "e/e/a/PlaybackPresentation$1.smali": "1d4995d17444877e0e4fcb2e6c157daa587d49200bbce1b9754936272687227c",
+        "e/e/a/PlaybackPresentation$2.smali": "901fa1a6127f4a38a6c24d11c67a88a198d6f9972c0e3775df995b0b3c08bdb1",
+        "e/e/a/PlaybackPresentation$PortraitMode.smali": "ebd10c4e936141bd167916c122ffe787849050f9396ffd26fed9f443b8063bac",
+        "e/e/a/PlaybackPresentation$RankingButton.smali": "2c81b29143410705d42f85238ee7b8ddaa07b3cc525c52f8a278aa0f484191a5",
+        "e/e/a/PlaybackPresentation.smali": "e0c8503293828f7f5ef52e21380fbcf8237e1582fc9586ee416cd03b7fd40219"
+      },
+      "id": "presentation",
+      "owners": {
+        "PlaybackPresentation": {
+          "actual_count": 25,
+          "actual_sha256": "c97e86c624177f3e0628d0a1cc814df177b3b6cedb3afd7521dbb94c260d5b30",
+          "complete": false,
+          "generated": "PlaybackPresentation",
+          "generated_sha256": "e0c8503293828f7f5ef52e21380fbcf8237e1582fc9586ee416cd03b7fd40219",
+          "methods": {
+            "lambda$update$2(Landroid/app/Activity;Landroid/view/View;Landroid/view/View;)V": {
+              "actual_sha256": "86af658939c4378edd70acc0b60781243b5bf12a4f42f96fc786ce54358f6e71",
+              "generated_sha256": "19c4aa3522cd57a247af67e71b338c7a5f3cadf8de8cd777a4ae919a25a5b047",
+              "mode": "exact",
+              "proof": [
+                1,
+                0
+              ]
+            },
+            "normalPortraitMode(Landroid/view/View;)Le/e/a/PlaybackPresentation$PortraitMode;": {
+              "actual_sha256": "24bbbabe46b5ddd3b14904bf778b417faea1d29b3d857c4874c239ef6c805fd3",
+              "generated_sha256": "f94d50317dbc754afa4c78da04b8615ba6c982a8bffc85c577f10a8c1823bc37",
+              "mode": "portrait-loop",
+              "proof": [
+                11,
+                0
+              ]
+            },
+            "normalShort(Landroid/app/Activity;Le/e/a/ModernShorts$State;)V": {
+              "actual_sha256": "be43aef0ddd5d0235ec9247bbc77d866da3e5e444c0a7b46edf8799ee68c76cf",
+              "generated_sha256": "00ae9ee753883e3225f9ecd5e101d186ad592648b385e8386f5b786aa38f9208",
+              "mode": "effects",
+              "proof": [
+                192,
+                0
+              ]
+            },
+            "toggleFullscreen(Landroid/app/Activity;Le/e/a/PlaybackPresentation$PortraitMode;Landroid/view/View;)V": {
+              "actual_sha256": "04d7bc82f3e45cbd2d2e68b718b85b1b2182fe7ede8511ee5ec23ec19c114e72",
+              "generated_sha256": "ea6b699a54e75e82430b36a131cebadc47b1f3d0167d79300c7f2272bc2de907",
+              "mode": "toggle",
+              "proof": [
+                33,
+                0
+              ]
+            }
+          },
+          "prior_methods": [
+            "<clinit>()V",
+            "<init>()V",
+            "ambientChildIndex(Landroid/view/ViewGroup;Landroid/view/View;)I",
+            "ambientHost(Landroid/view/View;Landroid/view/View;Landroid/view/ViewGroup;)Landroid/view/ViewGroup;",
+            "back(Landroid/app/Activity;)Z",
+            "fit(Landroid/view/View;)V",
+            "fitBounds(Landroid/graphics/Rect;IIIIF)V",
+            "fitComments(Landroid/view/View;)V",
+            "lambda$shortsHeader$0(Landroid/app/Activity;Landroid/view/View;)V",
+            "lambda$shortsRanking$1(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/view/View;)V",
+            "miniRatio(Ljava/lang/Object;)F",
+            "modeFor(Landroid/app/Activity;)Le/e/a/PlaybackPresentation$PortraitMode;",
+            "pictureBounds(Landroid/view/View;Landroid/graphics/Rect;)Z",
+            "ratioOf(Ljava/lang/Object;)F",
+            "restoreHeight(Landroid/view/View;)V",
+            "shortsHeader(Landroid/app/Activity;Landroid/widget/LinearLayout;)V",
+            "shortsRanking(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/view/View;)V",
+            "shortsSearch(Landroid/widget/EditText;)V",
+            "show(Landroid/view/View;Ljava/lang/String;)V"
+          ],
+          "unproven": [
+            "touch(Landroid/app/Activity;Landroid/view/MotionEvent;)Z",
+            "update(Ljava/lang/Object;Landroid/app/Activity;Landroid/view/View;)V"
+          ]
+        },
+        "PlaybackPresentation$$ExternalSyntheticLambda0": {
+          "actual_count": 2,
+          "actual_sha256": "339be2b73c7f6f8c457b6850eb326f65fc9444cc7f19df3777a90690b41c98c9",
+          "complete": true,
+          "generated": "PlaybackPresentation$1",
+          "generated_sha256": "1d4995d17444877e0e4fcb2e6c157daa587d49200bbce1b9754936272687227c",
+          "methods": {
+            "<init>(Landroid/app/Activity;Landroid/view/View;)V": {
+              "actual_sha256": "b3938c4001042028f52d903655b579e70eba09d13151b036b0a9995f13d6c2c2",
+              "generated_sha256": "b3938c4001042028f52d903655b579e70eba09d13151b036b0a9995f13d6c2c2",
+              "mode": "effects",
+              "proof": [
+                1,
+                0
+              ]
+            },
+            "onClick(Landroid/view/View;)V": {
+              "actual_sha256": "450925783772365e630291f13e72048c85390fba6ec402a67f856acb33624984",
+              "generated_sha256": "be65e293fba1f9074a12339c088d1e0780381deaa8a0925d27bf8faa17ab23e6",
+              "mode": "effects",
+              "proof": [
+                1,
+                0
+              ]
+            }
+          },
+          "prior_methods": [],
+          "unproven": []
+        }
+      },
+      "sources": [
+        {
+          "path": "porting/source-ownership/fragments/phase5-batch8-playback/presentation/java/e/e/a/PlaybackPresentation.java",
+          "prior_path": "porting/source-ownership/fragments/phase5-batch5-playback/presentation/java/e/e/a/PlaybackPresentation.java",
+          "prior_sha256": "60c4970cb08f054d2f54860eb4801d88dffd8c457d0a0f52cfae09a6d94b68f2",
+          "sha256": "fe6d2677fdd880e14ee4ec4648272bae390cee1e688444be35c72f2e0a85838e"
+        }
+      ]
+    },
+    {
+      "classes": {
+        "e/e/a/PlayerIcons$Icon$1.class": "bb106e0c89d8348af716f5119e357e939e572e9e1e19fc72f95d52bd7bd0fef3",
+        "e/e/a/PlayerIcons$Icon.class": "0069b62c8ffa843e5e7b9087cdd84bcc8ceaefc6e19e608fa2e618b9d7a85628",
+        "e/e/a/PlayerIcons$PlaybackWatcher.class": "f60824e265a3c1f6b4d47bf7d09318b573518778a7b758d4dbe3d8dfe62c7870",
+        "e/e/a/PlayerIcons.class": "c5fdf946a483683557ca1121c4d42ec07a904bb11ff6efe254067ac1b68c1aa6"
+      },
+      "dex_sha256": "5ae3960ee79f05f51306b24ebb6b06e0bd3d5c5762e3bac58cc5739cfd55d159",
+      "generated": {
+        "e/e/a/PlayerIcons$3.smali": "986b2fba0eb80af33edff4f63e8172aae8e96a042b3cdce13745154ffdc9adb8",
+        "e/e/a/PlayerIcons$4.smali": "392c502ff9318986cbc7b9c6f9066177bf58b838f4a888b4ec483e39ad407b7d",
+        "e/e/a/PlayerIcons$5.smali": "274d1cc420f6e20c4fb6846b6c5f872eb91ce3e7ba4f2c59782d1b6c188c05bc",
+        "e/e/a/PlayerIcons$Icon$1.smali": "76cd7da8b94e9e0620cc3df2644f6b933a48190be4528e0b32cdc1ade9ec13ac",
+        "e/e/a/PlayerIcons$Icon.smali": "26dd5f9bf2415229220e23bcf8359823f8d8e3c4f897556b197eafcae083552b",
+        "e/e/a/PlayerIcons$PlaybackWatcher.smali": "91fc425a4875a87073b0757f19e951ea3539f5dfed0e8b773603e046fe5f580f",
+        "e/e/a/PlayerIcons.smali": "97a639de125d4f3ed302ba5e51b8d5f250e89bc22de177ac7f95819dc49beaa8"
+      },
+      "id": "icons",
+      "owners": {
+        "PlayerIcons": {
+          "actual_count": 26,
+          "actual_sha256": "ecf623fac029ea49d9e7030fe89555d65d861b9a5596e16f05fa04da7fa94f54",
+          "complete": false,
+          "generated": "PlayerIcons",
+          "generated_sha256": "97a639de125d4f3ed302ba5e51b8d5f250e89bc22de177ac7f95819dc49beaa8",
+          "methods": {
+            "center(Landroid/view/View;)V": {
+              "actual_sha256": "792273ddd89166d92b1ab1ec2968466a3bc6252f8c5eb3c4eaf79855da6db68a",
+              "generated_sha256": "c331070607781103657cf5875e498eb16a7dae7f0e5af6aab29b72deebdbc520",
+              "mode": "exact",
+              "proof": [
+                1,
+                0
+              ]
+            },
+            "normalCenter(Landroid/view/View;)V": {
+              "actual_sha256": "ba9c922d3fa4a729d5b7762c154fad5a9dc0976cef29e86b9718b15d1d98fcbd",
+              "generated_sha256": "153ea0aa404de1309f3523b9da2934b08ee1b300dff8f6232a1ccdfb13622227",
+              "mode": "exact",
+              "proof": [
+                1,
+                0
+              ]
+            }
+          },
+          "prior_methods": [
+            "<clinit>()V",
+            "<init>()V",
+            "access$0(Landroid/content/Context;)Landroid/app/Activity;",
+            "access$1(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;",
+            "access$2()Ljava/util/Map;",
+            "access$3(Landroid/view/View;Ljava/lang/String;)V",
+            "activity(Landroid/content/Context;)Landroid/app/Activity;",
+            "apply(Landroid/view/View;Ljava/lang/String;)V",
+            "background(Landroid/view/View;I)V",
+            "find(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;",
+            "fullscreenIcon(Landroid/view/View;)Z",
+            "gestureIcon(I)Landroid/graphics/drawable/Drawable;",
+            "lambda$0(Landroid/view/View;Landroid/view/View;IIIIIIII)V",
+            "lambda$1(Landroid/view/View;)V",
+            "miniIcon(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;",
+            "playing(Ljava/lang/Object;Z)V",
+            "supported(Ljava/lang/String;)Z",
+            "symbol(Landroid/view/View;Ljava/lang/String;)V",
+            "symbolFlat(Landroid/view/View;Ljava/lang/String;)V",
+            "tablet(Landroid/view/View;Z)V"
+          ],
+          "unproven": [
+            "apply(Landroid/view/View;Ljava/lang/String;Z)V",
+            "attach(Landroid/view/View;)V",
+            "lambda$2(Landroid/view/View;Landroid/view/View;)V",
+            "watchPlayback(Landroid/view/View;)V"
+          ]
+        },
+        "PlayerIcons$Icon": {
+          "actual_count": 15,
+          "actual_sha256": "8024d950627e9febab6afb0e6a23b1ba624bf525654605b8f6baf264ca8c97b5",
+          "complete": false,
+          "generated": "PlayerIcons$Icon",
+          "generated_sha256": "26dd5f9bf2415229220e23bcf8359823f8d8e3c4f897556b197eafcae083552b",
+          "methods": {
+            "<clinit>()V": {
+              "actual_sha256": "04078511d1604f9266aab080611f598fe188457493019f4304b639507738b852",
+              "generated_sha256": "6733a682500be4e9e96de30cad4d0b81fc8a09acead74f55634d5b660ae3e8d8",
+              "mode": "table",
+              "proof": [
+                23,
+                164
+              ]
+            },
+            "coords(I)[F": {
+              "actual_sha256": "cae9d5cb783213b6e8248708c1820ddcc29af3c14d991907617572d0ae91263e",
+              "generated_sha256": "987294c5c28d6421d75040e77752ffc505adab0be4e4090e403967c2baf591fb",
+              "mode": "effects",
+              "proof": [
+                1,
+                0
+              ]
+            },
+            "line(Landroid/graphics/Canvas;[F)V": {
+              "actual_sha256": "ce69ea7e916a479a45414e59c4c0c2a2e98ee9d19f6c04471e5b08a9bc277bfa",
+              "generated_sha256": "0b2ce803658b016cea5d8011df89b98975dcee79b53ba030d7a5f1bf822dcf4b",
+              "mode": "line-loop",
+              "proof": [
+                3,
+                0
+              ]
+            }
+          },
+          "prior_methods": [
+            "<init>(Ljava/lang/String;Z)V",
+            "getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;",
+            "getOpacity()I",
+            "glyphScale()F",
+            "iconOwner()Landroid/view/View;",
+            "isStateful()Z",
+            "onStateChange([I)Z",
+            "scratch()Landroid/graphics/Path;",
+            "segmentCoords()[F",
+            "setAlpha(I)V",
+            "setColorFilter(Landroid/graphics/ColorFilter;)V"
+          ],
+          "unproven": [
+            "draw(Landroid/graphics/Canvas;)V"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "path": "porting/source-ownership/fragments/phase5-batch8-playback/icons/java/e/e/a/PlayerIcons.java",
+          "prior_path": "porting/source-ownership/fragments/phase5-batch4-playback/ui/java/e/e/a/PlayerIcons.java",
+          "prior_sha256": "28091860af06d858d9286154d2be11f3a749c93826a083184243cfafb71ed928",
+          "sha256": "71b8f597af53909254129876176628936e7be2e0ef2d8828b42f134d7269baf7"
+        }
+      ]
+    }
+  ],
+  "new_methods": 13,
+  "no_runtime_donor": true,
+  "proof_sha256": "0345602b7e840d3463af5aeb131cea8cec6144c8d0cc6f71622676a9941dac12",
+  "public_parent_sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+  "schema": 1,
+  "table_proof_sha256": "6fd5dce6a275307946a97ed2bc69851c5450edab2aff969a1b0313bcf5ed3be8"
+}

@@ -1,0 +1,84 @@
+{
+  "base_abi_sha256": "de3e2f44e0af96bcfd2bcbb4a49f37c9c4efc74fa9bd1b22c830780de7ef940c",
+  "canonical_base_member_sha256": {
+    "com/sauzask/nicoid/NicoidActivity.class": "e5cc7b53c1df45a76712be010113a0b07e61b65bbc98dcf9be08a8785b35a508",
+    "com/sauzask/nicoid/NicoidVideoFragment.class": "91dec401453014726e403f6b24fe5c74f447629c9c6fcff4ba4c44fb51c7600e",
+    "com/sauzask/nicoid/NicoidVideoListActivity.class": "37f845716dfb37db220b2547c0faa65229db433c755c5e4453d67ac331b1b356"
+  },
+  "canonical_local_base_abi_sha256": "4f408c27f9c91f7250160f45b681faf53f4b593166a066a63d7031cbbf8fb3b7",
+  "compile_only_classes": {
+    "androidx/appcompat/app/AppCompatActivity.class": "724dcc0956592242f6b5ed4868a1f71badb7035b808b4a821827cc0a4ea868b8",
+    "androidx/fragment/app/Fragment.class": "4b2c5f04159f7507f2442d1cba565c80138b9c3f278b8d94ebb5548e6ccb3538",
+    "com/devbrackets/android/exomedia/ui/widget/VideoView.class": "6af187191c9e8f13852500555220fc12a68b0b2d5d9a59bb89b94bfd46a0ec16"
+  },
+  "compile_only_sources": [
+    {
+      "path": "porting/revisions/v2.6.7-dev.1/menu/compile-only/androidx/appcompat/app/AppCompatActivity.java",
+      "sha256": "c4e6b6079c07ace44774b1cf538e5c7d4b772d0116da56e7d72d19bd46be928c"
+    },
+    {
+      "path": "porting/revisions/v2.7.3-dev.112/compile-only/playback/androidx/fragment/app/Fragment.java",
+      "sha256": "5d52aef39de903772e5754af64fd7d7ec2ca8f21e894abd5b8cfb61ea1ad4c1b"
+    },
+    {
+      "path": "porting/revisions/v2.7.3-dev.112/compile-only/playback/com/devbrackets/android/exomedia/ui/widget/VideoView.java",
+      "sha256": "f09bbf1b05461ca9caeebfde027d2da595d51f33c1987ea3568e4edb3389fd01"
+    }
+  ],
+  "existing_helper_abi": {
+    "SeekFeedback219": "f0fed69117aa9932f1e115b22b4c1e39050d9412283a5d237bd85a9d835a3e3d",
+    "VideoTabInlineController248": "25023eff628e168dee842d19b2ade99e612649bb8cf31d8442e86377d5104322"
+  },
+  "fragment_field": ".field public a0:Lcom/devbrackets/android/exomedia/ui/widget/VideoView;",
+  "no_runtime_donor": true,
+  "schema": 1,
+  "stock_apk_sha256": "17fc6b46228af184437ade7e6f5573915bc655b86996307ff3270fdf35279cce",
+  "stock_dex_sha256": "0424f25b75e2857b7db7318aa268da57c85454a42ecbe67f113743d117af6cff",
+  "stock_native": {
+    "androidx/activity/ComponentActivity.smali": {
+      "class": ".class public Landroidx/activity/ComponentActivity;",
+      "sha256": "8176f8c893c2d59f126dfc08b7cbc6b464c447ddf00cd2e3ee54f4b07cc53915",
+      "super": ".super Landroidx/core/app/ComponentActivity;"
+    },
+    "androidx/appcompat/app/AppCompatActivity.smali": {
+      "class": ".class public Landroidx/appcompat/app/AppCompatActivity;",
+      "sha256": "c39c0a0caf6418f65b39fc683d5ef6b3afb285bc636b22463f5904654d9d9c65",
+      "super": ".super Landroidx/fragment/app/FragmentActivity;"
+    },
+    "androidx/core/app/ComponentActivity.smali": {
+      "class": ".class public Landroidx/core/app/ComponentActivity;",
+      "sha256": "82e6552f02ae50fd041f0c4aee399ea8058551c99f7a79825fa932f95d1ae70e",
+      "super": ".super Landroid/app/Activity;"
+    },
+    "androidx/fragment/app/Fragment.smali": {
+      "class": ".class public Landroidx/fragment/app/Fragment;",
+      "sha256": "1abd003364a329e5ee82294ccbcdcaa8ecbbd377b64ad78de8e36793547332dc",
+      "super": ".super Ljava/lang/Object;"
+    },
+    "androidx/fragment/app/FragmentActivity.smali": {
+      "class": ".class public Landroidx/fragment/app/FragmentActivity;",
+      "sha256": "1b179dc9ce4d8830d751b50c6d4d579b23c5083b3a9f6271e49a6462070dec27",
+      "super": ".super Landroidx/activity/ComponentActivity;"
+    },
+    "com/devbrackets/android/exomedia/ui/widget/VideoView.smali": {
+      "class": ".class public Lcom/devbrackets/android/exomedia/ui/widget/VideoView;",
+      "sha256": "6ea993ed3f3bc65a375333bb21e89794b5348a6f0f379ab796ee0e4f39df9653",
+      "super": ".super Landroid/widget/RelativeLayout;"
+    },
+    "com/sauzask/nicoid/NicoidActivity.smali": {
+      "class": ".class public Lcom/sauzask/nicoid/NicoidActivity;",
+      "sha256": "0b311dd090af320170ab93683bfd3fc3088ba2632fdfaae793f404ab94be605c",
+      "super": ".super Landroidx/appcompat/app/AppCompatActivity;"
+    },
+    "com/sauzask/nicoid/NicoidVideoFragment.smali": {
+      "class": ".class public Lcom/sauzask/nicoid/NicoidVideoFragment;",
+      "sha256": "625fce423a1ca0fb77a142f349b979987713e0b3a0a11c40739abba110f1dfe6",
+      "super": ".super Landroidx/fragment/app/Fragment;"
+    },
+    "com/sauzask/nicoid/NicoidVideoListActivity.smali": {
+      "class": ".class public Lcom/sauzask/nicoid/NicoidVideoListActivity;",
+      "sha256": "a648510adefc51f6edae3030e7791d2c5d94a93bf97b90a8943a18d5297a6f87",
+      "super": ".super Lcom/sauzask/nicoid/NicoidActivity;"
+    }
+  }
+}

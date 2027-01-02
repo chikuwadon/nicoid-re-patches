@@ -1,0 +1,44 @@
+{
+  "d0": {
+    "methods": {
+      "<init>(Landroid/content/Context;)V": {
+        "declaration": ".method public constructor <init>(Landroid/content/Context;)V",
+        "sha256": "6041f3e1b054304da4f8660e29a4983869e2ddcfe27a9eaff6015fcb94626656"
+      },
+      "a(Ljava/lang/String;Le/e/a/v;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Z)V": {
+        "declaration": ".method public a(Ljava/lang/String;Le/e/a/v;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Z)V",
+        "sha256": "ca744ea293844bf332bb5b3ec439759aa7ba056454500d257c505adc3cbce49f"
+      },
+      "b(Ljava/lang/String;)Landroid/os/Bundle;": {
+        "declaration": ".method public final b(Ljava/lang/String;)Landroid/os/Bundle;",
+        "sha256": "34dacfc70b2422ea80fa708af314084ced67d37968fa9438f2cf49aefbda28ea"
+      }
+    },
+    "stock_class_sha256": "455cff709b5824e1aea72a7a4c85c6186d4d49d33578987a5957f5be4a8f2619",
+    "stock_header": [
+      ".class public Le/e/a/d0;",
+      ".super Ljava/lang/Thread;"
+    ],
+    "stub_class_sha256": "99a7fc97dae4186b470a4cc29ac88362f6e1fd66fb2b25ddc3ca1c9d72058e18",
+    "stub_source_sha256": "cec43e8c6d3b572b05db54e95d1d0b8475eb3cf5e0b04a6dd7e1ca5179d761da"
+  },
+  "v0": {
+    "methods": {
+      "d(Landroid/content/Context;)Z": {
+        "declaration": ".method public static d(Landroid/content/Context;)Z",
+        "sha256": "3a7445292f3c7cce6031839562294025f0b3b08883c2d6b732df4e6447299508"
+      },
+      "e(Landroid/content/Context;)Z": {
+        "declaration": ".method public static e(Landroid/content/Context;)Z",
+        "sha256": "32c009c8299f7a6cf5e8c28db21e100798fb0dd7b4179cae08ecec102839c99d"
+      }
+    },
+    "stock_class_sha256": "15d7f3990e90d853a9db761f969dbc51029d79b0a626bc28abc13b73c76c9d07",
+    "stock_header": [
+      ".class public Le/e/a/v0;",
+      ".super Ljava/lang/Object;"
+    ],
+    "stub_class_sha256": "6d9cda13cc025f2569ce733c577658b49bdf775ffccd0606bb1f486c99ad346e",
+    "stub_source_sha256": "d1732dde30322de8b95a04587545db287ab56d57cfec27566180c524a3937e64"
+  }
+}

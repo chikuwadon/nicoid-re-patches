@@ -1,0 +1,3285 @@
+{
+  "counts": [
+    25,
+    1,
+    300
+  ],
+  "parser_sha256": "4bbe398a598abb255fe15aa78e4d28c16b7665cf3c3ba377f53ca27a3368f50f",
+  "replaced": {
+    "porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/NicolivePlayerFrame.java": "porting/source-ownership/fragments/phase5-batch4-nicolive/java/e/e/a/NicolivePlayerFrame.java",
+    "porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/NicoliveUi.java": "porting/source-ownership/fragments/phase5-batch4-nicolive/java/e/e/a/NicoliveUi.java",
+    "porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/PlaybackPresentation.java": "porting/source-ownership/fragments/phase5-batch4-playback/ui/java/e/e/a/PlaybackPresentation.java",
+    "porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/PlayerIcons.java": "porting/source-ownership/fragments/phase5-batch4-playback/ui/java/e/e/a/PlayerIcons.java",
+    "porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/Review181.java": "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/Review181.java",
+    "porting/source-ownership/fragments/phase5-batch4-nicolive/java/e/e/a/NicolivePlayerFrame.java": "porting/source-ownership/fragments/phase5-batch7-ui/java/e/e/a/NicolivePlayerFrame.java",
+    "porting/source-ownership/fragments/phase5-batch4-playback/ui/java/e/e/a/PlaybackPresentation.java": "porting/source-ownership/fragments/phase5-batch5-playback/presentation/java/e/e/a/PlaybackPresentation.java",
+    "porting/source-ownership/fragments/phase5-batch4-playback/ui/java/e/e/a/PlayerIcons.java": "porting/source-ownership/fragments/phase5-batch8-playback/icons/java/e/e/a/PlayerIcons.java",
+    "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/CompactFeed257.java": "porting/source-ownership/fragments/phase5-batch6-ui/java/e/e/a/CompactFeed257.java",
+    "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/MyPageLayout298.java": "porting/source-ownership/fragments/phase5-batch5-ui/java/e/e/a/MyPageLayout298.java",
+    "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/MyPageWebChrome300.java": "porting/source-ownership/fragments/phase5-batch5-ui/java/e/e/a/MyPageWebChrome300.java",
+    "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/PlaylistChromeD3.java": "porting/source-ownership/fragments/phase5-batch6-ui/java/e/e/a/PlaylistChromeD3.java",
+    "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/Review181.java": "porting/source-ownership/fragments/phase5-batch7-ui/java/e/e/a/Review181.java",
+    "porting/source-ownership/fragments/phase5-batch5-playback/presentation/java/e/e/a/PlaybackPresentation.java": "porting/source-ownership/fragments/phase5-batch8-playback/presentation/java/e/e/a/PlaybackPresentation.java",
+    "porting/source-ownership/fragments/phase5-batch5-ui/java/e/e/a/MyPageLayout298.java": "porting/source-ownership/fragments/phase5-batch6-ui/java/e/e/a/MyPageLayout298.java",
+    "porting/source-ownership/fragments/phase5-batch6-ui/java/e/e/a/MyPageLayout298.java": "porting/source-ownership/fragments/phase5-batch8-ui/java/e/e/a/MyPageLayout298.java",
+    "porting/source-ownership/fragments/phase5-batch6-ui/java/e/e/a/PlaylistChromeD3.java": "porting/source-ownership/fragments/phase5-batch8-ui/java/e/e/a/PlaylistChromeD3.java",
+    "porting/source-ownership/fragments/phase5-batch7-ui/java/e/e/a/Review181.java": "porting/source-ownership/fragments/phase5-batch8-ui/java/e/e/a/Review181.java"
+  },
+  "sources": {
+    "CompactFeed257.java": {
+      "bodies": [
+        {
+          "arity": 2,
+          "body": [
+            17,
+            43,
+            17,
+            110
+          ],
+          "name": "dp"
+        },
+        {
+          "arity": 1,
+          "body": [
+            18,
+            46,
+            18,
+            125
+          ],
+          "name": "compact"
+        },
+        {
+          "arity": 4,
+          "body": [
+            19,
+            73,
+            25,
+            5
+          ],
+          "name": "label"
+        },
+        {
+          "arity": 2,
+          "body": [
+            26,
+            58,
+            26,
+            151
+          ],
+          "name": "accessibility"
+        },
+        {
+          "arity": 1,
+          "body": [
+            27,
+            53,
+            30,
+            5
+          ],
+          "name": "iconButton"
+        },
+        {
+          "arity": 1,
+          "body": [
+            31,
+            51,
+            33,
+            5
+          ],
+          "name": "optionalTooltip284"
+        },
+        {
+          "arity": 1,
+          "body": [
+            34,
+            52,
+            40,
+            5
+          ],
+          "name": "updateToggle"
+        },
+        {
+          "arity": 3,
+          "body": [
+            41,
+            104,
+            67,
+            5
+          ],
+          "name": "toolbar"
+        },
+        {
+          "arity": 1,
+          "body": [
+            48,
+            97,
+            48,
+            128
+          ],
+          "name": "onClick"
+        },
+        {
+          "arity": 1,
+          "body": [
+            51,
+            97,
+            61,
+            9
+          ],
+          "name": "onClick"
+        },
+        {
+          "arity": 1,
+          "body": [
+            63,
+            55,
+            63,
+            85
+          ],
+          "name": "onViewAttachedToWindow"
+        },
+        {
+          "arity": 1,
+          "body": [
+            68,
+            35,
+            68,
+            58
+          ],
+          "name": "itemType"
+        },
+        {
+          "arity": 1,
+          "body": [
+            69,
+            50,
+            69,
+            115
+          ],
+          "name": "column"
+        },
+        {
+          "arity": 1,
+          "body": [
+            70,
+            39,
+            70,
+            119
+          ],
+          "name": "detach"
+        },
+        {
+          "arity": 2,
+          "body": [
+            71,
+            56,
+            71,
+            119
+          ],
+          "name": "ellipsize"
+        },
+        {
+          "arity": 1,
+          "body": [
+            72,
+            46,
+            75,
+            5
+          ],
+          "name": "metadata"
+        },
+        {
+          "arity": 2,
+          "body": [
+            76,
+            66,
+            76,
+            163
+          ],
+          "name": "rowDate269"
+        },
+        {
+          "arity": 3,
+          "body": [
+            77,
+            75,
+            84,
+            5
+          ],
+          "name": "eventTime269"
+        },
+        {
+          "arity": 1,
+          "body": [
+            85,
+            59,
+            95,
+            5
+          ],
+          "name": "shrinkAvatar259"
+        },
+        {
+          "arity": 4,
+          "body": [
+            96,
+            102,
+            106,
+            5
+          ],
+          "name": "bindEvent267"
+        },
+        {
+          "arity": 4,
+          "body": [
+            107,
+            107,
+            118,
+            5
+          ],
+          "name": "bindEvent270"
+        },
+        {
+          "arity": 3,
+          "body": [
+            119,
+            90,
+            125,
+            5
+          ],
+          "name": "attachEvent267"
+        },
+        {
+          "arity": 1,
+          "body": [
+            126,
+            61,
+            135,
+            5
+          ],
+          "name": "attachNormal270"
+        },
+        {
+          "arity": 2,
+          "body": [
+            136,
+            63,
+            154,
+            5
+          ],
+          "name": "arrange"
+        },
+        {
+          "arity": 2,
+          "body": [
+            157,
+            34,
+            157,
+            157
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 1,
+          "body": [
+            158,
+            35,
+            165,
+            9
+          ],
+          "name": "draw"
+        },
+        {
+          "arity": 0,
+          "body": [
+            166,
+            39,
+            166,
+            50
+          ],
+          "name": "getIntrinsicWidth"
+        },
+        {
+          "arity": 0,
+          "body": [
+            166,
+            82,
+            166,
+            93
+          ],
+          "name": "getIntrinsicHeight"
+        },
+        {
+          "arity": 0,
+          "body": [
+            166,
+            117,
+            166,
+            149
+          ],
+          "name": "getOpacity"
+        },
+        {
+          "arity": 1,
+          "body": [
+            167,
+            36,
+            167,
+            68
+          ],
+          "name": "setAlpha"
+        },
+        {
+          "arity": 1,
+          "body": [
+            167,
+            110,
+            167,
+            148
+          ],
+          "name": "setColorFilter"
+        }
+      ],
+      "lambdas": [],
+      "path": "porting/source-ownership/fragments/phase5-batch6-ui/java/e/e/a/CompactFeed257.java",
+      "references": [],
+      "sha256": "50959438697117114c4741e0a9885aba10ac8e83ac7e82ef6db5258b47024985"
+    },
+    "MyPageLayout298.java": {
+      "bodies": [
+        {
+          "arity": 1,
+          "body": [
+            23,
+            43,
+            23,
+            151
+          ],
+          "name": "decorative"
+        },
+        {
+          "arity": 2,
+          "body": [
+            24,
+            43,
+            24,
+            67
+          ],
+          "name": "dp"
+        },
+        {
+          "arity": 2,
+          "body": [
+            25,
+            47,
+            25,
+            123
+          ],
+          "name": "sp"
+        },
+        {
+          "arity": 4,
+          "body": [
+            26,
+            70,
+            26,
+            101
+          ],
+          "name": "tr"
+        },
+        {
+          "arity": 1,
+          "body": [
+            27,
+            49,
+            32,
+            5
+          ],
+          "name": "avatarUrl"
+        },
+        {
+          "arity": 1,
+          "body": [
+            33,
+            46,
+            37,
+            5
+          ],
+          "name": "validId"
+        },
+        {
+          "arity": 1,
+          "body": [
+            38,
+            39,
+            43,
+            5
+          ],
+          "name": "number"
+        },
+        {
+          "arity": 1,
+          "body": [
+            46,
+            27,
+            46,
+            43
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 1,
+          "body": [
+            47,
+            36,
+            47,
+            115
+          ],
+          "name": "onClick"
+        },
+        {
+          "arity": 2,
+          "body": [
+            51,
+            38,
+            51,
+            65
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 1,
+          "body": [
+            52,
+            36,
+            52,
+            131
+          ],
+          "name": "onClick"
+        },
+        {
+          "arity": 2,
+          "body": [
+            56,
+            60,
+            56,
+            180
+          ],
+          "name": "mount"
+        },
+        {
+          "arity": 1,
+          "body": [
+            57,
+            50,
+            57,
+            115
+          ],
+          "name": "column"
+        },
+        {
+          "arity": 4,
+          "body": [
+            58,
+            78,
+            58,
+            174
+          ],
+          "name": "text"
+        },
+        {
+          "arity": 5,
+          "body": [
+            59,
+            78,
+            59,
+            195
+          ],
+          "name": "relative"
+        },
+        {
+          "arity": 1,
+          "body": [
+            60,
+            50,
+            63,
+            5
+          ],
+          "name": "sameAccount"
+        },
+        {
+          "arity": 2,
+          "body": [
+            64,
+            64,
+            64,
+            287
+          ],
+          "name": "watchFit"
+        },
+        {
+          "arity": 1,
+          "body": [
+            65,
+            39,
+            89,
+            5
+          ],
+          "name": "fitLabel"
+        },
+        {
+          "arity": 2,
+          "body": [
+            91,
+            53,
+            91,
+            109
+          ],
+          "name": "mark"
+        },
+        {
+          "arity": 4,
+          "body": [
+            92,
+            89,
+            96,
+            5
+          ],
+          "name": "metric"
+        },
+        {
+          "arity": 3,
+          "body": [
+            97,
+            84,
+            101,
+            5
+          ],
+          "name": "profileStatus"
+        },
+        {
+          "arity": 4,
+          "body": [
+            102,
+            95,
+            108,
+            5
+          ],
+          "name": "rows"
+        },
+        {
+          "arity": 4,
+          "body": [
+            109,
+            98,
+            113,
+            5
+          ],
+          "name": "section"
+        },
+        {
+          "arity": 3,
+          "body": [
+            114,
+            82,
+            126,
+            5
+          ],
+          "name": "select"
+        },
+        {
+          "arity": 1,
+          "body": [
+            127,
+            43,
+            149,
+            5
+          ],
+          "name": "role"
+        },
+        {
+          "arity": 6,
+          "body": [
+            150,
+            114,
+            167,
+            5
+          ],
+          "name": "addService"
+        },
+        {
+          "arity": 2,
+          "body": [
+            168,
+            55,
+            227,
+            5
+          ],
+          "name": "compose"
+        },
+        {
+          "arity": 4,
+          "body": [
+            228,
+            95,
+            306,
+            5
+          ],
+          "name": "profile"
+        },
+        {
+          "arity": 2,
+          "body": [
+            309,
+            33,
+            309,
+            86
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 2,
+          "body": [
+            310,
+            56,
+            327,
+            9
+          ],
+          "name": "onMeasure"
+        },
+        {
+          "arity": 2,
+          "body": [
+            334,
+            34,
+            334,
+            218
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 3,
+          "body": [
+            335,
+            53,
+            335,
+            94
+          ],
+          "name": "circle"
+        },
+        {
+          "arity": 4,
+          "body": [
+            336,
+            59,
+            336,
+            94
+          ],
+          "name": "line"
+        },
+        {
+          "arity": 5,
+          "body": [
+            337,
+            75,
+            337,
+            150
+          ],
+          "name": "rounded"
+        },
+        {
+          "arity": 1,
+          "body": [
+            338,
+            43,
+            338,
+            145
+          ],
+          "name": "poly"
+        },
+        {
+          "arity": 0,
+          "body": [
+            339,
+            29,
+            361,
+            9
+          ],
+          "name": "build"
+        },
+        {
+          "arity": 1,
+          "body": [
+            362,
+            35,
+            362,
+            179
+          ],
+          "name": "draw"
+        },
+        {
+          "arity": 0,
+          "body": [
+            363,
+            39,
+            363,
+            79
+          ],
+          "name": "getIntrinsicWidth"
+        },
+        {
+          "arity": 0,
+          "body": [
+            364,
+            40,
+            364,
+            81
+          ],
+          "name": "getIntrinsicHeight"
+        },
+        {
+          "arity": 0,
+          "body": [
+            365,
+            32,
+            365,
+            64
+          ],
+          "name": "getOpacity"
+        },
+        {
+          "arity": 1,
+          "body": [
+            366,
+            36,
+            366,
+            51
+          ],
+          "name": "setAlpha"
+        },
+        {
+          "arity": 1,
+          "body": [
+            367,
+            50,
+            367,
+            71
+          ],
+          "name": "setColorFilter"
+        }
+      ],
+      "lambdas": [],
+      "path": "porting/source-ownership/fragments/phase5-batch8-ui/java/e/e/a/MyPageLayout298.java",
+      "references": [],
+      "sha256": "8eace964c6f758d4bc279a8a912ee3e2840480ae3f9c83c5091f1cb55ad6c50a"
+    },
+    "MyPageWebChrome300.java": {
+      "bodies": [
+        {
+          "arity": 3,
+          "body": [
+            13,
+            61,
+            13,
+            203
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 1,
+          "body": [
+            14,
+            54,
+            14,
+            138
+          ],
+          "name": "circle"
+        },
+        {
+          "arity": 2,
+          "body": [
+            15,
+            43,
+            15,
+            110
+          ],
+          "name": "dp"
+        },
+        {
+          "arity": 3,
+          "body": [
+            16,
+            58,
+            21,
+            5
+          ],
+          "name": "mix"
+        },
+        {
+          "arity": 3,
+          "body": [
+            22,
+            58,
+            25,
+            5
+          ],
+          "name": "readable"
+        },
+        {
+          "arity": 1,
+          "body": [
+            26,
+            34,
+            30,
+            5
+          ],
+          "name": "surface"
+        },
+        {
+          "arity": 1,
+          "body": [
+            31,
+            36,
+            45,
+            5
+          ],
+          "name": "draw"
+        },
+        {
+          "arity": 0,
+          "body": [
+            46,
+            28,
+            46,
+            60
+          ],
+          "name": "getOpacity"
+        },
+        {
+          "arity": 1,
+          "body": [
+            47,
+            36,
+            47,
+            76
+          ],
+          "name": "setAlpha"
+        },
+        {
+          "arity": 1,
+          "body": [
+            48,
+            51,
+            48,
+            98
+          ],
+          "name": "setColorFilter"
+        },
+        {
+          "arity": 1,
+          "body": [
+            52,
+            42,
+            52,
+            111
+          ],
+          "name": "flatten"
+        },
+        {
+          "arity": 2,
+          "body": [
+            53,
+            68,
+            53,
+            166
+          ],
+          "name": "quietShape"
+        },
+        {
+          "arity": 2,
+          "body": [
+            54,
+            51,
+            54,
+            159
+          ],
+          "name": "size"
+        },
+        {
+          "arity": 3,
+          "body": [
+            55,
+            66,
+            55,
+            166
+          ],
+          "name": "stock"
+        },
+        {
+          "arity": 3,
+          "body": [
+            56,
+            67,
+            56,
+            186
+          ],
+          "name": "actionFace"
+        },
+        {
+          "arity": 2,
+          "body": [
+            57,
+            64,
+            60,
+            5
+          ],
+          "name": "ownedMaterial"
+        },
+        {
+          "arity": 2,
+          "body": [
+            61,
+            59,
+            65,
+            5
+          ],
+          "name": "material"
+        },
+        {
+          "arity": 6,
+          "body": [
+            66,
+            100,
+            66,
+            150
+          ],
+          "name": "header"
+        },
+        {
+          "arity": 7,
+          "body": [
+            67,
+            115,
+            67,
+            182
+          ],
+          "name": "header"
+        },
+        {
+          "arity": 7,
+          "body": [
+            68,
+            123,
+            78,
+            5
+          ],
+          "name": "headerNamed"
+        },
+        {
+          "arity": 2,
+          "body": [
+            79,
+            53,
+            93,
+            5
+          ],
+          "name": "title"
+        },
+        {
+          "arity": 4,
+          "body": [
+            94,
+            70,
+            94,
+            107
+          ],
+          "name": "icon"
+        },
+        {
+          "arity": 3,
+          "body": [
+            95,
+            60,
+            95,
+            90
+          ],
+          "name": "refresh"
+        },
+        {
+          "arity": 5,
+          "body": [
+            96,
+            87,
+            101,
+            5
+          ],
+          "name": "iconFace"
+        },
+        {
+          "arity": 4,
+          "body": [
+            102,
+            74,
+            121,
+            5
+          ],
+          "name": "icon"
+        },
+        {
+          "arity": 3,
+          "body": [
+            122,
+            59,
+            138,
+            5
+          ],
+          "name": "action"
+        }
+      ],
+      "lambdas": [],
+      "path": "porting/source-ownership/fragments/phase5-batch5-ui/java/e/e/a/MyPageWebChrome300.java",
+      "references": [],
+      "sha256": "bce97eb5461a0f79f4e0883857ec47226ae6080a0b48fdf1e5e87353a18621f4"
+    },
+    "NicolivePlayerFrame.java": {
+      "bodies": [
+        {
+          "arity": 0,
+          "body": [
+            27,
+            62,
+            27,
+            158
+          ],
+          "name": "run"
+        },
+        {
+          "arity": 2,
+          "body": [
+            29,
+            50,
+            55,
+            2
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 1,
+          "body": [
+            50,
+            55,
+            50,
+            95
+          ],
+          "name": "onScaleBegin"
+        },
+        {
+          "arity": 1,
+          "body": [
+            51,
+            50,
+            51,
+            168
+          ],
+          "name": "onScale"
+        },
+        {
+          "arity": 1,
+          "body": [
+            57,
+            31,
+            57,
+            166
+          ],
+          "name": "fullscreen"
+        },
+        {
+          "arity": 1,
+          "body": [
+            58,
+            26,
+            58,
+            65
+          ],
+          "name": "aspect"
+        },
+        {
+          "arity": 0,
+          "body": [
+            59,
+            18,
+            59,
+            285
+          ],
+          "name": "transform"
+        },
+        {
+          "arity": 1,
+          "body": [
+            60,
+            29,
+            60,
+            200
+          ],
+          "name": "compact"
+        },
+        {
+          "arity": 0,
+          "body": [
+            61,
+            23,
+            61,
+            178
+          ],
+          "name": "revealControls"
+        },
+        {
+          "arity": 0,
+          "body": [
+            62,
+            23,
+            73,
+            2
+          ],
+          "name": "updateControls"
+        },
+        {
+          "arity": 1,
+          "body": [
+            75,
+            64,
+            110,
+            2
+          ],
+          "name": "dispatchTouchEvent"
+        },
+        {
+          "arity": 0,
+          "body": [
+            106,
+            105,
+            106,
+            214
+          ],
+          "name": "run"
+        },
+        {
+          "arity": 1,
+          "body": [
+            111,
+            54,
+            111,
+            91
+          ],
+          "name": "onTouchEvent"
+        },
+        {
+          "arity": 0,
+          "body": [
+            113,
+            41,
+            113,
+            211
+          ],
+          "name": "performClick"
+        },
+        {
+          "arity": 0,
+          "body": [
+            114,
+            49,
+            114,
+            210
+          ],
+          "name": "onDetachedFromWindow"
+        }
+      ],
+      "lambdas": [
+        [
+          36,
+          35,
+          36,
+          132
+        ],
+        [
+          38,
+          94,
+          38,
+          147
+        ],
+        [
+          41,
+          34,
+          41,
+          95
+        ],
+        [
+          42,
+          195,
+          42,
+          232
+        ],
+        [
+          42,
+          411,
+          42,
+          478
+        ],
+        [
+          44,
+          37,
+          44,
+          176
+        ],
+        [
+          46,
+          35,
+          46,
+          168
+        ],
+        [
+          54,
+          35,
+          54,
+          70
+        ]
+      ],
+      "path": "porting/source-ownership/fragments/phase5-batch7-ui/java/e/e/a/NicolivePlayerFrame.java",
+      "references": [],
+      "sha256": "fbae1f4e1edcadc29663c175261ee617f63e98b601d1af44dd07daa46c434ec1"
+    },
+    "NicoliveUi.java": {
+      "bodies": [
+        {
+          "arity": 2,
+          "body": [
+            5,
+            34,
+            5,
+            101
+          ],
+          "name": "dp"
+        },
+        {
+          "arity": 1,
+          "body": [
+            6,
+            30,
+            6,
+            108
+          ],
+          "name": "ja"
+        },
+        {
+          "arity": 1,
+          "body": [
+            7,
+            30,
+            7,
+            58
+          ],
+          "name": "accent"
+        },
+        {
+          "arity": 1,
+          "body": [
+            8,
+            35,
+            8,
+            185
+          ],
+          "name": "videoAccent"
+        },
+        {
+          "arity": 2,
+          "body": [
+            9,
+            54,
+            9,
+            338
+          ],
+          "name": "selected"
+        },
+        {
+          "arity": 2,
+          "body": [
+            12,
+            27,
+            12,
+            59
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 1,
+          "body": [
+            13,
+            29,
+            13,
+            107
+          ],
+          "name": "draw"
+        },
+        {
+          "arity": 1,
+          "body": [
+            14,
+            30,
+            14,
+            49
+          ],
+          "name": "setAlpha"
+        },
+        {
+          "arity": 1,
+          "body": [
+            14,
+            91,
+            14,
+            116
+          ],
+          "name": "setColorFilter"
+        },
+        {
+          "arity": 0,
+          "body": [
+            14,
+            140,
+            14,
+            172
+          ],
+          "name": "getOpacity"
+        },
+        {
+          "arity": 3,
+          "body": [
+            16,
+            68,
+            19,
+            2
+          ],
+          "name": "statistics"
+        },
+        {
+          "arity": 4,
+          "body": [
+            20,
+            90,
+            20,
+            437
+          ],
+          "name": "stat"
+        },
+        {
+          "arity": 3,
+          "body": [
+            21,
+            51,
+            21,
+            270
+          ],
+          "name": "text"
+        },
+        {
+          "arity": 1,
+          "body": [
+            22,
+            39,
+            22,
+            131
+          ],
+          "name": "column"
+        },
+        {
+          "arity": 1,
+          "body": [
+            23,
+            36,
+            23,
+            119
+          ],
+          "name": "row"
+        },
+        {
+          "arity": 2,
+          "body": [
+            24,
+            42,
+            24,
+            397
+          ],
+          "name": "button"
+        },
+        {
+          "arity": 2,
+          "body": [
+            25,
+            53,
+            32,
+            2
+          ],
+          "name": "panel"
+        },
+        {
+          "arity": 4,
+          "body": [
+            33,
+            83,
+            61,
+            2
+          ],
+          "name": "navigationButton"
+        },
+        {
+          "arity": 2,
+          "body": [
+            41,
+            124,
+            44,
+            4
+          ],
+          "name": "onInitializeAccessibilityNodeInfo"
+        },
+        {
+          "arity": 3,
+          "body": [
+            62,
+            67,
+            62,
+            454
+          ],
+          "name": "icon"
+        },
+        {
+          "arity": 2,
+          "body": [
+            63,
+            46,
+            63,
+            439
+          ],
+          "name": "input"
+        },
+        {
+          "arity": 1,
+          "body": [
+            64,
+            35,
+            64,
+            107
+          ],
+          "name": "dialog"
+        },
+        {
+          "arity": 1,
+          "body": [
+            65,
+            34,
+            65,
+            218
+          ],
+          "name": "time"
+        },
+        {
+          "arity": 2,
+          "body": [
+            66,
+            60,
+            80,
+            2
+          ],
+          "name": "actionGlyph272"
+        },
+        {
+          "arity": 0,
+          "body": [
+            83,
+            25,
+            83,
+            127
+          ],
+          "name": "path275"
+        },
+        {
+          "arity": 2,
+          "body": [
+            85,
+            73,
+            85,
+            283
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 5,
+          "body": [
+            86,
+            54,
+            86,
+            77
+          ],
+          "name": "line"
+        },
+        {
+          "arity": 1,
+          "body": [
+            87,
+            31,
+            111,
+            3
+          ],
+          "name": "draw"
+        },
+        {
+          "arity": 1,
+          "body": [
+            112,
+            30,
+            112,
+            45
+          ],
+          "name": "setAlpha"
+        },
+        {
+          "arity": 1,
+          "body": [
+            112,
+            87,
+            112,
+            108
+          ],
+          "name": "setColorFilter"
+        },
+        {
+          "arity": 0,
+          "body": [
+            112,
+            132,
+            112,
+            164
+          ],
+          "name": "getOpacity"
+        }
+      ],
+      "lambdas": [],
+      "path": "porting/source-ownership/fragments/phase5-batch4-nicolive/java/e/e/a/NicoliveUi.java",
+      "references": [],
+      "sha256": "149ef417784960dfe02e242f788de18038f7201191fd1b787aa71d6b8b02bfbf"
+    },
+    "PlaybackPresentation.java": {
+      "bodies": [
+        {
+          "arity": 1,
+          "body": [
+            24,
+            35,
+            26,
+            9
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 6,
+          "body": [
+            28,
+            73,
+            34,
+            5
+          ],
+          "name": "fitBounds"
+        },
+        {
+          "arity": 2,
+          "body": [
+            35,
+            61,
+            37,
+            5
+          ],
+          "name": "ambientChildIndex"
+        },
+        {
+          "arity": 1,
+          "body": [
+            38,
+            36,
+            38,
+            168
+          ],
+          "name": "fit"
+        },
+        {
+          "arity": 1,
+          "body": [
+            39,
+            44,
+            39,
+            298
+          ],
+          "name": "fitComments"
+        },
+        {
+          "arity": 1,
+          "body": [
+            40,
+            41,
+            40,
+            429
+          ],
+          "name": "miniRatio"
+        },
+        {
+          "arity": 1,
+          "body": [
+            41,
+            43,
+            41,
+            251
+          ],
+          "name": "ratioOf"
+        },
+        {
+          "arity": 1,
+          "body": [
+            42,
+            52,
+            42,
+            73
+          ],
+          "name": "modeFor"
+        },
+        {
+          "arity": 1,
+          "body": [
+            43,
+            46,
+            43,
+            213
+          ],
+          "name": "restoreHeight"
+        },
+        {
+          "arity": 2,
+          "body": [
+            44,
+            58,
+            44,
+            346
+          ],
+          "name": "shortsHeader"
+        },
+        {
+          "arity": 4,
+          "body": [
+            45,
+            93,
+            45,
+            536
+          ],
+          "name": "shortsRanking"
+        },
+        {
+          "arity": 1,
+          "body": [
+            46,
+            41,
+            46,
+            156
+          ],
+          "name": "shortsSearch"
+        },
+        {
+          "arity": 2,
+          "body": [
+            47,
+            52,
+            47,
+            170
+          ],
+          "name": "show"
+        },
+        {
+          "arity": 1,
+          "body": [
+            50,
+            34,
+            50,
+            153
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 1,
+          "body": [
+            51,
+            55,
+            55,
+            9
+          ],
+          "name": "onDraw"
+        },
+        {
+          "arity": 3,
+          "body": [
+            58,
+            74,
+            58,
+            266
+          ],
+          "name": "ambientHost"
+        },
+        {
+          "arity": 1,
+          "body": [
+            59,
+            36,
+            59,
+            164
+          ],
+          "name": "back"
+        },
+        {
+          "arity": 1,
+          "body": [
+            61,
+            62,
+            61,
+            581
+          ],
+          "name": "normalPortraitMode"
+        },
+        {
+          "arity": 3,
+          "body": [
+            62,
+            78,
+            67,
+            5
+          ],
+          "name": "toggleFullscreen"
+        },
+        {
+          "arity": 2,
+          "body": [
+            69,
+            53,
+            69,
+            511
+          ],
+          "name": "pictureBounds"
+        },
+        {
+          "arity": 2,
+          "body": [
+            70,
+            61,
+            70,
+            1042
+          ],
+          "name": "normalShort"
+        }
+      ],
+      "lambdas": [
+        [
+          44,
+          226,
+          44,
+          238
+        ],
+        [
+          45,
+          385,
+          45,
+          417
+        ],
+        [
+          74,
+          86,
+          74,
+          129
+        ]
+      ],
+      "path": "porting/source-ownership/fragments/phase5-batch8-playback/presentation/java/e/e/a/PlaybackPresentation.java",
+      "references": [],
+      "sha256": "fe6d2677fdd880e14ee4ec4648272bae390cee1e688444be35c72f2e0a85838e"
+    },
+    "PlaybackTabGlass316.java": {
+      "bodies": [
+        {
+          "arity": 1,
+          "body": [
+            14,
+            42,
+            14,
+            107
+          ],
+          "name": "scrollable"
+        },
+        {
+          "arity": 1,
+          "body": [
+            15,
+            55,
+            24,
+            5
+          ],
+          "name": "isPlaybackScroll"
+        },
+        {
+          "arity": 1,
+          "body": [
+            25,
+            49,
+            34,
+            5
+          ],
+          "name": "visible"
+        },
+        {
+          "arity": 1,
+          "body": [
+            41,
+            27,
+            41,
+            45
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 2,
+          "body": [
+            42,
+            37,
+            54,
+            9
+          ],
+          "name": "visit"
+        }
+      ],
+      "lambdas": [],
+      "path": "porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/PlaybackTabGlass316.java",
+      "references": [],
+      "sha256": "80b121701018b41379e61f2c22d18cc34f83af8447fb614a76e06f39a57c151d"
+    },
+    "PlayerIcons.java": {
+      "bodies": [
+        {
+          "arity": 1,
+          "body": [
+            16,
+            44,
+            16,
+            402
+          ],
+          "name": "supported"
+        },
+        {
+          "arity": 2,
+          "body": [
+            17,
+            52,
+            17,
+            251
+          ],
+          "name": "background"
+        },
+        {
+          "arity": 2,
+          "body": [
+            21,
+            61,
+            21,
+            489
+          ],
+          "name": "playing"
+        },
+        {
+          "arity": 2,
+          "body": [
+            22,
+            47,
+            22,
+            68
+          ],
+          "name": "apply"
+        },
+        {
+          "arity": 1,
+          "body": [
+            26,
+            29,
+            26,
+            76
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 0,
+          "body": [
+            27,
+            20,
+            27,
+            696
+          ],
+          "name": "run"
+        },
+        {
+          "arity": 1,
+          "body": [
+            28,
+            45,
+            28,
+            83
+          ],
+          "name": "onViewAttachedToWindow"
+        },
+        {
+          "arity": 1,
+          "body": [
+            29,
+            47,
+            29,
+            144
+          ],
+          "name": "onViewDetachedFromWindow"
+        },
+        {
+          "arity": 1,
+          "body": [
+            33,
+            45,
+            33,
+            261
+          ],
+          "name": "activity"
+        },
+        {
+          "arity": 1,
+          "body": [
+            35,
+            45,
+            35,
+            700
+          ],
+          "name": "normalCenter"
+        },
+        {
+          "arity": 1,
+          "body": [
+            36,
+            38,
+            36,
+            588
+          ],
+          "name": "center"
+        },
+        {
+          "arity": 1,
+          "body": [
+            39,
+            39,
+            39,
+            57
+          ],
+          "name": "coords"
+        },
+        {
+          "arity": 0,
+          "body": [
+            42,
+            25,
+            42,
+            110
+          ],
+          "name": "scratch"
+        },
+        {
+          "arity": 0,
+          "body": [
+            43,
+            30,
+            43,
+            75
+          ],
+          "name": "isStateful"
+        },
+        {
+          "arity": 1,
+          "body": [
+            44,
+            47,
+            44,
+            104
+          ],
+          "name": "onStateChange"
+        },
+        {
+          "arity": 0,
+          "body": [
+            45,
+            42,
+            45,
+            313
+          ],
+          "name": "getConstantState"
+        },
+        {
+          "arity": 0,
+          "body": [
+            45,
+            184,
+            45,
+            194
+          ],
+          "name": "getChangingConfigurations"
+        },
+        {
+          "arity": 0,
+          "body": [
+            45,
+            224,
+            45,
+            310
+          ],
+          "name": "newDrawable"
+        },
+        {
+          "arity": 2,
+          "body": [
+            47,
+            42,
+            47,
+            155
+          ],
+          "name": "line"
+        },
+        {
+          "arity": 1,
+          "body": [
+            64,
+            30,
+            64,
+            70
+          ],
+          "name": "setAlpha"
+        },
+        {
+          "arity": 0,
+          "body": [
+            66,
+            34,
+            66,
+            108
+          ],
+          "name": "segmentCoords"
+        },
+        {
+          "arity": 0,
+          "body": [
+            67,
+            21,
+            67,
+            132
+          ],
+          "name": "glyphScale"
+        },
+        {
+          "arity": 0,
+          "body": [
+            68,
+            19,
+            68,
+            284
+          ],
+          "name": "iconOwner"
+        },
+        {
+          "arity": 2,
+          "body": [
+            72,
+            44,
+            72,
+            64
+          ],
+          "name": "symbolFlat"
+        },
+        {
+          "arity": 1,
+          "body": [
+            73,
+            39,
+            73,
+            377
+          ],
+          "name": "fullscreenIcon"
+        }
+      ],
+      "lambdas": [
+        [
+          23,
+          771,
+          23,
+          813
+        ],
+        [
+          23,
+          827,
+          23,
+          848
+        ],
+        [
+          31,
+          301,
+          31,
+          870
+        ]
+      ],
+      "path": "porting/source-ownership/fragments/phase5-batch8-playback/icons/java/e/e/a/PlayerIcons.java",
+      "references": [],
+      "sha256": "71b8f597af53909254129876176628936e7be2e0ef2d8828b42f134d7269baf7"
+    },
+    "PlaylistChromeD3.java": {
+      "bodies": [
+        {
+          "arity": 2,
+          "body": [
+            15,
+            34,
+            15,
+            58
+          ],
+          "name": "d"
+        },
+        {
+          "arity": 4,
+          "body": [
+            16,
+            62,
+            16,
+            100
+          ],
+          "name": "tr"
+        },
+        {
+          "arity": 4,
+          "body": [
+            17,
+            65,
+            17,
+            119
+          ],
+          "name": "basic"
+        },
+        {
+          "arity": 4,
+          "body": [
+            18,
+            65,
+            22,
+            5
+          ],
+          "name": "fill"
+        },
+        {
+          "arity": 2,
+          "body": [
+            23,
+            42,
+            28,
+            5
+          ],
+          "name": "common"
+        },
+        {
+          "arity": 1,
+          "body": [
+            30,
+            46,
+            36,
+            5
+          ],
+          "name": "selectedWidth"
+        },
+        {
+          "arity": 3,
+          "body": [
+            37,
+            57,
+            43,
+            5
+          ],
+          "name": "icon"
+        },
+        {
+          "arity": 3,
+          "body": [
+            44,
+            55,
+            52,
+            5
+          ],
+          "name": "mode"
+        },
+        {
+          "arity": 2,
+          "body": [
+            53,
+            63,
+            58,
+            5
+          ],
+          "name": "shelves"
+        },
+        {
+          "arity": 2,
+          "body": [
+            59,
+            58,
+            66,
+            5
+          ],
+          "name": "tools"
+        },
+        {
+          "arity": 5,
+          "body": [
+            67,
+            124,
+            74,
+            5
+          ],
+          "name": "playbackBar"
+        },
+        {
+          "arity": 1,
+          "body": [
+            75,
+            46,
+            113,
+            5
+          ],
+          "name": "header"
+        },
+        {
+          "arity": 2,
+          "body": [
+            116,
+            33,
+            116,
+            52
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 1,
+          "body": [
+            117,
+            35,
+            117,
+            46
+          ],
+          "name": "draw"
+        },
+        {
+          "arity": 1,
+          "body": [
+            118,
+            46,
+            118,
+            112
+          ],
+          "name": "onBoundsChange"
+        },
+        {
+          "arity": 0,
+          "body": [
+            119,
+            32,
+            119,
+            64
+          ],
+          "name": "getOpacity"
+        },
+        {
+          "arity": 1,
+          "body": [
+            120,
+            36,
+            120,
+            51
+          ],
+          "name": "setAlpha"
+        },
+        {
+          "arity": 1,
+          "body": [
+            121,
+            50,
+            121,
+            71
+          ],
+          "name": "setColorFilter"
+        },
+        {
+          "arity": 1,
+          "body": [
+            124,
+            25,
+            124,
+            79
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 1,
+          "body": [
+            125,
+            33,
+            125,
+            72
+          ],
+          "name": "budget"
+        },
+        {
+          "arity": 1,
+          "body": [
+            126,
+            60,
+            126,
+            150
+          ],
+          "name": "onInterceptTouchEvent"
+        },
+        {
+          "arity": 2,
+          "body": [
+            127,
+            46,
+            127,
+            179
+          ],
+          "name": "onMeasure"
+        },
+        {
+          "arity": 4,
+          "body": [
+            131,
+            57,
+            142,
+            9
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 1,
+          "body": [
+            143,
+            35,
+            143,
+            179
+          ],
+          "name": "draw"
+        },
+        {
+          "arity": 0,
+          "body": [
+            144,
+            40,
+            144,
+            53
+          ],
+          "name": "getIntrinsicHeight"
+        },
+        {
+          "arity": 0,
+          "body": [
+            145,
+            39,
+            145,
+            52
+          ],
+          "name": "getIntrinsicWidth"
+        },
+        {
+          "arity": 0,
+          "body": [
+            146,
+            32,
+            146,
+            64
+          ],
+          "name": "getOpacity"
+        },
+        {
+          "arity": 1,
+          "body": [
+            147,
+            36,
+            147,
+            68
+          ],
+          "name": "setAlpha"
+        },
+        {
+          "arity": 1,
+          "body": [
+            148,
+            50,
+            148,
+            88
+          ],
+          "name": "setColorFilter"
+        },
+        {
+          "arity": 2,
+          "body": [
+            153,
+            37,
+            153,
+            133
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 2,
+          "body": [
+            154,
+            44,
+            154,
+            86
+          ],
+          "name": "cap"
+        },
+        {
+          "arity": 1,
+          "body": [
+            155,
+            25,
+            155,
+            71
+          ],
+          "name": "put"
+        },
+        {
+          "arity": 2,
+          "body": [
+            156,
+            46,
+            184,
+            9
+          ],
+          "name": "onMeasure"
+        },
+        {
+          "arity": 5,
+          "body": [
+            185,
+            73,
+            192,
+            9
+          ],
+          "name": "onLayout"
+        }
+      ],
+      "lambdas": [
+        [
+          29,
+          73,
+          29,
+          99
+        ],
+        [
+          61,
+          204,
+          61,
+          232
+        ],
+        [
+          62,
+          193,
+          62,
+          221
+        ]
+      ],
+      "path": "porting/source-ownership/fragments/phase5-batch8-ui/java/e/e/a/PlaylistChromeD3.java",
+      "references": [],
+      "sha256": "dd92256b1459a41b49d2b81954547352ff06f8b238c8c7c54c94e4c5dd4c19b8"
+    },
+    "QueueSession265.java": {
+      "bodies": [
+        {
+          "arity": 2,
+          "body": [
+            30,
+            49,
+            30,
+            88
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 3,
+          "body": [
+            30,
+            137,
+            30,
+            162
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 1,
+          "body": [
+            40,
+            23,
+            40,
+            186
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 0,
+          "body": [
+            41,
+            23,
+            41,
+            243
+          ],
+          "name": "resolve"
+        },
+        {
+          "arity": 0,
+          "body": [
+            45,
+            29,
+            45,
+            45
+          ],
+          "name": "displayed"
+        },
+        {
+          "arity": 1,
+          "body": [
+            46,
+            37,
+            46,
+            90
+          ],
+          "name": "editable"
+        },
+        {
+          "arity": 2,
+          "body": [
+            47,
+            45,
+            47,
+            88
+          ],
+          "name": "belongs"
+        },
+        {
+          "arity": 2,
+          "body": [
+            48,
+            44,
+            48,
+            151
+          ],
+          "name": "remember"
+        },
+        {
+          "arity": 1,
+          "body": [
+            49,
+            35,
+            49,
+            94
+          ],
+          "name": "lookup"
+        },
+        {
+          "arity": 1,
+          "body": [
+            50,
+            37,
+            50,
+            65
+          ],
+          "name": "castVisible"
+        },
+        {
+          "arity": 2,
+          "body": [
+            51,
+            43,
+            51,
+            112
+          ],
+          "name": "field"
+        },
+        {
+          "arity": 3,
+          "body": [
+            52,
+            50,
+            52,
+            139
+          ],
+          "name": "field"
+        },
+        {
+          "arity": 1,
+          "body": [
+            53,
+            32,
+            53,
+            86
+          ],
+          "name": "number"
+        },
+        {
+          "arity": 1,
+          "body": [
+            54,
+            33,
+            54,
+            185
+          ],
+          "name": "id"
+        },
+        {
+          "arity": 1,
+          "body": [
+            55,
+            49,
+            55,
+            151
+          ],
+          "name": "ids"
+        },
+        {
+          "arity": 1,
+          "body": [
+            56,
+            48,
+            56,
+            129
+          ],
+          "name": "title"
+        },
+        {
+          "arity": 2,
+          "body": [
+            57,
+            44,
+            57,
+            230
+          ],
+          "name": "tab"
+        },
+        {
+          "arity": 1,
+          "body": [
+            58,
+            41,
+            61,
+            5
+          ],
+          "name": "projection"
+        },
+        {
+          "arity": 2,
+          "body": [
+            62,
+            46,
+            67,
+            5
+          ],
+          "name": "carry"
+        },
+        {
+          "arity": 2,
+          "body": [
+            68,
+            44,
+            68,
+            135
+          ],
+          "name": "copy"
+        },
+        {
+          "arity": 2,
+          "body": [
+            69,
+            44,
+            69,
+            153
+          ],
+          "name": "arriving"
+        },
+        {
+          "arity": 2,
+          "body": [
+            70,
+            51,
+            70,
+            91
+          ],
+          "name": "arrivingService"
+        },
+        {
+          "arity": 2,
+          "body": [
+            71,
+            47,
+            109,
+            5
+          ],
+          "name": "prepared"
+        },
+        {
+          "arity": 4,
+          "body": [
+            110,
+            62,
+            119,
+            5
+          ],
+          "name": "bind"
+        },
+        {
+          "arity": 2,
+          "body": [
+            120,
+            46,
+            120,
+            134
+          ],
+          "name": "publish"
+        },
+        {
+          "arity": 3,
+          "body": [
+            121,
+            61,
+            128,
+            5
+          ],
+          "name": "state"
+        },
+        {
+          "arity": 1,
+          "body": [
+            129,
+            35,
+            129,
+            211
+          ],
+          "name": "released"
+        },
+        {
+          "arity": 1,
+          "body": [
+            131,
+            32,
+            145,
+            5
+          ],
+          "name": "refill"
+        },
+        {
+          "arity": 2,
+          "body": [
+            146,
+            61,
+            157,
+            5
+          ],
+          "name": "reserve"
+        },
+        {
+          "arity": 3,
+          "body": [
+            158,
+            54,
+            175,
+            5
+          ],
+          "name": "move"
+        },
+        {
+          "arity": 1,
+          "body": [
+            176,
+            41,
+            183,
+            5
+          ],
+          "name": "choose"
+        },
+        {
+          "arity": 1,
+          "body": [
+            184,
+            52,
+            189,
+            5
+          ],
+          "name": "commitProjection"
+        },
+        {
+          "arity": 1,
+          "body": [
+            190,
+            40,
+            193,
+            5
+          ],
+          "name": "valid"
+        },
+        {
+          "arity": 1,
+          "body": [
+            194,
+            43,
+            194,
+            157
+          ],
+          "name": "success"
+        },
+        {
+          "arity": 1,
+          "body": [
+            195,
+            44,
+            195,
+            127
+          ],
+          "name": "finished"
+        },
+        {
+          "arity": 1,
+          "body": [
+            196,
+            33,
+            198,
+            5
+          ],
+          "name": "enabled"
+        },
+        {
+          "arity": 3,
+          "body": [
+            199,
+            59,
+            206,
+            5
+          ],
+          "name": "add"
+        },
+        {
+          "arity": 2,
+          "body": [
+            207,
+            42,
+            212,
+            5
+          ],
+          "name": "play"
+        },
+        {
+          "arity": 2,
+          "body": [
+            213,
+            44,
+            213,
+            133
+          ],
+          "name": "remove"
+        },
+        {
+          "arity": 3,
+          "body": [
+            214,
+            54,
+            214,
+            145
+          ],
+          "name": "reorder"
+        }
+      ],
+      "lambdas": [
+        [
+          154,
+          30,
+          154,
+          118
+        ]
+      ],
+      "path": "porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/QueueSession265.java",
+      "references": [],
+      "sha256": "735d68846d18c3ba7734de928349a677ff6fe5d93df6e59a808000d65e0a6d86"
+    },
+    "Review181.java": {
+      "bodies": [
+        {
+          "arity": 4,
+          "body": [
+            19,
+            59,
+            19,
+            87
+          ],
+          "name": "tr"
+        },
+        {
+          "arity": 2,
+          "body": [
+            20,
+            62,
+            20,
+            105
+          ],
+          "name": "field"
+        },
+        {
+          "arity": 2,
+          "body": [
+            21,
+            46,
+            21,
+            152
+          ],
+          "name": "named"
+        },
+        {
+          "arity": 1,
+          "body": [
+            22,
+            54,
+            46,
+            5
+          ],
+          "name": "settings"
+        },
+        {
+          "arity": 1,
+          "body": [
+            47,
+            46,
+            47,
+            198
+          ],
+          "name": "seekSeconds"
+        },
+        {
+          "arity": 2,
+          "body": [
+            48,
+            59,
+            48,
+            128
+          ],
+          "name": "seekLabel"
+        },
+        {
+          "arity": 2,
+          "body": [
+            49,
+            60,
+            49,
+            252
+          ],
+          "name": "seekSummary"
+        },
+        {
+          "arity": 2,
+          "body": [
+            50,
+            73,
+            50,
+            1298
+          ],
+          "name": "seekSlider"
+        },
+        {
+          "arity": 3,
+          "body": [
+            50,
+            534,
+            50,
+            584
+          ],
+          "name": "onProgressChanged"
+        },
+        {
+          "arity": 2,
+          "body": [
+            51,
+            83,
+            51,
+            326
+          ],
+          "name": "parent"
+        },
+        {
+          "arity": 3,
+          "body": [
+            52,
+            81,
+            60,
+            107
+          ],
+          "name": "language"
+        },
+        {
+          "arity": 4,
+          "body": [
+            61,
+            70,
+            61,
+            500
+          ],
+          "name": "control"
+        },
+        {
+          "arity": 2,
+          "body": [
+            62,
+            62,
+            62,
+            99
+          ],
+          "name": "seekTouch"
+        },
+        {
+          "arity": 2,
+          "body": [
+            64,
+            68,
+            91,
+            5
+          ],
+          "name": "seekTouchLegacy"
+        },
+        {
+          "arity": 1,
+          "body": [
+            92,
+            56,
+            92,
+            820
+          ],
+          "name": "restorePosition"
+        },
+        {
+          "arity": 0,
+          "body": [
+            93,
+            31,
+            93,
+            160
+          ],
+          "name": "latest"
+        },
+        {
+          "arity": 1,
+          "body": [
+            94,
+            62,
+            105,
+            39
+          ],
+          "name": "portraitFullscreen"
+        },
+        {
+          "arity": 2,
+          "body": [
+            106,
+            59,
+            115,
+            5
+          ],
+          "name": "shortTap"
+        },
+        {
+          "arity": 3,
+          "body": [
+            116,
+            77,
+            122,
+            5
+          ],
+          "name": "shortControls"
+        },
+        {
+          "arity": 1,
+          "body": [
+            123,
+            48,
+            133,
+            5
+          ],
+          "name": "shortOverlay"
+        },
+        {
+          "arity": 0,
+          "body": [
+            131,
+            67,
+            131,
+            648
+          ],
+          "name": "run"
+        },
+        {
+          "arity": 1,
+          "body": [
+            132,
+            175,
+            132,
+            216
+          ],
+          "name": "onViewDetachedFromWindow"
+        },
+        {
+          "arity": 3,
+          "body": [
+            136,
+            79,
+            136,
+            2215
+          ],
+          "name": "bindLike"
+        },
+        {
+          "arity": 0,
+          "body": [
+            136,
+            1777,
+            136,
+            2122
+          ],
+          "name": "onPreDraw"
+        },
+        {
+          "arity": 2,
+          "body": [
+            141,
+            31,
+            147,
+            9
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 1,
+          "body": [
+            148,
+            57,
+            148,
+            293
+          ],
+          "name": "draw"
+        },
+        {
+          "arity": 0,
+          "body": [
+            151,
+            32,
+            151,
+            81
+          ],
+          "name": "getOpacity"
+        },
+        {
+          "arity": 3,
+          "body": [
+            153,
+            65,
+            153,
+            262
+          ],
+          "name": "overlayText"
+        },
+        {
+          "arity": 3,
+          "body": [
+            154,
+            75,
+            154,
+            363
+          ],
+          "name": "overlayButton"
+        },
+        {
+          "arity": 1,
+          "body": [
+            155,
+            44,
+            155,
+            626
+          ],
+          "name": "compose"
+        }
+      ],
+      "lambdas": [
+        [
+          41,
+          43,
+          41,
+          84
+        ],
+        [
+          44,
+          53,
+          44,
+          108
+        ],
+        [
+          50,
+          910,
+          50,
+          1082
+        ],
+        [
+          50,
+          1274,
+          50,
+          1295
+        ],
+        [
+          129,
+          213,
+          129,
+          225
+        ],
+        [
+          136,
+          1380,
+          136,
+          1632
+        ],
+        [
+          155,
+          426,
+          155,
+          534
+        ]
+      ],
+      "path": "porting/source-ownership/fragments/phase5-batch8-ui/java/e/e/a/Review181.java",
+      "references": [
+        {
+          "body": [
+            59,
+            43,
+            59,
+            53
+          ],
+          "name": "recreate"
+        }
+      ],
+      "sha256": "bb0a7ea18b83f68394cb0f280d5d1e4eec83a848cd8d57324852807eb0fdb015"
+    }
+  },
+  "trace_only_unproved": []
+}

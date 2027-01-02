@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "owner": "Le/e/a/VideoTabInlineController248;",
+  "source_sha256": "c03f85e8cdc6cf549ae89c69c241008ad8aebac2fa2e387ce9c795bdc16f1b31",
+  "proof_sha256": "c58197ad74d98309bcd2285b591436198b0e84ef58a1aec3fe10b906b8b1d90e",
+  "actual_sha256": "25023eff628e168dee842d19b2ade99e612649bb8cf31d8442e86377d5104322",
+  "generated_raw_sha256": "e70c03842ea5dd87aa2579e0248ad5940a9152ba5e078ea05a5a12d25307c760",
+  "mode": "debug",
+  "methods": {
+    "acceptReturn248(Landroid/app/Activity;Landroid/content/Intent;)Z": {
+      "proof": "effects",
+      "paths": [
+        20,
+        0
+      ],
+      "actual_sha256": "053aa95001282e8ad771821f6fdb47e7e9cf781dd36b2d7710034c85115a1f9f",
+      "generated_sha256": "da136ee11dde0cac046a784dcfeff772ee6153ef53ce52737aa2041c7cb58703",
+      "source_span_sha256": "a3005750bdfb4c5d2bd8be0272c64f94003f1459562d2e7655f5cee7f80980da",
+      "source_span": "    public static boolean acceptReturn248(Activity a,Intent i){if(a==null||!\"com.sauzask.nicoid.NicoidVideoListActivity\".equals(a.getClass().getName()))return false;Return248 r=flight248;if(i==null||!i.hasExtra(\"nicoid_tab_return_nonce_248\")){if(r!=null&&a==r.controller.owner){flight248=null;MultiTabs227.MAIN.removeCallbacks(r);if(PopupReturn244.pending==r.handoff)PopupReturn244.cancel(r.handoff);}return false;}if(r!=null&&!r.accepted&&a==r.controller.owner&&i.getComponent()!=null&&\"com.sauzask.nicoid.NicoidVideoListActivity\".equals(i.getComponent().getClassName())&&a.getPackageName().equals(i.getComponent().getPackageName())&&r.nonce.equals(i.getStringExtra(\"nicoid_tab_return_nonce_248\"))&&r.valid()&&SystemClock.uptimeMillis()-r.sent<4500L)r.accepted=true;return true;}"
+    },
+    "back(Landroid/app/Activity;)Z": {
+      "proof": "loop-cut-multicatch",
+      "paths": [
+        118,
+        3772
+      ],
+      "actual_sha256": "08abfe1acfd3a57f7b0ecfe0b4a7ef315df7d0e8cf868cd5c3ab20474823878b",
+      "generated_sha256": "d1dbcbd07e2002e6e9b988209399917e6ab93058b328a0bf9192c4c055539d29",
+      "source_span_sha256": "9e61b868bacff85b8c82255151082e42ca3bc1225f6e76f6d6ef4bd4ddcf8900",
+      "source_span": "    public static boolean back(Activity a){VideoTabInlineController248 c=of(a,false);if(c==null)return false;Request pending=c.pending;if(pending!=null)PlaylistReadyD6.failed(pending);PlaylistReadyD6.close(c.active);if(c.pending!=null||c.choice!=null){c.abandonRestore248();c.cancel();return true;}if(c.switching)return true;if(c.active==null)return false;if(c.fullscreen&&c.fragment!=null){try{if(c.fullscreenInfo&&c.live()&&c.mountedVideo()&&phoneLandscape(c.fragment)&&Boolean.TRUE.equals(MultiTabs227.get(c.fragment,\"R1\"))&&Boolean.FALSE.equals(MultiTabs227.get(c.fragment,\"B0\"))){MultiTabs227.invoke(c.fragment,\"Y\",new Class[0],new Object[0]);return true;}MultiTabs227.invoke(c.fragment,\"h0\",new Class[0],new Object[0]);return true;}catch(Exception|LinkageError e){logFailure(e);c.endFullscreen();}}if(c.finishTransfer248()||c.backPlayback248())return true;SavedTabs227 d=MultiTabs227.data();SavedTabs227.Tab t=d.find(c.active.id);if(c.live()&&VideoTabPersistence248.valid(t)&&t.id.equals(c.host.currentId)&&t.videoHistory248.canGoBack()){VideoTabMenu248.previous(c.host,t);return true;}String id=c.listId;if(!c.leave())return true;SavedTabs227.Tab list=id==null?null:d.find(id);if(list!=null&&\"list\".equals(list.screen)){MultiTabs227.Host host=c.host;String key=list.id;host.currentId=key;d.selected=key;MultiTabs227.save();c.host.bar();return true;}for(Object obj:d.tabs){SavedTabs227.Tab tab=(SavedTabs227.Tab)obj;if(\"list\".equals(tab.screen)){c.host.select(tab.id);return true;}}return false;}"
+    },
+    "backPlayback248()Z": {
+      "proof": "effects-multicatch",
+      "paths": [
+        16,
+        42
+      ],
+      "actual_sha256": "3e758ce692fd3bd99c3581dfe9ea5ad862bd0a374238ab63ee8554f095924c45",
+      "generated_sha256": "bf8838a5f96b515f9b114cd15cf1bccc2c2485b719f9e346bcf1a96870e800ae",
+      "source_span_sha256": "83562aaff3c5fd72433747508fa71de92588a5abb6d3a1e79250c678026074fe",
+      "source_span": "    private boolean backPlayback248(){if(fragment==null||inlineTouchPlayer(owner)!=fragment||MultiTabs227.data().find(active.id)!=active||!active.id.equals(MultiTabs227.data().selected))return false;try{if(PlaybackTransfer221.retaining(owner))return true;String mode=android.preference.PreferenceManager.getDefaultSharedPreferences(owner).getString(\"back_playback\",\"background\");boolean bg=\"background\".equals(mode);if(!bg&&!\"popup\".equals(mode))return false;Object v=MultiTabs227.get(fragment,\"a0\");if(v==null||!PlaybackTransfer221.isPlaying(v))return false;snapshot(false);if(!PlaybackTransfer221.popup(fragment,bg)&&bg)notice(\"バックグラウンド再生に切り替えられませんでした\",\"Could not start background playback\",\"無法切換至背景播放\");return true;}catch(Exception|LinkageError e){logFailure(e);return false;}}"
+    },
+    "installReturn248(Le/e/a/VideoTabInlineController248$Return248;)Z": {
+      "proof": "loop-cut",
+      "paths": [
+        251,
+        0
+      ],
+      "actual_sha256": "723af6128811f9e6f1a7d4d747dca0df68c1ff928eea76b239ee2af6c1a0bf54",
+      "generated_sha256": "697d2d876485f657306f21da29812e150e788ff67aee795931af80872fc4d390",
+      "source_span_sha256": "fe69402e995b2ecbb5f47a926dfacb8b3fe3607ac9fb55ac872930e9e6df4690",
+      "source_span": "    private boolean installReturn248(Return248 r) throws Exception{if(TabRoutes228.foreground.get()!=owner||!r.valid())return false;Service service=r.handoff.service;if(MultiTabs227.get(service,\"e\")!=r.handoff.video||MultiTabs227.get(service,\"z\")==null||!HistoryRules.same(r.id,MultiTabs227.get(service,\"f\")))return false;SavedTabs227 data=r.data;SavedTabs227.Tab t=matchingSlot310(data,data.selected,r.id,0);if(t==null){if(r.data.tabs.size()>=64||active!=null)return false;for(Object obj:r.data.tabs)if(\"video\".equals(((SavedTabs227.Tab)obj).screen))return false;}else if(!VideoTabPersistence248.valid(t))return false;String title=t!=null&&r.id.equals(t.item)?t.label:\"\";Bundle b=r.prepared.getBundleExtra(\"infodata\");if(b!=null&&(b.get(\"videoId\")==null||HistoryRules.same(r.id,b.get(\"videoId\")))){String s=usableTitle248(r.id,b.get(\"videoTitle\"));if(s.isEmpty())s=usableTitle248(r.id,b.get(\"title\"));if(!s.isEmpty())title=s;}Request p=new Request(t,r.id,title,0,0,null,++host.generation,r.prepared.getBooleanExtra(\"isFullScreen\",false));p.returning248=r;pending=p;install(p,null);return r.handoff!=PopupReturn244.pending||r.handoff.adopted||r.handoff.target!=null;}"
+    },
+    "intent(Landroid/app/Activity;Landroid/content/Intent;)Z": {
+      "proof": "api26-effects",
+      "paths": [
+        28,
+        0
+      ],
+      "actual_sha256": "040bafd138c7045374d823e8b142dd42f5418a7af9558b3004e929e8064747b0",
+      "generated_sha256": "9a55314b934d75244a51e58577d0911e5ec9650dde9b4bdb5e2a094c6bd69875",
+      "source_span_sha256": "2eb9a7433f87e1392c7ff70dc257586a303067f4c881162edc6c5b2c2987b4d3",
+      "source_span": "    public static boolean intent(Activity a,Intent i){boolean nativeOpen=TabNativeD7.open(a,i);if(nativeOpen)return nativeOpen;if(android.os.Build.VERSION.SDK_INT<19||a==null||i==null||!\"android.intent.action.VIEW\".equals(i.getAction())||!\"com.sauzask.nicoid.NicoidVideoListActivity\".equals(a.getClass().getName()))return false;android.content.ComponentName c=i.getComponent();if(c==null||!a.getPackageName().equals(c.getPackageName()))return false;int page;if(\"com.sauzask.nicoid.NicoidVideoActivity\".equals(c.getClassName()))page=0;else if(\"com.sauzask.nicoid.NicoidVideoInfoActivity\".equals(c.getClassName()))page=1;else return false;if(i.getBooleanExtra(\"isContinuousPlay\",false)||i.getBooleanExtra(\"isBackgroundPlay\",false)||i.hasExtra(\"infodata\")||i.hasExtra(\"playlistposition\")||i.getBooleanExtra(\"isFullScreen\",false))return false;VideoTabRoute248 r=VideoTabRoute248.resolve(true,i.getDataString(),null);if(r==null)return false;VideoTabInlineController248 o=of(a,true);if(o==null||!o.live())return false;CharSequence title=i.getCharSequenceExtra(\"title\");return o.route(r.videoId,title==null?\"\":title.toString(),page,Math.max(0,i.getIntExtra(\"playposition\",0)),page==0);}"
+    },
+    "parkD7(Z)Z": {
+      "proof": "effects",
+      "paths": [
+        17,
+        0
+      ],
+      "actual_sha256": "ea9c0e1e283099063a1e784afe9413197a518c0784f61a3f3f6f4aa9bc94b792",
+      "generated_sha256": "ea593d4cc463c1dba4f088fe73e9ac2105122b3621e1f77439e67011be0ad609",
+      "source_span_sha256": "daa142dd05a2a1e74f5987a9cfd02060baa32542599b652fa2f44af8fc2e0e21",
+      "source_span": "    private boolean parkD7(boolean quiet) throws Exception{if(PlaybackTabReturn.isPassive(fragment))return false;if(!live()||!mountedVideo()||fullscreen||transferredSelection248!=null||!VideoTabPersistence248.valid(active)||MultiTabs227.data().find(active.id)!=active||activeSignedIn248!=v0.e(owner)||PlaybackTransfer221.retaining(owner))return false;Parked p=new Parked(this);if(active.videoHistory248.current().page==0){Object video=MultiTabs227.get(fragment,\"a0\");Media3VideoPlayer engine=engine248(video);if(engine==null||!engine.readyForTab248())return false;p.engine=engine;if(!TabKeepD7.park(this,owner,p,video,quiet)){quietPlayer248(video,true);MultiTabs227.invoke(video,\"pause\",new Class[0],new Object[0]);}}pageOp248(p.page,4);((View)p.frame).setVisibility(8);parked.put(p.tab.id,p);if(p.entry.page==0)PARKED_PLAYERS248.put(p.page,Boolean.TRUE);fragment=null;content=null;mount=null;return true;}"
+    },
+    "queueRequest248(Le/e/a/SavedTabs227$Tab;Ljava/lang/String;Ljava/lang/String;IILe/e/a/VideoTabMenu248;ZZ)Z": {
+      "proof": "effects",
+      "paths": [
+        296,
+        0
+      ],
+      "actual_sha256": "bcf03f76a7c4403ba6f5a5dcb4967676802a35ec8bff0dc6a4a0850e90385f3a",
+      "generated_sha256": "2cc9b5192a4538fc76af531413ad6f84f5a1d7a6334ad6be756edad4490e9b5b",
+      "source_span_sha256": "7c1226509ebdb8661234d4b9a921e55bcb0109e8d74a491c1432edaac12164cc",
+      "source_span": "    private boolean queueRequest248(SavedTabs227.Tab tab,String id,String title,int page,int start,VideoTabMenu248 jump,boolean selectionOnly,boolean full) {\n        if(!live()||switching||!VideoTabHistory248.isVideoId(id)||page<0||page>2||(tab!=null&&!VideoTabPersistence248.valid(tab)))return false;\n        if(tab==null&&MultiTabs227.data().tabs.size()>=64){notice(\"タブの上限は64個です\",\"Up to 64 tabs can be saved\",\"最多可儲存 64 個分頁\");return true;}\n        TabPreview309.park(host);cancel();final Request p=new Request(tab,id,title,page,start,jump,++host.generation,selectionOnly);\n        recordVideoOpener257(p);p.selectionOnly=full||(jump!=null&&tab!=null&&tab!=active&&jump.target()==tab.videoHistory248.current());\n        if(PlaylistReadyD6.request(p,p.tab,p.id,p.page))p.selectionOnly=true;\n        pending=p;\n        postedRequest248=new Runnable() {\n            @Override public void run() {\n                if(access$18(VideoTabInlineController248.this)==this) access$19(VideoTabInlineController248.this,null);\n                if(!access$20(VideoTabInlineController248.this,p)){\n                    access$21(VideoTabInlineController248.this,p); return;\n                }\n                try {\n                    p.warm=access$22(VideoTabInlineController248.this,p);\n                    if (p.warm==null && p.page==1) access$23(VideoTabInlineController248.this,p);\n                    else access$24(VideoTabInlineController248.this,p,null);\n                } catch(RuntimeException | LinkageError ex) {access$25(VideoTabInlineController248.this,p,ex);}\n            }\n        };\n        if(!MultiTabs227.MAIN.post(postedRequest248)){cancel();return false;}\n        SharedThumbnail319.capture(host,p);if(p.create&&p.page==1&&android.os.Looper.myLooper()==android.os.Looper.getMainLooper()&&pending==p)showLoading311();return true;\n    }"
+    },
+    "restoring248(Landroid/app/Activity;Ljava/lang/String;)Z": {
+      "proof": "api26-effects",
+      "paths": [
+        8,
+        8
+      ],
+      "actual_sha256": "31e14d8cce8980afc3254c118d4349ea7e0de176fe7bd0cbbda793a71b1e7a09",
+      "generated_sha256": "05d5998bab9e94ea7c96cb7912bdeee04980d15ee591de02981405f479f997b2",
+      "source_span_sha256": "4b1fd49255d85cfb770c3ebcacb643148afebff0a07ad01fc9094f24be5648e8",
+      "source_span": "    static boolean restoring248(Activity a,String id){if(android.os.Build.VERSION.SDK_INT<19||!\"com.sauzask.nicoid.NicoidVideoListActivity\".equals(a.getClass().getName())||!VideoTabHistory248.isTabId(id)||a.getIntent()==null||!MultiTabs227.enabled())return false;try{if(!id.equals(a.getIntent().getStringExtra(\"nicoid_restore_inline_video248\")))return false;SavedTabs227 d=MultiTabs227.data();return id.equals(d.selected)&&VideoTabPersistence248.valid(d.find(id));}catch(RuntimeException e){logFailure(e);return false;}}"
+    },
+    "resume(Le/e/a/MultiTabs227$Host;)Z": {
+      "proof": "effects",
+      "paths": [
+        13,
+        0
+      ],
+      "actual_sha256": "c52de9e5db0605345dea51b9cde7d2e037ab2fb5ddaa0d3d2233edafde07bed1",
+      "generated_sha256": "05c609c7828d9edaa4d2aa9c9c9b49d6a786bc1a3c9bf69b5f18c29fc5d19f80",
+      "source_span_sha256": "4a129b1ab4bb4eba25946a2b8037dd90e9d27e2f022c6cff0a739792e2ed30ad",
+      "source_span": "    public static boolean resume(MultiTabs227.Host h){VideoTabInlineController248 c=of(h,true);if(c==null)return false;if(!c.live()){if(c.active!=null)c.leave();return false;}c.prune248();if(c.resumeReturn248())return true;if(resumeFeed257(h,c))return true;if(c.active==null){String id=MultiTabs227.data().selected;if(h.started&&restoring248(h.a,id))return c.pending!=null||select(h,id);return false;}if(MultiTabs227.data().find(c.active.id)!=c.active){c.leave();return false;}if(c.finishTransfer248())return true;SavedTabs227 d=MultiTabs227.data();String id=c.active.id;h.currentId=id;d.selected=id;c.registerBack248();c.updateVideoTitle();h.bar();c.activateLinks();return true;}"
+    },
+    "resumeFeed257(Le/e/a/MultiTabs227$Host;Le/e/a/VideoTabInlineController248;)Z": {
+      "proof": "effects",
+      "paths": [
+        45,
+        0
+      ],
+      "actual_sha256": "c230e1a4bf82de697b0d7dcc046db06c56e443946dc24885bbf17dbf178aa5c0",
+      "generated_sha256": "63e30a12246f5315c22b740f8ba4d7330883f25422339c016eaffead38ba65fc",
+      "source_span_sha256": "cec90fb641d690c985c8984a9dbc493d307aadf56ca03aaa7741e83f1a1d796f",
+      "source_span": "    static boolean resumeFeed257(MultiTabs227.Host h,VideoTabInlineController248 c){if(!h.started)return false;Intent i=h.a.getIntent();if(i==null)return false;String id=i.getStringExtra(\"nicoid_from_report_video257\");if(id==null)return false;if(!restoring248(h.a,id)){i.removeExtra(\"nicoid_from_report_video257\");return false;}if(c.pending!=null&&c.pending.selectionOnly&&c.pending.tab!=null&&id.equals(c.pending.tab.id))return true;if((c.active!=null&&id.equals(c.active.id)&&c.pending==null)||i.getBooleanExtra(\"nicoid_report_dispatched257\",false)){i.removeExtra(\"nicoid_from_report_video257\");return false;}i.putExtra(\"nicoid_report_dispatched257\",true);boolean res=select(h,id);if(c.pending==null)i.removeExtra(\"nicoid_from_report_video257\");return res;}"
+    },
+    "resumeReturn248()Z": {
+      "proof": "effects-multicatch",
+      "paths": [
+        14,
+        56
+      ],
+      "actual_sha256": "b349cedca43e2479b15e82d495b71b4a8260363df14e255ee44a27f8b2512843",
+      "generated_sha256": "c24828c5092cb0be94e4c0a49fcaacaf69f8dd519102b18912c11d6ed6570eaf",
+      "source_span_sha256": "9de25ff90729a01751d92b743eafc84053a6066a8b496eb9733a658d3d5fe308",
+      "source_span": "    private boolean resumeReturn248(){Return248 r=flight248;if(r==null||r.controller!=this||!r.accepted)return false;flight248=null;MultiTabs227.MAIN.removeCallbacks(r);if(r.handoff!=PopupReturn244.pending)return false;try{if(r.valid()&&TabRoutes228.foreground.get()==owner&&uniqueReturnHost248(owner,owner)&&SystemClock.uptimeMillis()-r.sent<4500L){if(installReturn248(r))return true;PlaybackNavigation114.launchNative248(r.handoff.service,r.prepared);return false;}}catch(Exception|LinkageError e){logFailure(e);}if(r.handoff==PopupReturn244.pending)PopupReturn244.cancel(r.handoff);return false;}"
+    },
+    "retainedReturn248(Landroid/app/Service;Landroid/content/Intent;Landroid/app/Activity;)Z": {
+      "proof": "api26-effects-multicatch",
+      "paths": [
+        272,
+        12784
+      ],
+      "actual_sha256": "450c46ce770d5b4f93ce754dbc70f4351a67b1c3345281f4da18f560d8657d97",
+      "generated_sha256": "cde1d09fcd9d16354958016632e17d855fd9790f210f9b580afb7bfc27d0dfe2",
+      "source_span_sha256": "5f07e78f9db037475f91bf5fd827a661c46c3e73a6ca3f7511489212a6836da8",
+      "source_span": "    private static boolean retainedReturn248(Service service,Intent i,Activity a){if(android.os.Build.VERSION.SDK_INT<19||service==null||i==null||android.os.Looper.myLooper()!=android.os.Looper.getMainLooper())return false;PopupReturn244.Pending p=PopupReturn244.pending;if(p==null||p.service!=service||p.video==null||p.token<=0||i.getLongExtra(\"nicoid_popup_return_244\",-1L)!=p.token||!\"android.intent.action.VIEW\".equals(i.getAction())||i.getComponent()==null||!\"com.sauzask.nicoid.NicoidVideoActivity\".equals(i.getComponent().getClassName())||!service.getPackageName().equals(i.getComponent().getPackageName())||i.getBooleanExtra(\"isContinuousPlay\",false)||i.hasExtra(\"nicoid_tab_queue\")||i.getBooleanExtra(\"isBackgroundPlay\",false))return false;Return248 r=null;try{VideoTabRoute248 route=VideoTabRoute248.resolve(true,i.getDataString(),null);if(route==null||!VideoTabHistory248.isVideoId(route.videoId)||!HistoryRules.same(route.videoId,MultiTabs227.get(service,\"f\"))||MultiTabs227.get(service,\"e\")!=p.video||MultiTabs227.get(service,\"z\")==null)return false;if(a==null)a=(Activity)TabRoutes228.foreground.get();Activity launch=a==null?(Activity)PlaybackNavigation114.last.get():a;Activity host=a!=null&&\"com.sauzask.nicoid.NicoidVideoListActivity\".equals(a.getClass().getName())?a:(Activity)MultiTabs227.listHost.get();if(host!=a&&!uniqueReturnHost248(host,launch))return false;VideoTabInlineController248 c=of(host,true);if(c==null||c.acquiring248!=null||c.choice!=null||!c.host.started)return false;if(flight248!=null)return flight248.handoff==p;r=new Return248(c,p,i,route.videoId);if(!r.valid())return false;if(host==a)return c.installReturn248(r);Intent launchIntent=new Intent(launch,host.getClass());launchIntent.putExtra(\"nicoid_tab_return_nonce_248\",r.nonce);launchIntent.addFlags(0x20070000);flight248=r;if(!MultiTabs227.MAIN.postDelayed(r,4500L)){flight248=null;return false;}launch.startActivity(launchIntent);return true;}catch(Exception|LinkageError e){if(flight248==r&&r!=null){flight248=null;MultiTabs227.MAIN.removeCallbacks(r);}logFailure(e);return p!=PopupReturn244.pending||p.adopted||p.target!=null;}}"
+    },
+    "route(Ljava/lang/String;Ljava/lang/String;IIZ)Z": {
+      "proof": "effects",
+      "paths": [
+        26,
+        0
+      ],
+      "actual_sha256": "d58cc066cdb1727f8d7dd28d94d6939bf1541134ab5167aca92315f19b9eb954",
+      "generated_sha256": "9cd21d41caf70d629a04913905a284958fc1fa2595f14298f1894c8fc00edbab",
+      "source_span_sha256": "3e7145c79b61963ef648401f6005071ed8a8805d8e5843309a55cd78abc4dc80",
+      "source_span": "    private boolean route(final String id, final String title, final int page, final int start, boolean wantFull) {\n        if(!live()||switching||!VideoTabHistory248.isVideoId(id)||page<0||page>2)return false;\n        String mode=VideoTabLinkSettings248.read(owner);if(\"legacy\".equals(mode))return false;\n        final boolean full=wantFull&&page==0&&consumeFullscreenChoice();\n        if(!\"ask\".equals(mode)||!mountedVideo())return openSlot(\"new\".equals(mode),id,title,page,start,full);\n        if(choice!=null&&choice.isShowing())return true;cancel();\n        final SavedTabs227 source = MultiTabs227.data();\n        final int generation = ++host.generation;\n        final Object token = selection;\n        final String sourceTab = host.currentId;\n        AlertDialog.Builder builder=UiDialogs.builder(owner).setTitle(VideoTabLinkSettings248.title(owner));\n        String[] options=VideoTabLinkSettings248.options(owner,false);\n        choice=builder.setItems(options,new DialogInterface.OnClickListener() {\n            @Override public void onClick(DialogInterface dialog, int which) {\n                if (dialog != access$13(VideoTabInlineController248.this) || (which != 0 && which != 1)) return;\n                access$14(VideoTabInlineController248.this,null);\n                if (!access$6(VideoTabInlineController248.this) || access$7(VideoTabInlineController248.this) ||\n                    source != MultiTabs227.data() || token != access$15(VideoTabInlineController248.this) ||\n                    generation != access$4(VideoTabInlineController248.this).generation ||\n                    !access$9(sourceTab,access$4(VideoTabInlineController248.this).currentId) ||\n                    !access$16(VideoTabInlineController248.this) ||\n                    !\"ask\".equals(VideoTabLinkSettings248.read(access$5(VideoTabInlineController248.this)))) return;\n                access$17(VideoTabInlineController248.this,which==1,id,title,page,start,full);\n            }\n        }).setNegativeButton(android.R.string.cancel,null).create();\n        choice.setOnDismissListener(new DialogInterface.OnDismissListener() {\n            @Override public void onDismiss(DialogInterface dialog) {\n                if (access$13(VideoTabInlineController248.this)==dialog) access$14(VideoTabInlineController248.this,null);\n            }\n        });\n        AlertDialog dialog=choice;dialog.show();UiDialogs.glassDialog18(dialog);return true;\n    }"
+    },
+    "select(Le/e/a/MultiTabs227$Host;Ljava/lang/String;)Z": {
+      "proof": "api26-effects",
+      "paths": [
+        114,
+        0
+      ],
+      "actual_sha256": "9e2a8665b175688ac3be7253fcb50def869d89a0f821630698f194d9b720e760",
+      "generated_sha256": "6bbb168be17ce234b1edadb4dceca2719ce33d869fa0b7aa43faa08476c0fccb",
+      "source_span_sha256": "bd655877ed45808e65e9775861c9a1dc262d0dbf5b12694338957b0827c10e83",
+      "source_span": "    public static boolean select(MultiTabs227.Host h,String id){if(id==null)return false;SavedTabs227.Tab t=MultiTabs227.data().find(id);boolean valid=VideoTabPersistence248.valid(t);VideoTabInlineController248 c=of(h,valid);if(t==null)return false;PlaylistReadyD6.selecting(id);if(valid&&(c==null||!c.live())){if(fromFeed257(h,t))return true;if(h!=null&&h.currentId!=null&&MultiTabs227.data().find(h.currentId)!=null){MultiTabs227.data().selected=h.currentId;MultiTabs227.save();if(android.os.Build.VERSION.SDK_INT>=19)h.bar();}return true;}if(c==null)return false;if(c.switching)return true;if(valid&&c.pending!=null&&!c.pending.create&&c.pending.tab==t&&c.pending.selectionOnly&&c.current(c.pending))return true;c.cancel();if(valid){if(t==c.active)return true;VideoTabHistory248.Entry e=t.videoHistory248.current();c.requestSelection248(t,e);return true;}if(c.active==null){if(id.equals(h.currentId)&&restoring248(h.a,MultiTabs227.data().selected)){MultiTabs227.data().selected=id;MultiTabs227.save();h.bar();return true;}return false;}String list=c.listId;if(!c.leaveD7(true,true))return true;if(!id.equals(list))return false;MultiTabs227.data().selected=id;MultiTabs227.save();h.bar();return true;}"
+    },
+    "show248(Le/e/a/VideoTabInlineController248$Parked;)V": {
+      "proof": "loop-cut",
+      "paths": [
+        8,
+        0
+      ],
+      "actual_sha256": "14fa94251fe80e6be753dc6f3f5c880bd91a640aa9f3d61e79228869b6908b19",
+      "generated_sha256": "1ec822dc61f17048329a97215a5cfab38f5037f33850a90ac0938cde8fc4893b",
+      "source_span_sha256": "a5e9dbbaa2812eedca2f3be1acb5b4748b238d7c1a7f4e3643d5bce71ca8279e",
+      "source_span": "    private void show248(Parked p) throws Exception{if(!valid248(p))throw new IllegalStateException(\"Stale tab surface\");if(content!=null&&content!=p.frame&&content.getChildCount()==0)column248.removeView(content);TabKeepD7.shown(p);parked.remove(p.tab.id);content=p.frame;mount=new VideoTabFragmentMount248(owner,content);while(column248.indexOfChild(content)>0)column248.bringChildToFront(column248.getChildAt(0));column248.bringChildToFront(InfoSplitLayout265.row(infoPlay));pageOp248(p.page,5);if(p.entry.page==0)PARKED_PLAYERS248.remove(p.page);((View)content).setVisibility(0);}"
+    },
+    "transferred248(Landroid/app/Activity;Ljava/lang/Object;)Z": {
+      "proof": "effects-multicatch",
+      "paths": [
+        12,
+        40
+      ],
+      "actual_sha256": "cedd3b7deffc6678695f97b49af8cd33d882f620b583813d9dc8b6e00c8fe43d",
+      "generated_sha256": "1debdf5210a711bcee830da9758643cb17a66217d4d33b29f44dbc901412f40a",
+      "source_span_sha256": "e9125bc3369cd5690cb6a385f1b0f1798adbaf5e944f62c873e4dccbbb9c4ceb",
+      "source_span": "    public static boolean transferred248(Activity a,Object f){if(a==null||!\"com.sauzask.nicoid.NicoidVideoListActivity\".equals(a.getClass().getName())||!inlinePlayer(f))return false;try{VideoTabInlineController248 c=of(a,false);if(c==null||!c.live()||c.fragment!=f||c.active==null||c.selection==null||c.active!=MultiTabs227.data().find(c.active.id)||!c.active.id.equals(c.host.currentId))return true;c.transferredSelection248=c.selection;if(TabRoutes228.foreground.get()==a)c.finishTransfer248();}catch(RuntimeException|LinkageError e){logFailure(e);}return true;}"
+    }
+  },
+  "remaining": [
+    "install",
+    "leaveD7",
+    "park248",
+    "quietD7"
+  ],
+  "total_paths": [
+    1258,
+    16702
+  ],
+  "runtime_donor": false
+}

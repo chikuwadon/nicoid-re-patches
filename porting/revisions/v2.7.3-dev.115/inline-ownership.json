@@ -1,0 +1,530 @@
+{
+  "accepted_candidate": "ef96d00e60f4644082ebe304317533584e06bcfc2bea6cd1077fb0b3d749780c",
+  "bindings": {
+    "direct": {
+      "MultiTabs227->data()Le/e/a/SavedTabs227;": "9af645df9d7f6d397500275eb0f372cee0172806374468d08e7322c493d7086d",
+      "PlaybackNavigation114->launchNative248(Landroid/app/Service;Landroid/content/Intent;)V": "9715669483fbdef3d761152e78455420e5ed27bbba9375c6f18e27658f3d13e5",
+      "PopupReturn244->cancel(Le/e/a/PopupReturn244$Pending;)V": "574aa04bc0bfff10b88f7b42a769f6f9d77b8e535777f46dd4118a523680d401",
+      "SavedTabs227->find(Ljava/lang/String;)Le/e/a/SavedTabs227$Tab;": "bcc6011c2152a4057ec401e2ecdc5ab6fadad09c9c26321a4b6a16b6b126523a",
+      "UiDialogs->access$000(Landroid/view/View;IZ)V": "8b9fac56cb33b4626c8d974674c085f4ed421e68f8907e1b823bad248ec03156",
+      "UiDialogs->inputs(Landroid/view/View;IZ)V": "52a5af13fdac0eca48aaa85acf7450c67bbad9a21cd4c848a00a5a48c4af5c41",
+      "VideoDescriptionLinks248->activate(Landroid/widget/TextView;)V": "5e36281216e79cabecc83e5930edcaa09fe32c7ea68cb139b7676b736450015e",
+      "VideoTabHistory248->current()Le/e/a/VideoTabHistory248$Entry;": "9a5c39bfb32bd76659d30743befaed7652be201904e2ca43418374ebe7d24091",
+      "VideoTabInlineController248$Return248->valid()Z": "938ee365abda76b83c50b2a9d063be7a19d3414503adbbc9ffa36395939d4675",
+      "VideoTabInlineController248->access$0(Le/e/a/VideoTabInlineController248;)Le/e/a/SavedTabs227$Tab;": "e3d12a0e2a6ef7b23b6a615480a460be4e0b021fbb447b1a043067bf02e36f9f",
+      "VideoTabInlineController248->access$1(Le/e/a/VideoTabInlineController248;)Landroid/widget/FrameLayout;": "62e557d5e5b9b777125bbe8e3d924b0fc5e2020e9b149dcdff7937cce861d39d",
+      "VideoTabInlineController248->access$10()Le/e/a/VideoTabInlineController248$Return248;": "6bed1d117876f2b8724c56ef33f2b4b310c59d44f596c3ef5bc44d9616036e78",
+      "VideoTabInlineController248->access$11(Le/e/a/VideoTabInlineController248$Return248;)V": "34108cf24f80c6e3849c9f811a8d615326a6925997b389967128b870cabfa87e",
+      "VideoTabInlineController248->access$12(Ljava/lang/Throwable;)V": "94c752d7abf69845e40191ea2cdb12a063b336786d4d70862ea0cc2e8563545b",
+      "VideoTabInlineController248->access$13(Le/e/a/VideoTabInlineController248;)Landroid/app/AlertDialog;": "730fdc4983eb85a0e0dfd66eb1a346ed3185d9010db22ffaddf0efd0d3b4988e",
+      "VideoTabInlineController248->access$14(Le/e/a/VideoTabInlineController248;Landroid/app/AlertDialog;)V": "8baec1cc20e1e441f826f12abda63ad3907ce038bea05dd59d28f8e4e16b4501",
+      "VideoTabInlineController248->access$15(Le/e/a/VideoTabInlineController248;)Ljava/lang/Object;": "94b620c7d0b1896d9526298e7ab8ca1265905d02c56e55655014ad142a3aad6b",
+      "VideoTabInlineController248->access$16(Le/e/a/VideoTabInlineController248;)Z": "b6bc50e7fdb7c65ccf590e0779d058be52aa39ec4f73dc5e57b09b9b6f90507c",
+      "VideoTabInlineController248->access$17(Le/e/a/VideoTabInlineController248;ZLjava/lang/String;Ljava/lang/String;IIZ)Z": "4acdd8f472e2fcea8b9f80392936352a2554ae2ed5e707e28b65ff7506a3455c",
+      "VideoTabInlineController248->access$18(Le/e/a/VideoTabInlineController248;)Ljava/lang/Runnable;": "367dc265f137837d400106925a482aaa6175f2f9476fa29dc4a5635224e2e8c6",
+      "VideoTabInlineController248->access$19(Le/e/a/VideoTabInlineController248;Ljava/lang/Runnable;)V": "25a6f923d3dad6538fc400ccf60a63d16134974c1dded097bc34e8aad2cbec0e",
+      "VideoTabInlineController248->access$2(Le/e/a/VideoTabInlineController248;)Ljava/lang/Object;": "352924771e8cd593db1cf8f39180d284cb56a81d5f191e8a10e1901c4a5ce4a5",
+      "VideoTabInlineController248->access$20(Le/e/a/VideoTabInlineController248;Le/e/a/VideoTabInlineController248$Request;)Z": "144f6cbd7067eb3e4391b82ac1fa258dfe553832594c25850e1065b57cff4992",
+      "VideoTabInlineController248->access$21(Le/e/a/VideoTabInlineController248;Le/e/a/VideoTabInlineController248$Request;)V": "5ae5902fef61c14b814f7c7992c7d674f51f5f03b131046a91725c8c22963242",
+      "VideoTabInlineController248->access$22(Le/e/a/VideoTabInlineController248;Le/e/a/VideoTabInlineController248$Request;)Le/e/a/VideoTabInlineController248$Parked;": "4ec4b3fec2c0b146add2736b09b3358d671eaf401a22c42535e51f49bed37944",
+      "VideoTabInlineController248->access$23(Le/e/a/VideoTabInlineController248;Le/e/a/VideoTabInlineController248$Request;)V": "b3befaf37d3efd407e794eade902bc541658b6e8e6adffaa0bd4dc588d590210",
+      "VideoTabInlineController248->access$24(Le/e/a/VideoTabInlineController248;Le/e/a/VideoTabInlineController248$Request;Landroid/os/Bundle;)V": "c4cb8f53fd7bcd86ca74391eba75696e7f0ce3480ce7e482884e04810931798d",
+      "VideoTabInlineController248->access$25(Le/e/a/VideoTabInlineController248;Le/e/a/VideoTabInlineController248$Request;Ljava/lang/Throwable;)V": "3882262e7c6083cef81367607f4937258e1783283dba298bf5f8a5112f1764f8",
+      "VideoTabInlineController248->access$28(Le/e/a/VideoTabInlineController248;)Landroid/widget/Button;": "157f06007020cc7acb541c82c4711942708c8d0863b65ae713a950bc1abbbd48",
+      "VideoTabInlineController248->access$29(Le/e/a/VideoTabInlineController248;Le/e/a/SavedTabs227$Tab;Ljava/lang/String;Ljava/lang/String;IILe/e/a/VideoTabMenu248;)Z": "af505d5f80c4158e99bdbe2f5107ae454b080cde4c1d16ff080f9e46ca92e6dd",
+      "VideoTabInlineController248->access$3(Le/e/a/VideoTabInlineController248;)Z": "42d4d59dbfd13732f550a53adbe48404aae57e0a483b93a763fd1a06b0412c78",
+      "VideoTabInlineController248->access$4(Le/e/a/VideoTabInlineController248;)Le/e/a/MultiTabs227$Host;": "29c89b133a7adaa8b998456f14f32c381b762dfb832fb65b93a8907a0c36110d",
+      "VideoTabInlineController248->access$5(Le/e/a/VideoTabInlineController248;)Landroid/app/Activity;": "26a3d8a128b62cc854a512b2657e542a01d421d15b4c4dec54381194e1dff56a",
+      "VideoTabInlineController248->access$6(Le/e/a/VideoTabInlineController248;)Z": "2573f66f932a27958d0e8751461c29c0a79837da88b9f35c183c3b8cb69f3b0d",
+      "VideoTabInlineController248->access$7(Le/e/a/VideoTabInlineController248;)Z": "aa91080dca5305cdd9216242003b3016c342e23db85ea728c26b0c0f934630a0",
+      "VideoTabInlineController248->access$8(Le/e/a/VideoTabInlineController248;)Le/e/a/VideoTabInlineController248$Request;": "29004f91dcc0d2917ff206776696cd74123144789edd4e037a3a2a4c7f6f89d0",
+      "VideoTabInlineController248->access$9(Ljava/lang/String;Ljava/lang/String;)Z": "93a74ec7d7e973b3b1c4e4943b122e91c3a591731ec7f533646cab13a21d6756",
+      "VideoTabInlineController248->bindDescription(Landroid/app/Activity;Landroid/widget/TextView;)V": "342fcdde4ec56f9e3d2861777d8b8f9e805e9924d9d363c9680ada7602d647b9",
+      "VideoTabInlineController248->ensureArea()V": "a6d3ae65c2f2077fc0ea3ed2ec897de2d52da07c07301a30c2ce8a26dac730be",
+      "VideoTabInlineController248->queueRequest248(Le/e/a/SavedTabs227$Tab;Ljava/lang/String;Ljava/lang/String;IILe/e/a/VideoTabMenu248;ZZ)Z": "bcf03f76a7c4403ba6f5a5dcb4967676802a35ec8bff0dc6a4a0850e90385f3a",
+      "VideoTabInlineController248->route(Ljava/lang/String;Ljava/lang/String;IIZ)Z": "d58cc066cdb1727f8d7dd28d94d6939bf1541134ab5167aca92315f19b9eb954",
+      "VideoTabLinkSettings248->read(Landroid/content/Context;)Ljava/lang/String;": "f8fffe2c35e22be226fdcf8ec6bc722440605c61ee6eeabee1876e60214c1416",
+      "VideoTabPersistence248->create(Ljava/lang/String;Ljava/lang/String;I)Le/e/a/SavedTabs227$Tab;": "fd2624b7d910a6601641712d55a5fc807ffefb387e5f0bb628890ce12a4089cb",
+      "VideoTabPersistence248->valid(Le/e/a/SavedTabs227$Tab;)Z": "2070350cc7308989e32d920c1ff4fee986f8323ac65054edb018eccc3a3c61a4"
+    },
+    "not_directly_defined_in_helper": []
+  },
+  "classes": {
+    "e/e/a/VideoTabInlineController248$1.class": "6d20e4ae51fcd8071581384bab3a535db5910c060422f70cf98d2360edcb1449",
+    "e/e/a/VideoTabInlineController248$2.class": "e09c782c179f0d40313a4ac6e6c9cebf4573b5b934e56938a0022973cc136d55",
+    "e/e/a/VideoTabInlineController248$3.class": "eb72c9f427b36f76c5e6c1f0a1786778bb4a773703b5602d93289f5167afd695",
+    "e/e/a/VideoTabInlineController248$4.class": "c5214bed39fae8c9c44d09b4e27cdff4dd59adfc6969201199e20f462f71fd73",
+    "e/e/a/VideoTabInlineController248$5.class": "c1c31ff2dbab8806d4f31a14603f233ba233859cbb2772d47f5fd7fc40bd2d00",
+    "e/e/a/VideoTabInlineController248$Parked.class": "f455e01a81be5873d6bc692d14d51101b5d275d29afb7ffc103be046b1c07e34",
+    "e/e/a/VideoTabInlineController248$Request.class": "c8e535041fc18a82fa31be57cf3abddf3ec3bc66f2b7b37205498e7fad675a40",
+    "e/e/a/VideoTabInlineController248$Return248.class": "4fdb0fc121d31ea45900c51bab44ba6064f278e2dfe523147b688d6a74fae43c",
+    "e/e/a/VideoTabInlineController248.class": "9f8072382bbfaa83e1d12d698fd56e329714b8540c503b0c5a1cb0562e9c427f"
+  },
+  "coverage": {
+    "caught_paths": 40,
+    "new_complete": 7,
+    "new_methods": 16,
+    "normal_paths": 64,
+    "prior_complete": 2,
+    "prior_methods": 2
+  },
+  "dex_sha256": "9cc3dfd398f301b4020e485ad839dced4e0e6add6de5af39a1e857fd072ce4ba",
+  "dialog_classes": [
+    "e/e/a/UiDialogs$1.class",
+    "e/e/a/UiDialogs.class"
+  ],
+  "dialog_generated_inventory": [
+    "UiDialogs$1.smali",
+    "UiDialogs.smali"
+  ],
+  "generated": {
+    "VideoTabInlineController248$1.smali": "637702afb03e5e2a0493d7366adefea564ea00a2889bdec97274a01f26c02d1a",
+    "VideoTabInlineController248$2.smali": "e82caedbeb3fa71609640e5ace1f0da97bf334944f37407b351d9802bb6dfc7e",
+    "VideoTabInlineController248$3.smali": "6c0e36517d5f335159ee797b1a547145f9d9aba52d327ec02a72922ef6bec946",
+    "VideoTabInlineController248$4.smali": "a32c1d3a737b39ab472f924349e6d8e17f8c82fdf90c8a07127331beacedf6f4",
+    "VideoTabInlineController248$5.smali": "03590c9d6fb1d702ace868744eda6b7623edef757189903d2cabe39432bbc3a9",
+    "VideoTabInlineController248$Parked.smali": "2c5908f0948caf954ed8f679d1b13b4696b243dba0e020f9c9759e3def5da70c",
+    "VideoTabInlineController248$Request.smali": "7b7d005eb329f207d4ddb338c40db28e9e77da60e993cda849cd8bb777024fcd",
+    "VideoTabInlineController248$Return248.smali": "940c2d121e184fdef315a9e2524873d4088c40582a57eead337a802916b53a38",
+    "VideoTabInlineController248.smali": "88be67f2eb9eb50ac4227997b45b65deeb5309602bd3f944a8854b86ad5770db"
+  },
+  "historical_dialog_source": {
+    "path": "extensions/extension/src/main/java/e/e/a/UiDialogs.java",
+    "sha256": "7633cc70b4af68630fb1e1c17d4db545d497ea166af4a30ac1e0ea547d972bb6"
+  },
+  "no_runtime_donor": true,
+  "owner_sha256": {
+    "UiDialogs": "3c20d5d8a6801df03391c39ff9f9266b09535254ec89ab2264f24ad1e0fdabe0",
+    "VideoTabInlineController248": "25023eff628e168dee842d19b2ade99e612649bb8cf31d8442e86377d5104322"
+  },
+  "owners": {
+    "UiDialogs$1": {
+      "actual_count": 3,
+      "actual_sha256": "4e263a275e5545ae2536bf672b9d73ad4001631a7d36c62256f6628d15a83cc7",
+      "complete": true,
+      "generated_sha256": "7489fbf4b4fbc019f727649ff3edf3d1451cbd8c1509c20c6e2c454523b64fa7",
+      "generated_type": "UiDialogs$1",
+      "methods": {
+        "<init>(IZ)V": {
+          "actual_sha256": "3cc400bd0bda6cdf8a59755188395719cbd44f499def88a7a5059b021d926264",
+          "generated_sha256": "3cbd826c3462c79254f3f7b860fbaf04c7da3cf37552a83bd983c7f4139d3e24",
+          "mode": "line-only",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onScroll(Landroid/widget/AbsListView;III)V": {
+          "actual_sha256": "0f51b8ef99027a035f623c98cacf171227af216ecb20fbd43be5f7b6dab12b83",
+          "generated_sha256": "0b589882c24520cff2192a057ec8d564f6ab766e863800968729a0626ccd3010",
+          "mode": "line-only",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onScrollStateChanged(Landroid/widget/AbsListView;I)V": {
+          "actual_sha256": "5c8191897572a1f495de1b1f31ad5770379ed9d92515509bbafa8417d332cb5a",
+          "generated_sha256": "656e095839d58c769a7e945e559ee83e7deb097573b649fb032edc71045416a8",
+          "mode": "line-only",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      },
+      "prior": false,
+      "public_sha256": "4e263a275e5545ae2536bf672b9d73ad4001631a7d36c62256f6628d15a83cc7"
+    },
+    "VideoTabInlineController248$1": {
+      "actual_count": 2,
+      "actual_sha256": "8decd50ad41262e1d1ad7eaf9e74243e1c373d805e471719c8f242a5764d1ec5",
+      "complete": true,
+      "generated_sha256": "637702afb03e5e2a0493d7366adefea564ea00a2889bdec97274a01f26c02d1a",
+      "generated_type": "VideoTabInlineController248$1",
+      "methods": {
+        "<init>(Le/e/a/VideoTabInlineController248;Le/e/a/SavedTabs227;Ljava/lang/Object;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZ)V": {
+          "actual_sha256": "5844196b08930dd6be26a60a355be0ecbee360ea7c0d09d51267480933c7f361",
+          "generated_sha256": "960626056c7521bfaa31f95372a2fc074144c9474f96589bacf209f99b8d5b54",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onClick(Landroid/content/DialogInterface;I)V": {
+          "actual_sha256": "0017f98da0f84a225ab88fb6f8ad288508c5b20d7290ed74ee664ef7f8d781d3",
+          "generated_sha256": "5d2a3bec7e252f929d8ed59340b54a1037593b2f505ae2ba8376005ea4893674",
+          "mode": "effects",
+          "paths": [
+            22,
+            0
+          ]
+        }
+      },
+      "prior": false,
+      "public_sha256": "8decd50ad41262e1d1ad7eaf9e74243e1c373d805e471719c8f242a5764d1ec5"
+    },
+    "VideoTabInlineController248$2": {
+      "actual_count": 2,
+      "actual_sha256": "b13011976e5b1b5784f7417d844cb51c08b7fcd4e89a1464ecb93f6c2e8e6d08",
+      "complete": true,
+      "generated_sha256": "e82caedbeb3fa71609640e5ace1f0da97bf334944f37407b351d9802bb6dfc7e",
+      "generated_type": "VideoTabInlineController248$2",
+      "methods": {
+        "<init>(Le/e/a/VideoTabInlineController248;)V": {
+          "actual_sha256": "019ce76e629ed743bf2e30d349be4854a71e7f9c4cc53ec14ba6634298c943e2",
+          "generated_sha256": "eb5b00d33767330ad06c4a097ec59a23ed3d0329d9de7fbfe863eb19ec577220",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onDismiss(Landroid/content/DialogInterface;)V": {
+          "actual_sha256": "5158ee280e32aecd1931946dcc6991660acace8f553d22089829aae5e4869ef9",
+          "generated_sha256": "f7883007bfc44f2b4c97a9c9ba39383516690202806759500b30ac73d9419698",
+          "mode": "effects",
+          "paths": [
+            2,
+            0
+          ]
+        }
+      },
+      "prior": false,
+      "public_sha256": "b13011976e5b1b5784f7417d844cb51c08b7fcd4e89a1464ecb93f6c2e8e6d08"
+    },
+    "VideoTabInlineController248$3": {
+      "actual_count": 2,
+      "actual_sha256": "99d86fbe81f11010bea6e94d5d4984eee90c4ecc2f3c68b977815a399d5dbbd5",
+      "complete": true,
+      "generated_sha256": "6c0e36517d5f335159ee797b1a547145f9d9aba52d327ec02a72922ef6bec946",
+      "generated_type": "VideoTabInlineController248$3",
+      "methods": {
+        "<init>(Le/e/a/VideoTabInlineController248;Le/e/a/VideoTabInlineController248$Request;)V": {
+          "actual_sha256": "90e1e42204af960e4392b8cbe24003e86e17a1c8edcfa2ff4b8e219a4707613b",
+          "generated_sha256": "d3c98f52741544ba531c4821998fee3a463266ffce6fc7dc8f826f323de75cf1",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "run()V": {
+          "actual_sha256": "ef3400444bc0682d7627b48b71fdef2a6cf8bc4e79164902d7f9fca4b8804b88",
+          "generated_sha256": "dffbd1a22a4561adc186adf8c26e2af2c5d60c4e281e2cff4f7c30bd700844ec",
+          "mode": "immutable-capture-effects-dual-catch",
+          "paths": [
+            8,
+            28
+          ]
+        }
+      },
+      "prior": false,
+      "public_sha256": "99d86fbe81f11010bea6e94d5d4984eee90c4ecc2f3c68b977815a399d5dbbd5"
+    },
+    "VideoTabInlineController248$5": {
+      "actual_count": 2,
+      "actual_sha256": "f61b0063e714a54074c6acc2a9afdd6dbdb92e6ba54b6a9d6cedafb8b3d9bb90",
+      "complete": true,
+      "generated_sha256": "a32c1d3a737b39ab472f924349e6d8e17f8c82fdf90c8a07127331beacedf6f4",
+      "generated_type": "VideoTabInlineController248$4",
+      "methods": {
+        "<init>(Le/e/a/VideoTabInlineController248;)V": {
+          "actual_sha256": "5bedce27ecf5d7bb8e95c7316d2ee35711be3afb8acbbd42101112d05809df1b",
+          "generated_sha256": "81fa1ea9bb2016bd57bcbefbf8c0a86c4aae97324938062eaf64919cf713585c",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onClick(Landroid/view/View;)V": {
+          "actual_sha256": "b97fef59453b19ed7bf4eeacb49ba6e51b50539227b4465ba9f9f7ae9ce9876d",
+          "generated_sha256": "cf3ff1d3246238ba387af819f9254c9613a917f9c4cd0c3bb9a967bf8f1f056e",
+          "mode": "immutable-capture-effects",
+          "paths": [
+            10,
+            0
+          ]
+        }
+      },
+      "prior": false,
+      "public_sha256": "f61b0063e714a54074c6acc2a9afdd6dbdb92e6ba54b6a9d6cedafb8b3d9bb90"
+    },
+    "VideoTabInlineController248$6": {
+      "actual_count": 2,
+      "actual_sha256": "925fb3eb908c36e2dae446718ff70bcbf535a9b666b0fd059072f2afbfc959a3",
+      "complete": true,
+      "generated_sha256": "03590c9d6fb1d702ace868744eda6b7623edef757189903d2cabe39432bbc3a9",
+      "generated_type": "VideoTabInlineController248$5",
+      "methods": {
+        "<init>(Landroid/widget/TextView;)V": {
+          "actual_sha256": "ff840ad27f01c1f0238e4909f4268f00bd601f89af12be24408119c419861b20",
+          "generated_sha256": "d36fdb8bc31f15b12b6ebc5dac5c5c210a5fc54b455c4c6fbbcebb0ea500c186",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "run()V": {
+          "actual_sha256": "bd4f351ea026a38d2ace0e45e3d7d85410dcd52dca99fbefd27fde412de3c5cc",
+          "generated_sha256": "dcd4d2e35f8760161a75133321741f0f2066f251217bcce7f43a9e0099172bc5",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        }
+      },
+      "prior": false,
+      "public_sha256": "925fb3eb908c36e2dae446718ff70bcbf535a9b666b0fd059072f2afbfc959a3"
+    },
+    "VideoTabInlineController248$Parked": {
+      "actual_count": 1,
+      "actual_sha256": "3d5e2ce162223b6d41bdcde8af4c8c5c7eb9df5aa10ef40a173dffea4a85fc29",
+      "complete": true,
+      "generated_sha256": "2c5908f0948caf954ed8f679d1b13b4696b243dba0e020f9c9759e3def5da70c",
+      "generated_type": "VideoTabInlineController248$Parked",
+      "methods": {
+        "<init>(Le/e/a/VideoTabInlineController248;)V": {
+          "actual_sha256": "6034f12e7bc0463bfc61116b0943b9e3758b719fb5f4459ae927c0af2198524b",
+          "generated_sha256": "77bedf95b2513ba3d43e5e2412ea8e8e831d097cc71670f50ae1db9d98a5e679",
+          "mode": "prior-initialized-final",
+          "paths": [
+            1,
+            0
+          ]
+        }
+      },
+      "prior": true,
+      "public_sha256": "3d5e2ce162223b6d41bdcde8af4c8c5c7eb9df5aa10ef40a173dffea4a85fc29"
+    },
+    "VideoTabInlineController248$Request": {
+      "actual_count": 1,
+      "actual_sha256": "f8139fc3a98eb32d67e79387effdf29ea9cac522a6734a67a29fc9b2890b65ff",
+      "complete": true,
+      "generated_sha256": "7b7d005eb329f207d4ddb338c40db28e9e77da60e993cda849cd8bb777024fcd",
+      "generated_type": "VideoTabInlineController248$Request",
+      "methods": {
+        "<init>(Le/e/a/SavedTabs227$Tab;Ljava/lang/String;Ljava/lang/String;IILe/e/a/VideoTabMenu248;IZ)V": {
+          "actual_sha256": "6d7aa49036026ddd85c6bcd7be5e7197bf17dc13318feb0505b1847b109df9cb",
+          "generated_sha256": "4d46e63a26fbb5a695abe692535e831d8af064662b2c56163b13130fecd49935",
+          "mode": "prior-initialized-final",
+          "paths": [
+            6,
+            0
+          ]
+        }
+      },
+      "prior": true,
+      "public_sha256": "f8139fc3a98eb32d67e79387effdf29ea9cac522a6734a67a29fc9b2890b65ff"
+    },
+    "VideoTabInlineController248$Return248": {
+      "actual_count": 3,
+      "actual_sha256": "4cd5300aca4e710874c3790ae842035bcefa29a1ff412a6832d155c86048febb",
+      "complete": true,
+      "generated_sha256": "940c2d121e184fdef315a9e2524873d4088c40582a57eead337a802916b53a38",
+      "generated_type": "VideoTabInlineController248$Return248",
+      "methods": {
+        "<init>(Le/e/a/VideoTabInlineController248;Le/e/a/PopupReturn244$Pending;Landroid/content/Intent;Ljava/lang/String;)V": {
+          "actual_sha256": "36896d01dd161c6d73e92a534afe60947bcf5928681d2a6a0c2edc257ce8302f",
+          "generated_sha256": "19c566562354ed5aeeb021372e28373e2cb290d0118668a06c5d4be8ebd67e8b",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "run()V": {
+          "actual_sha256": "76d9b88f4336741b0df04b14e90f0593e2d0a51cce8653089ab3fd8e291f0abd",
+          "generated_sha256": "576caf1049e08474280f18f351fe62f68ca8822b0b2299ae70b09d84646171e6",
+          "mode": "effects-dual-catch",
+          "paths": [
+            5,
+            12
+          ]
+        },
+        "valid()Z": {
+          "actual_sha256": "938ee365abda76b83c50b2a9d063be7a19d3414503adbbc9ffa36395939d4675",
+          "generated_sha256": "bef7bac5c033d65dc28b5df7b837c62257b307e90c9e9a003fd0299713cce39d",
+          "mode": "effects",
+          "paths": [
+            16,
+            0
+          ]
+        }
+      },
+      "prior": false,
+      "public_sha256": "4cd5300aca4e710874c3790ae842035bcefa29a1ff412a6832d155c86048febb"
+    }
+  },
+  "prior_source": {
+    "path": "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/VideoTabInlineController248.java",
+    "sha256": "8600dfdf870d6830f8e247fa2ef4708be2fad0018b6ee351aafc4ab3cfcf2143"
+  },
+  "proof_sha256": "848644706cb0b143dbfe91526ced185dae7fb8b97c13400db2f64340671e07c8",
+  "public_parent": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+  "schema": 1,
+  "sources": [
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch5-inline/java/e/e/a/VideoTabInlineController248.java",
+      "sha256": "e2107ef80e4284b6206daa38f7153fb25851b55a87073d805b77f241df44f560"
+    },
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch5-inline/java/e/e/a/UiDialogs.java",
+      "sha256": "0e7ecfd353e7aed5d80ee0a9cd6b91c8b930b8a9ee3bccf2720fbd33676c0ac2"
+    }
+  ],
+  "trace": {
+    "ast_sha256": "4165b3547bb243065c41087a8528c7ba62b1830f6b3b7ea98a369f5fbc3e1f14",
+    "compiler_generated_pins": 6,
+    "declarations": [
+      {
+        "arity": 1,
+        "kind": "body",
+        "name": "<init>",
+        "path": "porting/source-ownership/fragments/phase5-batch5-inline/java/e/e/a/VideoTabInlineController248.java",
+        "span": [
+          27,
+          47,
+          29,
+          9
+        ]
+      },
+      {
+        "arity": 4,
+        "kind": "body",
+        "name": "<init>",
+        "path": "porting/source-ownership/fragments/phase5-batch5-inline/java/e/e/a/VideoTabInlineController248.java",
+        "span": [
+          43,
+          106,
+          48,
+          9
+        ]
+      },
+      {
+        "arity": 0,
+        "kind": "body",
+        "name": "valid",
+        "path": "porting/source-ownership/fragments/phase5-batch5-inline/java/e/e/a/VideoTabInlineController248.java",
+        "span": [
+          49,
+          25,
+          57,
+          9
+        ]
+      },
+      {
+        "arity": 0,
+        "kind": "body",
+        "name": "run",
+        "path": "porting/source-ownership/fragments/phase5-batch5-inline/java/e/e/a/VideoTabInlineController248.java",
+        "span": [
+          58,
+          37,
+          66,
+          9
+        ]
+      },
+      {
+        "arity": 8,
+        "kind": "body",
+        "name": "<init>",
+        "path": "porting/source-ownership/fragments/phase5-batch5-inline/java/e/e/a/VideoTabInlineController248.java",
+        "span": [
+          79,
+          130,
+          83,
+          9
+        ]
+      },
+      {
+        "arity": 2,
+        "kind": "body",
+        "name": "onClick",
+        "path": "porting/source-ownership/fragments/phase5-batch5-inline/java/e/e/a/VideoTabInlineController248.java",
+        "span": [
+          119,
+          78,
+          129,
+          13
+        ]
+      },
+      {
+        "arity": 1,
+        "kind": "body",
+        "name": "onDismiss",
+        "path": "porting/source-ownership/fragments/phase5-batch5-inline/java/e/e/a/VideoTabInlineController248.java",
+        "span": [
+          132,
+          69,
+          134,
+          13
+        ]
+      },
+      {
+        "arity": 0,
+        "kind": "body",
+        "name": "run",
+        "path": "porting/source-ownership/fragments/phase5-batch5-inline/java/e/e/a/VideoTabInlineController248.java",
+        "span": [
+          141,
+          41,
+          151,
+          13
+        ]
+      },
+      {
+        "arity": 1,
+        "kind": "body",
+        "name": "onClick",
+        "path": "porting/source-ownership/fragments/phase5-batch5-inline/java/e/e/a/VideoTabInlineController248.java",
+        "span": [
+          157,
+          54,
+          167,
+          13
+        ]
+      },
+      {
+        "arity": 0,
+        "kind": "body",
+        "name": "run",
+        "path": "porting/source-ownership/fragments/phase5-batch5-inline/java/e/e/a/VideoTabInlineController248.java",
+        "span": [
+          172,
+          65,
+          172,
+          106
+        ]
+      },
+      {
+        "arity": 2,
+        "kind": "empty",
+        "name": "onScrollStateChanged",
+        "path": "extensions/extension/src/main/java/e/e/a/UiDialogs.java",
+        "span": [
+          72,
+          86,
+          72,
+          147
+        ]
+      },
+      {
+        "arity": 4,
+        "kind": "body",
+        "name": "onScroll",
+        "path": "extensions/extension/src/main/java/e/e/a/UiDialogs.java",
+        "span": [
+          72,
+          216,
+          72,
+          295
+        ]
+      }
+    ]
+  }
+}

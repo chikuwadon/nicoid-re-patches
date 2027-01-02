@@ -1,0 +1,465 @@
+{
+  "body_count": 44,
+  "implicit_or_empty": [
+    "NormalVideoInsets.<clinit>",
+    "NormalVideoInsets.<init>",
+    "NormalVideoInsets$Alignment.onViewAttachedToWindow",
+    "UiDialogs.<init>"
+  ],
+  "parser_sha256": "4bbe398a598abb255fe15aa78e4d28c16b7665cf3c3ba377f53ca27a3368f50f",
+  "selected_methods": 48,
+  "sources": {
+    "NormalVideoInsets.java": {
+      "bodies": [
+        {
+          "arity": 1,
+          "body": [
+            21,
+            44,
+            30,
+            5
+          ],
+          "name": "schedule"
+        },
+        {
+          "arity": 1,
+          "body": [
+            32,
+            41,
+            35,
+            5
+          ],
+          "name": "clear"
+        },
+        {
+          "arity": 4,
+          "body": [
+            37,
+            85,
+            39,
+            5
+          ],
+          "name": "requiredMargin"
+        },
+        {
+          "arity": 1,
+          "body": [
+            42,
+            53,
+            50,
+            5
+          ],
+          "name": "addGlassPanel253"
+        },
+        {
+          "arity": 1,
+          "body": [
+            51,
+            51,
+            68,
+            5
+          ],
+          "name": "applyPanels276"
+        },
+        {
+          "arity": 2,
+          "body": [
+            69,
+            63,
+            71,
+            5
+          ],
+          "name": "applyShortGlass276"
+        },
+        {
+          "arity": 2,
+          "body": [
+            72,
+            54,
+            83,
+            5
+          ],
+          "name": "bindGlass255"
+        },
+        {
+          "arity": 1,
+          "body": [
+            84,
+            47,
+            84,
+            76
+          ],
+          "name": "clearShortPanel276"
+        },
+        {
+          "arity": 1,
+          "body": [
+            85,
+            48,
+            105,
+            5
+          ],
+          "name": "glassAfterLayout255"
+        },
+        {
+          "arity": 1,
+          "body": [
+            106,
+            54,
+            120,
+            5
+          ],
+          "name": "glassPreferenceChanged255"
+        },
+        {
+          "arity": 1,
+          "body": [
+            121,
+            52,
+            124,
+            5
+          ],
+          "name": "nativeBackground253"
+        },
+        {
+          "arity": 2,
+          "body": [
+            125,
+            53,
+            135,
+            5
+          ],
+          "name": "nativeColor253"
+        },
+        {
+          "arity": 2,
+          "body": [
+            136,
+            64,
+            145,
+            5
+          ],
+          "name": "nativeDrawable253"
+        },
+        {
+          "arity": 1,
+          "body": [
+            146,
+            50,
+            148,
+            5
+          ],
+          "name": "nativeShortRoot276"
+        },
+        {
+          "arity": 1,
+          "body": [
+            149,
+            54,
+            157,
+            5
+          ],
+          "name": "ownedGlass253"
+        },
+        {
+          "arity": 1,
+          "body": [
+            158,
+            56,
+            163,
+            5
+          ],
+          "name": "removeGlassPanel253"
+        },
+        {
+          "arity": 1,
+          "body": [
+            164,
+            44,
+            172,
+            5
+          ],
+          "name": "restoreGlass253"
+        },
+        {
+          "arity": 2,
+          "body": [
+            173,
+            60,
+            183,
+            5
+          ],
+          "name": "syncShortPanel276"
+        },
+        {
+          "arity": 2,
+          "body": [
+            184,
+            56,
+            200,
+            5
+          ],
+          "name": "updateGlass253"
+        },
+        {
+          "arity": 1,
+          "body": [
+            209,
+            30,
+            209,
+            82
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 0,
+          "body": [
+            211,
+            46,
+            242,
+            9
+          ],
+          "name": "onPreDraw"
+        },
+        {
+          "arity": 1,
+          "body": [
+            244,
+            32,
+            252,
+            9
+          ],
+          "name": "remove"
+        },
+        {
+          "arity": 1,
+          "body": [
+            255,
+            67,
+            255,
+            82
+          ],
+          "name": "onViewDetachedFromWindow"
+        }
+      ],
+      "path": "porting/source-ownership/fragments/phase5-batch5-insets/java/e/e/a/NormalVideoInsets.java",
+      "sha256": "85eca6de3a992552ad909c176edebcf3337933962f1d51f9d8aa8403a3144b54"
+    },
+    "UiDialogs.java": {
+      "bodies": [
+        {
+          "arity": 1,
+          "body": [
+            15,
+            44,
+            15,
+            102
+          ],
+          "name": "actionTextAccent"
+        },
+        {
+          "arity": 3,
+          "body": [
+            16,
+            59,
+            24,
+            5
+          ],
+          "name": "choiceMix"
+        },
+        {
+          "arity": 3,
+          "body": [
+            25,
+            65,
+            27,
+            5
+          ],
+          "name": "choiceReadable"
+        },
+        {
+          "arity": 1,
+          "body": [
+            28,
+            44,
+            28,
+            158
+          ],
+          "name": "drawerHost289"
+        },
+        {
+          "arity": 1,
+          "body": [
+            29,
+            49,
+            29,
+            84
+          ],
+          "name": "glassEdge20"
+        },
+        {
+          "arity": 1,
+          "body": [
+            30,
+            49,
+            32,
+            5
+          ],
+          "name": "glassEdgeEnabled22"
+        },
+        {
+          "arity": 1,
+          "body": [
+            33,
+            51,
+            38,
+            5
+          ],
+          "name": "glassElevated36"
+        },
+        {
+          "arity": 1,
+          "body": [
+            39,
+            53,
+            41,
+            5
+          ],
+          "name": "glassEnabled17"
+        },
+        {
+          "arity": 1,
+          "body": [
+            42,
+            52,
+            44,
+            5
+          ],
+          "name": "glassFrost17"
+        },
+        {
+          "arity": 1,
+          "body": [
+            45,
+            51,
+            47,
+            5
+          ],
+          "name": "glassHome24"
+        },
+        {
+          "arity": 1,
+          "body": [
+            48,
+            44,
+            52,
+            5
+          ],
+          "name": "glassId17"
+        },
+        {
+          "arity": 1,
+          "body": [
+            53,
+            49,
+            58,
+            5
+          ],
+          "name": "glassManaged30"
+        },
+        {
+          "arity": 1,
+          "body": [
+            59,
+            48,
+            63,
+            5
+          ],
+          "name": "glassMaySample24"
+        },
+        {
+          "arity": 4,
+          "body": [
+            64,
+            87,
+            73,
+            5
+          ],
+          "name": "glassModalAlpha259"
+        },
+        {
+          "arity": 2,
+          "body": [
+            74,
+            63,
+            77,
+            5
+          ],
+          "name": "glassRadius23"
+        },
+        {
+          "arity": 1,
+          "body": [
+            78,
+            43,
+            80,
+            5
+          ],
+          "name": "glassStrength22"
+        },
+        {
+          "arity": 2,
+          "body": [
+            81,
+            65,
+            81,
+            111
+          ],
+          "name": "glassTint20"
+        },
+        {
+          "arity": 2,
+          "body": [
+            82,
+            63,
+            85,
+            5
+          ],
+          "name": "glassTint23"
+        },
+        {
+          "arity": 2,
+          "body": [
+            86,
+            64,
+            86,
+            109
+          ],
+          "name": "glassTopOwner7"
+        },
+        {
+          "arity": 1,
+          "body": [
+            87,
+            47,
+            87,
+            114
+          ],
+          "name": "primaryAccent"
+        },
+        {
+          "arity": 1,
+          "body": [
+            88,
+            43,
+            88,
+            92
+          ],
+          "name": "splitStrength265"
+        }
+      ],
+      "path": "porting/source-ownership/fragments/phase5-batch5-dialogs/java/e/e/a/UiDialogs.java",
+      "sha256": "83c8526e7c965a0d84f986b81f6b163c71d9f300fa78f7c6904f3c89b8d0d644"
+    }
+  }
+}

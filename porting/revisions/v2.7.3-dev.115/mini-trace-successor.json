@@ -1,0 +1,2561 @@
+{
+  "source": [
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch5-playback/mini/java/e/e/a/DirectBackground235.java",
+      "sha256": "4e6e1fa524203b2bec96f6f3479cf4ccd348b0fd1ae2e82d74d77065a81f639a"
+    },
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch5-playback/mini/java/e/e/a/MiniSession225.java",
+      "sha256": "e535a2c01a2f8f30ec96844a20deb39796242b36e305198ef463980b6a7774b8"
+    }
+  ],
+  "trace_ast": {
+    "anonymous_javac_aliases": {
+      "MiniSession225$Session$10": "MiniSession225$Session$9",
+      "MiniSession225$Session$7": "MiniSession225$Session$10",
+      "MiniSession225$Session$8": "MiniSession225$Session$7",
+      "MiniSession225$Session$9": "MiniSession225$Session$8"
+    },
+    "implicit_pins": [
+      [
+        "DirectBackground235",
+        "<clinit>()V"
+      ],
+      [
+        "DirectBackground235",
+        "<init>()V"
+      ],
+      [
+        "DirectBackground235$1",
+        "<init>()V"
+      ],
+      [
+        "DirectBackground235$State",
+        "lambda$0$e-e-a-DirectBackground235$State()V"
+      ],
+      [
+        "DirectBackground235$State",
+        "lambda$1$e-e-a-DirectBackground235$State(Landroid/view/View;IIIIIIII)V"
+      ],
+      [
+        "DirectBackground235$State",
+        "lambda$2$e-e-a-DirectBackground235$State(Landroid/view/View;Landroid/view/MotionEvent;)Z"
+      ],
+      [
+        "DirectBackground235$State",
+        "lambda$3$e-e-a-DirectBackground235$State(Landroid/view/View;)V"
+      ],
+      [
+        "DirectBackground235$State",
+        "lambda$4$e-e-a-DirectBackground235$State(Landroid/view/View;)V"
+      ],
+      [
+        "DirectBackground235$State",
+        "lambda$5$e-e-a-DirectBackground235$State(Landroid/view/View;)V"
+      ],
+      [
+        "DirectBackground235$State",
+        "lambda$6$e-e-a-DirectBackground235$State(Landroid/widget/FrameLayout;)V"
+      ],
+      [
+        "DirectBackground235$State",
+        "lambda$7$e-e-a-DirectBackground235$State(ILandroid/animation/ValueAnimator;)V"
+      ],
+      [
+        "DirectBackground235$State$1",
+        "<init>(Le/e/a/DirectBackground235$State;)V"
+      ],
+      [
+        "DirectBackground235$State$2",
+        "<init>(Le/e/a/DirectBackground235$State;)V"
+      ],
+      [
+        "DirectBackground235$State$3",
+        "<init>(Le/e/a/DirectBackground235$State;IZ)V"
+      ],
+      [
+        "MiniSession225",
+        "<clinit>()V"
+      ],
+      [
+        "MiniSession225",
+        "access$0(Ljava/lang/ref/WeakReference;)V"
+      ],
+      [
+        "MiniSession225",
+        "access$1(Ljava/lang/ref/WeakReference;)V"
+      ],
+      [
+        "MiniSession225",
+        "access$2()Le/e/a/MiniSession225$Session;"
+      ],
+      [
+        "MiniSession225",
+        "access$3()Landroid/os/Handler;"
+      ],
+      [
+        "MiniSession225",
+        "access$4()Ljava/lang/ref/WeakReference;"
+      ],
+      [
+        "MiniSession225",
+        "access$5()Ljava/lang/ref/WeakReference;"
+      ],
+      [
+        "MiniSession225",
+        "access$6()Ljava/util/WeakHashMap;"
+      ],
+      [
+        "MiniSession225",
+        "access$7(Le/e/a/MiniSession225$Session;)V"
+      ],
+      [
+        "MiniSession225$1",
+        "<init>()V"
+      ],
+      [
+        "MiniSession225$Session",
+        "lambda$0$e-e-a-MiniSession225$Session(Landroid/view/View;Landroid/view/MotionEvent;)Z"
+      ],
+      [
+        "MiniSession225$Session",
+        "lambda$1$e-e-a-MiniSession225$Session(Landroid/view/View;)V"
+      ],
+      [
+        "MiniSession225$Session",
+        "lambda$2$e-e-a-MiniSession225$Session(Landroid/view/View;)V"
+      ],
+      [
+        "MiniSession225$Session",
+        "lambda$3$e-e-a-MiniSession225$Session(Landroid/view/View;)V"
+      ],
+      [
+        "MiniSession225$Session$1",
+        "<init>(Le/e/a/MiniSession225$Session;)V"
+      ],
+      [
+        "MiniSession225$Session$10",
+        "<init>(Le/e/a/MiniSession225$Session;IZ)V"
+      ],
+      [
+        "MiniSession225$Session$2",
+        "<init>(Le/e/a/MiniSession225$Session;)V"
+      ],
+      [
+        "MiniSession225$Session$3",
+        "<init>(Le/e/a/MiniSession225$Session;)V"
+      ],
+      [
+        "MiniSession225$Session$4",
+        "<init>(Le/e/a/MiniSession225$Session;)V"
+      ],
+      [
+        "MiniSession225$Session$5",
+        "<init>(Le/e/a/MiniSession225$Session;)V"
+      ],
+      [
+        "MiniSession225$Session$6",
+        "<init>(Le/e/a/MiniSession225$Session;)V"
+      ],
+      [
+        "MiniSession225$Session$7",
+        "<init>(Le/e/a/MiniSession225$Session;)V"
+      ],
+      [
+        "MiniSession225$Session$8",
+        "<init>(Le/e/a/MiniSession225$Session;Landroid/widget/FrameLayout;)V"
+      ],
+      [
+        "MiniSession225$Session$9",
+        "<init>(Le/e/a/MiniSession225$Session;I)V"
+      ],
+      [
+        "MiniSession225$SurfaceKeeper",
+        "lambda$0$e-e-a-MiniSession225$SurfaceKeeper()V"
+      ],
+      [
+        "MiniSession225$SurfaceKeeper",
+        "lambda$1$e-e-a-MiniSession225$SurfaceKeeper()V"
+      ],
+      [
+        "MiniSession225$SurfaceKeeper",
+        "lambda$2$e-e-a-MiniSession225$SurfaceKeeper(Landroid/view/View;)V"
+      ],
+      [
+        "MiniSession225$SurfaceKeeper",
+        "lambda$3$e-e-a-MiniSession225$SurfaceKeeper(Landroid/view/View;)V"
+      ],
+      [
+        "MiniSession225$SurfaceKeeper",
+        "lambda$4$e-e-a-MiniSession225$SurfaceKeeper()V"
+      ],
+      [
+        "MiniSession225$SurfaceKeeper$1",
+        "<init>(Le/e/a/MiniSession225$SurfaceKeeper;)V"
+      ]
+    ],
+    "lambda_positions": [
+      {
+        "source_file": "MiniSession225.java",
+        "span": [
+          112,
+          108,
+          112,
+          148
+        ]
+      },
+      {
+        "source_file": "MiniSession225.java",
+        "span": [
+          113,
+          101,
+          113,
+          141
+        ]
+      },
+      {
+        "source_file": "MiniSession225.java",
+        "span": [
+          117,
+          104,
+          117,
+          172
+        ]
+      },
+      {
+        "source_file": "MiniSession225.java",
+        "span": [
+          118,
+          48,
+          118,
+          153
+        ]
+      },
+      {
+        "source_file": "MiniSession225.java",
+        "span": [
+          118,
+          414,
+          118,
+          530
+        ]
+      },
+      {
+        "source_file": "MiniSession225.java",
+        "span": [
+          155,
+          34,
+          155,
+          48
+        ]
+      },
+      {
+        "source_file": "MiniSession225.java",
+        "span": [
+          156,
+          59,
+          156,
+          514
+        ]
+      },
+      {
+        "source_file": "MiniSession225.java",
+        "span": [
+          156,
+          516,
+          156,
+          529
+        ]
+      },
+      {
+        "source_file": "MiniSession225.java",
+        "span": [
+          156,
+          531,
+          156,
+          545
+        ]
+      },
+      {
+        "source_file": "DirectBackground235.java",
+        "span": [
+          28,
+          26,
+          28,
+          145
+        ]
+      },
+      {
+        "source_file": "DirectBackground235.java",
+        "span": [
+          31,
+          45,
+          31,
+          120
+        ]
+      },
+      {
+        "source_file": "DirectBackground235.java",
+        "span": [
+          38,
+          146,
+          38,
+          160
+        ]
+      },
+      {
+        "source_file": "DirectBackground235.java",
+        "span": [
+          39,
+          54,
+          39,
+          64
+        ]
+      },
+      {
+        "source_file": "DirectBackground235.java",
+        "span": [
+          39,
+          66,
+          39,
+          79
+        ]
+      },
+      {
+        "source_file": "DirectBackground235.java",
+        "span": [
+          39,
+          81,
+          39,
+          95
+        ]
+      },
+      {
+        "source_file": "DirectBackground235.java",
+        "span": [
+          39,
+          446,
+          39,
+          564
+        ]
+      },
+      {
+        "source_file": "DirectBackground235.java",
+        "span": [
+          49,
+          322,
+          49,
+          405
+        ]
+      }
+    ],
+    "selected_declarations": [
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 1,
+        "body": [
+          7,
+          43,
+          7,
+          168
+        ],
+        "declaration": [
+          7,
+          2,
+          7,
+          168
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "background",
+        "signature": "background(Ljava/lang/Object;)Z",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 2,
+        "body": [
+          14,
+          55,
+          18,
+          2
+        ],
+        "declaration": [
+          14,
+          2,
+          18,
+          2
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "begin",
+        "signature": "begin(Ljava/lang/Object;Landroid/content/Intent;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 4,
+        "body": [
+          6,
+          176,
+          6,
+          223
+        ],
+        "declaration": [
+          6,
+          88,
+          6,
+          223
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "call",
+        "signature": "call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 1,
+        "body": [
+          23,
+          46,
+          23,
+          322
+        ],
+        "declaration": [
+          23,
+          2,
+          23,
+          322
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "destroyed",
+        "signature": "destroyed(Ljava/lang/Object;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 2,
+        "body": [
+          6,
+          56,
+          6,
+          87
+        ],
+        "declaration": [
+          6,
+          2,
+          6,
+          87
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "get",
+        "signature": "get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 1,
+        "body": [
+          10,
+          91,
+          10,
+          131
+        ],
+        "declaration": [
+          10,
+          55,
+          10,
+          131
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "owns",
+        "signature": "owns(Ljava/lang/Object;)Z",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 0,
+        "body": [
+          9,
+          30,
+          9,
+          429
+        ],
+        "declaration": [
+          9,
+          2,
+          9,
+          429
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "refresh",
+        "signature": "refresh()V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 0,
+        "body": [
+          10,
+          33,
+          10,
+          54
+        ],
+        "declaration": [
+          10,
+          2,
+          10,
+          54
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "showing",
+        "signature": "showing()Z",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 1,
+        "body": [
+          24,
+          47,
+          24,
+          231
+        ],
+        "declaration": [
+          24,
+          2,
+          24,
+          231
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "terminated",
+        "signature": "terminated(Ljava/lang/Object;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 1,
+        "body": [
+          11,
+          31,
+          11,
+          204
+        ],
+        "declaration": [
+          11,
+          2,
+          11,
+          204
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "track",
+        "signature": "track(Landroid/app/Activity;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$1",
+        "arity": 2,
+        "body": [
+          25,
+          159,
+          25,
+          160
+        ],
+        "declaration": [
+          25,
+          109,
+          25,
+          160
+        ],
+        "empty": true,
+        "javac_owner": "DirectBackground235$1",
+        "name": "onActivityCreated",
+        "signature": "onActivityCreated(Landroid/app/Activity;Landroid/os/Bundle;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$1",
+        "arity": 1,
+        "body": [
+          25,
+          833,
+          25,
+          882
+        ],
+        "declaration": [
+          25,
+          790,
+          25,
+          882
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$1",
+        "name": "onActivityDestroyed",
+        "signature": "onActivityDestroyed(Landroid/app/Activity;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$1",
+        "arity": 2,
+        "body": [
+          25,
+          788,
+          25,
+          789
+        ],
+        "declaration": [
+          25,
+          728,
+          25,
+          789
+        ],
+        "empty": true,
+        "javac_owner": "DirectBackground235$1",
+        "name": "onActivitySaveInstanceState",
+        "signature": "onActivitySaveInstanceState(Landroid/app/Activity;Landroid/os/Bundle;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$1",
+        "arity": 1,
+        "body": [
+          25,
+          202,
+          25,
+          203
+        ],
+        "declaration": [
+          25,
+          161,
+          25,
+          203
+        ],
+        "empty": true,
+        "javac_owner": "DirectBackground235$1",
+        "name": "onActivityStarted",
+        "signature": "onActivityStarted(Landroid/app/Activity;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$1",
+        "arity": 1,
+        "body": [
+          25,
+          726,
+          25,
+          727
+        ],
+        "declaration": [
+          25,
+          685,
+          25,
+          727
+        ],
+        "empty": true,
+        "javac_owner": "DirectBackground235$1",
+        "name": "onActivityStopped",
+        "signature": "onActivityStopped(Landroid/app/Activity;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 2,
+        "body": [
+          32,
+          29,
+          32,
+          64
+        ],
+        "declaration": [
+          32,
+          3,
+          32,
+          64
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "<init>",
+        "signature": "<init>(JLjava/lang/String;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 0,
+        "body": [
+          48,
+          25,
+          48,
+          112
+        ],
+        "declaration": [
+          48,
+          3,
+          48,
+          112
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "cancelAnimation",
+        "signature": "cancelAnimation()V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 0,
+        "body": [
+          51,
+          16,
+          51,
+          340
+        ],
+        "declaration": [
+          51,
+          3,
+          51,
+          340
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "expand",
+        "signature": "expand()V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 0,
+        "body": [
+          41,
+          22,
+          41,
+          337
+        ],
+        "declaration": [
+          41,
+          3,
+          41,
+          337
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "hideControls",
+        "signature": "hideControls()V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 0,
+        "body": [
+          34,
+          14,
+          34,
+          66
+        ],
+        "declaration": [
+          34,
+          3,
+          34,
+          66
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "poll",
+        "signature": "poll()V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 0,
+        "body": [
+          33,
+          18,
+          33,
+          143
+        ],
+        "declaration": [
+          33,
+          3,
+          33,
+          143
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "ready",
+        "signature": "ready()Z",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 0,
+        "body": [
+          47,
+          17,
+          47,
+          71
+        ],
+        "declaration": [
+          47,
+          3,
+          47,
+          71
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "recycle",
+        "signature": "recycle()V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 0,
+        "body": [
+          42,
+          25,
+          42,
+          119
+        ],
+        "declaration": [
+          42,
+          3,
+          42,
+          119
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "restoreControls",
+        "signature": "restoreControls()V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 0,
+        "body": [
+          52,
+          21,
+          52,
+          211
+        ],
+        "declaration": [
+          52,
+          3,
+          52,
+          211
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "returnVideo",
+        "signature": "returnVideo()V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 1,
+        "body": [
+          49,
+          30,
+          49,
+          634
+        ],
+        "declaration": [
+          49,
+          3,
+          49,
+          634
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "settle",
+        "signature": "settle(Z)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 0,
+        "body": [
+          43,
+          16,
+          43,
+          422
+        ],
+        "declaration": [
+          43,
+          3,
+          43,
+          422
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "toggle",
+        "signature": "toggle()V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 0,
+        "body": [
+          44,
+          17,
+          44,
+          88
+        ],
+        "declaration": [
+          44,
+          3,
+          44,
+          88
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "travel",
+        "signature": "travel()F",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State$1",
+        "arity": 0,
+        "body": [
+          29,
+          59,
+          29,
+          334
+        ],
+        "declaration": [
+          29,
+          42,
+          29,
+          334
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State$1",
+        "name": "run",
+        "signature": "run()V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State$2",
+        "arity": 0,
+        "body": [
+          30,
+          55,
+          30,
+          200
+        ],
+        "declaration": [
+          30,
+          38,
+          30,
+          200
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State$2",
+        "name": "run",
+        "signature": "run()V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State$3",
+        "arity": 1,
+        "body": [
+          49,
+          498,
+          49,
+          612
+        ],
+        "declaration": [
+          49,
+          460,
+          49,
+          612
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State$3",
+        "name": "onAnimationEnd",
+        "signature": "onAnimationEnd(Landroid/animation/Animator;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 0,
+        "body": [
+          21,
+          26,
+          21,
+          27
+        ],
+        "declaration": [
+          21,
+          2,
+          21,
+          27
+        ],
+        "empty": true,
+        "javac_owner": "MiniSession225",
+        "name": "<init>",
+        "signature": "<init>()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 4,
+        "body": [
+          23,
+          90,
+          23,
+          148
+        ],
+        "declaration": [
+          23,
+          2,
+          23,
+          148
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "call",
+        "signature": "call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 0,
+        "body": [
+          37,
+          140,
+          37,
+          183
+        ],
+        "declaration": [
+          37,
+          107,
+          37,
+          183
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "closeCurrent",
+        "signature": "closeCurrent()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 1,
+        "body": [
+          218,
+          44,
+          218,
+          104
+        ],
+        "declaration": [
+          218,
+          2,
+          218,
+          104
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "destroyed",
+        "signature": "destroyed(Ljava/lang/Object;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 2,
+        "body": [
+          22,
+          54,
+          22,
+          83
+        ],
+        "declaration": [
+          22,
+          2,
+          22,
+          83
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "get",
+        "signature": "get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 2,
+        "body": [
+          60,
+          45,
+          60,
+          90
+        ],
+        "declaration": [
+          60,
+          2,
+          60,
+          90
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "log",
+        "signature": "log(Ljava/lang/String;Ljava/lang/Exception;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 2,
+        "body": [
+          69,
+          68,
+          69,
+          300
+        ],
+        "declaration": [
+          69,
+          2,
+          69,
+          300
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "minimizeDragged",
+        "signature": "minimizeDragged(Ljava/lang/Object;F)Z",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 1,
+        "body": [
+          32,
+          42,
+          32,
+          105
+        ],
+        "declaration": [
+          32,
+          2,
+          32,
+          105
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "owns",
+        "signature": "owns(Ljava/lang/Object;)Z",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 1,
+        "body": [
+          24,
+          35,
+          24,
+          68
+        ],
+        "declaration": [
+          24,
+          2,
+          24,
+          68
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "player",
+        "signature": "player(Landroid/app/Activity;)Z",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 1,
+        "body": [
+          35,
+          52,
+          35,
+          145
+        ],
+        "declaration": [
+          35,
+          2,
+          35,
+          145
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "retainNavigation",
+        "signature": "retainNavigation(Landroid/app/Activity;)Z",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 1,
+        "body": [
+          33,
+          45,
+          33,
+          105
+        ],
+        "declaration": [
+          33,
+          2,
+          33,
+          105
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "retaining",
+        "signature": "retaining(Landroid/app/Activity;)Z",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 1,
+        "body": [
+          36,
+          37,
+          36,
+          146
+        ],
+        "declaration": [
+          36,
+          2,
+          36,
+          146
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "settings",
+        "signature": "settings(Landroid/app/Activity;)Z",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 0,
+        "body": [
+          37,
+          33,
+          37,
+          106
+        ],
+        "declaration": [
+          37,
+          2,
+          37,
+          106
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "showing",
+        "signature": "showing()Z",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 1,
+        "body": [
+          102,
+          39,
+          105,
+          2
+        ],
+        "declaration": [
+          102,
+          2,
+          105,
+          2
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "texture",
+        "signature": "texture(Landroid/view/View;)Landroid/view/TextureView;",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 2,
+        "body": [
+          25,
+          72,
+          30,
+          2
+        ],
+        "declaration": [
+          25,
+          2,
+          30,
+          2
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "textureBacking",
+        "signature": "textureBacking(Landroid/content/Context;Z)Z",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 1,
+        "body": [
+          39,
+          38,
+          42,
+          2
+        ],
+        "declaration": [
+          39,
+          2,
+          42,
+          2
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "track",
+        "signature": "track(Landroid/app/Activity;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 1,
+        "body": [
+          31,
+          43,
+          31,
+          119
+        ],
+        "declaration": [
+          31,
+          2,
+          31,
+          119
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "unavailable",
+        "signature": "unavailable(Ljava/lang/String;)Z",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 2,
+        "body": [
+          38,
+          73,
+          38,
+          195
+        ],
+        "declaration": [
+          38,
+          2,
+          38,
+          195
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "videoLayout",
+        "signature": "videoLayout(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 1,
+        "body": [
+          20,
+          47,
+          20,
+          79
+        ],
+        "declaration": [
+          20,
+          2,
+          20,
+          79
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "wasExpanded",
+        "signature": "wasExpanded(Landroid/app/Activity;)Z",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$1",
+        "arity": 2,
+        "body": [
+          44,
+          53,
+          44,
+          54
+        ],
+        "declaration": [
+          44,
+          3,
+          44,
+          54
+        ],
+        "empty": true,
+        "javac_owner": "MiniSession225$1",
+        "name": "onActivityCreated",
+        "signature": "onActivityCreated(Landroid/app/Activity;Landroid/os/Bundle;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$1",
+        "arity": 1,
+        "body": [
+          58,
+          46,
+          58,
+          200
+        ],
+        "declaration": [
+          58,
+          3,
+          58,
+          200
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$1",
+        "name": "onActivityDestroyed",
+        "signature": "onActivityDestroyed(Landroid/app/Activity;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$1",
+        "arity": 2,
+        "body": [
+          57,
+          63,
+          57,
+          64
+        ],
+        "declaration": [
+          57,
+          3,
+          57,
+          64
+        ],
+        "empty": true,
+        "javac_owner": "MiniSession225$1",
+        "name": "onActivitySaveInstanceState",
+        "signature": "onActivitySaveInstanceState(Landroid/app/Activity;Landroid/os/Bundle;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$1",
+        "arity": 1,
+        "body": [
+          45,
+          44,
+          45,
+          45
+        ],
+        "declaration": [
+          45,
+          3,
+          45,
+          45
+        ],
+        "empty": true,
+        "javac_owner": "MiniSession225$1",
+        "name": "onActivityStarted",
+        "signature": "onActivityStarted(Landroid/app/Activity;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$1",
+        "arity": 1,
+        "body": [
+          56,
+          44,
+          56,
+          45
+        ],
+        "declaration": [
+          56,
+          3,
+          56,
+          45
+        ],
+        "empty": true,
+        "javac_owner": "MiniSession225$1",
+        "name": "onActivityStopped",
+        "signature": "onActivityStopped(Landroid/app/Activity;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session",
+        "arity": 0,
+        "body": [
+          185,
+          25,
+          185,
+          112
+        ],
+        "declaration": [
+          185,
+          3,
+          185,
+          112
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session",
+        "name": "cancelAnimation",
+        "signature": "cancelAnimation()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session",
+        "arity": 0,
+        "body": [
+          209,
+          17,
+          209,
+          182
+        ],
+        "declaration": [
+          209,
+          3,
+          209,
+          182
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session",
+        "name": "cleanup",
+        "signature": "cleanup()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session",
+        "arity": 0,
+        "body": [
+          184,
+          25,
+          184,
+          79
+        ],
+        "declaration": [
+          184,
+          3,
+          184,
+          79
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session",
+        "name": "recycleVelocity",
+        "signature": "recycleVelocity()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session",
+        "arity": 0,
+        "body": [
+          191,
+          17,
+          196,
+          3
+        ],
+        "declaration": [
+          191,
+          3,
+          196,
+          3
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session",
+        "name": "restore",
+        "signature": "restore()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session",
+        "arity": 0,
+        "body": [
+          198,
+          21,
+          200,
+          3
+        ],
+        "declaration": [
+          198,
+          3,
+          200,
+          3
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session",
+        "name": "returnVideo",
+        "signature": "returnVideo()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session",
+        "arity": 1,
+        "body": [
+          186,
+          36,
+          190,
+          3
+        ],
+        "declaration": [
+          186,
+          3,
+          190,
+          3
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session",
+        "name": "settle",
+        "signature": "settle(Z)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session",
+        "arity": 0,
+        "body": [
+          164,
+          17,
+          164,
+          92
+        ],
+        "declaration": [
+          164,
+          3,
+          164,
+          92
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session",
+        "name": "travel",
+        "signature": "travel()F",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session$1",
+        "arity": 0,
+        "body": [
+          128,
+          65,
+          128,
+          673
+        ],
+        "declaration": [
+          128,
+          48,
+          128,
+          673
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session$1",
+        "name": "run",
+        "signature": "run()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session$10",
+        "arity": 1,
+        "body": [
+          189,
+          101,
+          189,
+          211
+        ],
+        "declaration": [
+          189,
+          56,
+          189,
+          211
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session$9",
+        "name": "onAnimationEnd",
+        "signature": "onAnimationEnd(Landroid/animation/Animator;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session$2",
+        "arity": 0,
+        "body": [
+          129,
+          55,
+          129,
+          138
+        ],
+        "declaration": [
+          129,
+          38,
+          129,
+          138
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session$2",
+        "name": "run",
+        "signature": "run()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session$3",
+        "arity": 0,
+        "body": [
+          130,
+          64,
+          130,
+          238
+        ],
+        "declaration": [
+          130,
+          47,
+          130,
+          238
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session$3",
+        "name": "run",
+        "signature": "run()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session$4",
+        "arity": 0,
+        "body": [
+          131,
+          64,
+          131,
+          174
+        ],
+        "declaration": [
+          131,
+          47,
+          131,
+          174
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session$4",
+        "name": "run",
+        "signature": "run()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session$5",
+        "arity": 9,
+        "body": [
+          132,
+          165,
+          132,
+          251
+        ],
+        "declaration": [
+          132,
+          79,
+          132,
+          251
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session$5",
+        "name": "onLayoutChange",
+        "signature": "onLayoutChange(Landroid/view/View;IIIIIIII)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session$6",
+        "arity": 0,
+        "body": [
+          133,
+          55,
+          138,
+          3
+        ],
+        "declaration": [
+          133,
+          38,
+          138,
+          3
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session$6",
+        "name": "run",
+        "signature": "run()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session$7",
+        "arity": 0,
+        "body": [
+          197,
+          65,
+          197,
+          241
+        ],
+        "declaration": [
+          197,
+          48,
+          197,
+          241
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session$10",
+        "name": "run",
+        "signature": "run()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session$8",
+        "arity": 0,
+        "body": [
+          160,
+          81,
+          160,
+          556
+        ],
+        "declaration": [
+          160,
+          64,
+          160,
+          556
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session$7",
+        "name": "run",
+        "signature": "run()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session$9",
+        "arity": 1,
+        "body": [
+          188,
+          121,
+          188,
+          203
+        ],
+        "declaration": [
+          188,
+          75,
+          188,
+          203
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session$8",
+        "name": "onAnimationUpdate",
+        "signature": "onAnimationUpdate(Landroid/animation/ValueAnimator;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$SurfaceKeeper",
+        "arity": 1,
+        "body": [
+          109,
+          31,
+          109,
+          140
+        ],
+        "declaration": [
+          109,
+          3,
+          109,
+          140
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$SurfaceKeeper",
+        "name": "<init>",
+        "signature": "<init>(Landroid/view/TextureView;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$SurfaceKeeper",
+        "arity": 0,
+        "body": [
+          119,
+          15,
+          119,
+          543
+        ],
+        "declaration": [
+          119,
+          3,
+          119,
+          543
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$SurfaceKeeper",
+        "name": "close",
+        "signature": "close()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$SurfaceKeeper",
+        "arity": 3,
+        "body": [
+          111,
+          76,
+          114,
+          3
+        ],
+        "declaration": [
+          111,
+          3,
+          114,
+          3
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$SurfaceKeeper",
+        "name": "onSurfaceTextureAvailable",
+        "signature": "onSurfaceTextureAvailable(Landroid/graphics/SurfaceTexture;II)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$SurfaceKeeper",
+        "arity": 1,
+        "body": [
+          110,
+          67,
+          110,
+          172
+        ],
+        "declaration": [
+          110,
+          3,
+          110,
+          172
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$SurfaceKeeper",
+        "name": "onSurfaceTextureDestroyed",
+        "signature": "onSurfaceTextureDestroyed(Landroid/graphics/SurfaceTexture;)Z",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$SurfaceKeeper",
+        "arity": 3,
+        "body": [
+          115,
+          72,
+          115,
+          135
+        ],
+        "declaration": [
+          115,
+          3,
+          115,
+          135
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$SurfaceKeeper",
+        "name": "onSurfaceTextureSizeChanged",
+        "signature": "onSurfaceTextureSizeChanged(Landroid/graphics/SurfaceTexture;II)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$SurfaceKeeper",
+        "arity": 1,
+        "body": [
+          116,
+          56,
+          116,
+          111
+        ],
+        "declaration": [
+          116,
+          3,
+          116,
+          111
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$SurfaceKeeper",
+        "name": "onSurfaceTextureUpdated",
+        "signature": "onSurfaceTextureUpdated(Landroid/graphics/SurfaceTexture;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$SurfaceKeeper",
+        "arity": 1,
+        "body": [
+          117,
+          26,
+          117,
+          175
+        ],
+        "declaration": [
+          117,
+          3,
+          117,
+          175
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$SurfaceKeeper",
+        "name": "output",
+        "signature": "output(Landroid/view/View;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$SurfaceKeeper",
+        "arity": 1,
+        "body": [
+          118,
+          33,
+          118,
+          595
+        ],
+        "declaration": [
+          118,
+          3,
+          118,
+          595
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$SurfaceKeeper",
+        "name": "restore",
+        "signature": "restore(Landroid/view/View;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$SurfaceKeeper$1",
+        "arity": 1,
+        "body": [
+          118,
+          250,
+          118,
+          299
+        ],
+        "declaration": [
+          118,
+          208,
+          118,
+          299
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$SurfaceKeeper$1",
+        "name": "onViewAttachedToWindow",
+        "signature": "onViewAttachedToWindow(Landroid/view/View;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$SurfaceKeeper$1",
+        "arity": 1,
+        "body": [
+          118,
+          344,
+          118,
+          345
+        ],
+        "declaration": [
+          118,
+          300,
+          118,
+          345
+        ],
+        "empty": true,
+        "javac_owner": "MiniSession225$SurfaceKeeper$1",
+        "name": "onViewDetachedFromWindow",
+        "signature": "onViewDetachedFromWindow(Landroid/view/View;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 2,
+        "body": [
+          19,
+          57,
+          19,
+          332
+        ],
+        "declaration": [
+          19,
+          2,
+          19,
+          332
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "created",
+        "signature": "created(Ljava/lang/Object;Landroid/content/Intent;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 2,
+        "body": [
+          8,
+          52,
+          8,
+          848
+        ],
+        "declaration": [
+          8,
+          2,
+          8,
+          848
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "recover",
+        "signature": "recover(Ljava/lang/Object;Landroid/app/Activity;)Le/e/a/DirectBackground235$State;",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 2,
+        "body": [
+          12,
+          54,
+          12,
+          762
+        ],
+        "declaration": [
+          12,
+          2,
+          12,
+          762
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "start",
+        "signature": "start(Landroid/app/Activity;Landroid/content/Intent;)Z",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$1",
+        "arity": 1,
+        "body": [
+          25,
+          559,
+          25,
+          684
+        ],
+        "declaration": [
+          25,
+          519,
+          25,
+          684
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$1",
+        "name": "onActivityPaused",
+        "signature": "onActivityPaused(Landroid/app/Activity;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$1",
+        "arity": 1,
+        "body": [
+          25,
+          245,
+          25,
+          518
+        ],
+        "declaration": [
+          25,
+          204,
+          25,
+          518
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$1",
+        "name": "onActivityResumed",
+        "signature": "onActivityResumed(Landroid/app/Activity;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 1,
+        "body": [
+          53,
+          27,
+          53,
+          373
+        ],
+        "declaration": [
+          53,
+          3,
+          53,
+          373
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "close",
+        "signature": "close(Z)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 0,
+        "body": [
+          35,
+          17,
+          35,
+          610
+        ],
+        "declaration": [
+          35,
+          3,
+          35,
+          610
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "refresh",
+        "signature": "refresh()V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 2,
+        "body": [
+          62,
+          58,
+          68,
+          2
+        ],
+        "declaration": [
+          62,
+          2,
+          68,
+          2
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "back",
+        "signature": "back(Ljava/lang/Object;Z)Z",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$1",
+        "arity": 1,
+        "body": [
+          55,
+          43,
+          55,
+          255
+        ],
+        "declaration": [
+          55,
+          3,
+          55,
+          255
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$1",
+        "name": "onActivityPaused",
+        "signature": "onActivityPaused(Landroid/app/Activity;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$1",
+        "arity": 1,
+        "body": [
+          46,
+          44,
+          54,
+          3
+        ],
+        "declaration": [
+          46,
+          3,
+          54,
+          3
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$1",
+        "name": "onActivityResumed",
+        "signature": "onActivityResumed(Landroid/app/Activity;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 2,
+        "body": [
+          13,
+          71,
+          13,
+          1232
+        ],
+        "declaration": [
+          13,
+          2,
+          13,
+          1232
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "adoptPopup",
+        "signature": "adoptPopup(Ljava/lang/Object;Landroid/view/View;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 2,
+        "body": [
+          56,
+          80,
+          76,
+          2
+        ],
+        "declaration": [
+          56,
+          2,
+          76,
+          2
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "adoptWithoutHost236",
+        "signature": "adoptWithoutHost236(Landroid/app/Service;Landroid/view/View;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235",
+        "arity": 1,
+        "body": [
+          20,
+          45,
+          22,
+          104
+        ],
+        "declaration": [
+          20,
+          2,
+          22,
+          104
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235",
+        "name": "prepared",
+        "signature": "prepared(Ljava/lang/Object;)V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 0,
+        "body": [
+          50,
+          16,
+          50,
+          629
+        ],
+        "declaration": [
+          50,
+          3,
+          50,
+          629
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "detach",
+        "signature": "detach()V",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "DirectBackground235$State",
+        "arity": 1,
+        "body": [
+          46,
+          31,
+          46,
+          1388
+        ],
+        "declaration": [
+          46,
+          3,
+          46,
+          1388
+        ],
+        "empty": false,
+        "javac_owner": "DirectBackground235$State",
+        "name": "touch",
+        "signature": "touch(Landroid/view/MotionEvent;)Z",
+        "source_file": "DirectBackground235.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 2,
+        "body": [
+          96,
+          73,
+          100,
+          2
+        ],
+        "declaration": [
+          96,
+          2,
+          100,
+          2
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "beginMinimized",
+        "signature": "beginMinimized(Ljava/lang/Object;Landroid/app/Activity;)Z",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 1,
+        "body": [
+          70,
+          46,
+          95,
+          2
+        ],
+        "declaration": [
+          70,
+          2,
+          95,
+          2
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "minimize",
+        "signature": "minimize(Ljava/lang/Object;)Z",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225",
+        "arity": 1,
+        "body": [
+          101,
+          43,
+          101,
+          568
+        ],
+        "declaration": [
+          101,
+          2,
+          101,
+          568
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225",
+        "name": "prepared",
+        "signature": "prepared(Ljava/lang/Object;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session",
+        "arity": 4,
+        "body": [
+          139,
+          68,
+          145,
+          3
+        ],
+        "declaration": [
+          139,
+          3,
+          145,
+          3
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session",
+        "name": "<init>",
+        "signature": "<init>(Ljava/lang/Object;Landroid/app/Activity;Landroid/view/View;Landroid/view/TextureView;)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session",
+        "arity": 1,
+        "body": [
+          210,
+          29,
+          216,
+          3
+        ],
+        "declaration": [
+          210,
+          3,
+          216,
+          3
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session",
+        "name": "close",
+        "signature": "close(Z)V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session",
+        "arity": 0,
+        "body": [
+          201,
+          16,
+          205,
+          3
+        ],
+        "declaration": [
+          201,
+          3,
+          205,
+          3
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session",
+        "name": "detach",
+        "signature": "detach()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session",
+        "arity": 0,
+        "body": [
+          206,
+          23,
+          208,
+          3
+        ],
+        "declaration": [
+          206,
+          3,
+          208,
+          3
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session",
+        "name": "finishRestore",
+        "signature": "finishRestore()V",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session",
+        "arity": 1,
+        "body": [
+          172,
+          31,
+          183,
+          3
+        ],
+        "declaration": [
+          172,
+          3,
+          183,
+          3
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session",
+        "name": "touch",
+        "signature": "touch(Landroid/view/MotionEvent;)Z",
+        "source_file": "MiniSession225.java"
+      },
+      {
+        "actual_owner": "MiniSession225$Session",
+        "arity": 0,
+        "body": [
+          146,
+          37,
+          146,
+          626
+        ],
+        "declaration": [
+          146,
+          24,
+          146,
+          626
+        ],
+        "empty": false,
+        "javac_owner": "MiniSession225$Session",
+        "name": "update",
+        "signature": "update()V",
+        "source_file": "MiniSession225.java"
+      }
+    ],
+    "source_parser_sha256": "8f9d500687083bf1235356f16cefb4cfa26cf28d0e5abeeacabc2c926f284bec"
+  }
+}

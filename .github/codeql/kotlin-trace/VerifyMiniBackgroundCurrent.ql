@@ -2,7 +2,7 @@
 import java
 from string path, string kind, string name, int arity, Location loc
 where
-  path.matches("porting/source-ownership/fragments/phase5-batch4-playback/mini/java/e/e/a/%.java") and
+  path.matches("porting/source-ownership/fragments/phase5-batch5-playback/mini/java/e/e/a/%.java") and
   (
     exists(LambdaExpr e |
       e.getFile().getRelativePath() = path and kind = "lambda" and name = "" and arity = -1 and loc = e.getLocation()

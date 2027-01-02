@@ -6,7 +6,9 @@ where
     path.matches("porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/%.java") or
     path.matches("porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/%.java") or
     path.matches("porting/source-ownership/fragments/phase5-batch4-nicolive/java/e/e/a/%.java") or
-    path.matches("porting/source-ownership/fragments/phase5-batch4-playback/ui/java/e/e/a/%.java")
+    path.matches("porting/source-ownership/fragments/phase5-batch4-playback/ui/java/e/e/a/%.java") or
+    path.matches("porting/source-ownership/fragments/phase5-batch5-ui/java/e/e/a/%.java") or
+    path = "porting/source-ownership/fragments/phase5-batch5-playback/presentation/java/e/e/a/PlaybackPresentation.java"
   ) and
   (
     exists(LambdaExpr expression |

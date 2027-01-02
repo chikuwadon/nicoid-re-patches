@@ -1,0 +1,35 @@
+{
+  "bytes": 11702580,
+  "mpp": "ffda053327d71158eae4c2235fdd86fe1c81638a1db888e508b972b469663171",
+  "owners": {
+    "Le/e/a/ModernShorts;": {
+      "after": "473e1535c52b2e5ebac5b8c7d0472ba78e8e3acecf8e4d669b15b455dd877fbf",
+      "before": "98876b7935fa6402ae5453703d89d95c078f5ce63f4aaeff117b781aeaa7c81f"
+    },
+    "Le/e/a/ModernShortsMenu280;": {
+      "after": "60fe72fa92e351dccb5b7e1502ee6ce9df25a343758dadf01139d13de266def1",
+      "before": null
+    },
+    "Le/e/a/PatchVersion237;": {
+      "after": "340a66ade0652776b59f962085373a1858426fb2c35dd8e6625420af4fa646e6",
+      "before": "434a80252b266212e633741125a85fae6f0e24accefd917c167e933f9395ad64"
+    },
+    "Le/e/a/PlaylistCatalogD2;": {
+      "after": "c64a69b0c614d335bb5078b7b8c91e9a223de7b7054634bef439ea2351d76330",
+      "before": "e084fa4d5e48967639929bd76b562768ceb6c61872494fc0fe8a6fcefd296a9a"
+    },
+    "Le/e/a/SelectionD4$Header;": {
+      "after": "59411eb0ad0f840a5e6108fe1537be78fae628f515d7202165885999c3156a31",
+      "before": "c1de6943df9cb1b509bdc46cbf26d246fad1e81e3f43f559485029c6dcf0104a"
+    },
+    "Le/e/a/SelectionD4;": {
+      "after": "d18e6f277f61c3904c0520c63e1ef894dfcd9c54d568b2b268d54db269289a4b",
+      "before": "9ac526443f121fcf15dd79614001a8f641b4f60edc170e9755e239454dcefd5d"
+    },
+    "Le/e/a/SelectionLogic280;": {
+      "after": "d1708031b7ab58a1494a3894b7b9cf389160fdeacd571e81ecad0e76546b566c",
+      "before": null
+    }
+  },
+  "raw": "e0ba8bdc661e32e18ceebe849ef40bc950b17bb6b235edaad99617cb94e810fb"
+}

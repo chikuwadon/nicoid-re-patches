@@ -36,11 +36,11 @@ def owners():
     allseq=RuntimeLeafSequence((*seq.stages,*stages))
     return (ui,groups,seq,cb,factory,lists),allseq,stages
 
-def compose_raw(parent,cache,area,initialize=False):
+def compose_raw(parent,cache,area,initialize=False,source_owners=None):
     accepted=json.loads((REV/'v2.7.3-dev.102/candidate.json').read_text())
     need(accepted['mpp']==ACCEPTED,'approved playback contract drift')
     lock={} if initialize else json.loads((HERE/'candidate.json').read_text())
-    inherited,seq,stages=owners()
+    inherited,seq,stages=owners() if source_owners is None else source_owners
     raw102=integrated.compose_raw(parent,cache,area,source_owners=inherited)
     need(sha(raw102)==accepted['raw'],'approved integrated checkpoint changed')
     run(sys.executable,'-B',HERE/'tests/verify_state30_oracle.py',area/'batch6/helper.dex',area/'batch6/ui-5/d8/classes.dex',cache,ROOT)

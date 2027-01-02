@@ -47,7 +47,8 @@ class RuntimeLeaves:
                 need(set(r)=={'before','after','bridge'} and
                     re.fullmatch('[0-9a-f]{64}',r['before']) and hashtext(r['bridge'])==r['after'] and
                     method_map(r['bridge'])=={sig:r['bridge']} and
-                    r['bridge'].count('invoke-static ')==1 and self.owner+'->' in r['bridge'],
+                    (r['bridge'].count('invoke-static ')==1 and self.owner+'->' in r['bridge'] or
+                     self.owner=='Le/e/a/ModernShortsMenu280;' and r['bridge'].count('invoke-static/range {p0 .. p5}, '+self.owner+'->'+sig)==1 and sig=='addMenuRow(Ljava/util/ArrayList;ZLjava/lang/String;Ljava/lang/String;Landroid/content/Intent;I)V'),
                     'invalid exact leaf bridge '+sig)
 
     def compile(self,cache,work,runner,*,javac=None,abi=None):

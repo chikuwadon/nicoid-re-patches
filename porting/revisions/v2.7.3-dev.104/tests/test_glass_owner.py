@@ -6,8 +6,13 @@ from glass_fix import load,OWNER,HELPER,ROOT,INSERT,ANCHOR
 class Test(unittest.TestCase):
  def test_version_and_owners(self):
     d=load();lock=json.loads((HERE/'candidate.json').read_text());cfg=json.loads((ROOT/'porting/current-build.json').read_text())
-    self.assertEqual(cfg['version'],d['version']);self.assertEqual(cfg['source_owner'],d['version'])
-    self.assertEqual(cfg['sha256'],lock['mpp']);self.assertEqual(cfg['public_parent'],d['public_parent'])
+    if cfg['source_owner']==d['version']:
+        self.assertEqual(cfg['version'],d['version']);self.assertEqual(cfg['sha256'],lock['mpp'])
+    else:
+        self.assertEqual(cfg['source_owner'],'2.7.3-dev.105');self.assertEqual(cfg['version'],cfg['source_owner'])
+        successor=json.loads((HERE.parent/'v2.7.3-dev.105/shorts-ui-ownership.json').read_text())
+        self.assertEqual(successor['accepted_candidate'],lock['mpp'])
+    self.assertEqual(cfg['public_parent'],d['public_parent'])
     self.assertEqual(set(lock['owners']),{OWNER,HELPER,'Le/e/a/PatchVersion237;'})
     self.assertEqual(lock['owners'][OWNER],{'before':d['before_owner'],'after':d['after_owner']})
     self.assertEqual(lock['owners'][HELPER],{'before':None,'after':d['generated_sha256']})

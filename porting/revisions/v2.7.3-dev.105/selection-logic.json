@@ -1,0 +1,111 @@
+{
+  "accepted_candidate": "b9ce082a1576c08bf650d237ea4f4dbc8e305aa92e44f359e476e624603ac7ff",
+  "compile_only_abi": [
+    "Le/e/a/BulkSelection;",
+    "Le/e/a/CatalogReorder98;",
+    "Le/e/a/ListSignal264;",
+    "Le/e/a/PlaylistCatalogD2;",
+    "Le/e/a/PlaylistVisualD2;",
+    "Le/e/a/SelectionD4$Anchor;",
+    "Le/e/a/SelectionD4$Header;",
+    "Le/e/a/SelectionD4;"
+  ],
+  "generated_sha256": "d1708031b7ab58a1494a3894b7b9cf389160fdeacd571e81ecad0e76546b566c",
+  "methods": {
+    "Le/e/a/PlaylistCatalogD2;": {
+      "catalogSelection(Le/e/a/CatalogReorder98;)V": {
+        "after": "910dc7e7cf5f336913ac28f31d4313d5a9eb2b18d9c907a9ec6994f1a4bb5652",
+        "before": "9dc06c65c483cc4aa5108df14f1c9e46b9eb76011226691f7123ea14e91d6e18",
+        "bridge": ".method static catalogSelection(Le/e/a/CatalogReorder98;)V\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/SelectionLogic280;->catalogSelection(Le/e/a/CatalogReorder98;)V\n\n    return-void\n.end method"
+      },
+      "mode(Le/e/a/CatalogReorder98;)V": {
+        "after": "16d96e85adbd9805724d1d98f614897252d1790ed5cf17f840e028eeb5ecfc8a",
+        "before": "e049083cb7b62461408f52beee45c1f9767a15b963be4b4b75867321c8b3c24a",
+        "bridge": ".method static mode(Le/e/a/CatalogReorder98;)V\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/SelectionLogic280;->mode(Le/e/a/CatalogReorder98;)V\n\n    return-void\n.end method"
+      },
+      "updateSelection()V": {
+        "after": "3c0bab494593ddc5d1d31b93e044568d541d5e5f394f5995e9811ae5752161a9",
+        "before": "558340fa0b83c3f2bf9e1dfe1754f7052956e51af0f598c116fe0591d11442f2",
+        "bridge": ".method updateSelection()V\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/SelectionLogic280;->updateSelection(Le/e/a/PlaylistCatalogD2;)V\n\n    return-void\n.end method"
+      }
+    },
+    "Le/e/a/SelectionD4$Header;": {
+      "replace(Landroid/view/View;)V": {
+        "after": "ff0dd4b0abf4c63725ed53d70832af41b48eea64720660de35180bc57850519a",
+        "before": "6581c616e2edabdb9ffc3bccdfc206421c1fd35bbd048d341b5e60e18b8323eb",
+        "bridge": ".method replace(Landroid/view/View;)V\n    .registers 2\n\n    invoke-static {p0, p1}, Le/e/a/SelectionLogic280;->replace(Le/e/a/SelectionD4$Header;Landroid/view/View;)V\n\n    return-void\n.end method"
+      },
+      "restore()V": {
+        "after": "58bdbe00efa547a3f5b55e0195736080644cc2332d097f445b8026ef5158e883",
+        "before": "100e69965f61f1885e28728c4df305240048988954cd359b3af72beba21527de",
+        "bridge": ".method restore()V\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/SelectionLogic280;->restore(Le/e/a/SelectionD4$Header;)V\n\n    return-void\n.end method"
+      },
+      "update(II)V": {
+        "after": "d24d7a733dc945212dd3d492da61730beccfa9bf71eb2cfcff9b517e62afe982",
+        "before": "e86c50dbde00d4d34ae244fa411e5602f17fb02d9e8168c9dcf46e383c1cfa34",
+        "bridge": ".method update(II)V\n    .registers 3\n\n    invoke-static {p0, p1, p2}, Le/e/a/SelectionLogic280;->update(Le/e/a/SelectionD4$Header;II)V\n\n    return-void\n.end method"
+      }
+    },
+    "Le/e/a/SelectionD4;": {
+      "catalogChecked(Landroid/widget/CompoundButton;Z)V": {
+        "after": "53cabfa637d6e56abb20573c0e3b41e5334e6cc38f880764b18bc5750f4bcd34",
+        "before": "41499bc3249165461135867cffc90072b9026499a408d4abcb9e2e3d59ff7fed",
+        "bridge": ".method static catalogChecked(Landroid/widget/CompoundButton;Z)V\n    .registers 2\n\n    invoke-static {p0, p1}, Le/e/a/SelectionLogic280;->catalogChecked(Landroid/widget/CompoundButton;Z)V\n\n    return-void\n.end method"
+      },
+      "head(Landroid/widget/TextView;)Le/e/a/SelectionD4$Header;": {
+        "after": "c8bd9e075c556e5cf013e6b5a7674a587366587a320ccabcf0f38a165cc7e79d",
+        "before": "a6bfd30736c2318a0aee45e2d9da0966d4e1ad57c3adc71025679516dc0b86e9",
+        "bridge": ".method static head(Landroid/widget/TextView;)Le/e/a/SelectionD4$Header;\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/SelectionLogic280;->head(Landroid/widget/TextView;)Le/e/a/SelectionD4$Header;\n\n    move-result-object p0\n\n    return-object p0\n.end method"
+      },
+      "local(Landroid/app/Activity;)Z": {
+        "after": "46a7558404eb85d8cd4772b39b6faece472cc4df47a2e4654bfe245729936a95",
+        "before": "acdc9a6c4fbf1b64722646b9c59b6e0bef430a0beda997b4e0dd5fc6d6d886de",
+        "bridge": ".method static local(Landroid/app/Activity;)Z\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/SelectionLogic280;->local(Landroid/app/Activity;)Z\n\n    move-result p0\n\n    return p0\n.end method"
+      },
+      "nativeEnabled(Landroid/widget/LinearLayout;I)V": {
+        "after": "b44b17c9b510522ece8310112e440ff3cd9128a6f4d878f2a3f344d6a626ebdc",
+        "before": "ee482797b1c2cb9602c682d7e34e0306cc436b9076640018c76715ca42e6d089",
+        "bridge": ".method static nativeEnabled(Landroid/widget/LinearLayout;I)V\n    .registers 2\n\n    invoke-static {p0, p1}, Le/e/a/SelectionLogic280;->nativeEnabled(Landroid/widget/LinearLayout;I)V\n\n    return-void\n.end method"
+      },
+      "on(Landroid/view/View;Z)V": {
+        "after": "41c57646cc5af73ec8c969b849b9b3ce8f1f28e13d463cacfc0aefb7517258f8",
+        "before": "4f9268662f9ba004a609194cd99b863c88e04dfff415bdba9c5f3efcea2fb41f",
+        "bridge": ".method static on(Landroid/view/View;Z)V\n    .registers 2\n\n    invoke-static {p0, p1}, Le/e/a/SelectionLogic280;->on(Landroid/view/View;Z)V\n\n    return-void\n.end method"
+      },
+      "unmark(Landroid/view/View;)V": {
+        "after": "ad613f8356554f28fc2a868c9e519adbec5576f376bcbc1d17e02aa40ad44890",
+        "before": "75a6e729bc2df747d7ddf6e523857ee5fce64576c04fdf408cd5f1e7039bf09a",
+        "bridge": ".method static unmark(Landroid/view/View;)V\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/SelectionLogic280;->unmark(Landroid/view/View;)V\n\n    return-void\n.end method"
+      }
+    }
+  },
+  "new_registration": [
+    "Le/e/a/SelectionLogic280;"
+  ],
+  "owner": "Le/e/a/SelectionLogic280;",
+  "owners": {
+    "Le/e/a/PlaylistCatalogD2;": {
+      "after": "c64a69b0c614d335bb5078b7b8c91e9a223de7b7054634bef439ea2351d76330",
+      "before": "e084fa4d5e48967639929bd76b562768ceb6c61872494fc0fe8a6fcefd296a9a"
+    },
+    "Le/e/a/SelectionD4$Header;": {
+      "after": "59411eb0ad0f840a5e6108fe1537be78fae628f515d7202165885999c3156a31",
+      "before": "c1de6943df9cb1b509bdc46cbf26d246fad1e81e3f43f559485029c6dcf0104a"
+    },
+    "Le/e/a/SelectionD4;": {
+      "after": "d18e6f277f61c3904c0520c63e1ef894dfcd9c54d568b2b268d54db269289a4b",
+      "before": "9ac526443f121fcf15dd79614001a8f641b4f60edc170e9755e239454dcefd5d"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 2,
+  "source": {
+    "path": "porting/source-ownership/java/e/e/a/SelectionLogic280.java",
+    "sha256": "66616d3b9f0dd7b40bc7de9ed4b352b914c6b7f46a0b2ccb68bc3928b2f610b8"
+  },
+  "version": "2.7.3-dev.105"
+}

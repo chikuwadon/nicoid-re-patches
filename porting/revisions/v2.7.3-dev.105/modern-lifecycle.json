@@ -1,0 +1,25 @@
+{
+  "accepted_candidate": "b9ce082a1576c08bf650d237ea4f4dbc8e305aa92e44f359e476e624603ac7ff",
+  "definitions": {
+    "Le/e/a/ModernShorts$2;": {
+      "generated_sha256": "6de7d64de5ef8000518207dd66b0b682dca3a0c1dec8eb0f9736c41ae6876bde",
+      "registration": "inherited-absent",
+      "sha256": "837f92b87e45f2a57664ee080f01c0f7b138fecd77615490b16d9ad03334dc2d"
+    }
+  },
+  "proof": {
+    "path": "porting/revisions/v2.7.3-dev.105/tests/verify_lifecycle_trace.py",
+    "sha256": "063671cb37ac1b84e407319b672e059107812573cc7c60762e64af8229102a15"
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/java/batch8/e/e/a/ModernShorts$2.java",
+    "sha256": "e1de3559081a707570bdbeb38e24ed3d05339df4640ae3ec91d3f28f8f3e3bfc"
+  },
+  "version": "2.7.3-dev.105"
+}

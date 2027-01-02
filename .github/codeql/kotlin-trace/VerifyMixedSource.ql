@@ -96,6 +96,25 @@ where p = c.getFile().getRelativePath() and
        c.getDeclaringType().getName() = "Mark" and c.getName() = "draw" or
        c.getDeclaringType().getName() = "Anchor" and (c.getName() = "clear" or c.getName() = "position" or c.getName() = "onLayoutChange") or
        c.getDeclaringType().getName() = "State30" and (c.getName() = "get" or c.getName() = "set")) or
+    p = "porting/source-ownership/fragments/batch8/java/e/e/a/PlaylistCatalogD2.java" and
+      (c instanceof Constructor and
+       (c.getDeclaringType().getName() = "Entry" or c.getDeclaringType().getName() = "Cover" or c.getDeclaringType().getName() = "Labels" or c.getDeclaringType().getName() = "Tail" or c.getDeclaringType().getName() = "Tools") or
+       c.getName() = "onClick" or c.getName() = "onTextChanged" or c.getName() = "onEditorAction" or
+       c.getDeclaringType().getName() = "Tail" and (c.getName() = "update" or c.getName() = "onApplyWindowInsets") or
+       c.getDeclaringType().getName() = "Tools" and (c.getName() = "onMeasure" or c.getName() = "onLayout")) or
+    p = "porting/source-ownership/fragments/batch8-cards/java/e/e/a/ShortsBrowser.java" and
+      (c.getDeclaringType().getName() = "ShortsBrowser" and
+       (c.getName() = "date" or c.getName() = "firstIndex277" or c.getName() = "merge" or c.getName() = "prefs" or c.getName() = "label" or c.getName() = "applyOrder" or c.getName() = "sort") or
+       (c.getDeclaringType().getName() = "Card" or c.getDeclaringType().getName() = "OrderRow") and
+       (c instanceof Constructor or c.getName() = "bind" or c.getName() = "onMeasure")) or
+    p = "porting/source-ownership/java/batch8/e/e/a/ModernShorts$2.java" and
+      (c.getName() = "onActivityCreated" or c.getName() = "onActivityStarted" or c.getName() = "onActivityResumed" or
+       c.getName() = "onActivityPaused" or c.getName() = "onActivityStopped" or c.getName() = "onActivitySaveInstanceState" or c.getName() = "onActivityDestroyed") or
+    p = "porting/source-ownership/java/e/e/a/SelectionLogic280.java" and
+      (c.getName() = "on" or c.getName() = "head" or c.getName() = "local" or c.getName() = "catalogChecked" or
+       c.getName() = "nativeEnabled" or c.getName() = "unmark" or c.getName() = "replace" or c.getName() = "restore" or
+       c.getName() = "update" or c.getName() = "catalogSelection" or c.getName() = "mode" or c.getName() = "updateSelection") or
+    p = "porting/source-ownership/java/e/e/a/ModernShortsMenu280.java" and c.getName() = "addMenuRow" or
     p = "porting/source-ownership/java/e/e/a/RelatedTabGlass280.java" and c.getName() = "visible" or
     p = "porting/revisions/v2.7.3-dev.102/java/e/e/a/PlaybackTabReturn.java" and
       (c.getDeclaringType().getName() = "PlaybackTabReturn" and

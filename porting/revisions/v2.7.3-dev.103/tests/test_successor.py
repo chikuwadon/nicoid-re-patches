@@ -14,8 +14,8 @@ class Test(unittest.TestCase):
     if cfg['source_owner']==VERSION:
         self.assertEqual(cfg['version'],VERSION);self.assertEqual(cfg['sha256'],lock['mpp'])
     else:
-        self.assertEqual(cfg['source_owner'],'2.7.3-dev.104')
-        self.assertEqual(cfg['version'],'2.7.3-dev.104')
+        self.assertIn(cfg['source_owner'],('2.7.3-dev.104','2.7.3-dev.105'))
+        self.assertEqual(cfg['version'],cfg['source_owner'])
         new=json.loads((REV/'v2.7.3-dev.104/glass-owner.json').read_text())
         self.assertEqual(new['accepted_source_checkpoint'],lock['mpp']);self.assertEqual(new['accepted_raw'],lock['raw'])
     self.assertEqual(cfg['public_parent'],PARENT);self.assertEqual([len(g.defs) for g in inherited[1]],[26,35,53,7,18,4,1,1])

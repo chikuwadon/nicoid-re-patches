@@ -1,0 +1,65 @@
+{
+  "accepted_candidate": "b9ce082a1576c08bf650d237ea4f4dbc8e305aa92e44f359e476e624603ac7ff",
+  "compiler_only": [
+    "e/e/a/ShortsBrowser$Cards.class"
+  ],
+  "full_definitions": {
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda2;": "ebc825deec78f2ef493a2c2990714d115e2813ba119ee6c8c9e8451e390a2628",
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda3;": "f1a1acc5addf88493f297f72e927f4f03065d71b75ffe9993d1625e0a27dcf61",
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda4;": "26d2c8785e877f840cfb505081815ba02a6ec55c0789dce8cb6f1cbda8926c65",
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda5;": "338a02bbba14cd0367bc6920836914b7c9b694cafa7d286c7b973337d74d0f48",
+    "Le/e/a/ShortsBrowser$$ExternalSyntheticLambda6;": "daad87b68d696c2a3dca64a0ca50e47dbd3cc91baa2267acfbc13417c84a79f0",
+    "Le/e/a/ShortsBrowser$Card$$ExternalSyntheticLambda0;": "10b7bec504bb1734fbce3f46bac46894f7d4f8e48ae5b1b900d8e7bd14e29a2a",
+    "Le/e/a/ShortsBrowser$Card$$ExternalSyntheticLambda1;": "68938eed2bb9bc0b0d07ee93f720fdb9ce86a2e0c1ebc03d630679dc5f3f33f2",
+    "Le/e/a/ShortsBrowser$Card$$ExternalSyntheticLambda2;": "af2ee0af70c48b81569effe9285680bcf45a2b9f2d1f16a972d00cbace8e409e",
+    "Le/e/a/ShortsBrowser$Card;": "ddc14d0d87b9980096b2cdb830f5b9bdf3094788452de78fb8bc5885bf3d1df0",
+    "Le/e/a/ShortsBrowser$OrderRow$$ExternalSyntheticLambda0;": "9065b375a72ec49581378ded12312381854bebfc0212b32933a8285d7246816d",
+    "Le/e/a/ShortsBrowser$OrderRow;": "75dcf39b7a96efe209be942ecb19848bced8070a1cca0eeca612495f93416593"
+  },
+  "generated": {
+    "com/android/tools/r8/annotations/LambdaMethod.smali": "580b7431e46832fc80a158ea731b7c047701383b9109606512ff5cad56d27df6",
+    "e/e/a/ShortsBrowser$0.smali": "10496b0f536714e74d67782f55b57ff46e3549a0e34d0f1f1cf877a7e29c036d",
+    "e/e/a/ShortsBrowser$1.smali": "feaf4c8a446ccfd01a6ea93eb10db40f6e4c43cbed788a907b06dc9d0d1d4712",
+    "e/e/a/ShortsBrowser$2.smali": "5b3de53ef7927338f13efeaba323a0e1d3636ae06e73cc619debb43e2a6947c5",
+    "e/e/a/ShortsBrowser$3.smali": "97c6767fa03e006a92d18c986cdbbcc7a5b4b9b85e633de184e7602d5c6bf2cd",
+    "e/e/a/ShortsBrowser$4.smali": "73081fca0e910b5287eb5076c6268e0ddb9888a7a7a4f8073020a1d43ecffa66",
+    "e/e/a/ShortsBrowser$Card$0.smali": "b43546b76cd1287a350788be39074460824b345202f574bffc5745a06eec7297",
+    "e/e/a/ShortsBrowser$Card$1.smali": "b8fb0d9b16080543e32c72de82ae6b9d29f7730c42fb89179e263bf76f0a100d",
+    "e/e/a/ShortsBrowser$Card$2.smali": "18035971cc86f73a54477c17733f196cddf6abaed3eca7593df726d2906f21ea",
+    "e/e/a/ShortsBrowser$Card.smali": "b06182e37edddbd3de3d430a6bda4307cce6d86a9e2a7a4bb343bff8294551c5",
+    "e/e/a/ShortsBrowser$OrderRow$0.smali": "4793060909e2f192c3d8482ef4cdd43fe6a7d1cc90a65531a634f96922a6bf40",
+    "e/e/a/ShortsBrowser$OrderRow.smali": "45b7c66962f28fc12e5943545ac0c85ea4d868f9d471356bf5fdbc518278eaec",
+    "e/e/a/ShortsBrowser.smali": "01f71768ea30651da321244c4fe411ae58b1a50f3c0a1d7cb3d59cba389d661e"
+  },
+  "outer_methods": {
+    "<clinit>()V": "a3447d458a328404ea372deec5c2a7b4919fd21867852d687aaf4bcebfbe3736",
+    "<init>()V": "254a144a93d7c83507996d8d0a04fab8d2422e4deb4e748930b7a197bdb5c586",
+    "applyOrder(Landroid/content/Context;Ljava/util/ArrayList;)V": "e0602ac6504217d7ca36f1a9e0b367df0542025a3ea5d4a10657c4333e51e314",
+    "date(Le/e/a/ModernShorts$Item;Lorg/json/JSONObject;Lorg/json/JSONObject;)V": "de07c4aabea40b5daf18eec4c126e33cae5d962aa312e6dc5455c3b6499db234",
+    "firstIndex277(Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)I": "85d01130ee3f1ca089b97a81fe9dde19278ab20676954f86a64da95edac6fb38",
+    "label(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": "f8362759fe5df25854690db9be2f23490a05a47589ace9169fb09db5edf2bc85",
+    "lambda$applyOrder$11(Ljava/util/HashMap;Le/e/a/ModernShorts$Item;)I": "0045e5844f89da8e076c98f3efde9cea9943a496bac884e2cd1be5ca1c61aebe",
+    "lambda$sort$10(JLe/e/a/ModernShorts$Item;)J": "95d7b829527249a049e210dc42748a29cd512913f5819b6828581dcac260ae23",
+    "lambda$static$0(Le/e/a/ModernShorts$Item;)I": "7dab47e79cf2a13d247ca93fba27a2aa3289bd75d1ae57486becc895cf3409f0",
+    "lambda$static$1(Le/e/a/ModernShorts$Item;)I": "8c83abd6b4b54c5d4154bf83e7c0dce733d04a8345fa41151334781cff8bd60f",
+    "lambda$static$2(Le/e/a/ModernShorts$Item;)Ljava/lang/String;": "51994c78d7844594cbeb3bb31bd6978393b99206737795e5ef34570c37fdee2b",
+    "merge(Landroid/app/Activity;Le/e/a/ModernShorts$Home;Ljava/util/ArrayList;)Le/e/a/ModernShorts$Feed;": "70b53a2ade6d153555acd118956525dfcbc4fe71ac41b213ff2e7c70ac01dd8b",
+    "prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;": "0bc67c860cf4fa43834685f5a742f4ba34dae7733f352ecc259f9cc7ef3f4132",
+    "sort(Landroid/content/Context;Ljava/util/ArrayList;IJ)V": "3acd4b8e9dca5c876042a22e2f4ab841e78c562e2987e1b778bb482519ceb9ec"
+  },
+  "proof": {
+    "path": "porting/revisions/v2.7.3-dev.105/tests/verify_cards.py",
+    "sha256": "2477eb01aae4f22733ee4dd46d39b77a9604e7cc7b6dcc9dd88ac276ef69ddf6"
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/fragments/batch8-cards/java/e/e/a/ShortsBrowser.java",
+    "sha256": "c2c5898bedad42da49e3f276e14cbc2d4fbc090b1bcb98073e789e9b8295acc4"
+  },
+  "version": "2.7.3-dev.105"
+}

@@ -11,7 +11,8 @@ BATCH4='2.7.3-dev.6'
 BATCH5='2.7.3-dev.7'
 BATCH6='2.7.3-dev.8'
 contract=json.loads((ROOT/'porting/current-build.json').read_text())
-glass_fix=contract['source_owner']=='2.7.3-dev.104'
+batch8=contract['source_owner']=='2.7.3-dev.105'
+glass_fix=contract['source_owner']=='2.7.3-dev.104' or batch8
 successor=contract['source_owner']=='2.7.3-dev.103' or glass_fix
 integrated=contract['source_owner']=='2.7.3-dev.102' or successor
 playback_source='porting/revisions/v2.7.3-dev.102/java/e/e/a/PlaybackTabReturn.java'
@@ -67,7 +68,7 @@ if contract['source_owner'] in (BATCH2,BATCH3,BATCH4,BATCH5,BATCH6):
                 path_name=successor['sources']['CommentSearchUi268']['source']['path']
             ui_expected.add(path_name)
             older.add(row['historical_source']['path'])
-    fragment_recipe=ROOT/'porting/revisions'/('v2.7.3-dev.103' if successor else 'v'+contract['source_owner'])
+    fragment_recipe=ROOT/'porting/revisions'/('v2.7.3-dev.105' if batch8 else 'v2.7.3-dev.103' if successor else 'v'+contract['source_owner'])
     fragment_names=['data-fragments']+(['shorts-adapters'] if contract['source_owner'] in (BATCH4,BATCH5,BATCH6) else [])
     for filename in fragment_names:
         recipe_path=ROOT/'porting/revisions'/('v'+BATCH5) if filename=='shorts-adapters' and contract['source_owner']==BATCH6 else fragment_recipe
@@ -111,12 +112,23 @@ if successor:
         row=json.loads((recipe7/(file+'.json')).read_text())['source']
         ui_expected.add(row['path']);new_helpers[row['path']]=names;new_sources[row['path']]=row['sha256']
     glyph=json.loads((recipe7/'modern-glyph.json').read_text())['sources']['ModernShorts']
-    selection=json.loads((recipe7/'data-fragments.json').read_text())['sources']['SelectionD4']
+    selection=json.loads((fragment_recipe/'data-fragments.json').read_text())['sources']['SelectionD4']
     ui_expected.add(glyph['path']);new_sources[glyph['path']]=glyph['sha256']
     new_sources[selection['path']]=selection['sha256']
     if glass_fix:
         glass=json.loads((ROOT/'porting/revisions/v2.7.3-dev.104/glass-owner.json').read_text())['source']
         ui_expected.add(glass['path']);new_sources[glass['path']]=glass['sha256']
+if batch8:
+    recipe8=ROOT/'porting/revisions/v2.7.3-dev.105'
+    playlist=json.loads((recipe8/'data-fragments.json').read_text())['sources']['PlaylistCatalogD2']
+    new_sources[playlist['path']]=playlist['sha256']
+    current_card=json.loads((recipe8/'shorts-ui-ownership.json').read_text())['source']
+    lifecycle=json.loads((recipe8/'modern-lifecycle.json').read_text())['source']
+    for row in (current_card,lifecycle):
+        ui_expected.add(row['path']);new_sources[row['path']]=row['sha256']
+    for filename,names in [('selection-logic',{'on','head','local','catalogChecked','nativeEnabled','unmark','replace','restore','update','catalogSelection','mode','updateSelection'}),('modern-menu',{'addMenuRow'})]:
+        row=json.loads((recipe8/(filename+'.json')).read_text())['source']
+        ui_expected.add(row['path']);new_helpers[row['path']]=names;new_sources[row['path']]=row['sha256']
 if integrated:ui_expected.add(playback_source)
 with tempfile.TemporaryDirectory() as temp:
     bqrs=Path(temp)/'proof.bqrs';rows=Path(temp)/'proof.csv'
@@ -140,6 +152,8 @@ with tempfile.TemporaryDirectory() as temp:
             values={v for v in values if Path(v).name not in batch5_names}
         if contract['source_owner']!=BATCH6:
             values={v for v in values if Path(v).name not in batch6_names}
+        if not batch8:
+            values={v for v in values if not ("/batch8/" in v or "/batch8-cards/" in v or v.endswith(('/SelectionLogic280.java','/ModernShortsMenu280.java')))}
         if not glass_fix:
             values={v for v in values if not v.endswith('/RelatedTabGlass280.java')}
     if contract['source_owner']==OWNER:
@@ -178,14 +192,15 @@ with tempfile.TemporaryDirectory() as temp:
             need({r[1] for r in results if r[0]==surface}=={'source','draw','wrap'},'historical surface Java extraction')
             prefix='porting/source-ownership/fragments/'+('batch6' if contract['source_owner']==BATCH6 else 'batch5')+'/java/e/e/a/'
             for file,names in [('CatalogReorder98.java',{'onItemSelected','onNothingSelected'}),('PlaylistCatalogD2.java',{'onClick','onTextChanged','onEditorAction'})]:
-                need({r[1] for r in results if r[0]==prefix+file and r[1] in names}==names,'catalog anonymous callable extraction')
+                source_path=playlist['path'] if batch8 and file=='PlaylistCatalogD2.java' else prefix+file
+                need({r[1] for r in results if r[0]==source_path and r[1] in names}==names,'catalog anonymous callable extraction')
             need([browser,'draw','SearchGlyph'] in results,'current SearchGlyph extraction')
             from verify_shorts_factories import verify as verify_factories
             verify_factories(ROOT,path,java[0],ROOT/'porting/revisions'/('v'+BATCH5)/'shorts-browser-callbacks.json')
             print('PASS CodeQL actual five view leaves, State, drawable, current catalog callbacks and composite surface',flush=True)
         if contract['source_owner']==BATCH6:
             need([(selection['path'] if successor else prefix+'SelectionD4.java'),'draw','Mark'] in results,'current Mark drawable extraction')
-            need({r[1] for r in results if r[0]==prefix+'PlaylistCatalogD2.java' and r[2]=='Tail' and r[1] in {'update','onApplyWindowInsets'}}=={'update','onApplyWindowInsets'},'current Tail layout source extraction')
+            need({r[1] for r in results if r[0]==(playlist['path'] if batch8 else prefix+'PlaylistCatalogD2.java') and r[2]=='Tail' and r[1] in {'update','onApplyWindowInsets'}}=={'update','onApplyWindowInsets'},'current Tail layout source extraction')
             from verify_list_factories import verify as verify_lists
             verify_lists(ROOT,path,java[0],recipe6/'list-callbacks.json')
             print('PASS CodeQL actual nine list leaves, Mark and Tail current source and 25 captured list callbacks',flush=True)
@@ -196,6 +211,14 @@ with tempfile.TemporaryDirectory() as temp:
                 need({r[1] for r in results if r[0]==selection['path'] and r[2]==name and r[1] in methods}==methods,'actual Selection '+name+' callable extraction')
             if glass_fix:
                 need({r[1] for r in results if r[0]==glass['path']}=={'visible'},'actual related-list glass owner callable')
+            if batch8:
+                need({r[1] for r in results if r[0]==playlist['path'] and r[2]=='Tools' and r[1] in {'onMeasure','onLayout'}}=={'onMeasure','onLayout'},'actual Tools layout')
+                need({r[1] for r in results if r[0]==lifecycle['path']}=={'onActivityCreated','onActivityStarted','onActivityResumed','onActivityPaused','onActivityStopped','onActivitySaveInstanceState','onActivityDestroyed'},'actual current lifecycle')
+                need({r[1] for r in results if r[0]==current_card['path'] and r[2]=='ShortsBrowser'}=={'date','firstIndex277','merge','prefs','label','applyOrder','sort'},'actual selected Shorts methods')
+                need({(r[2],r[1]) for r in results if r[0]==current_card['path'] and r[1] in {'bind','onMeasure'}}=={('Card','bind'),('Card','onMeasure'),('OrderRow','bind')},'actual Shorts Card/OrderRow')
+                from verify_shorts_current_ui import verify as verify_current_ui
+                verify_current_ui(ROOT,path,java[0],recipe8/'shorts-ui-ownership.json')
+                print('PASS actual Tools, lifecycle, Card/OrderRow, seven selected outer methods and thirteen successor leaves',flush=True)
             from zipfile import ZipFile
             with ZipFile(java[0]/'src.zip') as z:
                 for source_name,source_hash in new_sources.items():

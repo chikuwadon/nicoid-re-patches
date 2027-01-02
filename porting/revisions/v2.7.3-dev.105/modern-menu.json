@@ -1,0 +1,34 @@
+{
+  "accepted_candidate": "b9ce082a1576c08bf650d237ea4f4dbc8e305aa92e44f359e476e624603ac7ff",
+  "generated_sha256": "60fe72fa92e351dccb5b7e1502ee6ce9df25a343758dadf01139d13de266def1",
+  "methods": {
+    "Le/e/a/ModernShorts;": {
+      "addMenuRow(Ljava/util/ArrayList;ZLjava/lang/String;Ljava/lang/String;Landroid/content/Intent;I)V": {
+        "after": "ce2566b23b4326d71a3c41350bd2789cbd6171fb0434ba019a5289eef286ea66",
+        "before": "b9647d8a7a591689d1af439cf264b8b792a1f5650848c0f1a4ef1e8d9e98df6c",
+        "bridge": ".method private static addMenuRow(Ljava/util/ArrayList;ZLjava/lang/String;Ljava/lang/String;Landroid/content/Intent;I)V\n    .registers 6\n    .annotation system Ldalvik/annotation/Signature;\n        value = {\n            \"(\",\n            \"Ljava/util/ArrayList<\",\n            \"*>;Z\",\n            \"Ljava/lang/String;\",\n            \"Ljava/lang/String;\",\n            \"Landroid/content/Intent;\",\n            \"I)V\"\n        }\n    .end annotation\n\n    invoke-static/range {p0 .. p5}, Le/e/a/ModernShortsMenu280;->addMenuRow(Ljava/util/ArrayList;ZLjava/lang/String;Ljava/lang/String;Landroid/content/Intent;I)V\n\n    return-void\n.end method"
+      }
+    }
+  },
+  "new_registration": [
+    "Le/e/a/ModernShortsMenu280;"
+  ],
+  "owner": "Le/e/a/ModernShortsMenu280;",
+  "owners": {
+    "Le/e/a/ModernShorts;": {
+      "after": "473e1535c52b2e5ebac5b8c7d0472ba78e8e3acecf8e4d669b15b455dd877fbf",
+      "before": "98876b7935fa6402ae5453703d89d95c078f5ce63f4aaeff117b781aeaa7c81f"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/java/e/e/a/ModernShortsMenu280.java",
+    "sha256": "046c141613a50c5368d711e92b1bd8eb62762ac0ca5acdc43705dbd7f60ad85d"
+  },
+  "version": "2.7.3-dev.105"
+}

@@ -1,4 +1,4 @@
-"""Verify exact current 2 archives, 17 natural lambdas and selected 91 source declarations.
+"""Verify exact current 2 archives, 17 natural lambdas and selected 109 source declarations.
 Named D8 methods lacking source declarations are separately pinned generated bodies.
 """
 import csv,hashlib,json,subprocess,tempfile
@@ -35,8 +35,8 @@ def verify(root,cli,db,manifest):
         # for nonempty body.  Empty declarations require a real current Callable.
         if not any(q==p and k==kind and m==n and b==a and inside(loc,region) for q,k,m,b,loc in seen):
             missing.append((r['actual_owner'],r['signature'],kind,region))
-    need(not missing and len(ast['selected_declarations'])==105 and len(ast['implicit_pins'])==44,'missing exact selected current source identity '+str(missing))
-    print('PASS actual CodeQL Mini/Direct 17 natural lambda locations, 105 selected named source declarations (95 bodies +10 empty), 44 compiler-generated method pins, 2 exact current archives; 30 existing adapters proven separately',flush=True)
+    need(not missing and len(ast['selected_declarations'])==109 and len(ast['implicit_pins'])==44,'missing exact selected current source identity '+str(missing))
+    print('PASS actual CodeQL Mini/Direct 17 natural lambda locations, 109 selected named source declarations (99 bodies +10 empty), 44 compiler-generated method pins, 2 exact current archives; 30 existing adapters proven separately',flush=True)
 if __name__=='__main__':
     import sys
     verify(*sys.argv[1:5])

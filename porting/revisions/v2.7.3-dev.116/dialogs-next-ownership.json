@@ -1,0 +1,1271 @@
+{
+  "accepted_candidate": "704e81389685b6351b957094625f21b4de102f144200a99d44f3b383bc0ef252",
+  "counts": {
+    "caught": 101,
+    "complete_types": 1,
+    "new_methods": 105,
+    "paths": 398,
+    "selected_methods": 127
+  },
+  "groups": [
+    {
+      "classes": {
+        "e/e/a/UiDialogs.class": "4c0c25c1a1c18b606d2cdf069071bea37141a3f79185ffc2f2ed0f6e1f845d7c"
+      },
+      "dex_sha256": "19fc56b88345ee410be90171a9794aeb04c60e4d5083c0ed80c6df12b9a559cd",
+      "generated": {
+        "e/e/a/UiDialogs.smali": "6995b81aff59227681850a8dc0309477cab15b313352f52cc4d8c097fdb7d838"
+      },
+      "id": "dialog",
+      "source": {
+        "path": "porting/source-ownership/fragments/phase5-batch6-dialogs/java/e/e/a/UiDialogs.java",
+        "sha256": "06b7171076c2a4b7a86eaf7258e272a6699190c6d4907e66e1926565d1d2c189"
+      }
+    },
+    {
+      "classes": {
+        "e/e/a/UiDialogs$0.class": "6ac860cdfcf15000d16355102968b4b851951d6a749ec8fe38d26b79ccce58d9"
+      },
+      "dex_sha256": "ad7990add13045e84b59b9b3d6882a6ea88aa4a5b6b42aa318806a284ba243b9",
+      "generated": {
+        "e/e/a/UiDialogs$0.smali": "15ed239824b304871f74caf219d76bbc91a0adb2d64b4ed972c7a253049e9607"
+      },
+      "id": "listener",
+      "source": {
+        "path": "porting/source-ownership/fragments/phase5-batch6-dialogs/java/e/e/a/UiDialogs$0.java",
+        "sha256": "dbb9916c9c382efeb3f6d1792c22fc1636464d2a80f5313240282b328496bf94"
+      }
+    }
+  ],
+  "negative_sha256": "cbb0448da78e156e51b4f0544d5ca1b67b5f8e6520ecae1b06395264785a8ed9",
+  "no_runtime_donor": true,
+  "owners": {
+    "UiDialogs": {
+      "actual_count": 172,
+      "actual_sha256": "3c20d5d8a6801df03391c39ff9f9266b09535254ec89ab2264f24ad1e0fdabe0",
+      "complete": false,
+      "generated_sha256": "6995b81aff59227681850a8dc0309477cab15b313352f52cc4d8c097fdb7d838",
+      "methods": {
+        "<init>()V": {
+          "actual_sha256": "0abe3c1b7412900bbb6eddf619fc635d030ece8426b79f3ccf7a1e41753fb572",
+          "generated_sha256": "95884d789f1258cc585b47cc53ba3bc46a597588b1622d37ec328bc452c35d0c",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "accent(Landroid/content/Context;)I": {
+          "actual_sha256": "4952f0307be6f8ef976b555b09e1da77234706158cbe6599720e5ac898428790",
+          "generated_sha256": "2a00edf34b3128d9b8e0b552617741bc2e60a1f1b70cd76c18863efeab34224f",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "actionTextAccent(Landroid/content/Context;)I": {
+          "actual_sha256": "48e5d3550ebbdad7710787a1af82a6702867db504a5c5d5a66bcccb1130dc491",
+          "generated_sha256": "fe5b52fcfd81be8b551e358104d07bef3e264a3ab2c3dbf9d120f8f9f0788441",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "blackPanels(Landroid/view/View;)V": {
+          "actual_sha256": "220b54967cfe7855567627c1fcd3103afadfd5a9d5de9f72916da67fc43484db",
+          "generated_sha256": "989b0c03592d2eea874685f8e3eb053826ccfbe8e354307f34d5039ff60d6144",
+          "mode": "loop-induction",
+          "paths": [
+            5,
+            0
+          ]
+        },
+        "builder(Landroid/content/Context;)Landroid/app/AlertDialog$Builder;": {
+          "actual_sha256": "f7b9964bee31a45c20d576f6eca5edf005f814b979a17e616270c2f665cafa4a",
+          "generated_sha256": "1c771d06731b0000c19c121c590144907a1cabfbf80397644c149d94ef4973ab",
+          "mode": "effects",
+          "paths": [
+            10,
+            0
+          ]
+        },
+        "choiceMix(III)I": {
+          "actual_sha256": "a20558f671a8b79bb2827a40cf92f6a19389c15e569a950de0832bd571106518",
+          "generated_sha256": "61422ede0262fad309b8ff8d0ad6784772866188d6dfe3a45b2d1e293703d69d",
+          "mode": "induction",
+          "paths": [
+            3,
+            0
+          ]
+        },
+        "choiceReadable(III)Z": {
+          "actual_sha256": "543c3d613c31ad27cbd751c45ada38480f1e3de728d924043ab77fa16ca0eeb7",
+          "generated_sha256": "ea82d50a4145cc7441fc5c01b350842b230d57ecee1ca356bbc8fa2011894b11",
+          "mode": "effects",
+          "paths": [
+            4,
+            0
+          ]
+        },
+        "drawerHost289(Landroid/content/Context;)Z": {
+          "actual_sha256": "725fc2ab558fcf631c0ec66d7cfb36a37ce7a0ca481fcee5320f5bffc560f3d2",
+          "generated_sha256": "fb6966c598fc555c3d6171320bc345670fb3ee84e0f3fe9627b914c039f4ab42",
+          "mode": "effects",
+          "paths": [
+            4,
+            0
+          ]
+        },
+        "drawerLayout289(Landroid/view/View;)V": {
+          "actual_sha256": "acc0b0101a608b3763b708d7ab10f13874f70387b005191d5f4e3f7a12b7ff61",
+          "generated_sha256": "baaae905e5e4bbe98bd4534512d39871d479e3b271112ecd4cd683a74ae3fd08",
+          "mode": "two-catch",
+          "paths": [
+            10,
+            26
+          ]
+        },
+        "drawerTarget289(Landroid/app/Activity;)Z": {
+          "actual_sha256": "eefb297783de5aae92eee18aad5c6b7ba8d67c2322ecf56c6655c316d6de22ea",
+          "generated_sha256": "6174879145b8aa6041a28d35f5f8139273477aea5cde26711dc5c0d3d9c6277e",
+          "mode": "two-catch",
+          "paths": [
+            9,
+            20
+          ]
+        },
+        "feedAppOverflowAtBottom259(Landroid/view/View;)Z": {
+          "actual_sha256": "328a4d310e9c9b5f9ab919018ca10f6271c2658be39cb16a4e51fc54ef596ecd",
+          "generated_sha256": "b04a2a3f46e4a0cc7f616892748c30ab5807400d0e6f91eac6743f2f9081e2ed",
+          "mode": "effects",
+          "paths": [
+            5,
+            0
+          ]
+        },
+        "glassAmbientClear37(Landroid/view/View;)V": {
+          "actual_sha256": "138d25a5e46b3e24395a2c9cf0a63ed781ab4d1268bef8ccead8a0c3d08da3e7",
+          "generated_sha256": "d240b88cf2a7cf39515f6ea2897efcd3652d313a5248d8a9768f4826cf2f7af8",
+          "mode": "limited-pure-normalization",
+          "paths": [
+            5,
+            0
+          ]
+        },
+        "glassApply17(Landroid/app/AlertDialog;Z)V": {
+          "actual_sha256": "468c0243da9a0fe93b6df8385331d43b8e52495b8ba4d22a1e5661f87bdb514e",
+          "generated_sha256": "44552899f932005548ad2874003e6c22c902d05d2102fea6c55d40ae60da8aa6",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "glassApply257(Landroid/app/Dialog;ZLandroid/view/View;)V": {
+          "actual_sha256": "8076d7d173ae36380c1960e8fc7835f49461f0647ea17ae38f0ab0ff15c3b29c",
+          "generated_sha256": "19d58504957e65df4b3cdf13d0ccc2ae22e93b2c48f06a0f410db32251541b77",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "glassApplyStyle281(Landroid/view/View;ILandroid/content/SharedPreferences$Editor;)V": {
+          "actual_sha256": "c8b07ae2f511f169da1b24bfcb92da690402e4130a721c07b4cae857289c7fb4",
+          "generated_sha256": "7d4de804f98c93eeb9ea1c14a56f72fe12585c68569169af890301c666b87c1b",
+          "mode": "effects",
+          "paths": [
+            4,
+            0
+          ]
+        },
+        "glassBackdrop24(Landroid/content/Context;Landroid/view/View;IIIII[ILandroid/graphics/Rect;)Landroid/graphics/drawable/Drawable;": {
+          "actual_sha256": "c25de967df7b96f40b050ff16160ed643f6b5a3e119de6626c6fb7b2dfd1eee1",
+          "generated_sha256": "834d626b18850f570283c08430ff28ed01b7373a8eb9c2264e6707c342d9c56d",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "glassBackdrop257(Landroid/content/Context;Landroid/view/View;IIIII[ILandroid/graphics/Rect;)Landroid/graphics/drawable/Drawable;": {
+          "actual_sha256": "5458d9b8768535387c50490029419914d31c2c19720e995a7c36e1c1e4460537",
+          "generated_sha256": "8ac7a093d667a01e3f1e29dd5e22f6911211aebefddb34b3086683f65c584d1e",
+          "mode": "effects",
+          "paths": [
+            8,
+            0
+          ]
+        },
+        "glassBackdrop27(Landroid/content/Context;Landroid/view/View;IIIII[ILandroid/graphics/Rect;Z)Landroid/graphics/drawable/Drawable;": {
+          "actual_sha256": "524dc5302c3ac3b414d224290c01730682648d87550397c6e1c749a4eb4849bb",
+          "generated_sha256": "bbe8fad4af73860528193d7436f46f6e40965a4de50cd55efdd5432e99ad7639",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "glassBarOriginal27(Landroid/view/View;Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;": {
+          "actual_sha256": "65418fbd1c2ff71fb3f965cf8db8527f37fe62f7ba8ca36d95024be9574099dd",
+          "generated_sha256": "d0ebd8dbbfc4ddf8c741a4880d41547cd7830363fc9659a4c4073b7d42b0a969",
+          "mode": "effects",
+          "paths": [
+            3,
+            0
+          ]
+        },
+        "glassCheck20(Landroid/content/Context;Ljava/lang/String;IZ)Landroid/widget/CompoundButton;": {
+          "actual_sha256": "16a348c7c6b223ee133f3b01629e4950abca49c7fe16872b4e8d2351fe032067",
+          "generated_sha256": "8aae3b206be72e1d62db8b0b79a4e2dc0475d5a5020ee2b11fde5d6b053e396a",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "glassClearPanel257(Landroid/view/View;)V": {
+          "actual_sha256": "b513469c54bd674469e67b28fa2db03d23123b8b62ea84c38fb9ed01b7a9cd9e",
+          "generated_sha256": "008f1183e6f73d10fa7a4a89eac9fe5be881368048c0405c9fa28a05a9d7e819",
+          "mode": "effects",
+          "paths": [
+            5,
+            0
+          ]
+        },
+        "glassClip258(Landroid/graphics/Canvas;Landroid/view/View;)Z": {
+          "actual_sha256": "2c526809aa4aefd8d4aad4437a7c32da9ac6c221a916c014701132093be0a0f9",
+          "generated_sha256": "b9b89b549d48c0c129ce689b809e0efaf6d0493b700d0cfdb8e6883e3ff8d557",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "glassCrop22(Landroid/view/View;)V": {
+          "actual_sha256": "a343d03b5c6d823c5fd7f7c774b6fb9330c00febfe1f1b27fc6bc2f4d4197894",
+          "generated_sha256": "b30456e819675e632c3cc7004c32a8b9b494dbb897f9e683fa76dbf832884139",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "glassCustom257(Landroid/app/Dialog;Landroid/view/View;)V": {
+          "actual_sha256": "c14ef765cd58630bdfa0d8a6e5757b77394e689ac6471ec3c06c0d017a4c74bf",
+          "generated_sha256": "03c5681992cf644cce01c2cd9dc724d1cbb91b65a24796364cec2f28968fbf34",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "glassDetach21(Landroid/view/View;)V": {
+          "actual_sha256": "848addee2853ca59e72ee426e8dd1b4e8eaac86300e5c4718a4699b982c3cfca",
+          "generated_sha256": "782e464de995482713e5367cd531e3560b3b51372df3d9b4b688e8766c5c5819",
+          "mode": "effects",
+          "paths": [
+            2,
+            0
+          ]
+        },
+        "glassDialog18(Landroid/app/Dialog;)V": {
+          "actual_sha256": "d5a9d46570f11f8210a21d7237d30888e166ffe63244d2ca3ccc338b5df225ec",
+          "generated_sha256": "75a6b5c4b1f87aba4e69d0ee49a917e6969e78824355f9b70cc177d468971fad",
+          "mode": "effects",
+          "paths": [
+            2,
+            0
+          ]
+        },
+        "glassDialogControls36(Landroid/view/View;)V": {
+          "actual_sha256": "02f2e073c2afca83c9a5d2e32ba742366e899b6fb6dc0f9f6d46ccf09dd79e54",
+          "generated_sha256": "a3ab2fc8a7830288d99d512a0e5b74b8c21a0488445350a14156fc009afd3a74",
+          "mode": "effects",
+          "paths": [
+            4,
+            0
+          ]
+        },
+        "glassDrawer27(Landroid/app/Activity;Landroid/view/View;Z)V": {
+          "actual_sha256": "8c6c6b5dd653a28dc3ae87562b5bae534876c07fa1b73c768a8355d0ae8f4da7",
+          "generated_sha256": "26ccb4a42b284447569c2fedcb39eace1dce9e86ba22bca50d9c8694e51d80e2",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "glassDrawerCategory41(Landroid/view/View;I)Landroid/graphics/drawable/Drawable;": {
+          "actual_sha256": "abcc61f36c566e83a56f02de899d4d869be3f6081304a64f4d2062c0aad0d2b8",
+          "generated_sha256": "6a9cf946e143fbec4be05839c220cc27b36a11a540b26370f0aa42ea89f55ba8",
+          "mode": "effects",
+          "paths": [
+            4,
+            0
+          ]
+        },
+        "glassEdge20(Z)I": {
+          "actual_sha256": "2e289c2ad5ab1f52dfff24c497b7906035c920e63d8714168f30443123272825",
+          "generated_sha256": "8a57438dc29892088132009d5840baa47f6eaa9e7c6a302a6df5c797c2b8c6f1",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "glassEdgeEnabled22(Landroid/content/Context;)Z": {
+          "actual_sha256": "c82e3107e6e1913a0da527d294c460b7a6574c27cba5296650730e3d988d3bce",
+          "generated_sha256": "71beb9efb170331a8b55257f31a0311e60d7759164d53f9abffc3d9a1d67a85d",
+          "mode": "effects",
+          "paths": [
+            1,
+            2
+          ]
+        },
+        "glassElevated36(Landroid/content/Context;)I": {
+          "actual_sha256": "cb2d70ac6c24e96d1bb7fa2fb39be73646b45f95c14199c2617958b6b0785b66",
+          "generated_sha256": "b2ea9da568648beea3b108b735375a9f8f2b951684fbd63163928d5a84998c64",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "glassEnabled17(Landroid/content/Context;)Z": {
+          "actual_sha256": "b2e4e7d5e71482b3c14338cf15f6f975e5c5d4538b4f7db88984f5ce98785f84",
+          "generated_sha256": "e0eafe0d9d46948085821b258aaea1cd62336b01f36080b77ed4d7f98f2c8cec",
+          "mode": "effects",
+          "paths": [
+            1,
+            2
+          ]
+        },
+        "glassFace17(Landroid/content/Context;IIILandroid/graphics/Rect;)Landroid/graphics/drawable/Drawable;": {
+          "actual_sha256": "9a6c5bf275efb807bb43f5d5186ce07ec8321cc85ab43429235ae5154cb9278f",
+          "generated_sha256": "e1bc83e6e01127cd7a00f1c6179b8d6590975698272b6c60d3766c45aa1a9503",
+          "mode": "limited-pure-normalization",
+          "paths": [
+            4,
+            0
+          ]
+        },
+        "glassFeedAppOverflow259(Landroid/widget/PopupWindow;Landroid/app/Activity;)V": {
+          "actual_sha256": "334f8fc955d155ca84537febf4b1ab9299c5beec0b9c9d830dbdfa94b8997a0a",
+          "generated_sha256": "80afc01cfab5a0bda2e61ba5a3a4781df9654f468c064c15f44adb38913fb8df",
+          "mode": "effects",
+          "paths": [
+            6,
+            0
+          ]
+        },
+        "glassFrost17(Landroid/content/Context;)Z": {
+          "actual_sha256": "86185dcdc3f3d81f2f7bf2b026c5d1c634b1e75c2d6de0f21b97cc79b55438b4",
+          "generated_sha256": "c038d54d90a163173748ee0ec57ba0d0f0c0a737c015c65223715160418dc9e0",
+          "mode": "effects",
+          "paths": [
+            1,
+            3
+          ]
+        },
+        "glassHome24(Landroid/content/Context;)Z": {
+          "actual_sha256": "a92d0fed66a23fc57698d3a937f44bc4245dd33587efc7bd7718c0e56f4b3b52",
+          "generated_sha256": "13d5d0bd4fff5abd603259704ee27199de34bc276a9eefc19e2048e110c694d3",
+          "mode": "effects",
+          "paths": [
+            3,
+            0
+          ]
+        },
+        "glassId17(Landroid/view/View;)Ljava/lang/String;": {
+          "actual_sha256": "b9d5bc9be74a0f27529448385407ab8101dd6f6f222bf1db7c982d1f236707e4",
+          "generated_sha256": "966d8cdfd379a05589d869adb37c455b89e5296a0028cdcedd64c5889b2ce216",
+          "mode": "effects",
+          "paths": [
+            2,
+            2
+          ]
+        },
+        "glassInfoBind36(Landroid/widget/Button;)V": {
+          "actual_sha256": "79b93739af0aad1f049526f64f3c164bb2c98c9370ba0d5eca417579c658baf4",
+          "generated_sha256": "92ac7ae06acb8f272dfe063008b8a441e4cc6ac7fcf99908ac85f88022662479",
+          "mode": "effects",
+          "paths": [
+            3,
+            0
+          ]
+        },
+        "glassInlineChild35(Landroid/view/View;Landroid/view/View;)Z": {
+          "actual_sha256": "1681ca7411f84488a071139c106c77901e1c2bd5b6ff22e5692b15d63d571e19",
+          "generated_sha256": "b54b433c721410d9c7dee4ecd2569279e345d86f05dd72bff590c5da97539be5",
+          "mode": "loop-induction",
+          "paths": [
+            7,
+            0
+          ]
+        },
+        "glassListPadding33(Landroid/view/ViewGroup;II)V": {
+          "actual_sha256": "7c367d0fb45227e0f72c8d13d1e40fe2c49ebbc9f78d618115d07af8f95c0abf",
+          "generated_sha256": "b6650a5beb09b08115736476e5f65ad9e9c5baa38c6ca9e64d88c250c984d683",
+          "mode": "effects",
+          "paths": [
+            5,
+            0
+          ]
+        },
+        "glassLose257(Landroid/view/View;Landroid/view/Window;[ILandroid/graphics/Rect;)V": {
+          "actual_sha256": "11ada9206266da914bc455957bb38db800f3fe0945df44613bcd945ca3096ca1",
+          "generated_sha256": "abfe7d095c85e0d00bdd9b8159ecf4e77a70a795f2f3cf9ce5f556ec5b948a48",
+          "mode": "two-catch",
+          "paths": [
+            2,
+            16
+          ]
+        },
+        "glassManaged30(Landroid/view/View;)Z": {
+          "actual_sha256": "38054764557e241bff30c506b13caa73478623884b42b3be409eb449fdc056bf",
+          "generated_sha256": "d06c158f9c25bba6ba084b56989a98b60952e8d4bfc821d371b1bac2379f2b3c",
+          "mode": "effects",
+          "paths": [
+            8,
+            0
+          ]
+        },
+        "glassMaySample24(Landroid/content/Context;)Z": {
+          "actual_sha256": "f0e0505b2950a18742804e4bdaa9576c9b7913da48f6887dbde5fad87622be96",
+          "generated_sha256": "9e8951f5bee936fb9e93d18f6f0dd5e71d22813ea2f8615854deb8fe50cb3e0d",
+          "mode": "effects",
+          "paths": [
+            6,
+            0
+          ]
+        },
+        "glassModal258(Landroid/content/Context;Landroid/view/View;IIIII[ILandroid/graphics/Rect;)Landroid/graphics/drawable/Drawable;": {
+          "actual_sha256": "b0fce76c4e40a5ef21c47a3ae2d7b0aadd1e704c81d6c0cdb5328c73fff3ef19",
+          "generated_sha256": "9493353eeabc265e171f9e7bb9b9b78a6686029b9b06002f7c0a088c3419f1f5",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "glassModalAlpha259(IIII)I": {
+          "actual_sha256": "b2e4e8273ed1cacb073adc49cceb874e15d33487fe0256593088a01c94e7c04d",
+          "generated_sha256": "4493b6df999cbf9b05545c64ebfdedb193852c1d12cd633d9658829163877eed",
+          "mode": "induction",
+          "paths": [
+            5,
+            0
+          ]
+        },
+        "glassModalFace259(Landroid/content/Context;[ILandroid/graphics/Rect;)Landroid/graphics/drawable/Drawable;": {
+          "actual_sha256": "22da808b1497cebdce33926fb9801b682e26cbe30e3ad092f9588070c6b9d488",
+          "generated_sha256": "4113918449dcaeab281066ea04719727b0a774d0758e85da8355336c59b269cc",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "glassModalRadius258(FI)I": {
+          "actual_sha256": "96d7fa74ff2d4d9c0bc423df1c34d45b617bfde8dbdc137287fb7a3cf4ef70cf",
+          "generated_sha256": "bf95a4e0c3463c64a5385e0a5c6a4ac8093404d9d3532cdea26dcfef8b8b4085",
+          "mode": "limited-pure-normalization",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "glassOverflow24(Landroid/app/Activity;I)V": {
+          "actual_sha256": "117fd69a8973f119aedcbd6e58306aa10de773260b76ea77cf499a06ae9fab5f",
+          "generated_sha256": "5be0603b7df47167f9c6d99ef238918d9461dd2db690426c6fa5624e5f86c316",
+          "mode": "effects",
+          "paths": [
+            8,
+            0
+          ]
+        },
+        "glassOverlap258(Landroid/view/View;IIII)Z": {
+          "actual_sha256": "fe7196bca417f717fc4ff76cbeb6b67ccdc4a5ccaf63be646e2dd6d605e8a741",
+          "generated_sha256": "ce20b1f1c71d9e0bc2c62eebd2c8b054851f9a113da1f0ed5366774a047f2eb0",
+          "mode": "effects",
+          "paths": [
+            9,
+            0
+          ]
+        },
+        "glassPlain36(Landroid/view/View;)V": {
+          "actual_sha256": "2be409d8a2f83547265e5de45f12e64e149170fb383f8e3466f8a3cfae537101",
+          "generated_sha256": "c6612eaf78ca3c76e9fd5d396bc31f5bc0d5927d39a7769dbc3378b5d8cf34c0",
+          "mode": "effects",
+          "paths": [
+            8,
+            0
+          ]
+        },
+        "glassPlate27(IIILandroid/content/Context;)Landroid/graphics/drawable/Drawable;": {
+          "actual_sha256": "6153921db0ab1b0cb252842e1c3a584987b392ae202f948fa8f6a05a9fb13e20",
+          "generated_sha256": "68030d9448b59afc0e56dd27c935f87a5e446863ab67a39533d59fc82a4808fd",
+          "mode": "limited-pure-normalization",
+          "paths": [
+            2,
+            0
+          ]
+        },
+        "glassPopup24(Landroid/widget/PopupWindow;Landroid/view/View;)V": {
+          "actual_sha256": "baa175a30127c4401a7af76c259709fd5716b7660e0eb983efb631b4ac4beea3",
+          "generated_sha256": "216ceddf14676e8e38a26361b19a05f5c5e4249cffa5dd8cf900af1eb0b560f3",
+          "mode": "effects",
+          "paths": [
+            10,
+            0
+          ]
+        },
+        "glassPopupLayout24(Landroid/view/View;)V": {
+          "actual_sha256": "8241d1cd4c138341bdcb10be8dfdaebc9e301dd3424180e4027685d11745df4b",
+          "generated_sha256": "47e3f62ee8e240db3387e7d7adf67d642c81959e6c11434d0d726e4d0b4ffedf",
+          "mode": "effects",
+          "paths": [
+            8,
+            0
+          ]
+        },
+        "glassPref27(Landroid/content/Context;Ljava/lang/String;)Z": {
+          "actual_sha256": "6d7a0314b705003ad807f1d28fc8ba8128a48edb81edefc1c2554aa24432c579",
+          "generated_sha256": "3f7ba4a5a8028e7d2407ca87ae71f9c1045a54c07991209dc5e496605db8f465",
+          "mode": "effects",
+          "paths": [
+            3,
+            2
+          ]
+        },
+        "glassRadio20(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/RadioButton;": {
+          "actual_sha256": "8d5330d5c155691d1938b75a0f4530edc64c00c4c50f277723f188437166d22e",
+          "generated_sha256": "3d3d481804f4e914da5c49c093bea31903803c04310132c03e1b92b48fe207c8",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "glassRadius23(FI)I": {
+          "actual_sha256": "9bd7bd78b5c31200db9aeb141dfb85c25bc7516fbe7355f78ad550dd6a960bd1",
+          "generated_sha256": "e4d1bec07fb861454d96b5a909933aecf30011bf0957a60c209c5441302b48bb",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "glassRepaint21(Landroid/view/View;)V": {
+          "actual_sha256": "8e9241c0d1b3b6f8cee8fb7c24ec4d832e112de52a6862e2cad6b3230b0375df",
+          "generated_sha256": "87ca64b2e8080eb687abe068eb79df8fc2491e43d4bc18e021fe0c36bfa0abb0",
+          "mode": "effects",
+          "paths": [
+            5,
+            0
+          ]
+        },
+        "glassSafe17(Landroid/view/View;I[I)Z": {
+          "actual_sha256": "5d7e85ff6d8e34e2696471d5c8403fc0ca40e437b3b9fab300e170c6e4260ec2",
+          "generated_sha256": "c87943fcdf1e2b8e39a38a8a8d46b12eaf37782c18b26689d23c6a9233dc2691",
+          "mode": "loop-induction",
+          "paths": [
+            9,
+            0
+          ]
+        },
+        "glassSampleDim26(Landroid/content/Context;Landroid/view/Window;)I": {
+          "actual_sha256": "a2469a6c16bde4a82d361090594cd9428d1001697a77ab70bf036a8afa6b5a7a",
+          "generated_sha256": "bb0d3902c9cef0488030514177bc860760e16e16e4892e20d5b5e4458174768b",
+          "mode": "effects",
+          "paths": [
+            3,
+            0
+          ]
+        },
+        "glassScreenSort36(Landroid/app/Activity;Landroid/view/View;)V": {
+          "actual_sha256": "1602a0f0ab7012086d9b61905306ae003aadce2bd3b2e34f830a08e71e764181",
+          "generated_sha256": "76e8ea2815cb92dfa15c7da1d2bd05e601f55c071fa867ad122c982c8c8c23d9",
+          "mode": "effects",
+          "paths": [
+            11,
+            0
+          ]
+        },
+        "glassSearchFooter37(Landroid/app/AlertDialog;I)I": {
+          "actual_sha256": "19754e4af89d4cab5eb26251ce7c47b2eb5b1620a25c6b5e9bb9d48e51c6119a",
+          "generated_sha256": "9f0fa928d8281177863e0640085ef440409eecd6b32f6182743d5d813f22b823",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "glassSearchSpinner36(Landroid/view/View;)Z": {
+          "actual_sha256": "3bc8dbfb1964489304b874297331c61ef4368b99f44e8ae866a93dfc0a37b97b",
+          "generated_sha256": "d14f2036d43574730dfd70e045204cac726f818510c6eb035e572356ade19512",
+          "mode": "effects",
+          "paths": [
+            5,
+            0
+          ]
+        },
+        "glassSeek22(Landroid/widget/SeekBar;IZI)V": {
+          "actual_sha256": "5b1f06a11e98525440095c4c23e0976e8ff954ba1a2f9d98fc883feec0cd9a35",
+          "generated_sha256": "c0ab6e9befafa438847452085bb2339a2583575ac148d04f86fdb1deb10fc95a",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "glassSeekLabel22(Landroid/widget/TextView;I)V": {
+          "actual_sha256": "aad3a5793ce9008df2ef7b494ca14cf3da70d55b2bb22b80a2dbd9d9c8240694",
+          "generated_sha256": "4ffadd8871747913eb8c8690043bd33a33e37b1e3d5869eeab4e59b3b1c3aca4",
+          "mode": "fluent-this",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "glassSeekView260(Landroid/view/View;IZI)V": {
+          "actual_sha256": "a09f6f979faced0fb07f7430102b399979c2ef685547e2059de0ae1a25a0919e",
+          "generated_sha256": "e50e4c5c5534bc203d936dd7730df68e933f3a2ef910fe280288d644be0da66d",
+          "mode": "effects",
+          "paths": [
+            17,
+            0
+          ]
+        },
+        "glassSetView24(Landroid/view/View;Landroid/graphics/drawable/Drawable;)V": {
+          "actual_sha256": "fa8df9d7d8c8ac7aa691faec47744939e0541e82805086ab72b2dde4f47fc12d",
+          "generated_sha256": "ff0a28cf41068f1b538543072c9a7de72d5669614ae0eb8f758a3a4c340f4383",
+          "mode": "same-test",
+          "paths": [
+            2,
+            0
+          ]
+        },
+        "glassSortEnable37(Landroid/widget/Spinner;Z)V": {
+          "actual_sha256": "49d67f02e3a0fce1f46807668d7f2fefe0552f21a8e294a0c23db779656735cc",
+          "generated_sha256": "386f5de303e1b117b66722ebbae93cf95465773b9e7386eaeded913aaa3e1a94",
+          "mode": "effects",
+          "paths": [
+            22,
+            0
+          ]
+        },
+        "glassSortInstall33(Landroid/widget/Spinner;)V": {
+          "actual_sha256": "eb6abfddbef13c940265e87437aa32c83f4a2080075ed08c5362f78c5d48840e",
+          "generated_sha256": "9a07a04695d44d39ad52aaaf54d1005e25d36d3fd426467956de0bfd174dca4d",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "glassSortQueue38(Landroid/view/View;)V": {
+          "actual_sha256": "df6ff07e7438b70330deee1be7a3f0639f9bc6eef24eb084e8bbe0f6cb118319",
+          "generated_sha256": "e4833f41659ec1cfd3872b628cf25f89d467b893e388dd62d143113368b880f3",
+          "mode": "effects",
+          "paths": [
+            5,
+            0
+          ]
+        },
+        "glassSortSameGeometry253([Ljava/lang/Object;[Ljava/lang/Object;)Z": {
+          "actual_sha256": "7402e448f237cb880c3815c3682f263968d170d2dfb911d11efd0166fbc7ef30",
+          "generated_sha256": "c470b08e7ef6839a1f0ffb42fa49ac0567e5f24077304beaf826dbdb026897c7",
+          "mode": "two-loop-induction",
+          "paths": [
+            9,
+            0
+          ]
+        },
+        "glassSortScreenRect253(Landroid/view/View;)Landroid/graphics/Rect;": {
+          "actual_sha256": "27c1a517d71c7cbdff6d7018a652fd0aadabb61eef5ae2d357b4d22b5f76acea",
+          "generated_sha256": "e198ba7b228c926cdd5aafb57b53f683ff18918e578fae05b56dc4f1656d76a5",
+          "mode": "limited-pure-normalization",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "glassSortTouch33(Landroid/view/View;Landroid/view/MotionEvent;)V": {
+          "actual_sha256": "34d0f628025689f55ce1e13fabffb95bd9a56306af89d65dc4658bea26bb2011",
+          "generated_sha256": "e8ed6bfd39299ec9b6dbb5a17261f069745bc7bb18387a48f1c644d74063763a",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "glassSortUnbind38(Landroid/view/View;)V": {
+          "actual_sha256": "5716290c607a39c017a96e08f6a83f52b562492483a4456e802bafe99b97fc69",
+          "generated_sha256": "845615bd02fcc330844f02e8988b6ce8f8df0cbd6e0c2835b0294e88b4d2cb60",
+          "mode": "effects",
+          "paths": [
+            4,
+            0
+          ]
+        },
+        "glassStatic24(Landroid/view/View;I[I)Z": {
+          "actual_sha256": "78b2bd86b1771f018c8064c021d5083d56497cfb7d6cf6ebc9c0fa4d117c2615",
+          "generated_sha256": "61ae1d1521959228baabd36af8b5e894597ca2f9d691b1d6e1f39d4f436191c5",
+          "mode": "loop-induction",
+          "paths": [
+            11,
+            0
+          ]
+        },
+        "glassStrength22(Landroid/content/Context;)I": {
+          "actual_sha256": "7b567946f55c33404a0c68e3d99727aaffc5fff8b9b99c58adccc909bf9f96a2",
+          "generated_sha256": "24ffba6ac1d511468dbb14ab1f28d2098f5e442dec47aa6b722b28b5fbf95059",
+          "mode": "effects",
+          "paths": [
+            1,
+            4
+          ]
+        },
+        "glassStyleChoice281(Landroid/view/View;I)V": {
+          "actual_sha256": "c7899c5807d2a3ca9534d49748ff26d1a9fa2051bb4335a910c61b93c5ac596e",
+          "generated_sha256": "534f726327d26ce9dc85b32a650ab87e135240a7826101d49c0fd22aa9e810a2",
+          "mode": "effects",
+          "paths": [
+            4,
+            0
+          ]
+        },
+        "glassTabSelection36(Landroid/content/Context;I)I": {
+          "actual_sha256": "0f3493644e2ca7c5321d550721ac0e88b2a3a10ec9739d19320677190a14418a",
+          "generated_sha256": "02ba267d9974fc2d75b60a94c8c9d7b542a055609ef2241c8d7019fc0063632c",
+          "mode": "limited-pure-normalization",
+          "paths": [
+            2,
+            0
+          ]
+        },
+        "glassTint20(ZZ)I": {
+          "actual_sha256": "c2bfbbdc46688552f4c00950f110d8f384bc2507e9b8b59b45429404dd87be3a",
+          "generated_sha256": "fca8266ecce40f6853906bcd97c4add9fe742d13873ad31bf78daada063fd37f",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "glassTint23(ZI)I": {
+          "actual_sha256": "ba20958a4cb1a348f5a20aacd63d58eca10e1a5e9a06110a9e7755ca863e3bba",
+          "generated_sha256": "5bc7fdc5a8b1eb2a8cb15e14ab3f1a6cfc6a6fd476584e9f44efb99f849f10bd",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "glassTopOwner7(Landroid/view/View;Landroid/view/View;)Z": {
+          "actual_sha256": "587cb0b7c805a43168b40e1bfa354f84dbdfcae6d26836b4c68002bd6d1e0874",
+          "generated_sha256": "4d1cefb5bc5c87312771048cf0a1916d3fcb3215f95f6beb72dcdbe4dca2cc19",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "insetContent(Landroid/view/View;)V": {
+          "actual_sha256": "36adb5c9bb3b21a4ddc8c1fb4f05e98cd5b32c47684f71b6bf89af580e0c0fb6",
+          "generated_sha256": "8c638fccba9414ae9eacb0724dd042cefa023f89faeb4ae92b867d47a55f62c7",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "lambda$inputs$0(Landroid/widget/AbsListView$OnScrollListener;Landroid/widget/AbsListView;)V": {
+          "actual_sha256": "d6419626691880043c3af63e233c49f279419d92a16ec4e0cc2b9d59100c90dc",
+          "generated_sha256": "3cd70c11e61333cdc8a1418cdb12c4d87d0fbff7b4abc90025544751934f7e45",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "mayUseWindow260(Landroid/view/Window;Landroid/content/Context;)Z": {
+          "actual_sha256": "749a4df0e025de15903f4d79ce099a8529c30f5530cd805d21f8189dea5c8cef",
+          "generated_sha256": "70c03b0a2818c3b74845ee40af569fd6b224c4477925206f7f673040607c649f",
+          "mode": "effects",
+          "paths": [
+            8,
+            0
+          ]
+        },
+        "menuAdapter262(Landroid/widget/ListView;)Z": {
+          "actual_sha256": "147e0df960625dc1c012e3bac16b1bcb286dc910aa10a4fa49722d131a392f0a",
+          "generated_sha256": "40f16c66f27484e0351bef655f4511f647d20297f16f5ba0db65fe3579ef94d1",
+          "mode": "effects",
+          "paths": [
+            10,
+            0
+          ]
+        },
+        "menuBackdropDim263(Landroid/content/Context;Landroid/view/Window;Landroid/view/View;)I": {
+          "actual_sha256": "40ce64ca169856d2c6c268489ca762c0ce959dfa1156a705bf4b14bd0838a0c9",
+          "generated_sha256": "74112426628908642935c141f9a4792f10ae51ac8592ab408299e476c296b4da",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "nativeChoice260(Landroid/app/Activity;)V": {
+          "actual_sha256": "1a8b32e8e57b94d953ed4ddb618b86a7b21fd79edfeb4c7a22c52ab93d2cf97a",
+          "generated_sha256": "15316d1b4c1f66781adeacb1065c200543ea8375925d76bf12d5283932490243",
+          "mode": "effects",
+          "paths": [
+            5,
+            0
+          ]
+        },
+        "ownedBackdrop261(Landroid/view/View;)Landroid/graphics/drawable/Drawable;": {
+          "actual_sha256": "9719ae3e2cbee45cb67ac2f0823a6d4c020c29cc4c73802ebc2f2bb094a98153",
+          "generated_sha256": "5e246c3d9a343f6630b3cce2d35956f11cb51a14d71ce1d6d67736085720607d",
+          "mode": "loop-induction",
+          "paths": [
+            6,
+            0
+          ]
+        },
+        "owner(Landroid/content/Context;)Landroid/content/Context;": {
+          "actual_sha256": "7ba8ac4a57f8a99298eb88ed81ce1067ef1fff332ad9fbf300bf1f5a249f243f",
+          "generated_sha256": "384a6a8a843c59f5ae4ce2eb24affeccdd916e7d8d40b1691d002f938a91e019",
+          "mode": "loop-induction",
+          "paths": [
+            7,
+            0
+          ]
+        },
+        "popupBackdrop260(Landroid/content/Context;Landroid/view/View;IIIII[ILandroid/graphics/Rect;)Landroid/graphics/drawable/Drawable;": {
+          "actual_sha256": "9a097be3ac1b09edd5a03ed9e4ba2e1b0874bb9f531b9ceca311e72f64847a8e",
+          "generated_sha256": "a90a2bd56b2d0c2c2227f2168c4651bb1d7c5edff654a395f7b9cf14e4399957",
+          "mode": "effects",
+          "paths": [
+            2,
+            0
+          ]
+        },
+        "popupToken260(Landroid/view/View;)Landroid/os/IBinder;": {
+          "actual_sha256": "fc870f9968c1982769d84f89f8bdb2c969c3c2dd46136d9958449a63f42bb713",
+          "generated_sha256": "8e56589a85455df8efa678b95e5f34102a581b9091d4982a0a075635d94e69af",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "preserveColors(Landroid/view/View;)Z": {
+          "actual_sha256": "0dfaaa9bdee6ec5dafdf6a02550989fa0c6567d6f7b7b5e66832ccea1b51877d",
+          "generated_sha256": "8ad4b47fb8c644eb9e0f27fa6ab632fa2a155b85ec84de2dd6cd9ebf70ad7c53",
+          "mode": "effects",
+          "paths": [
+            3,
+            0
+          ]
+        },
+        "primaryAccent(Landroid/content/Context;)I": {
+          "actual_sha256": "c91423872636009c8fcc31b94f54c8e7537463fba98c38d67675e8b182cc5d08",
+          "generated_sha256": "b296db16dbf3447064ee99a177ef632524a72282355eade059a7720edab5fd70",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "releaseGlassCornerAmbient253(Landroid/view/View;Le/e/a/AmbientCard217$Panel;)V": {
+          "actual_sha256": "b6ab31d050a54696da0e6a96ec05988bcbe2c690c618e1a76ad6417abce43e0a",
+          "generated_sha256": "3f63418d9acf8129b95bd16bc8af01bc6117bc248655284604ad263b5613545e",
+          "mode": "effects",
+          "paths": [
+            6,
+            0
+          ]
+        },
+        "reportMenu263(Landroid/app/Activity;Landroid/view/View;Landroid/view/View;)V": {
+          "actual_sha256": "48028d9c94051312bd35230021023a18848c0cc23058088f6bc2a4b084ef17a1",
+          "generated_sha256": "b4ce4be0d64c84177d401861d8cca315547bf7c7153a3821c9e7f226f956cd99",
+          "mode": "effects",
+          "paths": [
+            7,
+            0
+          ]
+        },
+        "secondaryButton(Landroid/widget/Button;)V": {
+          "actual_sha256": "2ee6bafefca7567169d86656a52a460ad2d5468a86307e7ae93425820f1bae6a",
+          "generated_sha256": "ca956463f7de36fc7c12824dc3b46cdc72a3beff7549071b977934a89631be2c",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "show(Landroid/app/AlertDialog;)V": {
+          "actual_sha256": "074de79be04cbc34548e5c5c590a8b829645780b06fe9a742fc22bb27ab7a361",
+          "generated_sha256": "7d4962b3e5fd81434fa90ba77eb03cadc73bbf4580ca83d11d52b7a10cacb85f",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "showBuilder(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;": {
+          "actual_sha256": "0c74a63adedc8f71d39211d84c38264e5c48008beae6d08d080fe44de76015ed",
+          "generated_sha256": "ccc07afa93d847e4ba524c4e652094bd0169bcaa2169c8f8cc4e0eb76b3343c6",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "splitCanRead265(Landroid/content/Context;)Z": {
+          "actual_sha256": "c0d723d4aa573e051ce4a4a60d455ecffbd350c2037d7b4a0b3d1e12e496d5c0",
+          "generated_sha256": "daa5dcce8f3faf56a20f759e2b11b723ed70617f9abbab9e26f92f1edee2f4e8",
+          "mode": "effects",
+          "paths": [
+            2,
+            0
+          ]
+        },
+        "splitRead265(Landroid/view/View;)Z": {
+          "actual_sha256": "b0aa82ac7c6e454e8681446e0620479df04fd8727c0bbe96eb874c4927effbec",
+          "generated_sha256": "6c8ff8f8c9100eab913011454971f18d5ba4b921645e783a6d8b5345b27fea7d",
+          "mode": "known-boolean",
+          "paths": [
+            2,
+            0
+          ]
+        },
+        "splitRestoreLegacy265(Landroid/widget/Button;)V": {
+          "actual_sha256": "6d1c983e263fa7e1fa512b15e20dfbd2e98721a5c59fbf3bc48e764510a64468",
+          "generated_sha256": "b182bfffcb8acef1d142d45274d2ffdc28b3160d7c83133c150928ecf786a41f",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "splitScreenRect265(Landroid/view/View;)Landroid/graphics/Rect;": {
+          "actual_sha256": "decbc6eb144b59d14e0126bca973e051428365f17c75cfc69820f48f8180b21c",
+          "generated_sha256": "90bfb3d998fc4e09e2649e3501a9fed01949ad3039503545fc1bc229f0cd7d67",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "splitStrength265(Landroid/content/Context;)I": {
+          "actual_sha256": "8456f19fa8503545f34535cd9d4ddb5742daea0a17fe0e4ec70d3f87e6809931",
+          "generated_sha256": "a1ad19de7abbc5280422328beae0a01ebe24a72852287a1f6360483befbf6667",
+          "mode": "effects",
+          "paths": [
+            2,
+            0
+          ]
+        },
+        "wirePopup262(Landroid/view/View;Landroid/app/Activity;)V": {
+          "actual_sha256": "af7181621e59fe67aed2ad19bf2ae2262c2240787dda1a2f001504516c8f20d0",
+          "generated_sha256": "c02709b2da64f93d8474df962ed9889664227b20d7b94b05da88e87ee7c90f69",
+          "mode": "effects",
+          "paths": [
+            3,
+            0
+          ]
+        }
+      }
+    },
+    "UiDialogs$0": {
+      "actual_count": 23,
+      "actual_sha256": "a64d36443dc8be5eafc5629c5e7cec8da4b2918f55b9248bceb9bc90dc0e8dcd",
+      "complete": true,
+      "generated_sha256": "15ed239824b304871f74caf219d76bbc91a0adb2d64b4ed972c7a253049e9607",
+      "methods": {
+        "<init>()V": {
+          "actual_sha256": "623c8df58db17a2db4690aa3c96d30bf56ae2ba636d071d4618d2c83e33d3f71",
+          "generated_sha256": "200d0a340aebaa9f56803d026896ab01ba9063742cdd5cb90ab7195e1bbb0464",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "<init>(Landroid/app/Activity;)V": {
+          "actual_sha256": "93e462dfa75e78011e0dde5b8b4ce023ff67bfce2798c4e8fd1841214c6b5aae",
+          "generated_sha256": "1441bc0bd1f242c80b5a51a5a78d2cba8e79b56af5d1449594db216656d993b0",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "<init>(Landroid/view/View;)V": {
+          "actual_sha256": "b0220adb6bd767e9d11d5277a210c65d39d68dab4a1b2ef168a9e83672a7d6b3",
+          "generated_sha256": "cbb4a25b820406c3095574f78de412dd1d0cb40ed26e57e227fa8f90212d015f",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "<init>(Landroid/view/View;Z)V": {
+          "actual_sha256": "d6fef00c35a5f3f285bda6697bed9ece94bf61f0c7c9ab89f3ee84127c684cec",
+          "generated_sha256": "70f6968029b085b565a67fcc5a32c82715055b95f1967d882ec9bb530dc5320f",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "<init>(Landroid/widget/AbsListView$OnScrollListener;Landroid/widget/AbsListView;)V": {
+          "actual_sha256": "8e2d90107de4c079987febd8f0544e53d60307bae2f1461419562a4466109178",
+          "generated_sha256": "2e833f19833fadd1af9d41ad0e51a0dd1c25fe23e0b26e53929be62a60573636",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "<init>([Ljava/lang/Object;)V": {
+          "actual_sha256": "7579bf2eecdc4e65ab2adc9f821394e64e0891dee2c3958724df0f63c43df7b5",
+          "generated_sha256": "4936c45a6044f7ca9bf7d97d44eeccb30aa71f4d520501792c2eca6e96af7c7d",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "a(I)V": {
+          "actual_sha256": "2ca674091c06d7878604b8f2d103b77e597d86ecac0f8aa4dcec602430a94ed3",
+          "generated_sha256": "2ca674091c06d7878604b8f2d103b77e597d86ecac0f8aa4dcec602430a94ed3",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "a(Landroid/view/View;)V": {
+          "actual_sha256": "507463db3b0707858f99678c2823005b41c815342d104a63137b2b23facbfcc8",
+          "generated_sha256": "b5102b9a3c442a3ed2b6c5a30c6a47365f8c5582cf77b7bf4ca825a056daa461",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "a(Landroid/view/View;F)V": {
+          "actual_sha256": "9a430173a1444b943262b85dfea85aa8502a68dba30e6e4f244d803cf9fb6375",
+          "generated_sha256": "c10258817dd179ffcafdc65e895a0e89f8cfffd27b74e4d0640d211edea1c5e0",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "b(Landroid/view/View;)V": {
+          "actual_sha256": "c22daaa7cc96981d1202ee342b449be9b68ea8667acf0a38e1f2e04ae70bcb48",
+          "generated_sha256": "2d02d15d81b6cc21cb2534878e588887855ae88dd1a3ce4dae67973678f24c0c",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "forwardDrawer29(Landroid/view/View;Z)V": {
+          "actual_sha256": "7ad3efdf958d3295464f484fbc80ced6cf297696240c6fd962baf759c1bedc43",
+          "generated_sha256": "5c2440e418e7283bada26f33c96277f21432d1c8fefc9c01e2bb7ad22e3d7160",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "installDrawer29(Landroid/app/Activity;)V": {
+          "actual_sha256": "b51f8e4ecad66f4a2cfa6e591e7aff0d822f78b8db9f01643d09255591d08144",
+          "generated_sha256": "4be0fdc03f3b63ca7c3b2a7c8f04f6c22cae295caa9092c0e001f5b303cbf61f",
+          "mode": "two-catch",
+          "paths": [
+            7,
+            24
+          ]
+        },
+        "onClick(Landroid/view/View;)V": {
+          "actual_sha256": "488af08ed9cc72d6c5ba67ceb63cb7310790d7fa40ca28556b9158012af257b4",
+          "generated_sha256": "7f55964b25f6bc4f6a95e32f4741e9f7cdac227beb8e4a1c01374ff5902f3069",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onLayoutChange(Landroid/view/View;IIIIIIII)V": {
+          "actual_sha256": "64721c110eb73fca83ce5033ecd61beb2addb3ab16ced129e6c340a059cbd707",
+          "generated_sha256": "662fe8ade28657ae97571a00bf9e093a886a13fde0a23b13ddacef869b900917",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "onPixelCopyFinished(I)V": {
+          "actual_sha256": "9810197ea0eccdee4b9836cac0d72abefce61409b5019004a447c5b70543b7ef",
+          "generated_sha256": "f459b0f622ef99a598ea53107d2aeb26313e6e7e14c9b91be42d1e3adf01b77f",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "onPreferenceClick(Landroid/preference/Preference;)Z": {
+          "actual_sha256": "ce09052e2561ca990a9aeee603aaa627e57cf928c902066131de33a1ce2d377f",
+          "generated_sha256": "5d8518fd13216b773ccd1660a5b15fcc7e0e490e3c628a2e7845b34d69b41e82",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "onProgressChanged(Landroid/widget/SeekBar;IZ)V": {
+          "actual_sha256": "3f23e47278f1b7830d9d2eabd88e4d8e2893fc581c61b5fd80cc47389f26642d",
+          "generated_sha256": "c0a9a55589658979549fd66550c47d3c0cbd9c451690756f3433c2745dcc2299",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "onStartTrackingTouch(Landroid/widget/SeekBar;)V": {
+          "actual_sha256": "140caa90a6eac1db48a3d40e77a2f5b86566784b58c73a83c7444da116704115",
+          "generated_sha256": "1a245c9452a0b3a1b03b832d4f01211dac19f03a79a9a088967f98bb0b25a34c",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "onStopTrackingTouch(Landroid/widget/SeekBar;)V": {
+          "actual_sha256": "536cc133798694f5ecb67f8b9b7f68479c113cab74368f9aea1f1ae4f55a92e4",
+          "generated_sha256": "475ad559772fc16823c7084f9a31bbb0f48f39ee1579bd5a5cebbcf5d07dbd58",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z": {
+          "actual_sha256": "7fa4bbd46c1788a650e7e831adb7c4f20503a26b933eb08c1dd6f6fc72de592e",
+          "generated_sha256": "ccdbe0a7b1346d209503e9e56affce6f3895219645e5108d35f585eb964f1485",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "onViewAttachedToWindow(Landroid/view/View;)V": {
+          "actual_sha256": "4804ec203d956389628cd9b54629f30c0e9eb3469c63c875576016044ad7a3a7",
+          "generated_sha256": "2271508253c44b6d9ae6a7be7e794c303319c16e6f0f1e1344552efd9cf002cf",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onViewDetachedFromWindow(Landroid/view/View;)V": {
+          "actual_sha256": "593728158d4370a50e466e773331276c9c52d2782e9d35c8ed770a6274a8d415",
+          "generated_sha256": "b8189c12c8ad21ae4663a9d060b6aee38ef8969c265ddb9907f379a08114c127",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "run()V": {
+          "actual_sha256": "adfa65270d6faa78ac350623c6bad6e626368edeb5a59e611355f901479c8250",
+          "generated_sha256": "35abcc657b14f87c734931eb4241781297a79f5e40dade198a7435ded435493c",
+          "mode": "effects",
+          "paths": [
+            6,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "prior_methods": [
+    "<init>()V",
+    "actionTextAccent(Landroid/content/Context;)I",
+    "choiceMix(III)I",
+    "choiceReadable(III)Z",
+    "drawerHost289(Landroid/content/Context;)Z",
+    "glassEdge20(Z)I",
+    "glassEdgeEnabled22(Landroid/content/Context;)Z",
+    "glassElevated36(Landroid/content/Context;)I",
+    "glassEnabled17(Landroid/content/Context;)Z",
+    "glassFrost17(Landroid/content/Context;)Z",
+    "glassHome24(Landroid/content/Context;)Z",
+    "glassId17(Landroid/view/View;)Ljava/lang/String;",
+    "glassManaged30(Landroid/view/View;)Z",
+    "glassMaySample24(Landroid/content/Context;)Z",
+    "glassModalAlpha259(IIII)I",
+    "glassRadius23(FI)I",
+    "glassStrength22(Landroid/content/Context;)I",
+    "glassTint20(ZZ)I",
+    "glassTint23(ZI)I",
+    "glassTopOwner7(Landroid/view/View;Landroid/view/View;)Z",
+    "primaryAccent(Landroid/content/Context;)I",
+    "splitStrength265(Landroid/content/Context;)I"
+  ],
+  "prior_source": {
+    "path": "porting/source-ownership/fragments/phase5-batch5-dialogs/java/e/e/a/UiDialogs.java",
+    "sha256": "83c8526e7c965a0d84f986b81f6b163c71d9f300fa78f7c6904f3c89b8d0d644"
+  },
+  "proof_sha256": "86a28f8badd870ee9b2ce12dd6521320dada9af6a736dc3f3b2b23138f7ab860",
+  "public_parent_sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+  "schema": 1,
+  "stub": {
+    "classes": {
+      "androidx/drawerlayout/widget/DrawerLayout$d.class": "0026da4a869949d175e1824c49f1780be0627d006a37ea489feeb06a4383bf2e",
+      "androidx/drawerlayout/widget/DrawerLayout.class": "2200fb5440df262053936cad06804ead59678c13efa352d9165f26f9c193a94b"
+    },
+    "path": "porting/revisions/v2.7.3-dev.116/compile-only/DrawerLayout.java",
+    "sha256": "a8e1f19f202cb4ffdb2fecb120ae8f217f22befe15c72bb6dcccc8ef8f89a6a1",
+    "stock_receipt": {
+      "DrawerLayout$d.smali": {
+        "class_sha256": "3ca8e39ac6be9c82db91cc1fe877749f4d91bcc0f1667b699a7cbcbddcb05c1a",
+        "header": [
+          ".class public interface abstract Landroidx/drawerlayout/widget/DrawerLayout$d;",
+          ".super Ljava/lang/Object;"
+        ],
+        "methods": {
+          ".method public abstract a(I)V": "dc426163fa6e00a7ee741addc0c3912af3786d571a853f43d09be5807eb7383a",
+          ".method public abstract a(Landroid/view/View;)V": "eb4cb85fa9160ac05e5828bb01894c76a12043e29c8c1560bebce36c01453180",
+          ".method public abstract a(Landroid/view/View;F)V": "71af51dc72132e89ec1bb3d0042f90105c202c225818ff4d99e1da53655c2fda",
+          ".method public abstract b(Landroid/view/View;)V": "34dafe076b8371da0ddf37a6e815a659cb738ed8cde47d3354f972ef07348555"
+        }
+      },
+      "DrawerLayout.smali": {
+        "class_sha256": "431f20d57860ea02e6c33ac6810cd0bf989c8d52df3f152e69934abf1218ebdc",
+        "header": [
+          ".class public Landroidx/drawerlayout/widget/DrawerLayout;",
+          ".super Landroid/view/ViewGroup;"
+        ],
+        "methods": {
+          ".method public a(Landroidx/drawerlayout/widget/DrawerLayout$d;)V": "03c8e7d083df06e111a1707f74a93e8e32b9e41ee0aba5046f56e3b76b79b019",
+          ".method public constructor <init>(Landroid/content/Context;)V": "36397c3218477dca40af15cd23483a59b72073ba9af6994bd4b091064cefa568",
+          ".method public e(I)Z": "a9672cbbbf497b81d614666b8a86587bcfa831782ccea6e5266b8f704582349b",
+          ".method public onLayout(ZIIII)V": "15b574a987f59c7018b37c0c7da5542cd26beaab5e81fc99742cd4fcc3fcc15e"
+        }
+      }
+    },
+    "stock_sha256": "17fc6b46228af184437ade7e6f5573915bc655b86996307ff3270fdf35279cce"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "accepted_candidate": "704e81389685b6351b957094625f21b4de102f144200a99d44f3b383bc0ef252",
+  "classes": {
+    "e/e/a/DirectBackground235$1.class": "e1ef838e1c5067751edaf2bb5844ef37fd1b7cfb1cc6c3955eb4f13389965b6a",
+    "e/e/a/DirectBackground235$State$1.class": "fb4a02bb7e34c471f7c98aa3348327d468293e9ac49340a42a9e4cc26b588ce8",
+    "e/e/a/DirectBackground235$State$2.class": "0a79aad6684e97d61deb621c5e46223d3b9f11d97fb63ae79d001e7c97e307bf",
+    "e/e/a/DirectBackground235$State$3.class": "3d3578eed004ee878a436899c8a21f586837560f980cee2b6ad0a8ee424c41e1",
+    "e/e/a/DirectBackground235$State.class": "8a3faa2555027d25880458ac733d114274ac49da4d6060e9da512414d6a6f7c8",
+    "e/e/a/DirectBackground235.class": "4f58c6b3376784232eea5e6bae160fa14062516411000728b670d283bc95da02",
+    "e/e/a/MiniSession225$1.class": "fa0be647e13fdc5438dcf34fee95e3dd62f68ec8d8d982cdc6a6a0928adb2ff9",
+    "e/e/a/MiniSession225$Session$1.class": "69173bfd2c97ddf8e7efcb91d68c7b54e70044eab69636af4d49ae54c0b4c888",
+    "e/e/a/MiniSession225$Session$10.class": "3390a3a87f039014fe2a23e9e21ab9b49c280520531bcb13873dfce4d2f41796",
+    "e/e/a/MiniSession225$Session$2.class": "f1d0df6a41b6c4351644249190876b17d1383e92a0d40af860d52e7b32d39777",
+    "e/e/a/MiniSession225$Session$3.class": "36e93631bb04d144ac20b12b03183120af5ea6733900c4cd4e5826ba26d16a65",
+    "e/e/a/MiniSession225$Session$4.class": "57b83b8950ad00b1946885b946f4a5e13f600e8e65331c67d265bb4ec80bf9e9",
+    "e/e/a/MiniSession225$Session$5.class": "5377bac2bbfc0a6ecd3ec7b143fb43e69558359b4f97aad55305bb8405b8a076",
+    "e/e/a/MiniSession225$Session$6.class": "955faa6fc9e0da0c2b6dcbae5b2163a7bc42dac93297aa8dfaa4626b03bc12ce",
+    "e/e/a/MiniSession225$Session$7.class": "c10aa944c076afd5d51cf34f026a65fac6c1aff1793ba9efa69c7ee515307b3e",
+    "e/e/a/MiniSession225$Session$8.class": "e47e1df69643b2466d2ac28f651108226e95ceea6d06c25b8960fadaba1475df",
+    "e/e/a/MiniSession225$Session$9.class": "84c740276cfda922e55c1196b5939c11643b4491a25cf9fa4b658b234dc29b2f",
+    "e/e/a/MiniSession225$Session.class": "0a15b3e6d8b910595608bcc3d9171b61eff2446a35dcb2331ab0b4744f77a302",
+    "e/e/a/MiniSession225$SurfaceKeeper$1.class": "1ba52dc9f951f16a2f7ab8cea8956d079425b43e3039a80c370194f95be890fd",
+    "e/e/a/MiniSession225$SurfaceKeeper.class": "13006c3eda8a259f52a9cd8d929eea762a8dce6eaab92839a090e36ffe48cdce",
+    "e/e/a/MiniSession225.class": "39d8e09ed2acbd22df88eb649db71fa764ee5a62d3eaf5b4765b75149fe06ee8"
+  },
+  "counts": [
+    4,
+    725,
+    1632
+  ],
+  "dex_sha256": "d7897834d4074d4c3744540ed60ce51767097f62610d2db5d1de042e982697ab",
+  "generated": {
+    "com/android/tools/r8/annotations/LambdaMethod.smali": "580b7431e46832fc80a158ea731b7c047701383b9109606512ff5cad56d27df6",
+    "e/e/a/DirectBackground235$1.smali": "79cac763d83283a3c3396bd779ebeab59013378b55b1b5b4f093539e55160604",
+    "e/e/a/DirectBackground235$State$0.smali": "252b74b4b879fec696cdec188e0393537b616baeee5b1f22c95fd1586f22caed",
+    "e/e/a/DirectBackground235$State$1.smali": "4460ea425d4d9a90c0b0c2603febd32662512638e29a0bc302e8e223bb3113aa",
+    "e/e/a/DirectBackground235$State$10.smali": "1b4c6fac01c463108dd6dfe881f6a2c8043a77c3f3bd1ba11731ccc404362ac1",
+    "e/e/a/DirectBackground235$State$2.smali": "c99d7abf49a17c5d5544aec3a180d648f553b7eb2363ba4b5cb8ae31494c56f2",
+    "e/e/a/DirectBackground235$State$3.smali": "71723c7dd258e5ae0a9dad3e27cbcc208782114c8eb3a26321c052cc98edd6c9",
+    "e/e/a/DirectBackground235$State$4.smali": "4261e0c8dc71d82a611d4a2675defac4f1881727db57a394e2f226c62c684b5d",
+    "e/e/a/DirectBackground235$State$5.smali": "d314387e2ddbcf9f47ab2dd76775eb1e4841c9275a833a72dff664be50e5326c",
+    "e/e/a/DirectBackground235$State$6.smali": "0dd56e191036b670100b5086b34e29fee87d4fd7a8a44038b377fcfa6f3559ae",
+    "e/e/a/DirectBackground235$State$7.smali": "08de78a9b5d677298b29189959b9de5f8a0acfd6305eefafd03c7715d2d1f7ac",
+    "e/e/a/DirectBackground235$State$8.smali": "e012ea877387cc627de40c31b2befed31e4b15d18303f87dc4c74459fdaf400e",
+    "e/e/a/DirectBackground235$State$9.smali": "75118c7a233eaf25a5a18a9c203da989f25d69109980828cb9b0bda0e0dcea84",
+    "e/e/a/DirectBackground235$State.smali": "0a641ab43488e8e284b38fe3c7eb4ab083c22d4a5068125d81d751d817ffc2f5",
+    "e/e/a/DirectBackground235.smali": "30e999e85da75ee906e4d11de40eafb212675772a500ef4ca094a6d44c7bd605",
+    "e/e/a/MiniSession225$1.smali": "fd30b3996fcf18b55c6fe692c0bc1c2dd755474faa814ae2194d193ffa4068ff",
+    "e/e/a/MiniSession225$Session$0.smali": "9585a13a07e16ab0a55e011f1218ede6e5892e121c79008313f3464d60e86574",
+    "e/e/a/MiniSession225$Session$1.smali": "63a6c5659fc15bd984d8028a8b2e1532765030e5fff26b3fac57487e339b3b95",
+    "e/e/a/MiniSession225$Session$10.smali": "576891fbd3f2f8dcf8de72a5e084cb5b5ec3229dcb9ab4e5656737dfcadd3d4d",
+    "e/e/a/MiniSession225$Session$11.smali": "51cb680fc6d7ab5d6ed1638dab70776d041576734f0cb450ea14cc64485878ac",
+    "e/e/a/MiniSession225$Session$12.smali": "cef695aba376f35e3a876631cb4b67640514df369881f9cb60db91e041a50904",
+    "e/e/a/MiniSession225$Session$13.smali": "fa3cea6c956d8d8cddd1d86ff0f46ea798827387366a4f6ac543a41ce188c35d",
+    "e/e/a/MiniSession225$Session$2.smali": "e8648a65ef90b90934716cb9594cee0540fc4c82d2890bdcee0889e653dd90ec",
+    "e/e/a/MiniSession225$Session$3.smali": "50a0be227c54b80b0498b3751de316c11cc15d5eb422a220985eeefe7e1f6d3e",
+    "e/e/a/MiniSession225$Session$4.smali": "2b736222b664b3ccd0f2a873ad373cd7a845c726fa5bf0d7968d1ad43f541fe0",
+    "e/e/a/MiniSession225$Session$5.smali": "d385f031eae260cfc7f47fae434ab7977ac67244f7e34421ec0a9f8605bf533f",
+    "e/e/a/MiniSession225$Session$6.smali": "bea8a3484a95955d3a2ce2464a7dacef4e5fb6f8987242a4b10332fb5b7d6c26",
+    "e/e/a/MiniSession225$Session$7.smali": "b24c4aefd05d0252c80df6d2b189dae883c192f2f3f781ea6b2fc4661705394b",
+    "e/e/a/MiniSession225$Session$8.smali": "d4561be1d8234b83d2fd7785678f32fa610c7b654dd43329475aeaac9f0418bd",
+    "e/e/a/MiniSession225$Session$9.smali": "7a2a6dd53c306d3de16eb6d1a32ab5ab5c797d1ef5a8b92804aee7b770e0215d",
+    "e/e/a/MiniSession225$Session.smali": "66946a8f40d1222304b2b1235442ac101e6546030160178f203275883f3643df",
+    "e/e/a/MiniSession225$SurfaceKeeper$0.smali": "6fbbc574dffc7eb62679d23a345c01f2ecef85863c21bb34896ebc3f4518af0f",
+    "e/e/a/MiniSession225$SurfaceKeeper$1.smali": "e3bdfe2bae17097655c4080916516d86485ffecd3882a5eb376f630877cfea02",
+    "e/e/a/MiniSession225$SurfaceKeeper$2.smali": "191de9ec599b7ae1b1875696fdfebbb3e7e313582a987d8b0477ba83820faf6a",
+    "e/e/a/MiniSession225$SurfaceKeeper$3.smali": "992c01359d83d79ad7ba7b6a2117e9684c262c4177053a4e2cb42447d6828c97",
+    "e/e/a/MiniSession225$SurfaceKeeper$4.smali": "fecb2f1d154d372ecc813c70fc45a0800ff6c652a634a04fcb10f0f29fcb6933",
+    "e/e/a/MiniSession225$SurfaceKeeper$5.smali": "a174f3b1acc30ad0dfa2d3e17b16a9ec7b92c8864c2c9df61b549efffc3bf49a",
+    "e/e/a/MiniSession225$SurfaceKeeper.smali": "bd40d926a00e750e180944a33b0ef9088da68e094876783c8fe57ffd4bf2de0c",
+    "e/e/a/MiniSession225.smali": "ffd423f22caf08a54848aa294808b15c107a62b095967b3270725c8732836cdf"
+  },
+  "no_runtime_donor": true,
+  "owners": {
+    "DirectBackground235$State": {
+      "actual_count": 26,
+      "actual_sha256": "eb824c1f748ab1e06960dd3d266faad67f647a8cd4e6364f9ee5975cd3d97430",
+      "complete": true,
+      "generated_sha256": "0a641ab43488e8e284b38fe3c7eb4ab083c22d4a5068125d81d751d817ffc2f5",
+      "methods": {
+        "apply(F)V": {
+          "actual_sha256": "4bc87e2d326ca501c02afce18751803a1956ea2073e8ce40110d0d891fa1cc5d",
+          "generated_sha256": "6706efd2fc682557ca72932888462832ce54318029a38590f38f48902f2fd195",
+          "proof": [
+            "nested-effects",
+            7,
+            0
+          ]
+        },
+        "attach(Landroid/app/Activity;)V": {
+          "actual_sha256": "b36a7bbe968552ef51d052e7bb5bb5385d6988da92c8f2f45199de14eeb81a49",
+          "generated_sha256": "44639ffa4019f1d36890ec14df73767ef66957d467c2e2f9becc9214c8316c95",
+          "proof": [
+            "nested-effects",
+            126,
+            0
+          ]
+        }
+      },
+      "prior_methods": [
+        "<init>(JLjava/lang/String;)V",
+        "cancelAnimation()V",
+        "close(Z)V",
+        "detach()V",
+        "expand()V",
+        "hideControls()V",
+        "lambda$0$e-e-a-DirectBackground235$State()V",
+        "lambda$1$e-e-a-DirectBackground235$State(Landroid/view/View;IIIIIIII)V",
+        "lambda$2$e-e-a-DirectBackground235$State(Landroid/view/View;Landroid/view/MotionEvent;)Z",
+        "lambda$3$e-e-a-DirectBackground235$State(Landroid/view/View;)V",
+        "lambda$4$e-e-a-DirectBackground235$State(Landroid/view/View;)V",
+        "lambda$5$e-e-a-DirectBackground235$State(Landroid/view/View;)V",
+        "lambda$6$e-e-a-DirectBackground235$State(Landroid/widget/FrameLayout;)V",
+        "lambda$7$e-e-a-DirectBackground235$State(ILandroid/animation/ValueAnimator;)V",
+        "poll()V",
+        "ready()Z",
+        "recycle()V",
+        "refresh()V",
+        "restoreControls()V",
+        "returnVideo()V",
+        "settle(Z)V",
+        "toggle()V",
+        "touch(Landroid/view/MotionEvent;)Z",
+        "travel()F"
+      ],
+      "unproven": []
+    },
+    "MiniSession225$Session": {
+      "actual_count": 19,
+      "actual_sha256": "14b72d5708e05a7dc6f9f489cfe2de9ba485d3af26afef5832d244a27b8c9cb4",
+      "complete": true,
+      "generated_sha256": "66946a8f40d1222304b2b1235442ac101e6546030160178f203275883f3643df",
+      "methods": {
+        "apply(F)V": {
+          "actual_sha256": "00bc0ce7e0360ad51b2e675ecf48a8efa8d23fc31d8b189c27ed78cbf211f46a",
+          "generated_sha256": "ac72a0bec7e3ded9305e8a752a661a62088b45e831dc6ebc631b9592f7d5327d",
+          "proof": [
+            "nested-effects",
+            12,
+            0
+          ]
+        },
+        "attach(Landroid/app/Activity;)V": {
+          "actual_sha256": "a6c002b7f932c044939af6c321c0705ebd00f229ef0b036e58e29e98cbdcc424",
+          "generated_sha256": "b9380ef8ebb81acf05917b2add915e86e84ca5a0aa07bc846e51332ebb517fba",
+          "proof": [
+            "nested-effects",
+            580,
+            1632
+          ]
+        }
+      },
+      "prior_methods": [
+        "<init>(Ljava/lang/Object;Landroid/app/Activity;Landroid/view/View;Landroid/view/TextureView;)V",
+        "cancelAnimation()V",
+        "cleanup()V",
+        "close(Z)V",
+        "detach()V",
+        "finishRestore()V",
+        "lambda$0$e-e-a-MiniSession225$Session(Landroid/view/View;Landroid/view/MotionEvent;)Z",
+        "lambda$1$e-e-a-MiniSession225$Session(Landroid/view/View;)V",
+        "lambda$2$e-e-a-MiniSession225$Session(Landroid/view/View;)V",
+        "lambda$3$e-e-a-MiniSession225$Session(Landroid/view/View;)V",
+        "recycleVelocity()V",
+        "restore()V",
+        "returnVideo()V",
+        "settle(Z)V",
+        "touch(Landroid/view/MotionEvent;)Z",
+        "travel()F",
+        "update()V"
+      ],
+      "unproven": []
+    }
+  },
+  "prior_manifest_sha256": "850c4db6fb9cabf57564c6e47243393ba18d3384bded33cbf7a8cb15fb51ee78",
+  "proof_sha256": "92e49a221d97f9d10958830bee84c5957709943fd02355e92dfc04391d902b31",
+  "public_parent_sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+  "schema": 1,
+  "sources": [
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch6-playback/mini/java/e/e/a/DirectBackground235.java",
+      "prior_path": "porting/source-ownership/fragments/phase5-batch5-playback/mini/java/e/e/a/DirectBackground235.java",
+      "prior_sha256": "4e6e1fa524203b2bec96f6f3479cf4ccd348b0fd1ae2e82d74d77065a81f639a",
+      "sha256": "2b0313ba32822a0f3fcc677a4ce77d78c591893f7a7e4949f5be03aed23f01c6"
+    },
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch6-playback/mini/java/e/e/a/MiniSession225.java",
+      "prior_path": "porting/source-ownership/fragments/phase5-batch5-playback/mini/java/e/e/a/MiniSession225.java",
+      "prior_sha256": "e535a2c01a2f8f30ec96844a20deb39796242b36e305198ef463980b6a7774b8",
+      "sha256": "f5c410a5402c2495bba61e6d047c4d7e328bd3da37fa0919919f30d65fa1deb9"
+    }
+  ],
+  "trace_classes": [
+    "e/e/a/DirectBackground235$1.class",
+    "e/e/a/DirectBackground235$State$1.class",
+    "e/e/a/DirectBackground235$State$2.class",
+    "e/e/a/DirectBackground235$State$3.class",
+    "e/e/a/DirectBackground235$State.class",
+    "e/e/a/DirectBackground235.class",
+    "e/e/a/MiniSession225$1.class",
+    "e/e/a/MiniSession225$Session$1.class",
+    "e/e/a/MiniSession225$Session$10.class",
+    "e/e/a/MiniSession225$Session$2.class",
+    "e/e/a/MiniSession225$Session$3.class",
+    "e/e/a/MiniSession225$Session$4.class",
+    "e/e/a/MiniSession225$Session$5.class",
+    "e/e/a/MiniSession225$Session$6.class",
+    "e/e/a/MiniSession225$Session$7.class",
+    "e/e/a/MiniSession225$Session$8.class",
+    "e/e/a/MiniSession225$Session$9.class",
+    "e/e/a/MiniSession225$Session.class",
+    "e/e/a/MiniSession225$SurfaceKeeper$1.class",
+    "e/e/a/MiniSession225$SurfaceKeeper.class",
+    "e/e/a/MiniSession225.class"
+  ]
+}

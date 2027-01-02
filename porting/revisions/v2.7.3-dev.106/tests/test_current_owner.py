@@ -9,7 +9,7 @@ class Test(unittest.TestCase):
     lock=json.loads((H/'candidate.json').read_text());cfg=json.loads((ROOT/'porting/current-build.json').read_text())
     if cfg['source_owner']==VERSION:self.assertEqual((cfg['version'],cfg['source_owner'],cfg['sha256']),(VERSION,VERSION,lock['mpp']))
     else:
-        self.assertIn(cfg['source_owner'],('2.7.3-dev.107','2.7.3-dev.108','2.7.3-dev.109','2.7.3-dev.110','2.7.3-dev.111','2.7.3-dev.112','2.7.3-dev.113','2.7.3-dev.114','2.7.3-dev.115'));self.assertEqual(cfg['version'],cfg['source_owner'])
+        self.assertIn(cfg['source_owner'],('2.7.3-dev.107','2.7.3-dev.108','2.7.3-dev.109','2.7.3-dev.110','2.7.3-dev.111','2.7.3-dev.112','2.7.3-dev.113','2.7.3-dev.114','2.7.3-dev.115','2.7.3-dev.116'));self.assertEqual(cfg['version'],cfg['source_owner'])
         self.assertEqual(json.loads((REV/'v2.7.3-dev.107/surface-ownership.json').read_text())['accepted_candidate'],lock['mpp'])
     self.assertEqual(json.loads((REV/'v2.7.3-dev.105/candidate.json').read_text())['mpp'],ACCEPTED)
     self.assertEqual(sum(sum(map(len,s.data['methods'].values())) for s in seq.stages),71)

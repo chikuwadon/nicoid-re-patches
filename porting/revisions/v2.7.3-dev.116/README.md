@@ -1,0 +1,11 @@
+# v2.7.3-dev.116 — Phase5 sixth source ownership batch
+
+The public-parent canonical chain must reconstruct the exact user-approved dev.115 raw checkpoint, including the dev.113 cross-tab and typed backup corrections. Runtime payload is retained except the PatchVersion237 literal and MPP manifest. None of the current-source proof programs are donors.
+
+- MiniSession225$Session and DirectBackground235$State: remaining four apply/attach methods; complete owners, 725 normal/cut and 1,632 caught paths. Previous 37 generated definitions and 41 earlier methods are byte-identical.
+- VideoTabInlineController248: 133/208 current outer methods (including 30 explicit DEX compatibility accessors) retained and source-proven, 329 normal and 58 caught paths. Two background info worker classes complete, five methods, 26 normal/340 caught paths; nine earlier owners re-proven. The exact stock-native v0.e ABI is an isolated compile-only projection. 75 outer methods remain unproved.
+- UiDialogs: 104/172 outer methods, all 23 multifunction listener methods; 105 new methods. 398 normal/induction and 101 caught paths. Preserve exact synthetic compatibility metadata; stock DrawerLayout listener ABI projected only for proof. 68 outer methods remain unproved.
+- CompactFeed257 and PlaylistChromeD3$Bar fully proven; Playlist outer 15/16 and MyPageLayout298 23/27. 30 new methods, 842 normal/loop and 19 caught paths, 14 previously proved nested definitions / 55 methods re-proven. One compile-only Android View API30 signature extends the exact API28 View classfile; no platform class in a proof program or runtime donor.
+- Across 216 priority definitions, 200 complete and two previously complete, 12 partial, two unstarted, 14 remain. 1,315 current selected methods plus 36 prior, 209 of 1,560 not proven. Top-level and nested Cast DEX inventory, and native partial methods, remain separate.
+
+Retain all earlier caller and callee pins, the 103/413/1530/835/20 frozen-family ledger, the 71 runtime ABI bridges, Glass and backup regressions. Exact Java trace input successions replace the superseded projections while preserving earlier proof history. Neither formal release, branch main, tags, feeds nor dependencies are changed.

@@ -48,7 +48,7 @@ def main(work,android,history,cache,javac):
         playback=work/'playback';playback.mkdir()
         controller=roots['helper'][0]/(old.HELPER+'.smali')
         controller.write_text(old.EDITS[old.HELPER](controller.read_text()))
-        playback_abi=previous.make_abi(roots,playback)
+        playback_abi=previous.prior.make_abi(roots,playback)
         program=playback/'program';program.mkdir()
         run(javac,'--release','8','-g:none','-encoding','UTF-8','-proc:none','-cp',
             os.pathsep.join(map(str,[playback_abi,cache/'deps/api28.jar'])),'-d',program,HERE/'java/e/e/a/PlaybackTabReturn.java')

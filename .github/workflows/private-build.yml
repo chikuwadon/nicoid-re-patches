@@ -532,4 +532,4 @@ jobs:
           python3 porting/tests/VerifyGithubActionsSecurity.py
           python3 .github/scripts/verify-java25-cspu.py
       - name: Recreate approved base, build and verify isolated candidate
-        run: python3 -B porting/revisions/v2.7.3-dev.100/isolated_ci.py "$RUNNER_TEMP/playback-cache" "$RUNNER_TEMP/playback-candidate"
+        run: python3 -B porting/revisions/v2.7.3-dev.101/reproduce_ui.py "$RUNNER_TEMP/playback-cache" "$RUNNER_TEMP/playback-candidate"

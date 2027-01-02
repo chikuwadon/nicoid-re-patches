@@ -1,0 +1,57 @@
+{
+  "accepted_candidate": "ffda053327d71158eae4c2235fdd86fe1c81638a1db888e508b972b469663171",
+  "compile_only_abi": [
+    "Le/e/a/CatalogReorder98;",
+    "Le/e/a/ContentFilter$Rules;",
+    "Le/e/a/PlaylistCatalogD2$Entry;",
+    "Le/e/a/PlaylistCatalogD2;",
+    "Le/e/a/PlaylistTransfer100;"
+  ],
+  "generated_sha256": "083140fdfb740d6246511587909759e7d045860f2c69dae99060c70777f6395a",
+  "methods": {
+    "Le/e/a/CatalogReorder98;": {
+      "commitCatalog(Lorg/json/JSONArray;Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;)V": {
+        "after": "743cfd56516bffe9b78d26a24a0ed7e231adf91e820fc5be050c55cdb8ce54dc",
+        "before": "f8c51fd884212199b6bafc9c1682ab8896c5e2aa42fce205f4b31004eb5b57ba",
+        "bridge": ".method static commitCatalog(Lorg/json/JSONArray;Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;)V\n    .registers 8\n    .annotation system Ldalvik/annotation/Signature;\n        value = {\n            \"(\",\n            \"Lorg/json/JSONArray;\",\n            \"Lorg/json/JSONArray;\",\n            \"Ljava/util/List<\",\n            \"Ljava/lang/String;\",\n            \">;\",\n            \"Ljava/util/List<\",\n            \"Ljava/lang/String;\",\n            \">;\",\n            \"Ljava/util/List<\",\n            \"Ljava/lang/String;\",\n            \">;\",\n            \"Ljava/util/List<\",\n            \"Ljava/lang/String;\",\n            \">;\",\n            \"Ljava/lang/String;\",\n            \"Ljava/util/Map<\",\n            \"Ljava/lang/String;\",\n            \"Ljava/lang/String;\",\n            \">;)V\"\n        }\n    .end annotation\n\n    .annotation system Ldalvik/annotation/Throws;\n        value = {\n            Lorg/json/JSONException;\n        }\n    .end annotation\n\n    invoke-static/range {p0 .. p7}, Le/e/a/CatalogData281;->commitCatalog(Lorg/json/JSONArray;Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;)V\n\n    return-void\n.end method"
+      },
+      "reorder(Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)V": {
+        "after": "346f9c2c0149db9b228b1a58ae1caf0569472bd5115e1be3911abfe6b4c79bfa",
+        "before": "0cfe1dc538f1ee8fbd7120c2d11172c1f74caef9d0f44db0fc9e65a0477c3a8f",
+        "bridge": ".method static reorder(Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)V\n    .registers 4\n    .annotation system Ldalvik/annotation/Signature;\n        value = {\n            \"(\",\n            \"Lorg/json/JSONArray;\",\n            \"Ljava/util/List<\",\n            \"Ljava/lang/String;\",\n            \">;\",\n            \"Ljava/util/List<\",\n            \"Ljava/lang/String;\",\n            \">;\",\n            \"Ljava/lang/String;\",\n            \")V\"\n        }\n    .end annotation\n\n    .annotation system Ldalvik/annotation/Throws;\n        value = {\n            Lorg/json/JSONException;\n        }\n    .end annotation\n\n    invoke-static {p0, p1, p2, p3}, Le/e/a/CatalogData281;->reorder(Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)V\n\n    return-void\n.end method"
+      }
+    },
+    "Le/e/a/PlaylistCatalogD2;": {
+      "index(Lorg/json/JSONArray;Le/e/a/ContentFilter$Rules;)Ljava/util/HashMap;": {
+        "after": "e60381a532e5fabdebf1233c2d527c96b9b963f58988a28887206e94c528293b",
+        "before": "0526e68c87d9ee053c2eecf6c348bb8c1e44bdc623c194d92807433a6c8195e4",
+        "bridge": ".method static index(Lorg/json/JSONArray;Le/e/a/ContentFilter$Rules;)Ljava/util/HashMap;\n    .registers 2\n    .annotation system Ldalvik/annotation/Signature;\n        value = {\n            \"(\",\n            \"Lorg/json/JSONArray;\",\n            \"Le/e/a/ContentFilter$Rules;\",\n            \")\",\n            \"Ljava/util/HashMap<\",\n            \"Ljava/lang/String;\",\n            \"Le/e/a/PlaylistCatalogD2$Entry;\",\n            \">;\"\n        }\n    .end annotation\n\n    invoke-static {p0, p1}, Le/e/a/CatalogData281;->index(Lorg/json/JSONArray;Le/e/a/ContentFilter$Rules;)Ljava/util/HashMap;\n\n    move-result-object p0\n\n    return-object p0\n.end method"
+      }
+    }
+  },
+  "new_registration": [
+    "Le/e/a/CatalogData281;"
+  ],
+  "owner": "Le/e/a/CatalogData281;",
+  "owners": {
+    "Le/e/a/CatalogReorder98;": {
+      "after": "d5c8ddf3ccfe603b262e4de6d3f1743fbeddedc2057099933018e6ebf6761302",
+      "before": "91cb27f0aa944f93c9d29ea8c4a0d9225af5ec1a79a31741feb8a2019d7c8dd1"
+    },
+    "Le/e/a/PlaylistCatalogD2;": {
+      "after": "b3c3833170e5025172cf47860413778e45017509820c8822fe004e3cfab1e1b8",
+      "before": "c64a69b0c614d335bb5078b7b8c91e9a223de7b7054634bef439ea2351d76330"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 2,
+  "source": {
+    "path": "porting/source-ownership/java/e/e/a/CatalogData281.java",
+    "sha256": "49445bc0447cbee10dc00b34465efca63cc85d1f9c2f2abc6f768f365204ba57"
+  },
+  "version": "2.7.3-dev.106"
+}

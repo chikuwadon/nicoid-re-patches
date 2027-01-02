@@ -11,7 +11,8 @@ BATCH4='2.7.3-dev.6'
 BATCH5='2.7.3-dev.7'
 BATCH6='2.7.3-dev.8'
 contract=json.loads((ROOT/'porting/current-build.json').read_text())
-batch8=contract['source_owner']=='2.7.3-dev.105'
+batch9=contract['source_owner']=='2.7.3-dev.106'
+batch8=contract['source_owner']=='2.7.3-dev.105' or batch9
 glass_fix=contract['source_owner']=='2.7.3-dev.104' or batch8
 successor=contract['source_owner']=='2.7.3-dev.103' or glass_fix
 integrated=contract['source_owner']=='2.7.3-dev.102' or successor
@@ -76,12 +77,17 @@ if contract['source_owner'] in (BATCH2,BATCH3,BATCH4,BATCH5,BATCH6):
         for name,row in fragment['sources'].items():
             path_name=row['path']
             if batch8 and filename=='shorts-adapters':
-                trace_short=json.loads((fragment_recipe/'shorts-trace.json').read_text())
+                trace_recipe=ROOT/'porting/revisions/v2.7.3-dev.106' if batch9 else fragment_recipe
+                trace_short=json.loads((trace_recipe/'shorts-trace.json').read_text())
                 path_name=trace_short['source']
+            if batch9 and name=='SelectionD4':
+                header_doc=json.loads((ROOT/'porting/revisions/v2.7.3-dev.106/header-ownership.json').read_text())
+                path_name=header_doc['source']['path']
             ui_expected.add(path_name)
             fragments[path_name]={t.rsplit('$',1)[1][:-1] for t in fragment['definitions']
                                   if t.split('/')[-1].startswith(name+'$') and not t.rsplit('$',1)[1][:-1].isdigit()}
             if batch8 and filename=='shorts-adapters':fragments[path_name]|={'Card','OrderRow','ShortsBrowser'}
+            if batch9 and name=='SelectionD4':fragments[path_name]|={'SelectionD4','Header'}
 new_names={'CatalogLogic275.java','ShortsLogic275.java'}
 new_helpers={}
 if contract['source_owner'] in (BATCH3,BATCH4,BATCH5,BATCH6):
@@ -117,7 +123,7 @@ if successor:
         row=json.loads((recipe7/(file+'.json')).read_text())['source']
         ui_expected.add(row['path']);new_helpers[row['path']]=names;new_sources[row['path']]=row['sha256']
     glyph=json.loads((recipe7/'modern-glyph.json').read_text())['sources']['ModernShorts']
-    selection=json.loads((fragment_recipe/'data-fragments.json').read_text())['sources']['SelectionD4']
+    selection=header_doc['source'] if batch9 else json.loads((fragment_recipe/'data-fragments.json').read_text())['sources']['SelectionD4']
     ui_expected.add(glyph['path']);new_sources[glyph['path']]=glyph['sha256']
     new_sources[selection['path']]=selection['sha256']
     if glass_fix:
@@ -134,6 +140,13 @@ if batch8:
     for filename,names in [('selection-logic',{'on','head','local','catalogChecked','nativeEnabled','unmark','replace','restore','update','catalogSelection','mode','updateSelection'}),('modern-menu',{'addMenuRow'})]:
         row=json.loads((recipe8/(filename+'.json')).read_text())['source']
         ui_expected.add(row['path']);new_helpers[row['path']]=names;new_sources[row['path']]=row['sha256']
+if batch9:
+    recipe9=ROOT/'porting/revisions/v2.7.3-dev.106'
+    for file,names in [('catalog-data',{'commitCatalog','reorder','index'}),('shorts-metadata',{'date','response'})]:
+        source=json.loads((recipe9/(file+'.json')).read_text())['source']
+        ui_expected.add(source['path']);new_helpers[source['path']]=names;new_sources[source['path']]=source['sha256']
+    retry=json.loads((recipe9/'modern-source-identity.json').read_text())['source']
+    ui_expected.add(retry['path']);new_sources[retry['path']]=retry['sha256']
 if integrated:ui_expected.add(playback_source)
 with tempfile.TemporaryDirectory() as temp:
     bqrs=Path(temp)/'proof.bqrs';rows=Path(temp)/'proof.csv'
@@ -157,6 +170,8 @@ with tempfile.TemporaryDirectory() as temp:
             values={v for v in values if Path(v).name not in batch5_names}
         if contract['source_owner']!=BATCH6:
             values={v for v in values if Path(v).name not in batch6_names}
+        if not batch9:
+            values={v for v in values if not ("/batch9-header/" in v or "/v2.7.3-dev.106/trace-java/" in v or v.endswith(('/CatalogData281.java','/ShortsMetadata281.java','extensions/extension/src/main/java/e/e/a/ModernShorts.java')))}
         if not batch8:
             values={v for v in values if not ("/batch8/" in v or "/batch8-cards/" in v or "/v2.7.3-dev.105/trace-java/" in v or v.endswith(('/SelectionLogic280.java','/ModernShortsMenu280.java')))}
         if not glass_fix:
@@ -224,8 +239,17 @@ with tempfile.TemporaryDirectory() as temp:
                 need(cards_actual=={('Card','bind'),('Card','onMeasure'),('OrderRow','bind')},'actual Shorts Card/OrderRow '+str(sorted(cards_actual)))
                 print('PASS combined source current three Card/OrderRow actual methods and earlier four adapter definitions',flush=True)
                 from verify_shorts_current_ui import verify as verify_current_ui
-                verify_current_ui(ROOT,path,java[0],recipe8/'shorts-trace.json')
+                verify_current_ui(ROOT,path,java[0],(recipe9 if batch9 else recipe8)/'shorts-trace.json')
                 print('PASS actual Tools, lifecycle, Card/OrderRow, seven selected outer methods and thirteen successor leaves',flush=True)
+                if batch9:
+                    expected_names={sig.split('(')[0] for sig in header_doc['outer_methods']} - {'<init>'}
+                    seen={r[1] for r in results if r[0]==selection['path'] and r[2]=='SelectionD4'}
+                    need(expected_names<=seen and seen-expected_names in ({'SelectionD4'},{'<init>'}), 'actual complete SelectionD4 36 methods '+str(sorted(seen)))
+                    expected_header={'cmd','lambda$0','lambda$1','onDetachedFromWindow','onVisibilityChanged','replace','restore','update'}
+                    seen_header={r[1] for r in results if r[0]==selection['path'] and r[2]=='Header'}
+                    need(expected_header<=seen_header and seen_header-expected_header in ({'Header'},{'<init>'}), 'actual complete Header 9 methods '+str(sorted(seen_header)))
+                    need({r[1] for r in results if r[0]==retry['path']}=={'retryHome'},'actual historical source retryHome selection')
+                    print('PASS actual complete SelectionD4 36/Header 9 callables, prior nested sources, retryHome and five new catalog/metadata leaves',flush=True)
             from zipfile import ZipFile
             with ZipFile(java[0]/'src.zip') as z:
                 for source_name,source_hash in new_sources.items():

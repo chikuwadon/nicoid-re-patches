@@ -44,16 +44,22 @@ class JavaFragments:
         self.classes={smali_rel(n).removesuffix('.smali')+'.class' for n in self.defs}
         need(not self.classes&self.shells,'compile-only shell leaked into program')
 
-    def compile(self,abi,cache,work,runner,*,javac=None,trace_abi=()):
+    def compile(self,abi,cache,work,runner,*,javac=None,trace_abi=(),omit_owners=()):
         need(not trace_abi,'unexpected fragment trace ABI')
+        omit=set(omit_owners)
+        need(not omit or javac is not None and omit=={'SelectionD4'} and self.names=={'CatalogReorder98','ModernShorts','PlaylistCatalogD2','SelectionD4'},'unreviewed trace-only fragment exclusion')
+        sources=[p for p in self.sources if p.stem not in omit]
+        classes={p for p in self.classes if p.split('/')[-1].split('$')[0] not in omit}
+        shells={p for p in self.shells if p.split('/')[-1].split('$')[0].split('.')[0] not in omit}
+        need(not omit or self.classes-classes=={'e/e/a/SelectionD4$Anchor.class','e/e/a/SelectionD4$Mark.class','e/e/a/SelectionD4$State30.class'} and self.shells-shells=={'e/e/a/SelectionD4.class'},'excluded trace class inventory')
         out=work/'program';out.mkdir()
         prefix=[javac,'-source','8','-target','8'] if javac else ['java','-jar',cache/'deps/ecj.jar','-8','-nowarn']
         runner(*prefix,'-g:lines,source','-encoding','UTF-8','-proc:none','-cp',
-               os.pathsep.join(map(str,(abi,cache/'deps/api28.jar'))),'-d',out,*self.sources)
+               os.pathsep.join(map(str,(abi,cache/'deps/api28.jar'))),'-d',out,*sources)
         actual={f.relative_to(out).as_posix() for f in out.rglob('*.class')}
-        need(actual==self.classes|self.shells,'fragment class or shell inventory drift')
-        for n in self.shells:(out/n).unlink()
-        need({f.relative_to(out).as_posix() for f in out.rglob('*.class')}==self.classes,'shell removal drift')
+        need(actual==classes|shells,'fragment class or shell inventory drift')
+        for n in shells:(out/n).unlink()
+        need({f.relative_to(out).as_posix() for f in out.rglob('*.class')}==classes,'shell removal drift')
         return out
 
     @staticmethod

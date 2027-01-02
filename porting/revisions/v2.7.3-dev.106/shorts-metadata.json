@@ -1,0 +1,43 @@
+{
+  "accepted_candidate": "ffda053327d71158eae4c2235fdd86fe1c81638a1db888e508b972b469663171",
+  "compile_only_abi": [
+    "Le/e/a/ModernShorts$Item;",
+    "Le/e/a/ShortsCard274;"
+  ],
+  "generated_sha256": "c433d424e6a59a0a312184f9afa09af1b3be3217e261e7e8bf02215d0b9b8725",
+  "methods": {
+    "Le/e/a/ShortsBrowser;": {
+      "date(Le/e/a/ModernShorts$Item;Lorg/json/JSONObject;Lorg/json/JSONObject;)V": {
+        "after": "8ff10e39e94d0cbe96d6cd262c48cd1b13abafe4a6491df88f1b37b9cc4d148b",
+        "before": "de07c4aabea40b5daf18eec4c126e33cae5d962aa312e6dc5455c3b6499db234",
+        "bridge": ".method static date(Le/e/a/ModernShorts$Item;Lorg/json/JSONObject;Lorg/json/JSONObject;)V\n    .registers 3\n\n    invoke-static {p0, p1, p2}, Le/e/a/ShortsBrowser;->commentCount277(Le/e/a/ModernShorts$Item;Lorg/json/JSONObject;Lorg/json/JSONObject;)V\n\n    invoke-static {p0, p1, p2}, Le/e/a/ShortsMetadata281;->date(Le/e/a/ModernShorts$Item;Lorg/json/JSONObject;Lorg/json/JSONObject;)V\n\n    return-void\n.end method"
+      },
+      "response(Lorg/json/JSONArray;Ljava/util/ArrayList;Ljava/net/HttpURLConnection;)V": {
+        "after": "786ffe2601173b961871f6281005d898f95191b7c552a021257a237cef765ccc",
+        "before": "9037aeaa7ba88adada4d025b166ae11a28beeb4dcc0124816261c0620273af2f",
+        "bridge": ".method static response(Lorg/json/JSONArray;Ljava/util/ArrayList;Ljava/net/HttpURLConnection;)V\n    .registers 3\n    .annotation system Ldalvik/annotation/Signature;\n        value = {\n            \"(\",\n            \"Lorg/json/JSONArray;\",\n            \"Ljava/util/ArrayList<\",\n            \"Le/e/a/ModernShorts$Item;\",\n            \">;\",\n            \"Ljava/net/HttpURLConnection;\",\n            \")V\"\n        }\n    .end annotation\n\n    invoke-static {p0, p1, p2}, Le/e/a/ShortsMetadata281;->response(Lorg/json/JSONArray;Ljava/util/ArrayList;Ljava/net/HttpURLConnection;)V\n\n    return-void\n.end method"
+      }
+    }
+  },
+  "new_registration": [
+    "Le/e/a/ShortsMetadata281;"
+  ],
+  "owner": "Le/e/a/ShortsMetadata281;",
+  "owners": {
+    "Le/e/a/ShortsBrowser;": {
+      "after": "ddde56d6eee3b0fdad2f5108ba82e46c77769ba0592bf810f297e77fee7c2678",
+      "before": "6ff12dd4f151702c50224c9da533bdc11f900be0f3b326cebfc6640e63f9494f"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 2,
+  "source": {
+    "path": "porting/source-ownership/java/e/e/a/ShortsMetadata281.java",
+    "sha256": "bfe08a9fd8f0d76f3cfd9587371276553504512ee244a300cb8c338f66d4a0d7"
+  },
+  "version": "2.7.3-dev.106"
+}

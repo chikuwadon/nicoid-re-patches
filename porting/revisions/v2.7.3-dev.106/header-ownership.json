@@ -1,0 +1,107 @@
+{
+  "accepted_candidate": "ffda053327d71158eae4c2235fdd86fe1c81638a1db888e508b972b469663171",
+  "callbacks": {
+    "Le/e/a/SelectionD4$0;": "c2962cfbed194e3be806e3fc74c40ec74532f6655a262b47f972f99e594aef6d",
+    "Le/e/a/SelectionD4$1;": "e0931261d42090637594cad116bf9f761313990ddf3dca7cc63f13917fea3619",
+    "Le/e/a/SelectionD4$2;": "4ebff5428ad62248516dbdf4000bed54b5f2a65e5b2ddba25ecd742d247d0e0f",
+    "Le/e/a/SelectionD4$3;": "9a4feccabb34ac5c41980362d7a10f74d4811bb09a4192714b75cf8c96859e7f",
+    "Le/e/a/SelectionD4$4;": "5850a5f56a46d5db3e973d83949beba859ca627e7e61b24bc68a3b5ce81e5533",
+    "Le/e/a/SelectionD4$5;": "dbaa449969810bf1b672b258efacc553c03b9a5ebfc128101c95974bc091ad8c",
+    "Le/e/a/SelectionD4$6;": "c81e9e045f06cd10bdad7c0d3e94db9a457bdf2afaa7cae79cce8a258c304764",
+    "Le/e/a/SelectionD4$7;": "b1e43c4d16e5d2a0e0c8c0ccca4b5ceab35f98ee52ff5f64c48a558e8ff0c5a5",
+    "Le/e/a/SelectionD4$Header$0;": "7c867d8c850fa059a62226ac3c79078623a819f7c0b25d1fffed9ac26437a7b9",
+    "Le/e/a/SelectionD4$Header$1;": "ae4c32bf5cd7360312f4215bb72d787473a1ab620c2672dd7e8f1e931a485ad3"
+  },
+  "classes": [
+    "e/e/a/SelectionD4$Anchor.class",
+    "e/e/a/SelectionD4$Header.class",
+    "e/e/a/SelectionD4$Mark.class",
+    "e/e/a/SelectionD4$State30.class",
+    "e/e/a/SelectionD4.class"
+  ],
+  "full_definition": {
+    "Le/e/a/SelectionD4$Header;": "59411eb0ad0f840a5e6108fe1537be78fae628f515d7202165885999c3156a31",
+    "Le/e/a/SelectionD4;": "d18e6f277f61c3904c0520c63e1ef894dfcd9c54d568b2b268d54db269289a4b"
+  },
+  "generated": {
+    "e/e/a/SelectionD4$Header.smali": "c2fca54e3cc785dd9307c9eca5ef98dfa4577d1c5394e02be77d9655616bf73c",
+    "e/e/a/SelectionD4.smali": "a16f828dc895746d2f488e078bf27c2b7bbf1ef250b2c4502aae33568361ed07"
+  },
+  "outer_methods": {
+    "<init>()V": "60506a8d8ae4c435f516ead81887de9743be4147f7e04c090a7aac6745bc1484",
+    "a11y(Landroid/view/View;Z)V": "9b93e24f7eb1621b6bd6611f6a7d07e253cfe8794d105d3d92aca97bae3aa100",
+    "action(Landroid/widget/TextView;I)V": "40fd7e1d30b92eaca85895dc4444b188f7c0c5eb3d9030ba0640c277d9c983e9",
+    "added(Landroid/widget/TextView;)V": "2b4341bcbc0156c90cf59355920a280b2fbaa21c2c96c75f72462dce64f1b6d2",
+    "catalogAll(Le/e/a/CatalogReorder98;Z)V": "fb509cd5e0fd91700c05452c6b6d7a978024e8a895db68035442abca08f2711a",
+    "catalogCheck(Landroid/widget/LinearLayout;Landroid/widget/CheckBox;)V": "9c98fbb5bd2069de748f0a4d822f2ab7b54d5b6212b979e142146fc10b593fc4",
+    "catalogChecked(Landroid/widget/CompoundButton;Z)V": "53cabfa637d6e56abb20573c0e3b41e5334e6cc38f880764b18bc5750f4bcd34",
+    "catalogGeometry(Le/e/a/CatalogReorder98;)V": "5d927ed69b5d6dd44e6f7e496fe1e2207f356f656b6aa4e6572662f6661f0bf9",
+    "catalogMount(Le/e/a/CatalogReorder98;)V": "afa39a9249be0d3bb21025bf94cd075ec0fd57a5e2d53cd8a52458659fe9e6b1",
+    "catalogUpdate(Le/e/a/CatalogReorder98;)V": "876a96292ec10529385633ebda1787c75d963dbcdf37ba29212b1b16d9d96a2e",
+    "detach(Landroid/view/View;)V": "3cd97e9a3dcde849437d9e1f1d23e162f97ae5f7baa72808b1896078a4ee48dd",
+    "detailExit(Le/e/a/LocalPlaylists$Page;)V": "be8dc0f064eda59102e803197be0f3182b9f0a32070684cebff76219ea359716",
+    "detailMark(Landroid/widget/FrameLayout;Landroid/widget/TextView;Z)V": "e59f65a4392bae0c49aee9c7b784b78c33b008483afb861f81381d0aa3fe2529",
+    "detailMount(Le/e/a/LocalPlaylists$Page;)V": "d706bfe50b1ef65516bf77f05f248d19e07c3c813c805215ae142e0073b8ce46",
+    "detailUpdate(Le/e/a/LocalPlaylists$Page;)V": "7e5ae8547d57a60cdff86479baba049314ebbf581ba52ca4089eec353cc99082",
+    "footerStyle(Landroid/widget/LinearLayout;)V": "08ae586d24f50e91e2c903db622e82e7366472352388c8d1ff2e51198416256b",
+    "head(Landroid/widget/TextView;)Le/e/a/SelectionD4$Header;": "c8bd9e075c556e5cf013e6b5a7674a587366587a320ccabcf0f38a165cc7e79d",
+    "lambda$0(Ljava/lang/Object;)V": "b3889fb69b2961e5368b603b47d46bae928f992a1c6da3ba6ce3816235a100cd",
+    "lambda$1(Landroid/app/Activity;Ljava/lang/Object;Landroid/view/View;)V": "03bb13a03fad3120efa3f9740cb9b988de2e60ddccf26ac707a856ee704eb7c9",
+    "lambda$2(Le/e/a/LocalPlaylists$Page;)V": "b2e7362020c7780e0d5fb4213987d1b94df400c47e58ad51f946629d62456634",
+    "lambda$3(Le/e/a/LocalPlaylists$Page;)V": "ecd0a18ee6ed85d065f8b5e4e5f940a63bf586a737f5e1e59f98e732dee0b402",
+    "lambda$4(Le/e/a/LocalPlaylists$Page;Landroid/widget/LinearLayout;)V": "3f3bfd3edb320bd9f2ac267157aa7c31f43c3df614d0707656f4e1510c2f34b7",
+    "lambda$5(Landroid/view/View;)V": "34d1938eafe67a8223b29a3292c92354c03ce441f5a08ad3bd497f7b07df682e",
+    "lambda$6(Landroid/view/View;)V": "311f2a803fcd2406a85c83aa1a89b27bb66780c253d911b5ed0f3e749f90f4a6",
+    "lambda$7(Landroid/view/View;)V": "257813571d39a2663c5a5c22f9587e12258b2e55edea52a683adea827e707afb",
+    "local(Landroid/app/Activity;)Z": "46a7558404eb85d8cd4772b39b6faece472cc4df47a2e4654bfe245729936a95",
+    "mark(Landroid/view/View;Z)V": "e05c9c438521eaae7eae97ca36e90b1352e179c99b579eb680a750e54f848ee5",
+    "menuStart(Landroid/app/Activity;Landroid/view/MenuItem;)V": "e19a229ede2b9dc1f7b3f7b349cd24d858021dc8970099b0d34c55a6d32d73c2",
+    "nativeEnabled(Landroid/widget/LinearLayout;I)V": "b44b17c9b510522ece8310112e440ff3cd9128a6f4d878f2a3f344d6a626ebdc",
+    "nativeFooter(Landroid/widget/LinearLayout;Ljava/lang/Object;)V": "eaf4535c1fb1957de1a8b87f0ad301988d84aaa4d0a34cb9c62bbb5297f3a82b",
+    "nativeHeader(Landroid/widget/TextView;Ljava/lang/Runnable;Ljava/lang/Runnable;Ljava/lang/Object;)Le/e/a/SelectionD4$Header;": "6a8c7534d739fca1c1cf12e238db717ce7da6fa9533e505728656dd1074d435a",
+    "nativeUpdate(Landroid/widget/TextView;IILjava/lang/Object;)V": "342cd9a8f9bf474c1d9507bf3065e7e583d0d2ae3a804db033dc163486190127",
+    "on(Landroid/view/View;Z)V": "41c57646cc5af73ec8c969b849b9b3ce8f1f28e13d463cacfc0aefb7517258f8",
+    "startIcon(Landroid/widget/ImageButton;Z)V": "61d976a8613b990a372307f8b5542b01a0feef2b4b2dcef5e7b979fca6808201",
+    "tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": "ca9d1d46faac7e45159285d9d03b54cd6506f4162070a7264497e8ab4a466c0b",
+    "unmark(Landroid/view/View;)V": "ad613f8356554f28fc2a868c9e519adbec5576f376bcbc1d17e02aa40ad44890"
+  },
+  "outer_proof": {
+    "path": "porting/revisions/v2.7.3-dev.106/tests/verify_selection_full.py",
+    "sha256": "7cc7d2be004567f7648d74f807e1daac0b4725b5dbbd6024648139a238b41de9"
+  },
+  "outer_raw": "d18e6f277f61c3904c0520c63e1ef894dfcd9c54d568b2b268d54db269289a4b",
+  "prior_nested": {
+    "Le/e/a/SelectionD4$Anchor;": "3dd871a6705229ab5680f055a1a08ef6373e38b2079870f1564f315974e1d2ae",
+    "Le/e/a/SelectionD4$Mark;": "d90abd6ff325702393165c1ecc3c5dc853f63a89a2d5845cbcd5f56260256f35",
+    "Le/e/a/SelectionD4$State30;": "4922cc3027ffc3f5e7fa12af3a528eaacdea353e87b9e0e64d7adcd09e20b0ff"
+  },
+  "prior_source": {
+    "path": "porting/source-ownership/fragments/batch7/java/e/e/a/SelectionD4.java",
+    "sha256": "9f57faa3836f2f4e84348d769fccf8dfe280705f37b3f6223d39e6ef361f7db3"
+  },
+  "proof": {
+    "path": "porting/revisions/v2.7.3-dev.106/tests/verify_header.py",
+    "sha256": "cee43de3e0d697a32a4c3ae0cdfea3117fe00ce01bd3c27874d68700fefabea5"
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/fragments/batch9-header/java/e/e/a/SelectionD4.java",
+    "sha256": "9f0e37118adec590a5f3e3cb303bba6e32f4b751fcdfd216423deacb2d8cae98"
+  },
+  "support": {
+    "dex_sha256": "d1708031b7ab58a1494a3894b7b9cf389160fdeacd571e81ecad0e76546b566c",
+    "ecj_class_sha256": "3116302ea93ded40557ee023ec7396f9d0e79f2a4f6ea7c0e820c8b267927d4d",
+    "source_sha256": "66616d3b9f0dd7b40bc7de9ed4b352b914c6b7f46a0b2ccb68bc3928b2f610b8",
+    "type": "Le/e/a/SelectionLogic280;"
+  },
+  "trace_proof": {
+    "path": "porting/revisions/v2.7.3-dev.105/tests/verify_cards.py",
+    "sha256": "2477eb01aae4f22733ee4dd46d39b77a9604e7cc7b6dcc9dd88ac276ef69ddf6"
+  },
+  "version": "2.7.3-dev.106"
+}

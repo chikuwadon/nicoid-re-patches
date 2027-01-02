@@ -102,7 +102,7 @@ where p = c.getFile().getRelativePath() and
        c.getName() = "onClick" or c.getName() = "onTextChanged" or c.getName() = "onEditorAction" or
        c.getDeclaringType().getName() = "Tail" and (c.getName() = "update" or c.getName() = "onApplyWindowInsets") or
        c.getDeclaringType().getName() = "Tools" and (c.getName() = "onMeasure" or c.getName() = "onLayout")) or
-    p = "porting/revisions/v2.7.3-dev.105/trace-java/e/e/a/ShortsBrowser.java" and
+    (p = "porting/revisions/v2.7.3-dev.105/trace-java/e/e/a/ShortsBrowser.java" or p = "porting/revisions/v2.7.3-dev.106/trace-java/e/e/a/ShortsBrowser.java") and
       (c.getDeclaringType().getName() = "ShortsBrowser" and
        (c.getName() = "date" or c.getName() = "firstIndex277" or c.getName() = "merge" or c.getName() = "prefs" or c.getName() = "label" or c.getName() = "applyOrder" or c.getName() = "sort") or
        (c.getDeclaringType().getName() = "Card" or c.getDeclaringType().getName() = "OrderRow") and
@@ -119,6 +119,20 @@ where p = c.getFile().getRelativePath() and
        c.getName() = "nativeEnabled" or c.getName() = "unmark" or c.getName() = "replace" or c.getName() = "restore" or
        c.getName() = "update" or c.getName() = "catalogSelection" or c.getName() = "mode" or c.getName() = "updateSelection") or
     p = "porting/source-ownership/java/e/e/a/ModernShortsMenu280.java" and c.getName() = "addMenuRow" or
+    p = "porting/source-ownership/fragments/batch9-header/java/e/e/a/SelectionD4.java" and
+      (c.getDeclaringType().getName() = "SelectionD4" and
+       (c instanceof Constructor or c.getName() = "a11y" or c.getName() = "action" or c.getName() = "added" or c.getName() = "catalogAll" or c.getName() = "catalogCheck" or c.getName() = "catalogChecked" or c.getName() = "catalogGeometry" or c.getName() = "catalogMount" or c.getName() = "catalogUpdate" or c.getName() = "detach" or c.getName() = "detailExit" or c.getName() = "detailMark" or c.getName() = "detailMount" or c.getName() = "detailUpdate" or c.getName() = "footerStyle" or c.getName() = "head" or c.getName() = "lambda$0" or c.getName() = "lambda$1" or c.getName() = "lambda$2" or c.getName() = "lambda$3" or c.getName() = "lambda$4" or c.getName() = "lambda$5" or c.getName() = "lambda$6" or c.getName() = "lambda$7" or c.getName() = "local" or c.getName() = "mark" or c.getName() = "menuStart" or c.getName() = "nativeEnabled" or c.getName() = "nativeFooter" or c.getName() = "nativeHeader" or c.getName() = "nativeUpdate" or c.getName() = "on" or c.getName() = "startIcon" or c.getName() = "tr" or c.getName() = "unmark") or
+       c.getDeclaringType().getName() = "Header" and
+       (c instanceof Constructor or c.getName() = "cmd" or c.getName() = "lambda$0" or c.getName() = "lambda$1" or c.getName() = "onDetachedFromWindow" or c.getName() = "onVisibilityChanged" or c.getName() = "replace" or c.getName() = "restore" or c.getName() = "update") or
+       c instanceof Constructor and (c.getDeclaringType().getName() = "Mark" or c.getDeclaringType().getName() = "Anchor" or c.getDeclaringType().getName() = "State30") or
+       c.getDeclaringType().getName() = "Mark" and c.getName() = "draw" or
+       c.getDeclaringType().getName() = "Anchor" and (c.getName() = "clear" or c.getName() = "position" or c.getName() = "onLayoutChange") or
+       c.getDeclaringType().getName() = "State30" and (c.getName() = "get" or c.getName() = "set")) or
+    p = "porting/source-ownership/java/e/e/a/CatalogData281.java" and
+      (c.getName() = "reorder" or c.getName() = "commitCatalog" or c.getName() = "index") or
+    p = "porting/source-ownership/java/e/e/a/ShortsMetadata281.java" and
+      (c.getName() = "date" or c.getName() = "response") or
+    p = "extensions/extension/src/main/java/e/e/a/ModernShorts.java" and c.getName() = "retryHome" or
     p = "porting/source-ownership/java/e/e/a/RelatedTabGlass280.java" and c.getName() = "visible" or
     p = "porting/revisions/v2.7.3-dev.102/java/e/e/a/PlaybackTabReturn.java" and
       (c.getDeclaringType().getName() = "PlaybackTabReturn" and

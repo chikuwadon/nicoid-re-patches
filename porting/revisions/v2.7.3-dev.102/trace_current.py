@@ -41,7 +41,7 @@ def main(work,android,history,cache,javac,*,successor=None):
         mixed,abi,_=previous.compile_sources(roots,area,cache,javac=javac)
         for index,group in enumerate([ui,*groups]):
             if successor is not None and successor.get('combined_shorts_trace') and group.names=={'ShortsBrowser'}:
-                need(version=='2.7.3-dev.105' and set(group.defs)=={'Le/e/a/ShortsBrowser$Cards;','Le/e/a/ShortsBrowser$OrderRows;','Le/e/a/ShortsBrowser$1;','Le/e/a/ShortsBrowser$SearchGlyph;'},'unexpected skipped duplicate shell scope')
+                need(version in ('2.7.3-dev.105','2.7.3-dev.106') and set(group.defs)=={'Le/e/a/ShortsBrowser$Cards;','Le/e/a/ShortsBrowser$OrderRows;','Le/e/a/ShortsBrowser$1;','Le/e/a/ShortsBrowser$SearchGlyph;'},'unexpected skipped duplicate shell scope')
                 # The four owned actual adapter bodies are traced verbatim in
                 # one combined compilation with the real Card/OrderRow below
                 # the current successor, not the prior compile-only shells.
@@ -51,10 +51,21 @@ def main(work,android,history,cache,javac,*,successor=None):
             if 'CommentSearchUi268' in group.names:
                 group.compile(abi,cache,ui_dir,run,javac=javac,trace_abi=extra,
                               supplemental_reuse=(phase1.source,search_program))
+            elif successor is not None and successor.get('combined_selection_trace') and 'SelectionD4' in getattr(group,'names',()):
+                need(version=='2.7.3-dev.106' and index==5,'combined Selection trace group mismatch')
+                group.compile(abi,cache,ui_dir,run,javac=javac,trace_abi=extra,omit_owners=('SelectionD4',))
             else:group.compile(abi,cache,ui_dir,run,javac=javac,trace_abi=extra)
         pure=work/'runtime-leaves';pure.mkdir()
         for i,stage in enumerate(leaves.stages):
-            out=pure/str(i);out.mkdir();stage.compile(cache,out,run,javac=javac,abi=abi)
+            out=pure/str(i);out.mkdir()
+            stage_abi=abi
+            if successor is not None and successor.get('catalog_entry_abi') and stage.owner=='Le/e/a/CatalogData281;':
+                need(version=='2.7.3-dev.106','catalog Entry trace scope')
+                tool=module('catalog_entry_trace',REV/'v2.7.3-dev.106/entry_abi.py')
+                stage_abi=out/'compiler-entry.jar'
+                tool.build(abi,work/'ui-5/program/e/e/a/PlaylistCatalogD2$Entry.class',stage_abi,
+                           roots['helper'][0]/'e/e/a/PlaylistCatalogD2$Entry.smali')
+            stage.compile(cache,out,run,javac=javac,abi=stage_abi)
         fwork=work/'shorts-factory';fwork.mkdir();factory.compile(abi,cache,fwork,run,javac=javac)
         lwork=work/'list-factory';lwork.mkdir();lists.compile(abi,cache,lwork,run,javac=javac)
         playback=work/'playback';playback.mkdir()

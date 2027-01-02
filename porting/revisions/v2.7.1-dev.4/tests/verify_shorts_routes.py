@@ -33,7 +33,15 @@ if (helper/'e/e/a/ListLayout279.smali').is_file():
 else:
     has('ShortsBrowser$Card','onMeasure','ShortsCard274;->cardHeight(')
 has('ShortsBrowser$Card','lambda$new$0$e-e-a-ShortsBrowser$Card','ShortsVideoMenu;->onLongClick(Landroid/view/View;)Z')
-has('ShortsBrowser','date','ShortsCard274;->posted(')
+if (helper/'e/e/a/ShortsMetadata281.smali').is_file():
+    # The exact approved successor moves posted/likes to the new helper,
+    # but the commentCount prehook is still the first call in the old ABI.
+    same('ShortsMetadata281','c433d424e6a59a0a312184f9afa09af1b3be3217e261e7e8bf02215d0b9b8725')
+    require(hashlib.sha256(body('ShortsBrowser','date').encode()).hexdigest()=='8ff10e39e94d0cbe96d6cd262c48cd1b13abafe4a6491df88f1b37b9cc4d148b','exact metadata date bridge')
+    has('ShortsBrowser','date','ShortsBrowser;->commentCount277(','ShortsMetadata281;->date(')
+    has('ShortsMetadata281','date','ShortsCard274;->posted(')
+else:
+    has('ShortsBrowser','date','ShortsCard274;->posted(')
 if (helper/'e/e/a/ShortsList278.smali').is_file():
     has('ShortsBrowser','showCounts','ShortsList278;->showCounts(')
     has('ShortsList278','showCounts','ShortsCard274;->counts(')

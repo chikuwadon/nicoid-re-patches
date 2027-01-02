@@ -8,7 +8,10 @@ class Test(unittest.TestCase):
  def test_approved_chain(self):
     data,_,_,seq,novel,life,cards=owners()
     lock=json.loads((H/'candidate.json').read_text());cfg=json.loads((ROOT/'porting/current-build.json').read_text())
-    self.assertEqual((cfg['version'],cfg['source_owner'],cfg['sha256']),(VERSION,VERSION,lock['mpp']))
+    if cfg['source_owner']==VERSION:self.assertEqual((cfg['version'],cfg['source_owner'],cfg['sha256']),(VERSION,VERSION,lock['mpp']))
+    else:
+        self.assertEqual(cfg['source_owner'],'2.7.3-dev.106');self.assertEqual(cfg['version'],cfg['source_owner'])
+        new=json.loads((REV/'v2.7.3-dev.106/catalog-data.json').read_text());self.assertEqual(new['accepted_candidate'],lock['mpp'])
     self.assertEqual(json.loads((REV/'v2.7.3-dev.104/candidate.json').read_text())['mpp'],ACCEPTED)
     self.assertEqual(sum(sum(map(len,s.data['methods'].values())) for s in seq.stages),66)
     self.assertEqual([len(g.defs) for g in data[1]],[26,35,53,7,19,4,1,1])

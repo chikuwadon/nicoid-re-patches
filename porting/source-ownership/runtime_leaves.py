@@ -16,6 +16,26 @@ def method_map(text):
     return result
 def hashtext(text):return hashlib.sha256(text.encode()).hexdigest()
 
+def exact_bridge_calls(owner,typ,sig,bridge):
+    calls=re.findall(r'(?m)^    (invoke-[^\n]+)$',bridge)
+    target=owner+'->'+sig
+    if owner=='Le/e/a/ShortsMetadata281;' and typ=='Le/e/a/ShortsBrowser;' and sig=='date(Le/e/a/ModernShorts$Item;Lorg/json/JSONObject;Lorg/json/JSONObject;)V':
+        return calls==[
+            'invoke-static {p0, p1, p2}, Le/e/a/ShortsBrowser;->commentCount277(Le/e/a/ModernShorts$Item;Lorg/json/JSONObject;Lorg/json/JSONObject;)V',
+            'invoke-static {p0, p1, p2}, '+target]
+    if owner=='Le/e/a/CatalogData281;' and typ=='Le/e/a/CatalogReorder98;' and sig=='commitCatalog(Lorg/json/JSONArray;Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;)V':
+        return calls==['invoke-static/range {p0 .. p7}, '+target]
+    if owner=='Le/e/a/ModernShortsMenu280;' and sig=='addMenuRow(Ljava/util/ArrayList;ZLjava/lang/String;Ljava/lang/String;Landroid/content/Intent;I)V':
+        return calls==['invoke-static/range {p0 .. p5}, '+target]
+    if owner=='Le/e/a/ListLayout279;' and typ=='Le/e/a/ShortsBrowser$Card;' and sig=='onMeasure(II)V':
+        # Previously approved Card measurement bridge has exactly this one
+        # helper call and the original required superclass measurement call.
+        # Do not permit extra invokes or a different target/arguments/order.
+        return calls==[
+            'invoke-static {p0, p1}, Le/e/a/ListLayout279;->cardHeightSpec(Landroid/widget/FrameLayout;I)I',
+            'invoke-super {p0, p1, p2}, Landroid/widget/FrameLayout;->onMeasure(II)V']
+    return len(calls)==1 and calls[0].startswith('invoke-static ') and owner+'->' in calls[0]
+
 class RuntimeLeaves:
     def __init__(self,root,manifest,*,parent,accepted,competing=()):
         self.root=root
@@ -47,8 +67,7 @@ class RuntimeLeaves:
                 need(set(r)=={'before','after','bridge'} and
                     re.fullmatch('[0-9a-f]{64}',r['before']) and hashtext(r['bridge'])==r['after'] and
                     method_map(r['bridge'])=={sig:r['bridge']} and
-                    (r['bridge'].count('invoke-static ')==1 and self.owner+'->' in r['bridge'] or
-                     self.owner=='Le/e/a/ModernShortsMenu280;' and r['bridge'].count('invoke-static/range {p0 .. p5}, '+self.owner+'->'+sig)==1 and sig=='addMenuRow(Ljava/util/ArrayList;ZLjava/lang/String;Ljava/lang/String;Landroid/content/Intent;I)V'),
+                    exact_bridge_calls(self.owner,typ,sig,r['bridge']),
                     'invalid exact leaf bridge '+sig)
 
     def compile(self,cache,work,runner,*,javac=None,abi=None):

@@ -24,11 +24,17 @@ class ShortsUI:
         # The nine aliases are corroborating bindings of already registered
         # factory owners, not nine new runtime owners.
         need(d['compiler_only']==['e/e/a/ShortsBrowser$Cards.class'],'Shorts shell inventory')
-    def verify_final(self,root):
+    def verify_final(self,root,*,successor_date=None):
         for typ,expected in self.data['full_definitions'].items():
             need(digest(root/owner_path(typ))==expected,'Shorts existing definition drift '+typ)
         rows=method_map((root/'e/e/a/ShortsBrowser.smali').read_text())
-        need(all(hashtext(rows[sig])==h for sig,h in self.data['outer_methods'].items()),'selected Shorts outer methods drift')
+        expected=dict(self.data['outer_methods'])
+        if successor_date is not None:
+            sig='date(Le/e/a/ModernShorts$Item;Lorg/json/JSONObject;Lorg/json/JSONObject;)V'
+            need(successor_date['before']==expected[sig] and successor_date['after']==hashtext(successor_date['bridge']) and
+                 rows[sig]==successor_date['bridge'],'explicit Shorts date prehook successor drift')
+            expected[sig]=successor_date['after']
+        need(all(hashtext(rows[sig])==h for sig,h in expected.items()),'selected Shorts outer methods drift')
     def compile(self,abi,cache,work,runner,support,*,javac=None):
         need(set(support)==SUPPORT and all(p.exists() for p in support.values()),'missing verified actual helper ABI')
         work.mkdir();out=work/'program';out.mkdir()

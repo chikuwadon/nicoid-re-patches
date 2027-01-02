@@ -11,7 +11,8 @@ BATCH4='2.7.3-dev.6'
 BATCH5='2.7.3-dev.7'
 BATCH6='2.7.3-dev.8'
 contract=json.loads((ROOT/'porting/current-build.json').read_text())
-batch11=contract['source_owner']=='2.7.3-dev.108'
+batch12=contract['source_owner']=='2.7.3-dev.109'
+batch11=contract['source_owner']=='2.7.3-dev.108' or batch12
 batch10=contract['source_owner']=='2.7.3-dev.107' or batch11
 batch9=contract['source_owner']=='2.7.3-dev.106' or batch10
 if batch10:catalog_doc=json.loads((ROOT/'porting/revisions'/('v2.7.3-dev.108' if batch11 else 'v2.7.3-dev.107')/'catalog-outer-ownership.json').read_text())
@@ -160,7 +161,12 @@ if batch9:
         ui_expected.add(source['path']);new_helpers[source['path']]=names;new_sources[source['path']]=source['sha256']
     retry=json.loads((recipe9/'modern-source-identity.json').read_text())['source']
     ui_expected.add(retry['path']);new_sources[retry['path']]=retry['sha256']
-if batch11:
+if batch12:
+    recipe12=ROOT/'porting/revisions/v2.7.3-dev.109'
+    modern_doc=json.loads((recipe12/'modern-complete.json').read_text())
+    modern_trace=json.loads((recipe12/'modern-complete-trace.json').read_text())
+    modern_path=modern_trace['source'];ui_expected.add(modern_path);new_sources[modern_path]=modern_trace['sha256']
+elif batch11:
     recipe11=ROOT/'porting/revisions/v2.7.3-dev.108'
     modern_doc=json.loads((recipe11/'modern-projection.json').read_text())
     modern_trace=json.loads((recipe11/'modern-projection-trace.json').read_text())
@@ -188,6 +194,8 @@ with tempfile.TemporaryDirectory() as temp:
             values={v for v in values if Path(v).name not in batch5_names}
         if contract['source_owner']!=BATCH6:
             values={v for v in values if Path(v).name not in batch6_names}
+        if not batch12:
+            values={v for v in values if '/v2.7.3-dev.109/trace-java/' not in v}
         if not batch11:
             values={v for v in values if '/batch11-catalog/' not in v and '/v2.7.3-dev.108/trace-java/' not in v}
         if not batch10:
@@ -291,7 +299,14 @@ with tempfile.TemporaryDirectory() as temp:
                     need(expected_header<=seen_header and seen_header-expected_header in ({'Header'},{'<init>'}), 'actual complete Header 9 methods '+str(sorted(seen_header)))
                     need({r[1] for r in results if r[0]==retry['path']}=={'retryHome'},'actual historical source retryHome selection')
                     print('PASS actual complete SelectionD4 36/Header 9 callables, prior nested sources, retryHome and five new catalog/metadata leaves',flush=True)
-            if batch11:
+            if batch12:
+                expected_aliases={r['alias'] for r in modern_trace['aliases']}
+                seen={r[1] for r in results if r[0]==modern_path and r[2]=='ModernShorts'}
+                need(seen==expected_aliases,'complete actual ModernShorts declared trace aliases '+str(sorted(seen)))
+                from verify_modern_complete_trace import verify as verify_modern_complete_trace
+                verify_modern_complete_trace(ROOT,path,java[0],recipe12/'modern-complete-trace.json',recipe12/'modern-complete.json')
+                print('PASS current ModernShorts 108/108 method source provenance, 35 natural source lambdas, zero retained uncovered methods',flush=True)
+            elif batch11:
                 names={sig.split('(',1)[0] for sig in modern_doc['methods'] if not sig.startswith(('lambda$','<'))}
                 aliases={r['name']:r['alias'] for r in modern_trace['aliases']}
                 need(set(aliases)=={'addMenu','cookie'} and set(aliases)<=names,'exact trace alias method set')

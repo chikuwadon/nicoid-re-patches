@@ -1,0 +1,3964 @@
+{
+  "aliases": [
+    {
+      "alias": "nicoidTraceComplete000_prefs",
+      "arguments": [
+        "c"
+      ],
+      "arity": 1,
+      "body_start": 6218,
+      "declaration": "private static SharedPreferences prefs(Context c){",
+      "declaration_position": [
+        158,
+        5
+      ],
+      "name": "prefs",
+      "name_end": 6207,
+      "name_position": [
+        158,
+        38
+      ],
+      "name_start": 6202,
+      "start": 6169,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete001_dp",
+      "arguments": [
+        "c",
+        "n"
+      ],
+      "arity": 2,
+      "body_start": 6300,
+      "declaration": "private static int dp(Context c,int n){",
+      "declaration_position": [
+        159,
+        5
+      ],
+      "name": "dp",
+      "name_end": 6283,
+      "name_position": [
+        159,
+        24
+      ],
+      "name_start": 6281,
+      "start": 6262,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete002_color",
+      "arguments": [
+        "c",
+        "attr",
+        "fallback"
+      ],
+      "arity": 3,
+      "body_start": 6398,
+      "declaration": "private static int color(Context c,int attr,int fallback){",
+      "declaration_position": [
+        160,
+        5
+      ],
+      "name": "color",
+      "name_end": 6365,
+      "name_position": [
+        160,
+        24
+      ],
+      "name_start": 6360,
+      "start": 6341,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete003_removeMovedMenuRows",
+      "arguments": [
+        "rows"
+      ],
+      "arity": 1,
+      "body_start": 6512,
+      "declaration": "private static void removeMovedMenuRows(ArrayList<?> rows){",
+      "declaration_position": [
+        161,
+        5
+      ],
+      "name": "removeMovedMenuRows",
+      "name_end": 6493,
+      "name_position": [
+        161,
+        25
+      ],
+      "name_start": 6474,
+      "start": 6454,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete004_addMenuRow",
+      "arguments": [
+        "rows",
+        "header",
+        "title",
+        "desc",
+        "intent",
+        "kind"
+      ],
+      "arity": 6,
+      "body_start": 6678,
+      "declaration": "private static void addMenuRow(ArrayList<?> rows,boolean header,String title,String desc,Intent intent,int kind){",
+      "declaration_position": [
+        162,
+        5
+      ],
+      "name": "addMenuRow",
+      "name_end": 6596,
+      "name_position": [
+        162,
+        25
+      ],
+      "name_start": 6586,
+      "start": 6566,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete005_hasTitle",
+      "arguments": [
+        "row",
+        "title"
+      ],
+      "arity": 2,
+      "body_start": 6808,
+      "declaration": "private static boolean hasTitle(Object row,String title){",
+      "declaration_position": [
+        163,
+        5
+      ],
+      "name": "hasTitle",
+      "name_end": 6783,
+      "name_position": [
+        163,
+        28
+      ],
+      "name_start": 6775,
+      "start": 6752,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete006_isRefreshing",
+      "arguments": [
+        "v"
+      ],
+      "arity": 1,
+      "body_start": 6906,
+      "declaration": "private static boolean isRefreshing(View v){",
+      "declaration_position": [
+        164,
+        5
+      ],
+      "name": "isRefreshing",
+      "name_end": 6898,
+      "name_position": [
+        164,
+        28
+      ],
+      "name_start": 6886,
+      "start": 6863,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete007_setRefreshing",
+      "arguments": [
+        "v",
+        "b"
+      ],
+      "arity": 2,
+      "body_start": 7008,
+      "declaration": "private static void setRefreshing(View v,boolean b){",
+      "declaration_position": [
+        165,
+        5
+      ],
+      "name": "setRefreshing",
+      "name_end": 6990,
+      "name_position": [
+        165,
+        25
+      ],
+      "name_start": 6977,
+      "start": 6957,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete008_log",
+      "arguments": [
+        "e"
+      ],
+      "arity": 1,
+      "body_start": 7091,
+      "declaration": "private static void log(Exception e){",
+      "declaration_position": [
+        166,
+        5
+      ],
+      "name": "log",
+      "name_end": 7078,
+      "name_position": [
+        166,
+        25
+      ],
+      "name_start": 7075,
+      "start": 7055,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete009_icon",
+      "arguments": [
+        "c",
+        "kind",
+        "label"
+      ],
+      "arity": 3,
+      "body_start": 7194,
+      "declaration": "private static ImageButton icon(Context c,String kind,String label){",
+      "declaration_position": [
+        168,
+        5
+      ],
+      "name": "icon",
+      "name_end": 7158,
+      "name_position": [
+        168,
+        32
+      ],
+      "name_start": 7154,
+      "start": 7127,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete010_liftController",
+      "arguments": [
+        "a"
+      ],
+      "arity": 1,
+      "body_start": 7289,
+      "declaration": "private static void liftController(Activity a){",
+      "declaration_position": [
+        169,
+        5
+      ],
+      "name": "liftController",
+      "name_end": 7277,
+      "name_position": [
+        169,
+        25
+      ],
+      "name_start": 7263,
+      "start": 7243,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete011_loadThumbnail",
+      "arguments": [
+        "url",
+        "i",
+        "t"
+      ],
+      "arity": 3,
+      "body_start": 7382,
+      "declaration": "static void loadThumbnail(String url,ImageView i,TextView t){",
+      "declaration_position": [
+        170,
+        5
+      ],
+      "name": "loadThumbnail",
+      "name_end": 7347,
+      "name_position": [
+        170,
+        17
+      ],
+      "name_start": 7334,
+      "start": 7322,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete012_renderHome",
+      "arguments": [
+        "a",
+        "s",
+        "h"
+      ],
+      "arity": 3,
+      "body_start": 7477,
+      "declaration": "private static void renderHome(Activity a,State s,Home h){",
+      "declaration_position": [
+        171,
+        5
+      ],
+      "name": "renderHome",
+      "name_end": 7450,
+      "name_position": [
+        171,
+        25
+      ],
+      "name_start": 7440,
+      "start": 7420,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete013_cooldown277",
+      "arguments": [
+        "h"
+      ],
+      "arity": 1,
+      "body_start": 7551,
+      "declaration": "private static void cooldown277(Home h){",
+      "declaration_position": [
+        172,
+        5
+      ],
+      "name": "cooldown277",
+      "name_end": 7543,
+      "name_position": [
+        172,
+        25
+      ],
+      "name_start": 7532,
+      "start": 7512,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete014_moveShortPreview",
+      "arguments": [
+        "s",
+        "f"
+      ],
+      "arity": 2,
+      "body_start": 7642,
+      "declaration": "private static void moveShortPreview(State s,float f){",
+      "declaration_position": [
+        173,
+        5
+      ],
+      "name": "moveShortPreview",
+      "name_end": 7625,
+      "name_position": [
+        173,
+        25
+      ],
+      "name_start": 7609,
+      "start": 7589,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete015_resetShortPreview",
+      "arguments": [
+        "s"
+      ],
+      "arity": 1,
+      "body_start": 7731,
+      "declaration": "private static void resetShortPreview(State s){",
+      "declaration_position": [
+        174,
+        5
+      ],
+      "name": "resetShortPreview",
+      "name_end": 7722,
+      "name_position": [
+        174,
+        25
+      ],
+      "name_start": 7705,
+      "start": 7685,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete016_cancelRequest",
+      "arguments": [
+        "s"
+      ],
+      "arity": 1,
+      "body_start": 7816,
+      "declaration": "private static void cancelRequest(State s) {",
+      "declaration_position": [
+        175,
+        5
+      ],
+      "name": "cancelRequest",
+      "name_end": 7806,
+      "name_position": [
+        175,
+        25
+      ],
+      "name_start": 7793,
+      "start": 7773,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete017_cancelPrefetch277",
+      "arguments": [
+        "s"
+      ],
+      "arity": 1,
+      "body_start": 8000,
+      "declaration": "static void cancelPrefetch277(State s){",
+      "declaration_position": [
+        180,
+        5
+      ],
+      "name": "cancelPrefetch277",
+      "name_end": 7991,
+      "name_position": [
+        180,
+        17
+      ],
+      "name_start": 7974,
+      "start": 7962,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete018_clearSearch",
+      "arguments": [
+        "a",
+        "s",
+        "h"
+      ],
+      "arity": 3,
+      "body_start": 8509,
+      "declaration": "private static void clearSearch(Activity a,State s,Home h){",
+      "declaration_position": [
+        193,
+        5
+      ],
+      "name": "clearSearch",
+      "name_end": 8482,
+      "name_position": [
+        193,
+        25
+      ],
+      "name_start": 8471,
+      "start": 8451,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete019_fillInitialHome",
+      "arguments": [
+        "a",
+        "s",
+        "h"
+      ],
+      "arity": 3,
+      "body_start": 9113,
+      "declaration": "private static void fillInitialHome(Activity a,State s,Home h){",
+      "declaration_position": [
+        204,
+        5
+      ],
+      "name": "fillInitialHome",
+      "name_end": 9086,
+      "name_position": [
+        204,
+        25
+      ],
+      "name_start": 9071,
+      "start": 9051,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete020_scopeHome277",
+      "arguments": [
+        "a",
+        "s",
+        "h"
+      ],
+      "arity": 3,
+      "body_start": 9327,
+      "declaration": "private static boolean scopeHome277(Activity a,State s,Home h){",
+      "declaration_position": [
+        210,
+        5
+      ],
+      "name": "scopeHome277",
+      "name_end": 9300,
+      "name_position": [
+        210,
+        28
+      ],
+      "name_start": 9288,
+      "start": 9265,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete021_remember",
+      "arguments": [
+        "f"
+      ],
+      "arity": 1,
+      "body_start": 9872,
+      "declaration": "private static void remember(Feed f){",
+      "declaration_position": [
+        219,
+        5
+      ],
+      "name": "remember",
+      "name_end": 9864,
+      "name_position": [
+        219,
+        25
+      ],
+      "name_start": 9856,
+      "start": 9836,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete022_slideShort",
+      "arguments": [
+        "a",
+        "offset"
+      ],
+      "arity": 2,
+      "body_start": 10039,
+      "declaration": "private static void slideShort(Activity a,int offset){",
+      "declaration_position": [
+        223,
+        5
+      ],
+      "name": "slideShort",
+      "name_end": 10016,
+      "name_position": [
+        223,
+        25
+      ],
+      "name_start": 10006,
+      "start": 9986,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete023_update",
+      "arguments": [
+        "s"
+      ],
+      "arity": 1,
+      "body_start": 10481,
+      "declaration": "private static void update(State s){",
+      "declaration_position": [
+        231,
+        5
+      ],
+      "name": "update",
+      "name_end": 10472,
+      "name_position": [
+        231,
+        25
+      ],
+      "name_start": 10466,
+      "start": 10446,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete024_player",
+      "arguments": [
+        "c",
+        "id"
+      ],
+      "arity": 2,
+      "body_start": 10683,
+      "declaration": "private static Intent player(Context c,String id){",
+      "declaration_position": [
+        234,
+        5
+      ],
+      "name": "player",
+      "name_end": 10662,
+      "name_position": [
+        234,
+        27
+      ],
+      "name_start": 10656,
+      "start": 10634,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete025_cookie",
+      "arguments": [],
+      "arity": 0,
+      "body_start": 10989,
+      "declaration": "private static String cookie(){",
+      "declaration_position": [
+        238,
+        5
+      ],
+      "name": "cookie",
+      "name_end": 10987,
+      "name_position": [
+        238,
+        27
+      ],
+      "name_start": 10981,
+      "start": 10959,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete026_button",
+      "arguments": [
+        "c",
+        "text"
+      ],
+      "arity": 2,
+      "body_start": 11373,
+      "declaration": "private static Button button(Context c,String text){",
+      "declaration_position": [
+        246,
+        5
+      ],
+      "name": "button",
+      "name_end": 11350,
+      "name_position": [
+        246,
+        27
+      ],
+      "name_start": 11344,
+      "start": 11322,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete027_addMenu",
+      "arguments": [
+        "c",
+        "rows"
+      ],
+      "arity": 2,
+      "body_start": 12259,
+      "declaration": "public static void addMenu(Context c,ArrayList<?> rows){",
+      "declaration_position": [
+        257,
+        5
+      ],
+      "name": "addMenu",
+      "name_end": 12230,
+      "name_position": [
+        257,
+        24
+      ],
+      "name_start": 12223,
+      "start": 12204,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete028_finishMenu",
+      "arguments": [
+        "c",
+        "rows"
+      ],
+      "arity": 2,
+      "body_start": 12787,
+      "declaration": "@SuppressWarnings({\"rawtypes\",\"unchecked\"})\n    public static void finishMenu(Context c,ArrayList<?> rows){",
+      "declaration_position": [
+        264,
+        5
+      ],
+      "name": "finishMenu",
+      "name_end": 12758,
+      "name_position": [
+        265,
+        24
+      ],
+      "name_start": 12748,
+      "start": 12681,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete029_watchRefresh",
+      "arguments": [
+        "root"
+      ],
+      "arity": 1,
+      "body_start": 13493,
+      "declaration": "private static void watchRefresh(View root) {",
+      "declaration_position": [
+        278,
+        5
+      ],
+      "name": "watchRefresh",
+      "name_end": 13481,
+      "name_position": [
+        278,
+        25
+      ],
+      "name_start": 13469,
+      "start": 13449,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete030_monitorRefresh",
+      "arguments": [
+        "a",
+        "generation"
+      ],
+      "arity": 2,
+      "body_start": 14365,
+      "declaration": "private static void monitorRefresh(Activity a,int generation){",
+      "declaration_position": [
+        294,
+        5
+      ],
+      "name": "monitorRefresh",
+      "name_end": 14338,
+      "name_position": [
+        294,
+        25
+      ],
+      "name_start": 14324,
+      "start": 14304,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete031_append",
+      "arguments": [
+        "c",
+        "f",
+        "items"
+      ],
+      "arity": 3,
+      "body_start": 14671,
+      "declaration": "static int append(Context c,Feed f,ArrayList<Item> items){",
+      "declaration_position": [
+        303,
+        5
+      ],
+      "name": "append",
+      "name_end": 14631,
+      "name_position": [
+        303,
+        16
+      ],
+      "name_start": 14625,
+      "start": 14614,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete032_complete",
+      "arguments": [
+        "s",
+        "task",
+        "result",
+        "items",
+        "error"
+      ],
+      "arity": 5,
+      "body_start": 14824,
+      "declaration": "private static void complete(State s,NetworkTask task,Result result,ArrayList<Item> items,Exception error){",
+      "declaration_position": [
+        305,
+        5
+      ],
+      "name": "complete",
+      "name_end": 14746,
+      "name_position": [
+        305,
+        25
+      ],
+      "name_start": 14738,
+      "start": 14718,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete033_extend",
+      "arguments": [
+        "a",
+        "s",
+        "anchor",
+        "play"
+      ],
+      "arity": 4,
+      "body_start": 15407,
+      "declaration": "private static void extend(Activity a,State s,String anchor,boolean play){",
+      "declaration_position": [
+        316,
+        5
+      ],
+      "name": "extend",
+      "name_end": 15360,
+      "name_position": [
+        316,
+        25
+      ],
+      "name_start": 15354,
+      "start": 15334,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete034_loadFeed",
+      "arguments": [
+        "a",
+        "s",
+        "h",
+        "play"
+      ],
+      "arity": 4,
+      "body_start": 16207,
+      "declaration": "private static void loadFeed(Activity a,State s,Home h,boolean play){",
+      "declaration_position": [
+        329,
+        5
+      ],
+      "name": "loadFeed",
+      "name_end": 16167,
+      "name_position": [
+        329,
+        25
+      ],
+      "name_start": 16159,
+      "start": 16139,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete035_loadMoreHome",
+      "arguments": [
+        "a",
+        "s",
+        "h"
+      ],
+      "arity": 3,
+      "body_start": 17395,
+      "declaration": "static void loadMoreHome(Activity a,State s,Home h){",
+      "declaration_position": [
+        352,
+        5
+      ],
+      "name": "loadMoreHome",
+      "name_end": 17368,
+      "name_position": [
+        352,
+        17
+      ],
+      "name_start": 17356,
+      "start": 17344,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete036_search",
+      "arguments": [
+        "a",
+        "s",
+        "h"
+      ],
+      "arity": 3,
+      "body_start": 19495,
+      "declaration": "private static void search(Activity a,State s,Home h){",
+      "declaration_position": [
+        388,
+        5
+      ],
+      "name": "search",
+      "name_end": 19468,
+      "name_position": [
+        388,
+        25
+      ],
+      "name_start": 19462,
+      "start": 19442,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete037_previousClick",
+      "arguments": [
+        "a",
+        "s"
+      ],
+      "arity": 2,
+      "body_start": 21655,
+      "declaration": "private static View.OnClickListener previousClick(Activity a,State s){",
+      "declaration_position": [
+        425,
+        5
+      ],
+      "name": "previousClick",
+      "name_end": 21635,
+      "name_position": [
+        425,
+        41
+      ],
+      "name_start": 21622,
+      "start": 21586,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete038_nextClick",
+      "arguments": [
+        "a",
+        "s"
+      ],
+      "arity": 2,
+      "body_start": 21750,
+      "declaration": "private static View.OnClickListener nextClick(Activity a,State s){",
+      "declaration_position": [
+        426,
+        5
+      ],
+      "name": "nextClick",
+      "name_end": 21730,
+      "name_position": [
+        426,
+        41
+      ],
+      "name_start": 21721,
+      "start": 21685,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete039_register",
+      "arguments": [
+        "c"
+      ],
+      "arity": 1,
+      "body_start": 21821,
+      "declaration": "private static void register(Context c){",
+      "declaration_position": [
+        430,
+        5
+      ],
+      "name": "register",
+      "name_end": 21810,
+      "name_position": [
+        430,
+        25
+      ],
+      "name_start": 21802,
+      "start": 21782,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete040_interactive",
+      "arguments": [
+        "v",
+        "x",
+        "y"
+      ],
+      "arity": 3,
+      "body_start": 22150,
+      "declaration": "private static boolean interactive(View v,float x,float y){",
+      "declaration_position": [
+        437,
+        5
+      ],
+      "name": "interactive",
+      "name_end": 22126,
+      "name_position": [
+        437,
+        28
+      ],
+      "name_start": 22115,
+      "start": 22092,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete041_attach",
+      "arguments": [
+        "a"
+      ],
+      "arity": 1,
+      "body_start": 22754,
+      "declaration": "public static void attach(Activity a){",
+      "declaration_position": [
+        445,
+        5
+      ],
+      "name": "attach",
+      "name_end": 22742,
+      "name_position": [
+        445,
+        24
+      ],
+      "name_start": 22736,
+      "start": 22717,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete042_bootstrap",
+      "arguments": [
+        "a"
+      ],
+      "arity": 1,
+      "body_start": 23762,
+      "declaration": "public static boolean bootstrap(Activity a){",
+      "declaration_position": [
+        463,
+        5
+      ],
+      "name": "bootstrap",
+      "name_end": 23750,
+      "name_position": [
+        463,
+        27
+      ],
+      "name_start": 23741,
+      "start": 23719,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete043_buildHome",
+      "arguments": [
+        "a"
+      ],
+      "arity": 1,
+      "body_start": 25101,
+      "declaration": "private static Home buildHome(Activity a){",
+      "declaration_position": [
+        478,
+        5
+      ],
+      "name": "buildHome",
+      "name_end": 25089,
+      "name_position": [
+        478,
+        25
+      ],
+      "name_start": 25080,
+      "start": 25060,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete044_progressHeight",
+      "arguments": [
+        "a",
+        "row"
+      ],
+      "arity": 2,
+      "body_start": 28255,
+      "declaration": "private static int progressHeight(Activity a,LinearLayout row){",
+      "declaration_position": [
+        519,
+        5
+      ],
+      "name": "progressHeight",
+      "name_end": 28226,
+      "name_position": [
+        519,
+        24
+      ],
+      "name_start": 28212,
+      "start": 28193,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete045_settings",
+      "arguments": [
+        "a"
+      ],
+      "arity": 1,
+      "body_start": 28359,
+      "declaration": "public static void settings(PreferenceActivity a){",
+      "declaration_position": [
+        520,
+        5
+      ],
+      "name": "settings",
+      "name_end": 28337,
+      "name_position": [
+        520,
+        24
+      ],
+      "name_start": 28329,
+      "start": 28310,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete046_showList",
+      "arguments": [
+        "a",
+        "s"
+      ],
+      "arity": 2,
+      "body_start": 30808,
+      "declaration": "private static void showList(Activity a,State s){",
+      "declaration_position": [
+        552,
+        5
+      ],
+      "name": "showList",
+      "name_end": 30788,
+      "name_position": [
+        552,
+        25
+      ],
+      "name_start": 30780,
+      "start": 30760,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete047_retryHome",
+      "arguments": [
+        "a",
+        "s",
+        "h"
+      ],
+      "arity": 3,
+      "body_start": 33995,
+      "declaration": "private static void retryHome(Activity a,State s,Home h){",
+      "declaration_position": [
+        587,
+        5
+      ],
+      "name": "retryHome",
+      "name_end": 33968,
+      "name_position": [
+        587,
+        25
+      ],
+      "name_start": 33959,
+      "start": 33939,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete048_containsPreferenceKey",
+      "arguments": [
+        "p",
+        "key"
+      ],
+      "arity": 2,
+      "body_start": 34172,
+      "declaration": "private static boolean containsPreferenceKey(Preference p,String key){",
+      "declaration_position": [
+        589,
+        5
+      ],
+      "name": "containsPreferenceKey",
+      "name_end": 34147,
+      "name_position": [
+        589,
+        28
+      ],
+      "name_start": 34126,
+      "start": 34103,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete049_tint",
+      "arguments": [
+        "c",
+        "v"
+      ],
+      "arity": 2,
+      "body_start": 34278,
+      "declaration": "private static void tint(Context c,ProgressBar v){",
+      "declaration_position": [
+        590,
+        5
+      ],
+      "name": "tint",
+      "name_end": 34253,
+      "name_position": [
+        590,
+        25
+      ],
+      "name_start": 34249,
+      "start": 34229,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete050_active",
+      "arguments": [
+        "a"
+      ],
+      "arity": 1,
+      "body_start": 34355,
+      "declaration": "public static boolean active(Activity a){",
+      "declaration_position": [
+        592,
+        5
+      ],
+      "name": "active",
+      "name_end": 34343,
+      "name_position": [
+        592,
+        27
+      ],
+      "name_start": 34337,
+      "start": 34315,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete051_find",
+      "arguments": [
+        "a",
+        "name"
+      ],
+      "arity": 2,
+      "body_start": 34453,
+      "declaration": "private static View find(Activity a,String name){",
+      "declaration_position": [
+        593,
+        5
+      ],
+      "name": "find",
+      "name_end": 34429,
+      "name_position": [
+        593,
+        25
+      ],
+      "name_start": 34425,
+      "start": 34405,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete052_thumbnail",
+      "arguments": [
+        "a",
+        "b"
+      ],
+      "arity": 2,
+      "body_start": 34559,
+      "declaration": "private static String thumbnail(JSONObject a,JSONObject b){",
+      "declaration_position": [
+        594,
+        5
+      ],
+      "name": "thumbnail",
+      "name_end": 34532,
+      "name_position": [
+        594,
+        27
+      ],
+      "name_start": 34523,
+      "start": 34501,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete053_access$0",
+      "arguments": [
+        "c",
+        "n"
+      ],
+      "arity": 2,
+      "body_start": 34791,
+      "declaration": "static int access$0(Context c,int n){",
+      "declaration_position": [
+        598,
+        5
+      ],
+      "name": "access$0",
+      "name_end": 34774,
+      "name_position": [
+        598,
+        16
+      ],
+      "name_start": 34766,
+      "start": 34755,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete054_access$1",
+      "arguments": [],
+      "arity": 0,
+      "body_start": 34842,
+      "declaration": "static WeakHashMap access$1(){",
+      "declaration_position": [
+        599,
+        5
+      ],
+      "name": "access$1",
+      "name_end": 34840,
+      "name_position": [
+        599,
+        24
+      ],
+      "name_start": 34832,
+      "start": 34813,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete055_access$2",
+      "arguments": [
+        "f"
+      ],
+      "arity": 1,
+      "body_start": 34891,
+      "declaration": "static void access$2(Feed f){",
+      "declaration_position": [
+        600,
+        5
+      ],
+      "name": "access$2",
+      "name_end": 34883,
+      "name_position": [
+        600,
+        17
+      ],
+      "name_start": 34875,
+      "start": 34863,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete056_access$3",
+      "arguments": [
+        "c",
+        "id"
+      ],
+      "arity": 2,
+      "body_start": 34953,
+      "declaration": "static Intent access$3(Context c,String id){",
+      "declaration_position": [
+        601,
+        5
+      ],
+      "name": "access$3",
+      "name_end": 34932,
+      "name_position": [
+        601,
+        19
+      ],
+      "name_start": 34924,
+      "start": 34910,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete057_access$4",
+      "arguments": [],
+      "arity": 0,
+      "body_start": 35009,
+      "declaration": "static WeakHashMap access$4(){",
+      "declaration_position": [
+        602,
+        5
+      ],
+      "name": "access$4",
+      "name_end": 35007,
+      "name_position": [
+        602,
+        24
+      ],
+      "name_start": 34999,
+      "start": 34980,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete058_access$5",
+      "arguments": [
+        "a",
+        "n"
+      ],
+      "arity": 2,
+      "body_start": 35078,
+      "declaration": "static void access$5(Activity a,int n){",
+      "declaration_position": [
+        603,
+        5
+      ],
+      "name": "access$5",
+      "name_end": 35060,
+      "name_position": [
+        603,
+        17
+      ],
+      "name_start": 35052,
+      "start": 35040,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete059_access$6",
+      "arguments": [],
+      "arity": 0,
+      "body_start": 35134,
+      "declaration": "static WeakHashMap access$6(){",
+      "declaration_position": [
+        604,
+        5
+      ],
+      "name": "access$6",
+      "name_end": 35132,
+      "name_position": [
+        604,
+        24
+      ],
+      "name_start": 35124,
+      "start": 35105,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete060_access$7",
+      "arguments": [
+        "c"
+      ],
+      "arity": 1,
+      "body_start": 35203,
+      "declaration": "static SharedPreferences access$7(Context c){",
+      "declaration_position": [
+        605,
+        5
+      ],
+      "name": "access$7",
+      "name_end": 35192,
+      "name_position": [
+        605,
+        30
+      ],
+      "name_start": 35184,
+      "start": 35159,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete061_access$8",
+      "arguments": [
+        "a",
+        "name"
+      ],
+      "arity": 2,
+      "body_start": 35270,
+      "declaration": "static View access$8(Activity a,String name){",
+      "declaration_position": [
+        606,
+        5
+      ],
+      "name": "access$8",
+      "name_end": 35246,
+      "name_position": [
+        606,
+        17
+      ],
+      "name_start": 35238,
+      "start": 35226,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete062_access$9",
+      "arguments": [
+        "e"
+      ],
+      "arity": 1,
+      "body_start": 35330,
+      "declaration": "static void access$9(Exception e){",
+      "declaration_position": [
+        607,
+        5
+      ],
+      "name": "access$9",
+      "name_end": 35317,
+      "name_position": [
+        607,
+        17
+      ],
+      "name_start": 35309,
+      "start": 35297,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete063_access$10",
+      "arguments": [
+        "s"
+      ],
+      "arity": 1,
+      "body_start": 35374,
+      "declaration": "static void access$10(State s){",
+      "declaration_position": [
+        608,
+        5
+      ],
+      "name": "access$10",
+      "name_end": 35365,
+      "name_position": [
+        608,
+        17
+      ],
+      "name_start": 35356,
+      "start": 35344,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete064_install",
+      "arguments": [
+        "a",
+        "s",
+        "attempt"
+      ],
+      "arity": 3,
+      "body_start": 35460,
+      "declaration": "private static void install(Activity a, State s, int attempt) {",
+      "declaration_position": [
+        609,
+        5
+      ],
+      "name": "install",
+      "name_end": 35425,
+      "name_position": [
+        609,
+        25
+      ],
+      "name_start": 35418,
+      "start": 35398,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete065_launch",
+      "arguments": [
+        "a",
+        "s",
+        "index"
+      ],
+      "arity": 3,
+      "body_start": 40983,
+      "declaration": "static void launch(Activity a,State s,int index){",
+      "declaration_position": [
+        700,
+        5
+      ],
+      "name": "launch",
+      "name_end": 40953,
+      "name_position": [
+        700,
+        17
+      ],
+      "name_start": 40947,
+      "start": 40935,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete066_launchFrom",
+      "arguments": [
+        "a",
+        "f",
+        "index"
+      ],
+      "arity": 3,
+      "body_start": 41634,
+      "declaration": "private static void launchFrom(Activity a,Feed f,int index){",
+      "declaration_position": [
+        713,
+        5
+      ],
+      "name": "launchFrom",
+      "name_end": 41605,
+      "name_position": [
+        713,
+        25
+      ],
+      "name_start": 41595,
+      "start": 41575,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete067_openVideos",
+      "arguments": [
+        "a",
+        "ids",
+        "titles",
+        "thumbnails",
+        "selected"
+      ],
+      "arity": 5,
+      "body_start": 42050,
+      "declaration": "public static boolean openVideos(Activity a,String[] ids,String[] titles,String[] thumbnails,int selected){",
+      "declaration_position": [
+        719,
+        5
+      ],
+      "name": "openVideos",
+      "name_end": 41976,
+      "name_position": [
+        719,
+        27
+      ],
+      "name_start": 41966,
+      "start": 41944,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete068_openVideos",
+      "arguments": [
+        "a",
+        "ids",
+        "titles",
+        "thumbnails",
+        "selected",
+        "continuous",
+        "shuffle"
+      ],
+      "arity": 7,
+      "body_start": 42276,
+      "declaration": "public static boolean openVideos(Activity a,String[] ids,String[] titles,String[] thumbnails,int selected,boolean continuous,boolean shuffle){",
+      "declaration_position": [
+        722,
+        5
+      ],
+      "name": "openVideos",
+      "name_end": 42167,
+      "name_position": [
+        722,
+        27
+      ],
+      "name_start": 42157,
+      "start": 42135,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete069_normalPlayer",
+      "arguments": [
+        "a"
+      ],
+      "arity": 1,
+      "body_start": 43486,
+      "declaration": "public static void normalPlayer(Activity a){",
+      "declaration_position": [
+        749,
+        5
+      ],
+      "name": "normalPlayer",
+      "name_end": 43474,
+      "name_position": [
+        749,
+        24
+      ],
+      "name_start": 43462,
+      "start": 43443,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete070_step",
+      "arguments": [
+        "a",
+        "s",
+        "direction"
+      ],
+      "arity": 3,
+      "body_start": 43636,
+      "declaration": "private static void step(Activity a,State s,int direction){",
+      "declaration_position": [
+        752,
+        5
+      ],
+      "name": "step",
+      "name_end": 43602,
+      "name_position": [
+        752,
+        25
+      ],
+      "name_start": 43598,
+      "start": 43578,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete071_completed",
+      "arguments": [
+        "event"
+      ],
+      "arity": 1,
+      "body_start": 44067,
+      "declaration": "public static boolean completed(Object event){",
+      "declaration_position": [
+        762,
+        5
+      ],
+      "name": "completed",
+      "name_end": 44053,
+      "name_position": [
+        762,
+        27
+      ],
+      "name_start": 44044,
+      "start": 44022,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete072_fillVideo",
+      "arguments": [
+        "a"
+      ],
+      "arity": 1,
+      "body_start": 44433,
+      "declaration": "private static void fillVideo(Activity a){",
+      "declaration_position": [
+        770,
+        5
+      ],
+      "name": "fillVideo",
+      "name_end": 44421,
+      "name_position": [
+        770,
+        25
+      ],
+      "name_start": 44412,
+      "start": 44392,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete073_restoreLayout",
+      "arguments": [
+        "a"
+      ],
+      "arity": 1,
+      "body_start": 45072,
+      "declaration": "@SuppressWarnings({\"rawtypes\",\"unchecked\"})\n    public static void restoreLayout(Activity a){",
+      "declaration_position": [
+        782,
+        5
+      ],
+      "name": "restoreLayout",
+      "name_end": 45060,
+      "name_position": [
+        783,
+        24
+      ],
+      "name_start": 45047,
+      "start": 44980,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete074_touch",
+      "arguments": [
+        "a",
+        "e"
+      ],
+      "arity": 2,
+      "body_start": 46500,
+      "declaration": "public static boolean touch(Activity a,MotionEvent e){",
+      "declaration_position": [
+        809,
+        5
+      ],
+      "name": "touch",
+      "name_end": 46474,
+      "name_position": [
+        809,
+        27
+      ],
+      "name_start": 46469,
+      "start": 46447,
+      "void": false
+    },
+    {
+      "alias": "nicoidTraceComplete075_request",
+      "arguments": [
+        "s",
+        "id",
+        "result"
+      ],
+      "arity": 3,
+      "body_start": 49293,
+      "declaration": "private static void request(State s,String id,Result result){",
+      "declaration_position": [
+        861,
+        5
+      ],
+      "name": "request",
+      "name_end": 49260,
+      "name_position": [
+        861,
+        25
+      ],
+      "name_start": 49253,
+      "start": 49233,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete076_requestSearch",
+      "arguments": [
+        "s",
+        "query",
+        "result"
+      ],
+      "arity": 3,
+      "body_start": 52725,
+      "declaration": "private static void requestSearch(State s,String query,Result result){",
+      "declaration_position": [
+        910,
+        5
+      ],
+      "name": "requestSearch",
+      "name_end": 52689,
+      "name_position": [
+        910,
+        25
+      ],
+      "name_start": 52676,
+      "start": 52656,
+      "void": true
+    },
+    {
+      "alias": "nicoidTraceComplete077_launchClick",
+      "arguments": [
+        "a",
+        "s",
+        "index"
+      ],
+      "arity": 3,
+      "body_start": 55702,
+      "declaration": "private static View.OnClickListener launchClick(Activity a,State s,int index){",
+      "declaration_position": [
+        951,
+        5
+      ],
+      "name": "launchClick",
+      "name_end": 55672,
+      "name_position": [
+        951,
+        41
+      ],
+      "name_start": 55661,
+      "start": 55625,
+      "void": false
+    }
+  ],
+  "callables": [
+    {
+      "arity": 1,
+      "declaration_position": [
+        158,
+        5
+      ],
+      "name": "nicoidTraceComplete000_prefs",
+      "name_position": [
+        158,
+        38
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        159,
+        5
+      ],
+      "name": "nicoidTraceComplete001_dp",
+      "name_position": [
+        159,
+        24
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        160,
+        5
+      ],
+      "name": "nicoidTraceComplete002_color",
+      "name_position": [
+        160,
+        24
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        161,
+        5
+      ],
+      "name": "nicoidTraceComplete003_removeMovedMenuRows",
+      "name_position": [
+        161,
+        25
+      ]
+    },
+    {
+      "arity": 6,
+      "declaration_position": [
+        162,
+        5
+      ],
+      "name": "nicoidTraceComplete004_addMenuRow",
+      "name_position": [
+        162,
+        25
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        163,
+        5
+      ],
+      "name": "nicoidTraceComplete005_hasTitle",
+      "name_position": [
+        163,
+        28
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        164,
+        5
+      ],
+      "name": "nicoidTraceComplete006_isRefreshing",
+      "name_position": [
+        164,
+        28
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        165,
+        5
+      ],
+      "name": "nicoidTraceComplete007_setRefreshing",
+      "name_position": [
+        165,
+        25
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        166,
+        5
+      ],
+      "name": "nicoidTraceComplete008_log",
+      "name_position": [
+        166,
+        25
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        168,
+        5
+      ],
+      "name": "nicoidTraceComplete009_icon",
+      "name_position": [
+        168,
+        32
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        169,
+        5
+      ],
+      "name": "nicoidTraceComplete010_liftController",
+      "name_position": [
+        169,
+        25
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        170,
+        5
+      ],
+      "name": "nicoidTraceComplete011_loadThumbnail",
+      "name_position": [
+        170,
+        17
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        171,
+        5
+      ],
+      "name": "nicoidTraceComplete012_renderHome",
+      "name_position": [
+        171,
+        25
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        172,
+        5
+      ],
+      "name": "nicoidTraceComplete013_cooldown277",
+      "name_position": [
+        172,
+        25
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        173,
+        5
+      ],
+      "name": "nicoidTraceComplete014_moveShortPreview",
+      "name_position": [
+        173,
+        25
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        174,
+        5
+      ],
+      "name": "nicoidTraceComplete015_resetShortPreview",
+      "name_position": [
+        174,
+        25
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        175,
+        5
+      ],
+      "name": "nicoidTraceComplete016_cancelRequest",
+      "name_position": [
+        175,
+        25
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        180,
+        5
+      ],
+      "name": "nicoidTraceComplete017_cancelPrefetch277",
+      "name_position": [
+        180,
+        17
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        193,
+        5
+      ],
+      "name": "nicoidTraceComplete018_clearSearch",
+      "name_position": [
+        193,
+        25
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        204,
+        5
+      ],
+      "name": "nicoidTraceComplete019_fillInitialHome",
+      "name_position": [
+        204,
+        25
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        210,
+        5
+      ],
+      "name": "nicoidTraceComplete020_scopeHome277",
+      "name_position": [
+        210,
+        28
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        219,
+        5
+      ],
+      "name": "nicoidTraceComplete021_remember",
+      "name_position": [
+        219,
+        25
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        223,
+        5
+      ],
+      "name": "nicoidTraceComplete022_slideShort",
+      "name_position": [
+        223,
+        25
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        231,
+        5
+      ],
+      "name": "nicoidTraceComplete023_update",
+      "name_position": [
+        231,
+        25
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        234,
+        5
+      ],
+      "name": "nicoidTraceComplete024_player",
+      "name_position": [
+        234,
+        27
+      ]
+    },
+    {
+      "arity": 0,
+      "declaration_position": [
+        238,
+        5
+      ],
+      "name": "nicoidTraceComplete025_cookie",
+      "name_position": [
+        238,
+        27
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        246,
+        5
+      ],
+      "name": "nicoidTraceComplete026_button",
+      "name_position": [
+        246,
+        27
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        257,
+        5
+      ],
+      "name": "nicoidTraceComplete027_addMenu",
+      "name_position": [
+        257,
+        24
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        264,
+        5
+      ],
+      "name": "nicoidTraceComplete028_finishMenu",
+      "name_position": [
+        265,
+        24
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        278,
+        5
+      ],
+      "name": "nicoidTraceComplete029_watchRefresh",
+      "name_position": [
+        278,
+        25
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        294,
+        5
+      ],
+      "name": "nicoidTraceComplete030_monitorRefresh",
+      "name_position": [
+        294,
+        25
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        303,
+        5
+      ],
+      "name": "nicoidTraceComplete031_append",
+      "name_position": [
+        303,
+        16
+      ]
+    },
+    {
+      "arity": 5,
+      "declaration_position": [
+        305,
+        5
+      ],
+      "name": "nicoidTraceComplete032_complete",
+      "name_position": [
+        305,
+        25
+      ]
+    },
+    {
+      "arity": 4,
+      "declaration_position": [
+        316,
+        5
+      ],
+      "name": "nicoidTraceComplete033_extend",
+      "name_position": [
+        316,
+        25
+      ]
+    },
+    {
+      "arity": 4,
+      "declaration_position": [
+        329,
+        5
+      ],
+      "name": "nicoidTraceComplete034_loadFeed",
+      "name_position": [
+        329,
+        25
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        352,
+        5
+      ],
+      "name": "nicoidTraceComplete035_loadMoreHome",
+      "name_position": [
+        352,
+        17
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        388,
+        5
+      ],
+      "name": "nicoidTraceComplete036_search",
+      "name_position": [
+        388,
+        25
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        425,
+        5
+      ],
+      "name": "nicoidTraceComplete037_previousClick",
+      "name_position": [
+        425,
+        41
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        426,
+        5
+      ],
+      "name": "nicoidTraceComplete038_nextClick",
+      "name_position": [
+        426,
+        41
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        430,
+        5
+      ],
+      "name": "nicoidTraceComplete039_register",
+      "name_position": [
+        430,
+        25
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        437,
+        5
+      ],
+      "name": "nicoidTraceComplete040_interactive",
+      "name_position": [
+        437,
+        28
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        445,
+        5
+      ],
+      "name": "nicoidTraceComplete041_attach",
+      "name_position": [
+        445,
+        24
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        463,
+        5
+      ],
+      "name": "nicoidTraceComplete042_bootstrap",
+      "name_position": [
+        463,
+        27
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        478,
+        5
+      ],
+      "name": "nicoidTraceComplete043_buildHome",
+      "name_position": [
+        478,
+        25
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        519,
+        5
+      ],
+      "name": "nicoidTraceComplete044_progressHeight",
+      "name_position": [
+        519,
+        24
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        520,
+        5
+      ],
+      "name": "nicoidTraceComplete045_settings",
+      "name_position": [
+        520,
+        24
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        552,
+        5
+      ],
+      "name": "nicoidTraceComplete046_showList",
+      "name_position": [
+        552,
+        25
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        587,
+        5
+      ],
+      "name": "nicoidTraceComplete047_retryHome",
+      "name_position": [
+        587,
+        25
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        589,
+        5
+      ],
+      "name": "nicoidTraceComplete048_containsPreferenceKey",
+      "name_position": [
+        589,
+        28
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        590,
+        5
+      ],
+      "name": "nicoidTraceComplete049_tint",
+      "name_position": [
+        590,
+        25
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        592,
+        5
+      ],
+      "name": "nicoidTraceComplete050_active",
+      "name_position": [
+        592,
+        27
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        593,
+        5
+      ],
+      "name": "nicoidTraceComplete051_find",
+      "name_position": [
+        593,
+        25
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        594,
+        5
+      ],
+      "name": "nicoidTraceComplete052_thumbnail",
+      "name_position": [
+        594,
+        27
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        598,
+        5
+      ],
+      "name": "nicoidTraceComplete053_access$0",
+      "name_position": [
+        598,
+        16
+      ]
+    },
+    {
+      "arity": 0,
+      "declaration_position": [
+        599,
+        5
+      ],
+      "name": "nicoidTraceComplete054_access$1",
+      "name_position": [
+        599,
+        24
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        600,
+        5
+      ],
+      "name": "nicoidTraceComplete055_access$2",
+      "name_position": [
+        600,
+        17
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        601,
+        5
+      ],
+      "name": "nicoidTraceComplete056_access$3",
+      "name_position": [
+        601,
+        19
+      ]
+    },
+    {
+      "arity": 0,
+      "declaration_position": [
+        602,
+        5
+      ],
+      "name": "nicoidTraceComplete057_access$4",
+      "name_position": [
+        602,
+        24
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        603,
+        5
+      ],
+      "name": "nicoidTraceComplete058_access$5",
+      "name_position": [
+        603,
+        17
+      ]
+    },
+    {
+      "arity": 0,
+      "declaration_position": [
+        604,
+        5
+      ],
+      "name": "nicoidTraceComplete059_access$6",
+      "name_position": [
+        604,
+        24
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        605,
+        5
+      ],
+      "name": "nicoidTraceComplete060_access$7",
+      "name_position": [
+        605,
+        30
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        606,
+        5
+      ],
+      "name": "nicoidTraceComplete061_access$8",
+      "name_position": [
+        606,
+        17
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        607,
+        5
+      ],
+      "name": "nicoidTraceComplete062_access$9",
+      "name_position": [
+        607,
+        17
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        608,
+        5
+      ],
+      "name": "nicoidTraceComplete063_access$10",
+      "name_position": [
+        608,
+        17
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        609,
+        5
+      ],
+      "name": "nicoidTraceComplete064_install",
+      "name_position": [
+        609,
+        25
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        700,
+        5
+      ],
+      "name": "nicoidTraceComplete065_launch",
+      "name_position": [
+        700,
+        17
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        713,
+        5
+      ],
+      "name": "nicoidTraceComplete066_launchFrom",
+      "name_position": [
+        713,
+        25
+      ]
+    },
+    {
+      "arity": 5,
+      "declaration_position": [
+        719,
+        5
+      ],
+      "name": "nicoidTraceComplete067_openVideos",
+      "name_position": [
+        719,
+        27
+      ]
+    },
+    {
+      "arity": 7,
+      "declaration_position": [
+        722,
+        5
+      ],
+      "name": "nicoidTraceComplete068_openVideos",
+      "name_position": [
+        722,
+        27
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        749,
+        5
+      ],
+      "name": "nicoidTraceComplete069_normalPlayer",
+      "name_position": [
+        749,
+        24
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        752,
+        5
+      ],
+      "name": "nicoidTraceComplete070_step",
+      "name_position": [
+        752,
+        25
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        762,
+        5
+      ],
+      "name": "nicoidTraceComplete071_completed",
+      "name_position": [
+        762,
+        27
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        770,
+        5
+      ],
+      "name": "nicoidTraceComplete072_fillVideo",
+      "name_position": [
+        770,
+        25
+      ]
+    },
+    {
+      "arity": 1,
+      "declaration_position": [
+        782,
+        5
+      ],
+      "name": "nicoidTraceComplete073_restoreLayout",
+      "name_position": [
+        783,
+        24
+      ]
+    },
+    {
+      "arity": 2,
+      "declaration_position": [
+        809,
+        5
+      ],
+      "name": "nicoidTraceComplete074_touch",
+      "name_position": [
+        809,
+        27
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        861,
+        5
+      ],
+      "name": "nicoidTraceComplete075_request",
+      "name_position": [
+        861,
+        25
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        910,
+        5
+      ],
+      "name": "nicoidTraceComplete076_requestSearch",
+      "name_position": [
+        910,
+        25
+      ]
+    },
+    {
+      "arity": 3,
+      "declaration_position": [
+        951,
+        5
+      ],
+      "name": "nicoidTraceComplete077_launchClick",
+      "name_position": [
+        951,
+        41
+      ]
+    }
+  ],
+  "classes": [
+    "e/e/a/ModernShorts$Feed.class",
+    "e/e/a/ModernShorts$Home.class",
+    "e/e/a/ModernShorts$Item.class",
+    "e/e/a/ModernShorts$Result.class",
+    "e/e/a/ModernShorts$State.class",
+    "e/e/a/ModernShorts.class"
+  ],
+  "edges": [
+    {
+      "arity": 1,
+      "caller": "prefs",
+      "position": [
+        952,
+        62,
+        952,
+        92
+      ],
+      "target": "nicoidTraceComplete000_prefs"
+    },
+    {
+      "arity": 2,
+      "caller": "dp",
+      "position": [
+        953,
+        51,
+        953,
+        80
+      ],
+      "target": "nicoidTraceComplete001_dp"
+    },
+    {
+      "arity": 3,
+      "caller": "color",
+      "position": [
+        954,
+        70,
+        954,
+        114
+      ],
+      "target": "nicoidTraceComplete002_color"
+    },
+    {
+      "arity": 1,
+      "caller": "removeMovedMenuRows",
+      "position": [
+        955,
+        64,
+        955,
+        111
+      ],
+      "target": "nicoidTraceComplete003_removeMovedMenuRows"
+    },
+    {
+      "arity": 6,
+      "caller": "addMenuRow",
+      "position": [
+        956,
+        118,
+        956,
+        186
+      ],
+      "target": "nicoidTraceComplete004_addMenuRow"
+    },
+    {
+      "arity": 2,
+      "caller": "hasTitle",
+      "position": [
+        957,
+        69,
+        957,
+        110
+      ],
+      "target": "nicoidTraceComplete005_hasTitle"
+    },
+    {
+      "arity": 1,
+      "caller": "isRefreshing",
+      "position": [
+        958,
+        56,
+        958,
+        93
+      ],
+      "target": "nicoidTraceComplete006_isRefreshing"
+    },
+    {
+      "arity": 2,
+      "caller": "setRefreshing",
+      "position": [
+        959,
+        57,
+        959,
+        97
+      ],
+      "target": "nicoidTraceComplete007_setRefreshing"
+    },
+    {
+      "arity": 1,
+      "caller": "log",
+      "position": [
+        960,
+        42,
+        960,
+        70
+      ],
+      "target": "nicoidTraceComplete008_log"
+    },
+    {
+      "arity": 3,
+      "caller": "icon",
+      "position": [
+        961,
+        80,
+        961,
+        120
+      ],
+      "target": "nicoidTraceComplete009_icon"
+    },
+    {
+      "arity": 1,
+      "caller": "liftController",
+      "position": [
+        962,
+        52,
+        962,
+        91
+      ],
+      "target": "nicoidTraceComplete010_liftController"
+    },
+    {
+      "arity": 3,
+      "caller": "loadThumbnail",
+      "position": [
+        963,
+        66,
+        963,
+        110
+      ],
+      "target": "nicoidTraceComplete011_loadThumbnail"
+    },
+    {
+      "arity": 3,
+      "caller": "renderHome",
+      "position": [
+        964,
+        63,
+        964,
+        102
+      ],
+      "target": "nicoidTraceComplete012_renderHome"
+    },
+    {
+      "arity": 1,
+      "caller": "cooldown277",
+      "position": [
+        965,
+        45,
+        965,
+        81
+      ],
+      "target": "nicoidTraceComplete013_cooldown277"
+    },
+    {
+      "arity": 2,
+      "caller": "moveShortPreview",
+      "position": [
+        966,
+        59,
+        966,
+        102
+      ],
+      "target": "nicoidTraceComplete014_moveShortPreview"
+    },
+    {
+      "arity": 1,
+      "caller": "resetShortPreview",
+      "position": [
+        967,
+        52,
+        967,
+        94
+      ],
+      "target": "nicoidTraceComplete015_resetShortPreview"
+    },
+    {
+      "arity": 1,
+      "caller": "cancelRequest",
+      "position": [
+        968,
+        49,
+        968,
+        87
+      ],
+      "target": "nicoidTraceComplete016_cancelRequest"
+    },
+    {
+      "arity": 1,
+      "caller": "cancelPrefetch277",
+      "position": [
+        969,
+        44,
+        969,
+        86
+      ],
+      "target": "nicoidTraceComplete017_cancelPrefetch277"
+    },
+    {
+      "arity": 3,
+      "caller": "clearSearch",
+      "position": [
+        970,
+        64,
+        970,
+        104
+      ],
+      "target": "nicoidTraceComplete018_clearSearch"
+    },
+    {
+      "arity": 3,
+      "caller": "fillInitialHome",
+      "position": [
+        971,
+        68,
+        971,
+        112
+      ],
+      "target": "nicoidTraceComplete019_fillInitialHome"
+    },
+    {
+      "arity": 3,
+      "caller": "scopeHome277",
+      "position": [
+        972,
+        75,
+        972,
+        116
+      ],
+      "target": "nicoidTraceComplete020_scopeHome277"
+    },
+    {
+      "arity": 1,
+      "caller": "remember",
+      "position": [
+        973,
+        42,
+        973,
+        75
+      ],
+      "target": "nicoidTraceComplete021_remember"
+    },
+    {
+      "arity": 2,
+      "caller": "slideShort",
+      "position": [
+        974,
+        59,
+        974,
+        101
+      ],
+      "target": "nicoidTraceComplete022_slideShort"
+    },
+    {
+      "arity": 1,
+      "caller": "update",
+      "position": [
+        975,
+        41,
+        975,
+        72
+      ],
+      "target": "nicoidTraceComplete023_update"
+    },
+    {
+      "arity": 2,
+      "caller": "player",
+      "position": [
+        976,
+        62,
+        976,
+        96
+      ],
+      "target": "nicoidTraceComplete024_player"
+    },
+    {
+      "arity": 0,
+      "caller": "cookie",
+      "position": [
+        977,
+        43,
+        977,
+        73
+      ],
+      "target": "nicoidTraceComplete025_cookie"
+    },
+    {
+      "arity": 2,
+      "caller": "button",
+      "position": [
+        978,
+        64,
+        978,
+        100
+      ],
+      "target": "nicoidTraceComplete026_button"
+    },
+    {
+      "arity": 2,
+      "caller": "addMenu",
+      "position": [
+        979,
+        61,
+        979,
+        98
+      ],
+      "target": "nicoidTraceComplete027_addMenu"
+    },
+    {
+      "arity": 2,
+      "caller": "finishMenu",
+      "position": [
+        981,
+        64,
+        981,
+        104
+      ],
+      "target": "nicoidTraceComplete028_finishMenu"
+    },
+    {
+      "arity": 1,
+      "caller": "watchRefresh",
+      "position": [
+        982,
+        50,
+        982,
+        90
+      ],
+      "target": "nicoidTraceComplete029_watchRefresh"
+    },
+    {
+      "arity": 2,
+      "caller": "monitorRefresh",
+      "position": [
+        983,
+        67,
+        983,
+        117
+      ],
+      "target": "nicoidTraceComplete030_monitorRefresh"
+    },
+    {
+      "arity": 3,
+      "caller": "append",
+      "position": [
+        984,
+        70,
+        984,
+        109
+      ],
+      "target": "nicoidTraceComplete031_append"
+    },
+    {
+      "arity": 5,
+      "caller": "complete",
+      "position": [
+        985,
+        112,
+        985,
+        169
+      ],
+      "target": "nicoidTraceComplete032_complete"
+    },
+    {
+      "arity": 4,
+      "caller": "extend",
+      "position": [
+        986,
+        79,
+        986,
+        124
+      ],
+      "target": "nicoidTraceComplete033_extend"
+    },
+    {
+      "arity": 4,
+      "caller": "loadFeed",
+      "position": [
+        987,
+        74,
+        987,
+        116
+      ],
+      "target": "nicoidTraceComplete034_loadFeed"
+    },
+    {
+      "arity": 3,
+      "caller": "loadMoreHome",
+      "position": [
+        988,
+        57,
+        988,
+        98
+      ],
+      "target": "nicoidTraceComplete035_loadMoreHome"
+    },
+    {
+      "arity": 3,
+      "caller": "search",
+      "position": [
+        989,
+        59,
+        989,
+        94
+      ],
+      "target": "nicoidTraceComplete036_search"
+    },
+    {
+      "arity": 2,
+      "caller": "previousClick",
+      "position": [
+        990,
+        82,
+        990,
+        122
+      ],
+      "target": "nicoidTraceComplete037_previousClick"
+    },
+    {
+      "arity": 2,
+      "caller": "nextClick",
+      "position": [
+        991,
+        78,
+        991,
+        114
+      ],
+      "target": "nicoidTraceComplete038_nextClick"
+    },
+    {
+      "arity": 1,
+      "caller": "register",
+      "position": [
+        992,
+        45,
+        992,
+        78
+      ],
+      "target": "nicoidTraceComplete039_register"
+    },
+    {
+      "arity": 3,
+      "caller": "interactive",
+      "position": [
+        993,
+        71,
+        993,
+        111
+      ],
+      "target": "nicoidTraceComplete040_interactive"
+    },
+    {
+      "arity": 1,
+      "caller": "attach",
+      "position": [
+        994,
+        43,
+        994,
+        74
+      ],
+      "target": "nicoidTraceComplete041_attach"
+    },
+    {
+      "arity": 1,
+      "caller": "bootstrap",
+      "position": [
+        995,
+        56,
+        995,
+        90
+      ],
+      "target": "nicoidTraceComplete042_bootstrap"
+    },
+    {
+      "arity": 1,
+      "caller": "buildHome",
+      "position": [
+        996,
+        54,
+        996,
+        88
+      ],
+      "target": "nicoidTraceComplete043_buildHome"
+    },
+    {
+      "arity": 2,
+      "caller": "progressHeight",
+      "position": [
+        997,
+        75,
+        997,
+        118
+      ],
+      "target": "nicoidTraceComplete044_progressHeight"
+    },
+    {
+      "arity": 1,
+      "caller": "settings",
+      "position": [
+        998,
+        55,
+        998,
+        88
+      ],
+      "target": "nicoidTraceComplete045_settings"
+    },
+    {
+      "arity": 2,
+      "caller": "showList",
+      "position": [
+        999,
+        54,
+        999,
+        89
+      ],
+      "target": "nicoidTraceComplete046_showList"
+    },
+    {
+      "arity": 3,
+      "caller": "retryHome",
+      "position": [
+        1000,
+        62,
+        1000,
+        100
+      ],
+      "target": "nicoidTraceComplete047_retryHome"
+    },
+    {
+      "arity": 2,
+      "caller": "containsPreferenceKey",
+      "position": [
+        1001,
+        82,
+        1001,
+        132
+      ],
+      "target": "nicoidTraceComplete048_containsPreferenceKey"
+    },
+    {
+      "arity": 2,
+      "caller": "tint",
+      "position": [
+        1002,
+        55,
+        1002,
+        86
+      ],
+      "target": "nicoidTraceComplete049_tint"
+    },
+    {
+      "arity": 1,
+      "caller": "active",
+      "position": [
+        1003,
+        53,
+        1003,
+        84
+      ],
+      "target": "nicoidTraceComplete050_active"
+    },
+    {
+      "arity": 2,
+      "caller": "find",
+      "position": [
+        1004,
+        61,
+        1004,
+        95
+      ],
+      "target": "nicoidTraceComplete051_find"
+    },
+    {
+      "arity": 2,
+      "caller": "thumbnail",
+      "position": [
+        1005,
+        71,
+        1005,
+        107
+      ],
+      "target": "nicoidTraceComplete052_thumbnail"
+    },
+    {
+      "arity": 2,
+      "caller": "access$0",
+      "position": [
+        1006,
+        49,
+        1006,
+        84
+      ],
+      "target": "nicoidTraceComplete053_access$0"
+    },
+    {
+      "arity": 0,
+      "caller": "access$1",
+      "position": [
+        1007,
+        42,
+        1007,
+        74
+      ],
+      "target": "nicoidTraceComplete054_access$1"
+    },
+    {
+      "arity": 1,
+      "caller": "access$2",
+      "position": [
+        1008,
+        34,
+        1008,
+        67
+      ],
+      "target": "nicoidTraceComplete055_access$2"
+    },
+    {
+      "arity": 2,
+      "caller": "access$3",
+      "position": [
+        1009,
+        56,
+        1009,
+        92
+      ],
+      "target": "nicoidTraceComplete056_access$3"
+    },
+    {
+      "arity": 0,
+      "caller": "access$4",
+      "position": [
+        1010,
+        42,
+        1010,
+        74
+      ],
+      "target": "nicoidTraceComplete057_access$4"
+    },
+    {
+      "arity": 2,
+      "caller": "access$5",
+      "position": [
+        1011,
+        44,
+        1011,
+        79
+      ],
+      "target": "nicoidTraceComplete058_access$5"
+    },
+    {
+      "arity": 0,
+      "caller": "access$6",
+      "position": [
+        1012,
+        42,
+        1012,
+        74
+      ],
+      "target": "nicoidTraceComplete059_access$6"
+    },
+    {
+      "arity": 1,
+      "caller": "access$7",
+      "position": [
+        1013,
+        57,
+        1013,
+        90
+      ],
+      "target": "nicoidTraceComplete060_access$7"
+    },
+    {
+      "arity": 2,
+      "caller": "access$8",
+      "position": [
+        1014,
+        57,
+        1014,
+        95
+      ],
+      "target": "nicoidTraceComplete061_access$8"
+    },
+    {
+      "arity": 1,
+      "caller": "access$9",
+      "position": [
+        1015,
+        39,
+        1015,
+        72
+      ],
+      "target": "nicoidTraceComplete062_access$9"
+    },
+    {
+      "arity": 1,
+      "caller": "access$10",
+      "position": [
+        1016,
+        36,
+        1016,
+        70
+      ],
+      "target": "nicoidTraceComplete063_access$10"
+    },
+    {
+      "arity": 3,
+      "caller": "install",
+      "position": [
+        1017,
+        68,
+        1017,
+        110
+      ],
+      "target": "nicoidTraceComplete064_install"
+    },
+    {
+      "arity": 3,
+      "caller": "launch",
+      "position": [
+        1018,
+        54,
+        1018,
+        93
+      ],
+      "target": "nicoidTraceComplete065_launch"
+    },
+    {
+      "arity": 3,
+      "caller": "launchFrom",
+      "position": [
+        1019,
+        65,
+        1019,
+        108
+      ],
+      "target": "nicoidTraceComplete066_launchFrom"
+    },
+    {
+      "arity": 5,
+      "caller": "openVideos",
+      "position": [
+        1020,
+        119,
+        1020,
+        185
+      ],
+      "target": "nicoidTraceComplete067_openVideos"
+    },
+    {
+      "arity": 7,
+      "caller": "openVideos",
+      "position": [
+        1021,
+        154,
+        1021,
+        239
+      ],
+      "target": "nicoidTraceComplete068_openVideos"
+    },
+    {
+      "arity": 1,
+      "caller": "normalPlayer",
+      "position": [
+        1022,
+        49,
+        1022,
+        86
+      ],
+      "target": "nicoidTraceComplete069_normalPlayer"
+    },
+    {
+      "arity": 3,
+      "caller": "step",
+      "position": [
+        1023,
+        64,
+        1023,
+        105
+      ],
+      "target": "nicoidTraceComplete070_step"
+    },
+    {
+      "arity": 1,
+      "caller": "completed",
+      "position": [
+        1024,
+        58,
+        1024,
+        96
+      ],
+      "target": "nicoidTraceComplete071_completed"
+    },
+    {
+      "arity": 1,
+      "caller": "fillVideo",
+      "position": [
+        1025,
+        47,
+        1025,
+        81
+      ],
+      "target": "nicoidTraceComplete072_fillVideo"
+    },
+    {
+      "arity": 1,
+      "caller": "restoreLayout",
+      "position": [
+        1027,
+        50,
+        1027,
+        88
+      ],
+      "target": "nicoidTraceComplete073_restoreLayout"
+    },
+    {
+      "arity": 2,
+      "caller": "touch",
+      "position": [
+        1028,
+        66,
+        1028,
+        98
+      ],
+      "target": "nicoidTraceComplete074_touch"
+    },
+    {
+      "arity": 3,
+      "caller": "request",
+      "position": [
+        1029,
+        66,
+        1029,
+        108
+      ],
+      "target": "nicoidTraceComplete075_request"
+    },
+    {
+      "arity": 3,
+      "caller": "requestSearch",
+      "position": [
+        1030,
+        75,
+        1030,
+        126
+      ],
+      "target": "nicoidTraceComplete076_requestSearch"
+    },
+    {
+      "arity": 3,
+      "caller": "launchClick",
+      "position": [
+        1031,
+        90,
+        1031,
+        134
+      ],
+      "target": "nicoidTraceComplete077_launchClick"
+    }
+  ],
+  "lambda_positions": [
+    [
+      295,
+      26
+    ],
+    [
+      306,
+      19
+    ],
+    [
+      319,
+      25
+    ],
+    [
+      320,
+      26
+    ],
+    [
+      335,
+      25
+    ],
+    [
+      336,
+      24
+    ],
+    [
+      361,
+      22
+    ],
+    [
+      397,
+      25
+    ],
+    [
+      398,
+      31
+    ],
+    [
+      425,
+      105
+    ],
+    [
+      426,
+      101
+    ],
+    [
+      470,
+      18
+    ],
+    [
+      471,
+      63
+    ],
+    [
+      473,
+      44
+    ],
+    [
+      474,
+      62
+    ],
+    [
+      475,
+      43
+    ],
+    [
+      512,
+      41
+    ],
+    [
+      533,
+      50
+    ],
+    [
+      548,
+      48
+    ],
+    [
+      577,
+      44
+    ],
+    [
+      582,
+      44
+    ],
+    [
+      583,
+      71
+    ],
+    [
+      613,
+      44
+    ],
+    [
+      639,
+      37
+    ],
+    [
+      645,
+      41
+    ],
+    [
+      659,
+      41
+    ],
+    [
+      662,
+      44
+    ],
+    [
+      665,
+      41
+    ],
+    [
+      667,
+      43
+    ],
+    [
+      670,
+      28
+    ],
+    [
+      672,
+      74
+    ],
+    [
+      685,
+      20
+    ],
+    [
+      864,
+      29
+    ],
+    [
+      912,
+      29
+    ],
+    [
+      951,
+      113
+    ]
+  ],
+  "lambda_spans": [
+    [
+      295,
+      26,
+      298,
+      9
+    ],
+    [
+      306,
+      19,
+      314,
+      9
+    ],
+    [
+      319,
+      25,
+      319,
+      51
+    ],
+    [
+      320,
+      26,
+      327,
+      9
+    ],
+    [
+      335,
+      25,
+      335,
+      48
+    ],
+    [
+      336,
+      24,
+      350,
+      9
+    ],
+    [
+      361,
+      22,
+      386,
+      9
+    ],
+    [
+      397,
+      25,
+      397,
+      41
+    ],
+    [
+      398,
+      31,
+      423,
+      9
+    ],
+    [
+      425,
+      105,
+      425,
+      119
+    ],
+    [
+      426,
+      101,
+      426,
+      114
+    ],
+    [
+      470,
+      18,
+      470,
+      184
+    ],
+    [
+      471,
+      63,
+      471,
+      81
+    ],
+    [
+      473,
+      44,
+      473,
+      148
+    ],
+    [
+      474,
+      62,
+      474,
+      77
+    ],
+    [
+      475,
+      43,
+      475,
+      127
+    ],
+    [
+      512,
+      41,
+      512,
+      53
+    ],
+    [
+      533,
+      50,
+      533,
+      201
+    ],
+    [
+      548,
+      48,
+      548,
+      190
+    ],
+    [
+      577,
+      44,
+      577,
+      110
+    ],
+    [
+      582,
+      44,
+      582,
+      112
+    ],
+    [
+      583,
+      71,
+      583,
+      89
+    ],
+    [
+      613,
+      44,
+      613,
+      69
+    ],
+    [
+      639,
+      37,
+      639,
+      89
+    ],
+    [
+      645,
+      41,
+      645,
+      55
+    ],
+    [
+      659,
+      41,
+      659,
+      53
+    ],
+    [
+      662,
+      44,
+      662,
+      74
+    ],
+    [
+      665,
+      41,
+      665,
+      54
+    ],
+    [
+      667,
+      43,
+      667,
+      58
+    ],
+    [
+      670,
+      28,
+      679,
+      9
+    ],
+    [
+      672,
+      74,
+      672,
+      91
+    ],
+    [
+      685,
+      20,
+      694,
+      9
+    ],
+    [
+      864,
+      29,
+      908,
+      9
+    ],
+    [
+      912,
+      29,
+      948,
+      9
+    ],
+    [
+      951,
+      113,
+      951,
+      132
+    ]
+  ],
+  "original_sha256": "26278b3be712521de01c36957aa072736396ef53976eff956f3f1ca41e48499c",
+  "original_source": "porting/source-ownership/fragments/batch12-modern/java/e/e/a/ModernShorts.java",
+  "parser_sha256": "41df9622cca14031ed07ea774c3626ddccf2ed54f241088817bf898165be8e4c",
+  "schema": 1,
+  "sha256": "60e0a3a1994c0ffdf79f602b21bf21a95c61efa67534bffc97aae6ddcb880644",
+  "source": "porting/revisions/v2.7.3-dev.109/trace-java/e/e/a/ModernShorts.java"
+}

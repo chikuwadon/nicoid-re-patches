@@ -196,3 +196,5 @@ the reviewed source and prior bridges/glue, with 24 methods explicitly
 unproved. No proof-only shell or generated definition is packaged. The
 approved binary compatibility form, playback/Glass scope, registrations
 and all previous regressions remain unchanged; Phase 5 is separate.
+
+[Current dev.109](../revisions/v2.7.3-dev.109/README.md) completes the selected Phase4 method-source provenance (ModernShorts 108/108, all 32 existing SAMs, no proof-only donor). Prior approved runtime definitions remain byte-exact apart from the patch version. Phase5 high-risk native, controller, service and Fragment owners are intentionally deferred.

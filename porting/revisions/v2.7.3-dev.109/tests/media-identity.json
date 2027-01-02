@@ -1,0 +1,188 @@
+{
+  "accepted_candidate": "195cd6faf6193a6de7630565454dd2bf65aa0e46df1bdc23322fe134442cafe7",
+  "adapters": {
+    "ModernShorts$$ExternalSyntheticLambda0.smali": "ef608e0293a8939d9a10d19311955b6a699c4f1844391bb7d5a521fc1e1000d7",
+    "ModernShorts$$ExternalSyntheticLambda7.smali": "c4d89e98983c93704adc88be53f77795c1f606a76e9d483fad058a24d184080b"
+  },
+  "base_source_sha256": "83d06cca006593a643e49da8d6b9ed8d16de71c40bc5b01424118bc93a1dfb79",
+  "bindings": [
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda0.smali",
+      "actual_method": "lambda$30(Le/e/a/NetworkTask;Ljava/lang/String;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;)V",
+      "generated": "ModernShorts$0.smali",
+      "generated_method": "lambda$18(Le/e/a/NetworkTask;Ljava/lang/String;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;)V"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda7.smali",
+      "actual_method": "lambda$29(Le/e/a/NetworkTask;Ljava/lang/String;Ljava/lang/String;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;)V",
+      "generated": "ModernShorts$2.smali",
+      "generated_method": "lambda$17(Le/e/a/NetworkTask;Ljava/lang/String;Ljava/lang/String;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;)V"
+    }
+  ],
+  "classes": [
+    "e/e/a/ModernShorts$Feed.class",
+    "e/e/a/ModernShorts$Home.class",
+    "e/e/a/ModernShorts$Item.class",
+    "e/e/a/ModernShorts$Result.class",
+    "e/e/a/ModernShorts$State.class",
+    "e/e/a/ModernShorts.class"
+  ],
+  "generated": {
+    "com/android/tools/r8/annotations/LambdaMethod.smali": "580b7431e46832fc80a158ea731b7c047701383b9109606512ff5cad56d27df6",
+    "e/e/a/ModernShorts$0.smali": "447b5d231967b20c0f12821bc3986abc260b00e78eda5cda4c87d8448406836e",
+    "e/e/a/ModernShorts$1.smali": "795d47286140e40ae13b6c03e2f7a3863884baf814b18c8c9d5d4eb9237b69e1",
+    "e/e/a/ModernShorts$10.smali": "238778fcd50e6d5292ce2f11495bf866f9faea1f0e6b52299b8f655d93e3cd04",
+    "e/e/a/ModernShorts$11.smali": "b258921e11e3e54d744286c9719a2c1c8c3c97e4ca153b214d412e8349b34214",
+    "e/e/a/ModernShorts$12.smali": "d4f6c4b608972fc2c2543f38c872fcc88ec2f627e5710463acb8ef71f2364be6",
+    "e/e/a/ModernShorts$13.smali": "1b8d6698511270649e62ddfa3b4b4d89be7d949bc261112bdcccb7769a646dd3",
+    "e/e/a/ModernShorts$14.smali": "a706943a1d7ae76c3445798c2196cbb543f1b216bf2e6a80ec7e1fe4397761f3",
+    "e/e/a/ModernShorts$15.smali": "31b8f74fc311f3d6de48203a4d2f3233b672d8b73e75d2fc7c754e868f54a994",
+    "e/e/a/ModernShorts$16.smali": "2ca79860284740bd64fdd0f8e5c0c7d238300d7410508255c37125f8f9b0f7f1",
+    "e/e/a/ModernShorts$17.smali": "00d4dad97a851e8c1a4d57e88b352bc73ce90fda8c981900b7b57cf370196ac9",
+    "e/e/a/ModernShorts$18.smali": "f9ae4d01a4e3aee030e39bfab95897ebcff4491a6900eac70abefd9ce355f894",
+    "e/e/a/ModernShorts$2.smali": "c190dc6e203276b48bc1b490307862da00776fbdbba3cb93f2255a30868b6b50",
+    "e/e/a/ModernShorts$3.smali": "0d15265b35cc95e7045311dac1cd97eb5235b2e9feee90a2f0f13e2869cafdfd",
+    "e/e/a/ModernShorts$4.smali": "2b36c66741c6e2fe00cd842c3844dec8ae6c07cbcae4763935a6bc00232887eb",
+    "e/e/a/ModernShorts$5.smali": "aca7bcb215efdcddb98fe75b6febcb0b04c9f17f19855eb03b93cbf1408143ec",
+    "e/e/a/ModernShorts$6.smali": "29b268977b568228d979062417aeeed38169c53b26e275daf9e9af947fcb0ff1",
+    "e/e/a/ModernShorts$7.smali": "ec5fae74241f69ef440d60b25ff4d224aab6458e2e54c1814cdefafc3d6f764e",
+    "e/e/a/ModernShorts$8.smali": "e3767d98af82df9f7fd13a9abb35d2cffce73e13c06b100fe5d6d703adde1dfb",
+    "e/e/a/ModernShorts$9.smali": "d3ddadccc395290e123b54856d64a9482b4f10cf44696747c273aa341052fe3d",
+    "e/e/a/ModernShorts$Feed.smali": "26ba9f42f26b83e85fb5ccb057e8cde34d451d32b110c57cf95e4c8b84987646",
+    "e/e/a/ModernShorts$Home.smali": "79e76bae0994feede269a74200bb3ab5de07640fe04103d61eebdcd68c208dce",
+    "e/e/a/ModernShorts$Item.smali": "1019d261ca59c30f46243a8ed88d3d4102a2b29e8e507eaeeead66757dbdd030",
+    "e/e/a/ModernShorts$Result.smali": "f2ba2e4cdc74ed453a51b14a3f8c281cfe45ea12ea347f9d7d8348ed97ea7241",
+    "e/e/a/ModernShorts$State.smali": "a99b005dd1510bc9773f47fd40d10dab19423221f919294f42c5e03c240ad2c2",
+    "e/e/a/ModernShorts.smali": "e12359223988550d6669f73048143d956ee4f98bad1e9e48802377b195e42283"
+  },
+  "methods": {
+    "completed(Ljava/lang/Object;)Z": {
+      "actual_sha256": "69b4c63c155c7a2bb25a8b9c7670a056fd22faf87d816d1f83dd22e61cad2d19",
+      "exception_paths": 15,
+      "generated_method": "completed(Ljava/lang/Object;)Z",
+      "generated_sha256": "a178cf693b8a3329fd0b4a85f826afa6b07bf149b3c3bec2d6887896791d31a6",
+      "kind": "typed-control-effects",
+      "paths": 7
+    },
+    "fillVideo(Landroid/app/Activity;)V": {
+      "actual_sha256": "15d86373f7d1de1c3f979834601799baeac7acb2389a944cca458f2898279501",
+      "exception_paths": 32,
+      "generated_method": "fillVideo(Landroid/app/Activity;)V",
+      "generated_sha256": "1965ded19b7a641578d782fdd60c0d1eacd181b3f1e9686524f3a9da0391d8ba",
+      "kind": "typed-cutpoint-control-effects",
+      "paths": 11
+    },
+    "lambda$29(Le/e/a/NetworkTask;Ljava/lang/String;Ljava/lang/String;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;)V": {
+      "actual_sha256": "eacfa76dd49db5e9f0c09e4ca3cca577750fc60f001d9ee26da1f76dd657552e",
+      "exception_paths": 2964,
+      "generated_method": "lambda$17(Le/e/a/NetworkTask;Ljava/lang/String;Ljava/lang/String;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;)V",
+      "generated_sha256": "c57e025737db4994f38673ac3a74a51103772bb24f22d615eab6092d8b2f2037",
+      "kind": "typed-cutpoint-control-effects",
+      "paths": 36
+    },
+    "lambda$30(Le/e/a/NetworkTask;Ljava/lang/String;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;)V": {
+      "actual_sha256": "b0b21cc821ec21695b9daddb47988e2c726fc2f273e03880fd3e18492b6f1ed5",
+      "exception_paths": 2173,
+      "generated_method": "lambda$18(Le/e/a/NetworkTask;Ljava/lang/String;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;)V",
+      "generated_sha256": "17fd2ca8955fabfb42478a743b1ef54d7049d3a3b13317d12101bafefd00c035",
+      "kind": "typed-cutpoint-control-effects",
+      "paths": 28
+    },
+    "launch(Landroid/app/Activity;Le/e/a/ModernShorts$State;I)V": {
+      "actual_sha256": "8c77f6c6ddb06a25633005f0d48e6f6595c18df5f52df85c54ac8af15acb10f3",
+      "exception_paths": 0,
+      "generated_method": "launch(Landroid/app/Activity;Le/e/a/ModernShorts$State;I)V",
+      "generated_sha256": "25e1792095da3ba880a0ee08bfeb00c4664dcec16eab44818810ded7f57607e4",
+      "kind": "typed-control-effects",
+      "paths": 8
+    },
+    "launchFrom(Landroid/app/Activity;Le/e/a/ModernShorts$Feed;I)V": {
+      "actual_sha256": "0a11225dbb1521d8449da0ec6bbc3c6aa0096d4e80302d12739aae03485636ed",
+      "exception_paths": 0,
+      "generated_method": "launchFrom(Landroid/app/Activity;Le/e/a/ModernShorts$Feed;I)V",
+      "generated_sha256": "2d019a9b1a9ba9dcc7b79e0eeee9b6751c3df0139726c631d0d5aa59d20bc621",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "normalPlayer(Landroid/app/Activity;)V": {
+      "actual_sha256": "7273ed163e89c3e9633fe2e2a01d21bc7150d561dff40a20f7aa9072d90ebb94",
+      "exception_paths": 0,
+      "generated_method": "normalPlayer(Landroid/app/Activity;)V",
+      "generated_sha256": "b4db1d7b46e987e5093f745a4660bb350bf211271583b25347c27f45d77b282e",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "openVideos(Landroid/app/Activity;[Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;I)Z": {
+      "actual_sha256": "1e60bf71740fae5fcbf5a22568720c29269db5bc65c95605134a66dc172db6b0",
+      "exception_paths": 0,
+      "generated_method": "openVideos(Landroid/app/Activity;[Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;I)Z",
+      "generated_sha256": "673a470da487c6453951600239f0355dfc6966fc8dd36db8346afe8044e64bef",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "openVideos(Landroid/app/Activity;[Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;IZZ)Z": {
+      "actual_sha256": "6be00eb12a0cff4a8502eac5d1a908c04225e7d21b6640c0c8733f05524e9860",
+      "exception_paths": 0,
+      "generated_method": "openVideos(Landroid/app/Activity;[Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;IZZ)Z",
+      "generated_sha256": "abb08896d3e03fb5b0b167503e2a653adf69e6839f27b9bb211c340705357f25",
+      "kind": "typed-cutpoint-control-effects",
+      "paths": 35
+    },
+    "request(Le/e/a/ModernShorts$State;Ljava/lang/String;Le/e/a/ModernShorts$Result;)V": {
+      "actual_sha256": "18edf2f86cce0fe0c9c740b8cdd1647170dfa297d335baa7fbbb11adcc1d4659",
+      "exception_paths": 0,
+      "generated_method": "request(Le/e/a/ModernShorts$State;Ljava/lang/String;Le/e/a/ModernShorts$Result;)V",
+      "generated_sha256": "a1ee73143e402f5365e41ce3bc0f9f0147cb67e1eeaec7a1b4333efdceb6b6cc",
+      "kind": "typed-control-effects",
+      "paths": 1
+    },
+    "requestSearch(Le/e/a/ModernShorts$State;Ljava/lang/String;Le/e/a/ModernShorts$Result;)V": {
+      "actual_sha256": "ce43a92cd85043af8adaeda6ba8d7e1732d3f88a863a9faead91e13978817525",
+      "exception_paths": 0,
+      "generated_method": "requestSearch(Le/e/a/ModernShorts$State;Ljava/lang/String;Le/e/a/ModernShorts$Result;)V",
+      "generated_sha256": "2f73e8ab6106efc3c808dcb51f12a493d04c85be5432583cd3e0bcb0dcebc5f3",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "restoreLayout(Landroid/app/Activity;)V": {
+      "actual_sha256": "0df3e78c52055777feb4c6974c82dc026b44b2a7b1cd23566b463f1f6a43c4f0",
+      "exception_paths": 90,
+      "generated_method": "restoreLayout(Landroid/app/Activity;)V",
+      "generated_sha256": "a85d44c73e3305a76121a2b0e4eaeb7ca6f09f310eaa0fcca75fc5f38becf3fa",
+      "kind": "typed-cutpoint-control-effects",
+      "paths": 21
+    },
+    "step(Landroid/app/Activity;Le/e/a/ModernShorts$State;I)V": {
+      "actual_sha256": "8597d8324f6eb616768d0967af69a0fdc7265408e71993b4f29391db6d3f59b5",
+      "exception_paths": 0,
+      "generated_method": "step(Landroid/app/Activity;Le/e/a/ModernShorts$State;I)V",
+      "generated_sha256": "f9b121457070068ad861dd3c1c727489ccb0c9fe8a4127f7c840cdda90d56676",
+      "kind": "typed-control-effects",
+      "paths": 7
+    },
+    "touch(Landroid/app/Activity;Landroid/view/MotionEvent;)Z": {
+      "actual_sha256": "18c6d28660211777abf23a0a15fe8833bb1307e8c483fe278bd8a7c3b353692f",
+      "exception_paths": 66,
+      "generated_method": "touch(Landroid/app/Activity;Landroid/view/MotionEvent;)Z",
+      "generated_sha256": "3e32375e023216e76d9e4cbaf8c0b86c3cb87d7fa985b647733ade3d8242f160",
+      "kind": "typed-control-effects",
+      "paths": 135
+    }
+  },
+  "network_abi": {
+    "actual_class_sha256": "114725507df04ae12dd424fca4e4e2e250a185848afcc162edfcdbaf12b3424c",
+    "descriptor": "Lnicoid/network238/ReadOnlyConnection239;->openShortsGet(Ljava/net/URL;Ljava/lang/String;)Ljava/net/URLConnection;",
+    "source_sha256": "5042162fcb461cd09b3d1c431d0ba8ecdff328e4568f198e53b4b66affcd3209",
+    "stable_dex_sha256": "80559fbe75b24287639b6399c78dd516ea344da3dc04b7294a6cecf72a184be1"
+  },
+  "network_spans_sha256": "a0cc67d76ce6306de9c6cd63581725f24fe4870ab581dc5be4021aa0ae96d69e",
+  "playback_spans_sha256": "fb2d24c077270175e7999b194d0f156d094cf75a041f772b29fb23f6bbb33690",
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source_sha256": "370feb1ed60d0eec473cf08b4538809b12f99b1b508248b3d98ce72d7c79c310",
+  "version": "2.7.3-dev.109"
+}

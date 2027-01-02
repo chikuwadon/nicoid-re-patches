@@ -33,7 +33,7 @@
 - dev.9 は利用者による実機動作確認済み。個別の Android 8 / Fire OS / Fold7 / Cast 機器等の実機動作は未確認。正式公開前に同一 main SHA の必須3ワークフローを確認する。
 
 - NG・検索の見た目を変更する際は、チェックボックス・ガラス面・48dp操作領域を維持し、IMEと実際の操作・Android描画を確認する。ホスト実行と端末結果は区別する。
-- v2.7.3-dev.107 は [Phase4 第10便正本契約](porting/revisions/v2.7.3-dev.107/README.md) を現行正本とする。実機承認済み dev.106 の全rawを再現し、版表示以外の旧実定義を不変に保つ。SelectionSurface全22、ShortsBrowser全43方法のsource provenance、Catalog/Playlist選択58方法の真正現Java証明と既存11 nestedを保持。未完の3部分outerと高リスクPhase5を区別する。再生103型・関連一覧Glassの現行413 incomingは厳密保全する。
+- v2.7.3-dev.108 は [Phase4 第11便正本契約](porting/revisions/v2.7.3-dev.108/README.md) を現行正本とする。実機承認済み dev.107 全rawを再現し版表示だけを昇格する。CatalogReorder98全46・PlaylistCatalogD2全28現行方法/既存11 nested、ModernShorts現84/108のsource provenanceを保持し、24未証明のままPhase5を区別する。再生103型・関連一覧Glassの413 incomingは厳密保全する。
 - v2.7.3-dev.102 は実機承認済みの再生タブ復帰修正と第6バッチの Java/Kotlin 正本を統合する。[統合契約](porting/revisions/v2.7.3-dev.102/README.md) と現行ビルド契約を確認する。再生8群・関連nested・サービス・PlaybackTabReturnは統合済み実型/ABI/登録/状態遷移を基準に段階移管できる。既存の凍結契約は履歴として保持し、新規候補では対象メソッド・所有境界・全回帰・実CodeQL抽出を再照合する。正式/dev公開は別途承認後。
 - v2.7.1 正式版は実機承認済み dev.10（427b8464574f68a276482cc8492cd42adf24d391）の所有型・機能をそのまま採用し、公開 v2.7.0 から直接再現する。版表示のみ昇格、承認済み21項目/JST日付、同一 main SHA の必須4ワークフローと明示の公開入力、公開物のSHA-256照合を必須とする。
 - v2.7.0 正式版は実機承認済み v2.6.8-dev.15（870fb3d7aafda802ef2905354a925ce1cdd2909f）の機能・所有型をそのまま採用し、公開 v2.6.7 から直接再現する。版表示のみの昇格、承認済み37項目、同一 main SHA の必須4ワークフローと明示の公開入力、公開MPPとのSHA-256照合を必須とする。

@@ -181,3 +181,18 @@ owners remain explicitly partial (32/46 and 26/28 methods), with unchanged
 CodeQL traces each combined source once, not the superseded enclosing
 stubs. No frozen playback, related glass hook, registration or dependency
 change is introduced.
+
+## Phase 4 batch 11 — complete catalog provenance and ModernShorts projection
+
+[Current dev.108](../revisions/v2.7.3-dev.108/README.md) preserves the
+device-approved dev.107 runtime, with the version literal as the sole
+runtime change. All 46 CatalogReorder98 and all 28 PlaylistCatalogD2
+methods now have exact current source provenance, including constructor
+initialization, nested loop invariants, drag state and catalog row effects.
+All eleven predecessor nested source bodies remain exact. The outer
+ModernShorts projection proves 45 actual selected methods and 16 existing
+typed callback definitions; 84/108 actual outer methods are covered across
+the reviewed source and prior bridges/glue, with 24 methods explicitly
+unproved. No proof-only shell or generated definition is packaged. The
+approved binary compatibility form, playback/Glass scope, registrations
+and all previous regressions remain unchanged; Phase 5 is separate.

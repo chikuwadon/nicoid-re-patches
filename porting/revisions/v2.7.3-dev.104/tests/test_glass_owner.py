@@ -9,7 +9,7 @@ class Test(unittest.TestCase):
     if cfg['source_owner']==d['version']:
         self.assertEqual(cfg['version'],d['version']);self.assertEqual(cfg['sha256'],lock['mpp'])
     else:
-        self.assertIn(cfg['source_owner'],('2.7.3-dev.105','2.7.3-dev.106','2.7.3-dev.107'));self.assertEqual(cfg['version'],cfg['source_owner'])
+        self.assertIn(cfg['source_owner'],('2.7.3-dev.105','2.7.3-dev.106','2.7.3-dev.107','2.7.3-dev.108'));self.assertEqual(cfg['version'],cfg['source_owner'])
         successor=json.loads((HERE.parent/'v2.7.3-dev.105/shorts-ui-ownership.json').read_text())
         self.assertEqual(successor['accepted_candidate'],lock['mpp'])
     self.assertEqual(cfg['public_parent'],d['public_parent'])

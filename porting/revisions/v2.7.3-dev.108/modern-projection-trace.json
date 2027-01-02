@@ -1,0 +1,83 @@
+{
+  "classes": [
+    "e/e/a/ModernShorts$Feed.class",
+    "e/e/a/ModernShorts$Home.class",
+    "e/e/a/ModernShorts$Item.class",
+    "e/e/a/ModernShorts$Result.class",
+    "e/e/a/ModernShorts$State.class",
+    "e/e/a/ModernShorts.class"
+  ],
+  "lambda_positions": [
+    [
+      293,
+      26
+    ],
+    [
+      299,
+      16
+    ],
+    [
+      307,
+      16
+    ],
+    [
+      311,
+      16
+    ],
+    [
+      319,
+      19
+    ],
+    [
+      332,
+      25
+    ],
+    [
+      333,
+      26
+    ],
+    [
+      348,
+      25
+    ],
+    [
+      349,
+      24
+    ],
+    [
+      374,
+      22
+    ],
+    [
+      410,
+      25
+    ],
+    [
+      411,
+      31
+    ],
+    [
+      438,
+      82
+    ],
+    [
+      439,
+      78
+    ],
+    [
+      441,
+      16
+    ],
+    [
+      444,
+      16
+    ],
+    [
+      450,
+      16
+    ]
+  ],
+  "schema": 1,
+  "sha256": "83d06cca006593a643e49da8d6b9ed8d16de71c40bc5b01424118bc93a1dfb79",
+  "source": "porting/source-ownership/fragments/batch11-modern/java/e/e/a/ModernShorts.java"
+}

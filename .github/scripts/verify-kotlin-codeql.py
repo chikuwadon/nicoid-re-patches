@@ -11,9 +11,10 @@ BATCH4='2.7.3-dev.6'
 BATCH5='2.7.3-dev.7'
 BATCH6='2.7.3-dev.8'
 contract=json.loads((ROOT/'porting/current-build.json').read_text())
-batch10=contract['source_owner']=='2.7.3-dev.107'
+batch11=contract['source_owner']=='2.7.3-dev.108'
+batch10=contract['source_owner']=='2.7.3-dev.107' or batch11
 batch9=contract['source_owner']=='2.7.3-dev.106' or batch10
-if batch10:catalog_doc=json.loads((ROOT/'porting/revisions/v2.7.3-dev.107/catalog-outer-ownership.json').read_text())
+if batch10:catalog_doc=json.loads((ROOT/'porting/revisions'/('v2.7.3-dev.108' if batch11 else 'v2.7.3-dev.107')/'catalog-outer-ownership.json').read_text())
 batch8=contract['source_owner']=='2.7.3-dev.105' or batch9
 glass_fix=contract['source_owner']=='2.7.3-dev.104' or batch8
 successor=contract['source_owner']=='2.7.3-dev.103' or glass_fix
@@ -159,6 +160,10 @@ if batch9:
         ui_expected.add(source['path']);new_helpers[source['path']]=names;new_sources[source['path']]=source['sha256']
     retry=json.loads((recipe9/'modern-source-identity.json').read_text())['source']
     ui_expected.add(retry['path']);new_sources[retry['path']]=retry['sha256']
+if batch11:
+    recipe11=ROOT/'porting/revisions/v2.7.3-dev.108'
+    modern_doc=json.loads((recipe11/'modern-projection.json').read_text())
+    modern_path=modern_doc['source']['path'];ui_expected.add(modern_path);new_sources[modern_path]=modern_doc['source']['sha256']
 if integrated:ui_expected.add(playback_source)
 with tempfile.TemporaryDirectory() as temp:
     bqrs=Path(temp)/'proof.bqrs';rows=Path(temp)/'proof.csv'
@@ -182,6 +187,8 @@ with tempfile.TemporaryDirectory() as temp:
             values={v for v in values if Path(v).name not in batch5_names}
         if contract['source_owner']!=BATCH6:
             values={v for v in values if Path(v).name not in batch6_names}
+        if not batch11:
+            values={v for v in values if '/batch11-catalog/' not in v and '/batch11-modern/' not in v}
         if not batch10:
             values={v for v in values if not ('/batch10/' in v or '/batch10-catalog/' in v or '/v2.7.3-dev.107/trace-java/' in v)}
         if not batch9:
@@ -233,10 +240,12 @@ with tempfile.TemporaryDirectory() as temp:
                 need(len(expected_names)==21 and expected_names<=actual_names and actual_names-expected_names in ({'SelectionSurface263'},{'<init>'}) and not any(r[0]==surface and r[2]!='SelectionSurface263' for r in results),'current complete surface 22 declared callable extraction: seen '+str(sorted(actual_names))+' missing '+str(sorted(expected_names-actual_names)))
                 print('PASS actual complete current SelectionSurface 22 Java callables, superseded composite not extracted',flush=True)
                 for n,row in catalog_doc['sources'].items():
-                    methods={sig.split('(',1)[0] for sig in row['selected']} - {'<clinit>'}
+                    methods={sig.split('(',1)[0] for sig in row['selected']} - {'<clinit>','<init>'}
                     actual={r[1] for r in results if r[0]==row['path'] and r[2]==n}
-                    need(actual==methods,'current partial catalog real declared methods '+n+' extra '+str(sorted(actual-methods))+' missing '+str(sorted(methods-actual)))
-                print('PASS actual Catalog/Playlist 57 explicitly declared selected callables plus pinned static initialization and 11 predecessor nested sources',flush=True)
+                    if batch11:
+                        need(methods<=actual and actual-methods in ({n},{'<init>'}),'current complete catalog declared constructors/methods '+n+' extra '+str(sorted(actual-methods))+' missing '+str(sorted(methods-actual)))
+                    else:need(actual==methods,'current partial catalog real declared methods '+n+' extra '+str(sorted(actual-methods))+' missing '+str(sorted(methods-actual)))
+                print('PASS actual Catalog/Playlist '+('73 declared callables (including both constructors)' if batch11 else '57 explicitly declared selected callables')+' plus pinned static initialization and 11 predecessor nested sources',flush=True)
             else:need({r[1] for r in results if r[0]==surface}=={'source','draw','wrap'},'historical surface Java extraction')
             prefix='porting/source-ownership/fragments/'+('batch6' if contract['source_owner']==BATCH6 else 'batch5')+'/java/e/e/a/'
             for file,names in [('CatalogReorder98.java',{'onItemSelected','onNothingSelected'}),('PlaylistCatalogD2.java',{'onClick','onTextChanged','onEditorAction'})]:
@@ -281,6 +290,13 @@ with tempfile.TemporaryDirectory() as temp:
                     need(expected_header<=seen_header and seen_header-expected_header in ({'Header'},{'<init>'}), 'actual complete Header 9 methods '+str(sorted(seen_header)))
                     need({r[1] for r in results if r[0]==retry['path']}=={'retryHome'},'actual historical source retryHome selection')
                     print('PASS actual complete SelectionD4 36/Header 9 callables, prior nested sources, retryHome and five new catalog/metadata leaves',flush=True)
+            if batch11:
+                names={sig.split('(',1)[0] for sig in modern_doc['methods'] if not sig.startswith(('lambda$','<'))}
+                seen={r[1] for r in results if r[0]==modern_path and r[2]=='ModernShorts'}
+                need(names<=seen and seen-names in ({'ModernShorts'},{'<init>'}),'actual selected ModernShorts declared callables '+str(sorted(seen)))
+                from verify_modern_projection_trace import verify as verify_modern_trace
+                verify_modern_trace(ROOT,path,java[0],recipe11/'modern-projection-trace.json',recipe11/'modern-projection.json')
+                print('PASS current ModernShorts 84/108 source provenance including newly selected actual method declarations and typed lambdas; 24 retained',flush=True)
             from zipfile import ZipFile
             with ZipFile(java[0]/'src.zip') as z:
                 for source_name,source_hash in new_sources.items():

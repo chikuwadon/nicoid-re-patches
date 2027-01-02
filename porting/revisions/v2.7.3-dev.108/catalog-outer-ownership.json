@@ -1,0 +1,689 @@
+{
+  "accepted_actual_method_count": {
+    "CatalogReorder98": 46,
+    "PlaylistCatalogD2": 28
+  },
+  "accepted_candidate": "c6e109768f819d667d3c73b3b28936d300625a21e28de1d16f14bb550f34cb0c",
+  "classes": [
+    "e/e/a/CatalogReorder98$1.class",
+    "e/e/a/CatalogReorder98$Item.class",
+    "e/e/a/CatalogReorder98.class",
+    "e/e/a/PlaylistCatalogD2$1.class",
+    "e/e/a/PlaylistCatalogD2$2.class",
+    "e/e/a/PlaylistCatalogD2$3.class",
+    "e/e/a/PlaylistCatalogD2$4.class",
+    "e/e/a/PlaylistCatalogD2$Cover.class",
+    "e/e/a/PlaylistCatalogD2$Entry.class",
+    "e/e/a/PlaylistCatalogD2$Labels.class",
+    "e/e/a/PlaylistCatalogD2$Tail.class",
+    "e/e/a/PlaylistCatalogD2$Tools.class",
+    "e/e/a/PlaylistCatalogD2.class"
+  ],
+  "combined_trace": {
+    "actual_catalog_data_source": {
+      "path": "porting/source-ownership/java/e/e/a/CatalogData281.java",
+      "sha256": "49445bc0447cbee10dc00b34465efca63cc85d1f9c2f2abc6f768f365204ba57"
+    },
+    "classes": [
+      "e/e/a/CatalogData281.class",
+      "e/e/a/CatalogReorder98$1.class",
+      "e/e/a/CatalogReorder98$Item.class",
+      "e/e/a/CatalogReorder98.class",
+      "e/e/a/PlaylistCatalogD2$1.class",
+      "e/e/a/PlaylistCatalogD2$2.class",
+      "e/e/a/PlaylistCatalogD2$3.class",
+      "e/e/a/PlaylistCatalogD2$4.class",
+      "e/e/a/PlaylistCatalogD2$Cover.class",
+      "e/e/a/PlaylistCatalogD2$Entry.class",
+      "e/e/a/PlaylistCatalogD2$Labels.class",
+      "e/e/a/PlaylistCatalogD2$Tail.class",
+      "e/e/a/PlaylistCatalogD2$Tools.class",
+      "e/e/a/PlaylistCatalogD2.class"
+    ],
+    "omit_prior_catalog_data_trace_compile": true,
+    "prior_nested_source_spans_exact": 11
+  },
+  "generated_dex_sha256": "e5d37629ebcc35315a27c0e33b336e721ba99fcf696d298fe015b76eedc592b9",
+  "negative": {
+    "path": "porting/revisions/v2.7.3-dev.108/tests/test_catalog_complete.py",
+    "sha256": "6e04b50631e254266e46bcdb7850ef51160bf8ec62f35cd9a1ced32546dc5340"
+  },
+  "nested": {
+    "CatalogReorder98$1": {
+      "approved_sha256": "8fc510c9b4ff5e9978e778a1bde991b52445f6088497118ed3ed3a786d763f9d",
+      "generated_sha256": "49fc1035ef20fe97a3309152c0c8d4de076b811388a4780094cd66902d867e20",
+      "new_generated_nondebug_sha256": "f0a7a6d23e48a9d730988967865e75ea538f303757897c12756539ab11f72f2f",
+      "prior_generated_nondebug_sha256": "f0a7a6d23e48a9d730988967865e75ea538f303757897c12756539ab11f72f2f",
+      "source_body_anchor": "new AdapterView.OnItemSelectedListener()",
+      "source_body_index": 0,
+      "source_body_sha256": "b567638f977c6793c950b7cf41f1c15a9a5fad90bd0147bbd65b6f179407ad54"
+    },
+    "CatalogReorder98$Item": {
+      "approved_sha256": "3449539be754d7370fcf882e5feeefb60c4ffb70702551507b152147cba379df",
+      "generated_sha256": "8014f96d6049ba2ebcdccc8e6a4b3bc71d90eedea279789e428887df585aa43d",
+      "new_generated_nondebug_sha256": "6c47d2c97fe191848319bd9e1636f57bd505da418d187d7f55553662b68a0a68",
+      "prior_generated_nondebug_sha256": "6c47d2c97fe191848319bd9e1636f57bd505da418d187d7f55553662b68a0a68",
+      "source_body_anchor": "static final class Item",
+      "source_body_index": 0,
+      "source_body_sha256": "64b143b4b9dde6d434c0458563a899333e2de18790a7f7da731016c902c1dc53"
+    },
+    "PlaylistCatalogD2$1": {
+      "approved_sha256": "7e571dc26a3aa5144b1596e11d53a8398c0da237c0cf13545964ff6dfb8e3bd0",
+      "generated_sha256": "ae513dc56a68094be21e490280aa4b179e2a8003b0f01712982e0475fddc2f33",
+      "new_generated_nondebug_sha256": "758f4b16dec84f800358e3631057a945d79fec5520057ac878d5b2ac68ee6870",
+      "prior_generated_nondebug_sha256": "758f4b16dec84f800358e3631057a945d79fec5520057ac878d5b2ac68ee6870",
+      "source_body_anchor": "new View.OnClickListener()",
+      "source_body_index": 0,
+      "source_body_sha256": "e2558b2292e91af3bc354a284c9c1fbe9438f2d66f31ff893bed2aec8f853dd2"
+    },
+    "PlaylistCatalogD2$2": {
+      "approved_sha256": "6566bb9a277606d9ea95f3fcdbf4b1d82807414f570ad1a7e1ab99b86711be84",
+      "generated_sha256": "a00671126394b0b6b9affd72371fd4cc433e1416c75919f0bf16c84e23909b49",
+      "new_generated_nondebug_sha256": "3362dafe20e024f2ecb65585f67be33b4199a7706b1e7ae5bb03fab62ef81ab9",
+      "prior_generated_nondebug_sha256": "3362dafe20e024f2ecb65585f67be33b4199a7706b1e7ae5bb03fab62ef81ab9",
+      "source_body_anchor": "new TextWatcher()",
+      "source_body_index": 0,
+      "source_body_sha256": "b71514ae08e316346fb1b6e3346a59a45114e8b611f8c39f8ca3c4f436e0571c"
+    },
+    "PlaylistCatalogD2$3": {
+      "approved_sha256": "d047d5408773e9288a53069528294833bb95fad7147e0d72a3ad599c9f554083",
+      "generated_sha256": "a0dbc81503f5259ff9af83244ba625bfdf795e866b5bc82853b8a3ef9432e48c",
+      "new_generated_nondebug_sha256": "e920a6bdc99dd18ab8955b188c8e0ba16a1e753c2fc79386d27f02fbae82d212",
+      "prior_generated_nondebug_sha256": "e920a6bdc99dd18ab8955b188c8e0ba16a1e753c2fc79386d27f02fbae82d212",
+      "source_body_anchor": "new TextView.OnEditorActionListener()",
+      "source_body_index": 0,
+      "source_body_sha256": "8b80b8973e8044ea453a3d6ba428dd830f5f525bf934a114f88550fa8198f046"
+    },
+    "PlaylistCatalogD2$4": {
+      "approved_sha256": "8a53102324ab9209d898144e6cc54ae75ce8288404473b502bfd8f2d43d9d7ce",
+      "generated_sha256": "a395221636262da6cd4ccee55bad1e74d0dc4f4959ea47c6b204349e3a4ecbcb",
+      "new_generated_nondebug_sha256": "1dd6f29e5889a17e8ac5a5840db5f15aa2daceca4d3670eca52a8ecdced6532a",
+      "prior_generated_nondebug_sha256": "1dd6f29e5889a17e8ac5a5840db5f15aa2daceca4d3670eca52a8ecdced6532a",
+      "source_body_anchor": "new View.OnClickListener()",
+      "source_body_index": 1,
+      "source_body_sha256": "ab287ea96e2f21f19b020e313f1485ee4c21e31c0436ea085f8912cae22c85d4"
+    },
+    "PlaylistCatalogD2$Cover": {
+      "approved_sha256": "80980e6fcf10225207442d07a9cd48ca51301b4d7d949d559dd6a6e9b72b5aa0",
+      "generated_sha256": "ec49e034a84f2298544d3e1556ac3e833a07c42556031984427ad46e21f9b393",
+      "new_generated_nondebug_sha256": "fe5b11a62244d33c2ffc33a44394e60847ff3ffa6c7d9519c20ee3021b7bbcc9",
+      "prior_generated_nondebug_sha256": "fe5b11a62244d33c2ffc33a44394e60847ff3ffa6c7d9519c20ee3021b7bbcc9",
+      "source_body_anchor": "static final class Cover",
+      "source_body_index": 0,
+      "source_body_sha256": "7aa07cf31466c979db2cdd51236f783bc62b5a38d12dae37332eaeacb65a1b7b"
+    },
+    "PlaylistCatalogD2$Entry": {
+      "approved_sha256": "e49f379b6cbe4570f49c6383e33db7efc49d850455c2d9d7fbc39245d73413c6",
+      "generated_sha256": "1271ad044eb5ca18b949df8204facc7caf637eaa3f19b845afc1676bad4359b1",
+      "new_generated_nondebug_sha256": "b9d6e29675b3088dee1ecb194e7807a68f86ef6c00072ade46d6226e3a1ea1a0",
+      "prior_generated_nondebug_sha256": "b9d6e29675b3088dee1ecb194e7807a68f86ef6c00072ade46d6226e3a1ea1a0",
+      "source_body_anchor": "static class Entry",
+      "source_body_index": 0,
+      "source_body_sha256": "f1631ed171cc5ade88d34bc414834e0ca7e592920b9939f04502864fdbafddbc"
+    },
+    "PlaylistCatalogD2$Labels": {
+      "approved_sha256": "a60e1073f1f108155815b2353ba893f2aff28bcb35baff3b8971710dab0730dd",
+      "generated_sha256": "238c7e227511f0278568d37c396dd549d5447ae658609eff5ac93e0910dd5c7c",
+      "new_generated_nondebug_sha256": "1d400507ff813ae802ef12773e96fb664f8b7815014a04fd50660e31abee25ab",
+      "prior_generated_nondebug_sha256": "1d400507ff813ae802ef12773e96fb664f8b7815014a04fd50660e31abee25ab",
+      "source_body_anchor": "static final class Labels",
+      "source_body_index": 0,
+      "source_body_sha256": "62c0315a0fc26f3dbbd8b9b3c144e330125dee488af577b40ec0bd74f232beab"
+    },
+    "PlaylistCatalogD2$Tail": {
+      "approved_sha256": "111c43e81b72724de80cd6847e4ee9939f99be2ca922023330da4926d516dda3",
+      "generated_sha256": "dd76dbd2958e7b547f8079816ca7b9ada5016e7044bee8d898abf63f155859aa",
+      "new_generated_nondebug_sha256": "a0ef0ae00612e57a37a2ccda0ed27c75ced32aff3554850cd57f3d8c3f5e4215",
+      "prior_generated_nondebug_sha256": "a0ef0ae00612e57a37a2ccda0ed27c75ced32aff3554850cd57f3d8c3f5e4215",
+      "source_body_anchor": "static final class Tail",
+      "source_body_index": 0,
+      "source_body_sha256": "c243284436ae6b9c16bb249df238e79626feb502bfe8bab1c52e3b4c7b45299a"
+    },
+    "PlaylistCatalogD2$Tools": {
+      "approved_sha256": "98145d275d3675af363383c7da84965f710437252935093263531c177f7ed3f2",
+      "generated_sha256": "5b3a984c019638badd5b439754ffde04829326c76af8131490559eb77db6c61a",
+      "new_generated_nondebug_sha256": "1b90ac9bf2578e09db7fd97c727c39a4e7098f466439a6bdaa64d239e2c36b13",
+      "prior_generated_nondebug_sha256": "1b90ac9bf2578e09db7fd97c727c39a4e7098f466439a6bdaa64d239e2c36b13",
+      "source_body_anchor": "static final class Tools",
+      "source_body_index": 0,
+      "source_body_sha256": "a1e1fcd0f5d929b8873bc529261b03425fcc08a1782678b7e4fed4a6fa547f5e"
+    }
+  },
+  "no_runtime_donor": true,
+  "proof": {
+    "path": "porting/revisions/v2.7.3-dev.108/tests/verify_catalog_complete.py",
+    "sha256": "09bd57ffa90eca9034a37ef69f78d8fc5a98d88197d60c29f5ec34e3d74fe007"
+  },
+  "proof_dependencies": [
+    {
+      "path": "porting/revisions/v2.7.3-dev.108/tests/verify_playlist_complete.py",
+      "sha256": "728cf7ba31eae5b663122cd7f3644509f135881ee3bfc5f57919cfa0edd2b8d8"
+    },
+    {
+      "path": "porting/revisions/v2.7.3-dev.108/tests/verify_catalog_residual.py",
+      "sha256": "8cf6fe31136415956257dda699c0ca864cda27f8533c3df56320c05b53980fcc"
+    },
+    {
+      "path": "porting/revisions/v2.7.3-dev.108/tests/test_playlist_complete.py",
+      "sha256": "5093d73c39ca023be12c671b0ef1dc2d0b399e05dcb0a7d74ceffebfd1d57710"
+    }
+  ],
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "selected_method_count": {
+    "CatalogReorder98": 46,
+    "PlaylistCatalogD2": 28
+  },
+  "selected_paths": {
+    "CatalogReorder98": 411,
+    "PlaylistCatalogD2": 1697
+  },
+  "sources": {
+    "CatalogReorder98": {
+      "accepted_sha256": "d5c8ddf3ccfe603b262e4de6d3f1743fbeddedc2057099933018e6ebf6761302",
+      "generated_sha256": "bb81a4340a5628ce056e291e1e8abf0278f270a5e5d30d310fd5fd22f36521ae",
+      "path": "porting/source-ownership/fragments/batch11-catalog/java/e/e/a/CatalogReorder98.java",
+      "prior_source": {
+        "path": "porting/source-ownership/fragments/batch10-catalog/java/e/e/a/CatalogReorder98.java",
+        "sha256": "0b634867209f11ff5fb90f78f86fc964c3069f447dc294fae8d4495bbc29193a"
+      },
+      "selected": {
+        "<init>(Le/e/a/LocalPlaylists$Page;Landroid/widget/LinearLayout;Landroid/widget/ScrollView;Landroid/view/View;Le/e/a/LocalPlaylistData;)V": {
+          "accepted_method": "<init>(Le/e/a/LocalPlaylists$Page;Landroid/widget/LinearLayout;Landroid/widget/ScrollView;Landroid/view/View;Le/e/a/LocalPlaylistData;)V",
+          "mode": "all-loop-cut-paths",
+          "paths": 4,
+          "sha256": "06489237d7c4cb8dcf7b271fafcf66bcbef6430079becc997dd57f8f6e75630a"
+        },
+        "addSelectionButton(Ljava/lang/String;Ljava/lang/Runnable;)V": {
+          "accepted_method": "addSelectionButton(Ljava/lang/String;Ljava/lang/Runnable;)V",
+          "mode": "all-finite-paths",
+          "paths": 1,
+          "sha256": "4aa2d3714b01a89ccf9ef9be762c7162e8227ee77077944486fb8059281bfe36"
+        },
+        "applySort()V": {
+          "accepted_method": "applySort()V",
+          "mode": "all-loop-cut-paths",
+          "paths": 10,
+          "sha256": "0e0576843e6efec0be6a7d8f658186653b11dd13bfb7e41d6ac7e9f4447b042c"
+        },
+        "attach(Le/e/a/LocalPlaylists$Page;Le/e/a/LocalPlaylistData;)V": {
+          "accepted_method": "attach(Le/e/a/LocalPlaylists$Page;Le/e/a/LocalPlaylistData;)V",
+          "mode": "all-loop-cut-paths",
+          "paths": 17,
+          "sha256": "463c01eca06ed6a356816dadb1933ac7aabbcceb7ed08d83cfdc5957c5bb1801"
+        },
+        "back(Le/e/a/LocalPlaylists$Page;)Z": {
+          "accepted_method": "back(Le/e/a/LocalPlaylists$Page;)Z",
+          "mode": "all-finite-paths",
+          "paths": 6,
+          "sha256": "6adea6f7a8d8ccde17d6ff791df6fdf546baa6bec9460f815843bb375d9635ee"
+        },
+        "canMoveInto(II)Z": {
+          "accepted_method": "canMoveInto(II)Z",
+          "mode": "all-finite-paths",
+          "paths": 1,
+          "sha256": "6037ad01bd693340e1de7666aacb0ea4772ff87d6f7cf6c3de759d8f409caa4f"
+        },
+        "catalogMoveCallback()V": {
+          "accepted_method": "lambda$toggleSelection$10$e-e-a-CatalogReorder98()V",
+          "mode": "all-loop-cut-paths",
+          "paths": 4,
+          "sha256": "be144eb4d8611fadbada3b4a50b1dc9f341d42b55ea89f4c0be759f904de97cf"
+        },
+        "changed()Z": {
+          "accepted_method": "changed()Z",
+          "mode": "all-finite-paths",
+          "paths": 1,
+          "sha256": "413e8f93768daf61531e96d7a2923b8ef5c267451bab7f7265b8a3bda9bfdeb9"
+        },
+        "clearHover()V": {
+          "accepted_method": "clearHover()V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "c253cbfabe07d0783ead0c88ea3b92e25bba62af91e6543ea1d7259a97697c58"
+        },
+        "clearSelectionCallback()V": {
+          "accepted_method": "lambda$toggleSelection$9$e-e-a-CatalogReorder98()V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "51e5326504eec8151b9fef9f4290b79db4b4dd34762c005dacc7560610420e4a"
+        },
+        "clickMode(Landroid/view/View;)V": {
+          "accepted_method": "lambda$new$1$e-e-a-CatalogReorder98(Landroid/view/View;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "23166a6c6771b84701fe4ed97f28c7522705bde77263419e1d4a27aadc09149a"
+        },
+        "commitCatalog(Lorg/json/JSONArray;Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;)V": {
+          "accepted_method": "commitCatalog(Lorg/json/JSONArray;Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "743cfd56516bffe9b78d26a24a0ed7e231adf91e820fc5be050c55cdb8ce54dc"
+        },
+        "currentGroup()Ljava/lang/String;": {
+          "accepted_method": "currentGroup()Ljava/lang/String;",
+          "mode": "all-finite-paths",
+          "paths": 1,
+          "sha256": "6802d362f23f6688bf453867e3a6cc7fbd49d3be96c7b246185599309918ad20"
+        },
+        "enter()V": {
+          "accepted_method": "enter()V",
+          "mode": "all-loop-cut-paths",
+          "paths": 13,
+          "sha256": "9784dbf047955b542c5fe0ef3bb9fdaa3d86147628a9bf2fc2fe8d16c67fe71f"
+        },
+        "enterDrag(Le/e/a/CatalogReorder98$Item;Landroid/view/View;Landroid/widget/ImageButton;Landroid/view/View;Landroid/view/MotionEvent;)Z": {
+          "accepted_method": "lambda$enter$3$e-e-a-CatalogReorder98(Le/e/a/CatalogReorder98$Item;Landroid/view/View;Landroid/widget/ImageButton;Landroid/view/View;Landroid/view/MotionEvent;)Z",
+          "mode": "all-finite-paths",
+          "paths": 3,
+          "sha256": "0e928567d0b3c4a70162cf3653e0d29f89407ecbf9d3e5536b76012e7f80a474"
+        },
+        "enterDrop(Le/e/a/CatalogReorder98$Item;Landroid/view/View;Landroid/view/View;Landroid/view/DragEvent;)Z": {
+          "accepted_method": "lambda$enter$4$e-e-a-CatalogReorder98(Le/e/a/CatalogReorder98$Item;Landroid/view/View;Landroid/view/View;Landroid/view/DragEvent;)Z",
+          "mode": "all-finite-paths",
+          "paths": 291,
+          "sha256": "4345b1f2f1959bd4e9c839dc158d8ce773f252a6f0c4cab781243cce960e5777"
+        },
+        "exit(Z)V": {
+          "accepted_method": "exit(Z)V",
+          "mode": "all-finite-paths",
+          "paths": 2,
+          "sha256": "deb8573e21ca0d3cd8640b8bee100f0fcf1e8cc00af47cc0227c9a6ce2cecd07"
+        },
+        "find(Landroid/view/View;)Landroid/widget/ScrollView;": {
+          "accepted_method": "find(Landroid/view/View;)Landroid/widget/ScrollView;",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "3d6dca380bd9b273a6582f6982a0b81169dffefce81877519b4e81f9f1d5d46e"
+        },
+        "finish(Le/e/a/LocalPlaylists$Page;)Z": {
+          "accepted_method": "finish(Le/e/a/LocalPlaylists$Page;)Z",
+          "mode": "all-finite-paths",
+          "paths": 4,
+          "sha256": "12ce1c29cd984e2e5a57335b2b40cc78d4943612cc9236ad0f3f66f2c1dd9b45"
+        },
+        "folderMiddle(FI)Z": {
+          "accepted_method": "folderMiddle(FI)Z",
+          "mode": "all-finite-paths",
+          "paths": 1,
+          "sha256": "2e43dc203278acf72ae7c1bbd68239968f82ad303026ef25aaa0606222f2e1a5"
+        },
+        "ids(Ljava/util/List;I)Ljava/util/ArrayList;": {
+          "accepted_method": "ids(Ljava/util/List;I)Ljava/util/ArrayList;",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "5c7d1a4793d8c0e46e4994cdcc628d7767d5b44ce6e03ad3cf84b0ba4bd3aa3f"
+        },
+        "installUnfiled(Landroid/view/View;)V": {
+          "accepted_method": "installUnfiled(Landroid/view/View;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "ebec3728d866209508636991eff3d41aecc7136992d4b172bf7fa934f7f9c5ea"
+        },
+        "item(Landroid/view/View;)Le/e/a/CatalogReorder98$Item;": {
+          "accepted_method": "item(Landroid/view/View;)Le/e/a/CatalogReorder98$Item;",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "42961d1425d75c44e7b15d1b60f8632eab2c8e4cbce6de12a225350fd9179597"
+        },
+        "lambda$addSelectionButton$12(Ljava/lang/Runnable;Landroid/view/View;)V": {
+          "accepted_method": "lambda$addSelectionButton$12(Ljava/lang/Runnable;Landroid/view/View;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "9573c7a35f8c434492b17eea25ac75f8126c8c1c52b0d1fb8f8e5c08b3ce9feb"
+        },
+        "lambda$back$0(Le/e/a/CatalogReorder98;Landroid/content/DialogInterface;I)V": {
+          "accepted_method": "lambda$back$0(Le/e/a/CatalogReorder98;Landroid/content/DialogInterface;I)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "93d700f4f8f471d436ac726e11623a8a6aec50bbab4aea0819b956cdafa54b6f"
+        },
+        "lambda$save$13(Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/lang/String;Ljava/util/LinkedHashMap;Le/e/a/LocalPlaylistData;)V": {
+          "accepted_method": "lambda$save$13(Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/lang/String;Ljava/util/LinkedHashMap;Le/e/a/LocalPlaylistData;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "df64802d17e2cd320b7bea939c723cf7216639238f559536b26715dc52f1cf54"
+        },
+        "lambda$toggleSelection$7(Landroid/widget/CheckBox;Landroid/view/View;)V": {
+          "accepted_method": "lambda$toggleSelection$7(Landroid/widget/CheckBox;Landroid/view/View;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "c854d89b9352575e41d5d23d088ba22b043bcb22e5b4c49682d5dc4aeaa4d79a"
+        },
+        "layout()V": {
+          "accepted_method": "layout()V",
+          "mode": "all-loop-cut-paths",
+          "paths": 3,
+          "sha256": "dbdc8d3a1fdb9a0df185ec6c62e737a7876967a8e9060b641b5bb79a34540bd2"
+        },
+        "onRender(Le/e/a/LocalPlaylists$Page;)V": {
+          "accepted_method": "onRender(Le/e/a/LocalPlaylists$Page;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "77fa3dd3caa7bd60bca127eeffc512eb8b14e04c2804adb4bf83d644e7eff563"
+        },
+        "renderCallback()V": {
+          "accepted_method": "lambda$toggleSelection$11$e-e-a-CatalogReorder98()V",
+          "mode": "all-finite-paths",
+          "paths": 1,
+          "sha256": "586c4b1bc6bf151df750b99eb772ce8d6658c5abe94d2e3fdf7c15360f733a11"
+        },
+        "reorder(Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)V": {
+          "accepted_method": "reorder(Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "346f9c2c0149db9b228b1a58ae1caf0569472bd5115e1be3911abfe6b4c79bfa"
+        },
+        "row(Landroid/view/View;)Landroid/view/View;": {
+          "accepted_method": "row(Landroid/view/View;)Landroid/view/View;",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "856cd74cbb730fb54fb213dfa0330e8edebd89d45113eaae18bdab2a8c3dd059"
+        },
+        "save()V": {
+          "accepted_method": "save()V",
+          "mode": "all-finite-paths",
+          "paths": 4,
+          "sha256": "187b70c8708d784aec3c7d928f5035f55642327fd4056c9711b40ef4aedc9fc9"
+        },
+        "savedCallback(Ljava/lang/Boolean;)V": {
+          "accepted_method": "lambda$save$14$e-e-a-CatalogReorder98(Ljava/lang/Boolean;)V",
+          "mode": "all-finite-paths",
+          "paths": 5,
+          "sha256": "9b1e8e48867ec6e35eb3f37f78fb9ed1ba48a7d051a618588d49082e96dc3c50"
+        },
+        "selectAll(Z)V": {
+          "accepted_method": "selectAll(Z)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "4ed8f8e1b0044c1236a2fac392b633adb040b0b57282c5230b0f0d95bb3daf0e"
+        },
+        "selectAllCallback()V": {
+          "accepted_method": "lambda$toggleSelection$8$e-e-a-CatalogReorder98()V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "05eb05d9346f7e6cd86c8859440abc7457ed00219f599d313bac4dccd92326f5"
+        },
+        "selectChecked(Le/e/a/CatalogReorder98$Item;Landroid/widget/CompoundButton;Z)V": {
+          "accepted_method": "lambda$toggleSelection$6$e-e-a-CatalogReorder98(Le/e/a/CatalogReorder98$Item;Landroid/widget/CompoundButton;Z)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "9842febfe0a098b3075bdb558397054cdc25a75e1cd88b0fa1d72155440dcda9"
+        },
+        "selectionCount()V": {
+          "accepted_method": "selectionCount()V",
+          "mode": "all-finite-paths",
+          "paths": 1,
+          "sha256": "d9cba6e513227b9072006db06e3c69f43e1096fc62d27b47586984927d28082a"
+        },
+        "sortCompare(Ljava/text/Collator;Landroid/view/View;Landroid/view/View;)I": {
+          "accepted_method": "lambda$applySort$2$e-e-a-CatalogReorder98(Ljava/text/Collator;Landroid/view/View;Landroid/view/View;)I",
+          "mode": "all-finite-paths",
+          "paths": 2,
+          "sha256": "988b153df7e721355ae2682379028d8ebaa63cc83d1fc3a31c97d88a3486865e"
+        },
+        "stage(Landroid/view/View;Ljava/lang/String;)V": {
+          "accepted_method": "stage(Landroid/view/View;Ljava/lang/String;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "68d77b66142ada070b3c0bcc9ea6b95a3c1fe9cf3c164374708ba20cf33c6f7a"
+        },
+        "tag(Landroid/view/View;Ljava/lang/Runnable;)V": {
+          "accepted_method": "tag(Landroid/view/View;Ljava/lang/Runnable;)V",
+          "mode": "all-finite-paths",
+          "paths": 4,
+          "sha256": "587ff8c2b8a354ba802d0bc319764d8ab4a78d10deb2496ca9c8385f6208e48e"
+        },
+        "toggleSelection()V": {
+          "accepted_method": "toggleSelection()V",
+          "mode": "all-loop-cut-paths",
+          "paths": 9,
+          "sha256": "45c5483635adc287bf63f961eb51ee17d88562b7112a4aebd87de1ee3ffa3758"
+        },
+        "tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": {
+          "accepted_method": "tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "e3225de878b87e1a83301a8f38636e99e0ec49b3176f45faa0386ee09e948823"
+        },
+        "unfiledDrop(Landroid/view/View;Landroid/view/DragEvent;)Z": {
+          "accepted_method": "lambda$installUnfiled$5$e-e-a-CatalogReorder98(Landroid/view/View;Landroid/view/DragEvent;)Z",
+          "mode": "all-finite-paths",
+          "paths": 10,
+          "sha256": "24275556509cad79ec3d55fba9d96ace99b586415925e52695f27cee147fd346"
+        },
+        "updateCounts()V": {
+          "accepted_method": "updateCounts()V",
+          "mode": "all-loop-cut-paths",
+          "paths": 13,
+          "sha256": "7f20348fa50e2fafed1a16d043d0ddb955cc90981a36f47067792d3e9c198b92"
+        },
+        "validateOrder(Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)V": {
+          "accepted_method": "validateOrder(Lorg/json/JSONArray;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "ffa87104796471989fa16c432b3958a109c257acc1700f1d6f29a45024ae404f"
+        }
+      },
+      "sha256": "0a1ca8dd443a3424b60fad996f4a64135adecea1c720a9cceb6e8c69d8c315f4",
+      "unverified_accepted_methods": []
+    },
+    "PlaylistCatalogD2": {
+      "accepted_sha256": "b3c3833170e5025172cf47860413778e45017509820c8822fe004e3cfab1e1b8",
+      "generated_sha256": "39c855b8b20a1c191e92a3acfc36db8150b83ac3780bb276a8a1e785759cb407",
+      "path": "porting/source-ownership/fragments/batch11-catalog/java/e/e/a/PlaylistCatalogD2.java",
+      "prior_source": {
+        "path": "porting/source-ownership/fragments/batch10-catalog/java/e/e/a/PlaylistCatalogD2.java",
+        "sha256": "a66d2b9f15bd16f06e1db1eb164691cf29e462bd478fefeda66bdf93b3e9e4c2"
+      },
+      "selected": {
+        "<clinit>()V": {
+          "accepted_method": "<clinit>()V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "f35027e526f7d5e911bf04f8c3986471463455b9d35c068934e73387061c912f"
+        },
+        "<init>(Le/e/a/CatalogReorder98;)V": {
+          "accepted_method": "<init>(Le/e/a/CatalogReorder98;)V",
+          "mode": "all-loop-cut-paths",
+          "paths": 11,
+          "sha256": "67a1b5aece132b2bf4328db8a9e6892bfd419bb9a58564bdb889b0a6036789a9"
+        },
+        "apply(Z)V": {
+          "accepted_method": "apply(Z)V",
+          "mode": "all-loop-cut-paths",
+          "paths": 313,
+          "sha256": "ee7b8db72b42d2b166fa0fda0ddfe7de0659fa146ddf797f654f4af56becc75a"
+        },
+        "breakdown(Landroid/content/Context;ZZII)Ljava/lang/String;": {
+          "accepted_method": "breakdown(Landroid/content/Context;ZZII)Ljava/lang/String;",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "556a1efd3ccc4a2389ca4b0f1d52c8295287058d739a9974fe8558a4c22ce9de"
+        },
+        "catalogSelection(Le/e/a/CatalogReorder98;)V": {
+          "accepted_method": "catalogSelection(Le/e/a/CatalogReorder98;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "910dc7e7cf5f336913ac28f31d4313d5a9eb2b18d9c907a9ec6994f1a4bb5652"
+        },
+        "detach(Landroid/view/View;)V": {
+          "accepted_method": "detach(Landroid/view/View;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "e482ba19e5bf72c9e140e2ef9a5a6aee7b619bb4c890f19b965a93ba32edf2bf"
+        },
+        "fold(Ljava/lang/String;)Ljava/lang/String;": {
+          "accepted_method": "fold(Ljava/lang/String;)Ljava/lang/String;",
+          "mode": "all-finite-paths",
+          "paths": 1,
+          "sha256": "960a232f06364a44021e38f30e2216cb7d9c6b7bb09c2c5e83f2f4061698ed26"
+        },
+        "hideIme()V": {
+          "accepted_method": "hideIme()V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "9dbeb7290b5664c411a8b88ccde0430e3887e03a98bb5b79157ebb151694fde4"
+        },
+        "index(Lorg/json/JSONArray;Le/e/a/ContentFilter$Rules;)Ljava/util/HashMap;": {
+          "accepted_method": "index(Lorg/json/JSONArray;Le/e/a/ContentFilter$Rules;)Ljava/util/HashMap;",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "e60381a532e5fabdebf1233c2d527c96b9b963f58988a28887206e94c528293b"
+        },
+        "install(Le/e/a/CatalogReorder98;)V": {
+          "accepted_method": "install(Le/e/a/CatalogReorder98;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "360ed4e639030f048fb00fde0f44d02a68832351f3808b5239b5542bc771f85f"
+        },
+        "match(Ljava/lang/String;Ljava/lang/String;)Z": {
+          "accepted_method": "match(Ljava/lang/String;Ljava/lang/String;)Z",
+          "mode": "all-finite-paths",
+          "paths": 1,
+          "sha256": "3fe6b384dff6055fcad6ac4f1c3e4165316d116489a0c7ed32dfaaa702d4e1e3"
+        },
+        "mode(Le/e/a/CatalogReorder98;)V": {
+          "accepted_method": "mode(Le/e/a/CatalogReorder98;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "16d96e85adbd9805724d1d98f614897252d1790ed5cf17f840e028eeb5ecfc8a"
+        },
+        "normal(Le/e/a/CatalogReorder98;)Z": {
+          "accepted_method": "normal(Le/e/a/CatalogReorder98;)Z",
+          "mode": "all-finite-paths",
+          "paths": 1,
+          "sha256": "1783aa41834c3e4a26f8c66f557ca26776f017b28e28b0bf15a35f27d6578512"
+        },
+        "normalize(Ljava/lang/String;)Ljava/lang/String;": {
+          "accepted_method": "normalize(Ljava/lang/String;)Ljava/lang/String;",
+          "mode": "all-finite-paths",
+          "paths": 1,
+          "sha256": "739575427a957baaa6a63e36f8874b8ea61831bf4aacaa793df6ac4886928495"
+        },
+        "outside(II)I": {
+          "accepted_method": "outside(II)I",
+          "mode": "all-finite-paths",
+          "paths": 1,
+          "sha256": "59ffa666da067577cbcd6badede411252e083e3b9cdb58bf2c95504d1ed0ae11"
+        },
+        "place(Landroid/view/View;Landroid/view/View;)V": {
+          "accepted_method": "place(Landroid/view/View;Landroid/view/View;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "f6c5596bcb7c52653de2dfcf81bd06511fa54180b8841f2bf659b81dc0c393b7"
+        },
+        "remember(Le/e/a/LocalPlaylists$Page;Ljava/lang/String;Ljava/lang/String;)V": {
+          "accepted_method": "remember(Le/e/a/LocalPlaylists$Page;Ljava/lang/String;Ljava/lang/String;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "fc8b79d3a9ff1204a261eeb3691552bb6ef648afcc0a193612bd89c820c65775"
+        },
+        "row(Landroid/view/View;Le/e/a/CatalogReorder98$Item;Ljava/util/HashMap;)V": {
+          "accepted_method": "row(Landroid/view/View;Le/e/a/CatalogReorder98$Item;Ljava/util/HashMap;)V",
+          "mode": "all-finite-paths",
+          "paths": 1334,
+          "sha256": "e3c941cc7ece065b82b185ead13e5c9bb379abec97b6db4c8b09eb641454199b"
+        },
+        "rules()V": {
+          "accepted_method": "rules()V",
+          "mode": "all-loop-cut-paths",
+          "paths": 14,
+          "sha256": "7410a7c1b15efd3ade5206252beb48ce8e61d580b23ead40901e13a0846613c5"
+        },
+        "saved(Le/e/a/LocalPlaylists$Page;Ljava/lang/String;)Ljava/lang/String;": {
+          "accepted_method": "saved(Le/e/a/LocalPlaylists$Page;Ljava/lang/String;)Ljava/lang/String;",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "a714f9812f135b9e4b333db232a903635885f9d02497a7ba1f6323145f7066cd"
+        },
+        "section(Ljava/lang/String;)Landroid/widget/TextView;": {
+          "accepted_method": "section(Ljava/lang/String;)Landroid/widget/TextView;",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "72adef9ee7feccd8b39e48e71a5e464ddb58c632d5175244664b76d6cd786747"
+        },
+        "sections(ZII)V": {
+          "accepted_method": "sections(ZII)V",
+          "mode": "all-loop-cut-paths",
+          "paths": 15,
+          "sha256": "87365334cb8ffa450526279ed23280c533cb4283697337106a286ff428bd093e"
+        },
+        "startBar(Le/e/a/CatalogReorder98;)V": {
+          "accepted_method": "startBar(Le/e/a/CatalogReorder98;)V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "297f44222f992aeb7e7a6b70f4b0ca6a282b02c1dada27d2351c7f9760a4f3ef"
+        },
+        "tailPadding(IIIIZ)I": {
+          "accepted_method": "tailPadding(IIIIZ)I",
+          "mode": "all-finite-paths",
+          "paths": 1,
+          "sha256": "4c4b9235275f2603e8a80d7d7f831b71abc8d6510572d90e4ad59c6a35c2b292"
+        },
+        "tools(Le/e/a/CatalogReorder98;)V": {
+          "accepted_method": "tools(Le/e/a/CatalogReorder98;)V",
+          "mode": "all-loop-cut-paths",
+          "paths": 3,
+          "sha256": "811d2c08428cef203f50e6e9a6ae70126da8023d977141bc349aee6f8e497603"
+        },
+        "tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": {
+          "accepted_method": "tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "9eaec1ea0ace7191a22a4fea8c5b5349cea794d70f901af93c49beee86b0463e"
+        },
+        "updateSelection()V": {
+          "accepted_method": "updateSelection()V",
+          "mode": "exact-nondebug",
+          "paths": 0,
+          "sha256": "3c0bab494593ddc5d1d31b93e044568d541d5e5f394f5995e9811ae5752161a9"
+        },
+        "wraps(IIII)Z": {
+          "accepted_method": "wraps(IIII)Z",
+          "mode": "all-finite-paths",
+          "paths": 1,
+          "sha256": "b52cf63aae331f8a09b0335d13c74c424c920cec068533d255ff5d4d86f51416"
+        }
+      },
+      "sha256": "0c971c635fcdc842fe389b4350348fb5601aa2e9c7faa9a386fbcc587f7222ef",
+      "unverified_accepted_methods": []
+    }
+  },
+  "span_proof": {
+    "path": "porting/revisions/v2.7.3-dev.107/tests/verify_catalog_source_spans.py",
+    "sha256": "ecf8dbd6253d15f22f22c63cbe4bd158be54a7ffe0f8311fabcbbed722ff6700"
+  },
+  "trace_abi_support": [
+    "Le/e/a/RuntimeLogic274;",
+    "Le/e/a/CatalogLogic275;",
+    "Le/e/a/CatalogOrder276;",
+    "Le/e/a/ListLayout279;",
+    "Le/e/a/SelectionLogic280;",
+    "Le/e/a/CatalogData281;"
+  ],
+  "trace_classes": [
+    "e/e/a/CatalogReorder98$1.class",
+    "e/e/a/CatalogReorder98$Item.class",
+    "e/e/a/CatalogReorder98.class",
+    "e/e/a/PlaylistCatalogD2$1.class",
+    "e/e/a/PlaylistCatalogD2$2.class",
+    "e/e/a/PlaylistCatalogD2$3.class",
+    "e/e/a/PlaylistCatalogD2$4.class",
+    "e/e/a/PlaylistCatalogD2$Cover.class",
+    "e/e/a/PlaylistCatalogD2$Entry.class",
+    "e/e/a/PlaylistCatalogD2$Labels.class",
+    "e/e/a/PlaylistCatalogD2$Tail.class",
+    "e/e/a/PlaylistCatalogD2$Tools.class",
+    "e/e/a/PlaylistCatalogD2.class"
+  ],
+  "trace_omit_prior_outer_sources": [
+    "CatalogReorder98",
+    "PlaylistCatalogD2"
+  ],
+  "version": "2.7.3-dev.108"
+}

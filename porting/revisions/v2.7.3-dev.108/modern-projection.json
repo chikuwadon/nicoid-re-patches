@@ -1,0 +1,782 @@
+{
+  "accepted_candidate": "c6e109768f819d667d3c73b3b28936d300625a21e28de1d16f14bb550f34cb0c",
+  "adapters": {
+    "ModernShorts$$ExternalSyntheticLambda10.smali": "88378da2264164f95b1b05f5e79e3eb5562d1d0f6b6b534056127c636eb8de44",
+    "ModernShorts$$ExternalSyntheticLambda11.smali": "a1aeb8b2c1020d9ae7409e213990b9b03544a5ff0a85907adca52144815133b5",
+    "ModernShorts$$ExternalSyntheticLambda12.smali": "559f0f4d0fae7353c8d072b81334b1d89fb68e9d0e5cf5478458f5174ccf15f5",
+    "ModernShorts$$ExternalSyntheticLambda13.smali": "a9dad53be41f5dbeae76535da90f46bccf98a4e45c74945d9d1626ab9a7dc37e",
+    "ModernShorts$$ExternalSyntheticLambda16.smali": "db65304ebbe0d66f5ba71834694aa1205c43f9120121ec54a6c6152ba78c405e",
+    "ModernShorts$$ExternalSyntheticLambda19.smali": "612469936fae9e962c63f720f2bcd0ba22ece908cede58b31846e7ad3fec1cc0",
+    "ModernShorts$$ExternalSyntheticLambda23.smali": "590e37fca33092ae00828b18ec6890950002b54c64cec25d7b6be1d5324fffe8",
+    "ModernShorts$$ExternalSyntheticLambda25.smali": "8227b8719fa2259231572aaaca4c67e4df2ad1893fe9769cb79126d831b68da2",
+    "ModernShorts$$ExternalSyntheticLambda27.smali": "823a135d1a46f4bb372607d4a3144e6d40769debba048f03e1e15759a65aefd7",
+    "ModernShorts$$ExternalSyntheticLambda28.smali": "a46d1cf4ecfa0fe4c27d04da8692f43ffc6ed34721fbf685c62b13c6d275e8b9",
+    "ModernShorts$$ExternalSyntheticLambda29.smali": "c9acd0824926238090ff6a71df0b5642537eab7cdc83c50902c5cd12676089ce",
+    "ModernShorts$$ExternalSyntheticLambda30.smali": "d44fbdd03d027eb668fdaaa8d50376abcfecd95ee533481038cf62ac56911f5f",
+    "ModernShorts$$ExternalSyntheticLambda31.smali": "d3616db1dbbc230647273a0733bf398be70713cfccf75082ed70af3438127353",
+    "ModernShorts$$ExternalSyntheticLambda5.smali": "1aac4fc06f675d21c021249635fef6422f1c1a11a66054de58fd4994c2ecc9b3",
+    "ModernShorts$$ExternalSyntheticLambda8.smali": "c3dbf5fde6f2ce39c6f92c2775018d42679cb321725db645a93f2d2079c721f6",
+    "ModernShorts$$ExternalSyntheticLambda9.smali": "500b43203b6e392f76bab4ac3545bc213168298420563f7a6dea14f53a11cd52"
+  },
+  "bindings": [
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda13.smali",
+      "actual_lambda": "lambda$1(Landroid/preference/PreferenceActivity;Landroid/preference/Preference;)Z",
+      "generated": "ModernShorts$0.smali",
+      "new_lambda": "lambda$16(Landroid/preference/PreferenceActivity;Landroid/preference/Preference;)Z"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda8.smali",
+      "actual_lambda": "lambda$28(Le/e/a/NetworkTask;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;Ljava/util/ArrayList;Ljava/lang/Exception;)V",
+      "generated": "ModernShorts$1.smali",
+      "new_lambda": "lambda$4(Le/e/a/NetworkTask;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;Ljava/util/ArrayList;Ljava/lang/Exception;)V"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda25.smali",
+      "actual_lambda": "lambda$4(Le/e/a/ModernShorts$Home;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "generated": "ModernShorts$10.smali",
+      "new_lambda": "lambda$2(Le/e/a/ModernShorts$Home;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda28.smali",
+      "actual_lambda": "lambda$8(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Z)V",
+      "generated": "ModernShorts$11.smali",
+      "new_lambda": "lambda$7(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Z)V"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda29.smali",
+      "actual_lambda": "lambda$9(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;ZLjava/util/ArrayList;Ljava/lang/Exception;)V",
+      "generated": "ModernShorts$12.smali",
+      "new_lambda": "lambda$8(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;ZLjava/util/ArrayList;Ljava/lang/Exception;)V"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda27.smali",
+      "actual_lambda": "lambda$6(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z",
+      "generated": "ModernShorts$13.smali",
+      "new_lambda": "lambda$3(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda30.smali",
+      "actual_lambda": "lambda$26(Landroid/app/Activity;Le/e/a/ModernShorts$State;Ljava/lang/String;Z)V",
+      "generated": "ModernShorts$14.smali",
+      "new_lambda": "lambda$5(Landroid/app/Activity;Le/e/a/ModernShorts$State;Ljava/lang/String;Z)V"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda31.smali",
+      "actual_lambda": "lambda$27(Le/e/a/ModernShorts$State;Landroid/app/Activity;ZLjava/util/ArrayList;Ljava/lang/Exception;)V",
+      "generated": "ModernShorts$15.smali",
+      "new_lambda": "lambda$6(Le/e/a/ModernShorts$State;Landroid/app/Activity;ZLjava/util/ArrayList;Ljava/lang/Exception;)V"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda10.smali",
+      "actual_lambda": "lambda$12(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;Ljava/util/ArrayList;Ljava/lang/Exception;)V",
+      "generated": "ModernShorts$16.smali",
+      "new_lambda": "lambda$9(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;Ljava/util/ArrayList;Ljava/lang/Exception;)V"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda9.smali",
+      "actual_lambda": "lambda$11(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "generated": "ModernShorts$2.smali",
+      "new_lambda": "lambda$10(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda10.smali",
+      "actual_lambda": "lambda$12(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;Ljava/util/ArrayList;Ljava/lang/Exception;)V",
+      "generated": "ModernShorts$3.smali",
+      "new_lambda": "lambda$11(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;Ljava/util/ArrayList;Ljava/lang/Exception;)V"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda11.smali",
+      "actual_lambda": "lambda$31(ILandroid/app/Activity;)V",
+      "generated": "ModernShorts$4.smali",
+      "new_lambda": "lambda$0(ILandroid/app/Activity;)V"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda12.smali",
+      "actual_lambda": "lambda$0([J[ILandroid/preference/PreferenceActivity;Landroid/preference/Preference;)Z",
+      "generated": "ModernShorts$5.smali",
+      "new_lambda": "lambda$15([J[ILandroid/preference/PreferenceActivity;Landroid/preference/Preference;)Z"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda23.smali",
+      "actual_lambda": "lambda$2(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;)V",
+      "generated": "ModernShorts$6.smali",
+      "new_lambda": "lambda$1(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;)V"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda16.smali",
+      "actual_lambda": "lambda$15(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "generated": "ModernShorts$7.smali",
+      "new_lambda": "lambda$12(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda19.smali",
+      "actual_lambda": "lambda$18(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "generated": "ModernShorts$8.smali",
+      "new_lambda": "lambda$13(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V"
+    },
+    {
+      "actual": "ModernShorts$$ExternalSyntheticLambda5.smali",
+      "actual_lambda": "lambda$24(Landroid/app/AlertDialog;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "generated": "ModernShorts$9.smali",
+      "new_lambda": "lambda$14(Landroid/app/AlertDialog;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V"
+    }
+  ],
+  "classes": [
+    "e/e/a/ModernShorts$Feed.class",
+    "e/e/a/ModernShorts$Home.class",
+    "e/e/a/ModernShorts$Item.class",
+    "e/e/a/ModernShorts$Result.class",
+    "e/e/a/ModernShorts$State.class",
+    "e/e/a/ModernShorts.class"
+  ],
+  "generated": {
+    "com/android/tools/r8/annotations/LambdaMethod.smali": "580b7431e46832fc80a158ea731b7c047701383b9109606512ff5cad56d27df6",
+    "e/e/a/ModernShorts$0.smali": "2cf82075232fbc2eb22ae3f771c3d532bc990afc47bc3e155141105d68acf29c",
+    "e/e/a/ModernShorts$1.smali": "2d6e7cfb4aa4867adfa607b04d9dec40418f2dae47c40f820c3c7c07427f0e34",
+    "e/e/a/ModernShorts$10.smali": "60f0a3cbb4e38e2242ca1bb4df5718d4a578431e8cf9e18c6f96d0e06b5b593f",
+    "e/e/a/ModernShorts$11.smali": "e2f79905a7d1b785d772e6696040097524aec6d44fe0ecc715c10b614eab052e",
+    "e/e/a/ModernShorts$12.smali": "a357c0ff5177536034d7c53c5d17d1598e3bbee18bcb303fbb2708b5dd74968a",
+    "e/e/a/ModernShorts$13.smali": "e25f76c662108eaf08ecaca500987abb8a8d3f1d1af86bd06a05d67e53f54da0",
+    "e/e/a/ModernShorts$14.smali": "4316e39c52c82fec29d683e5221159b0cb57632812ebb1514a79599ef824a167",
+    "e/e/a/ModernShorts$15.smali": "98bc497102fd39ece6a02c3a62f213bc154855e8fb4a959e03078467d2e55aca",
+    "e/e/a/ModernShorts$16.smali": "b12eda521fe80162a25997d9eeab79efd96fa3cf62e8537aa07f12ca23112586",
+    "e/e/a/ModernShorts$2.smali": "bb30c83b711c84c2fc051cadd93aef1fd7ed1ebe55f6b20024dcbad4cc513503",
+    "e/e/a/ModernShorts$3.smali": "cef2bfe02592328edb414a19fbd99d4fa6d43cef2ef65ae55a7dad8314817545",
+    "e/e/a/ModernShorts$4.smali": "7fcac2b8120643cda39fbeecb659f14bee721447e7ffec79ff24206448f8e4bf",
+    "e/e/a/ModernShorts$5.smali": "9c4bb28a07ad835de90838adbd6ea998ead1b71d063273af126f0e131ca0c993",
+    "e/e/a/ModernShorts$6.smali": "984d19a1d2f4fc819f0897166a92c47cd4147a8e3ea48bd7b183a3cfb197e830",
+    "e/e/a/ModernShorts$7.smali": "440e716100f470ec27fc74e477da6580aaedc68fc2596e064b68c515aa7acc80",
+    "e/e/a/ModernShorts$8.smali": "c230a9f8cb1ecd384f45e01ede3c11b756b317129db46c215e02fdef5f11c106",
+    "e/e/a/ModernShorts$9.smali": "49e073dd253b1f5282d0c43ed366f7d769b9c52808ae62713816397b58239027",
+    "e/e/a/ModernShorts$Feed.smali": "26ba9f42f26b83e85fb5ccb057e8cde34d451d32b110c57cf95e4c8b84987646",
+    "e/e/a/ModernShorts$Home.smali": "79e76bae0994feede269a74200bb3ab5de07640fe04103d61eebdcd68c208dce",
+    "e/e/a/ModernShorts$Item.smali": "1019d261ca59c30f46243a8ed88d3d4102a2b29e8e507eaeeead66757dbdd030",
+    "e/e/a/ModernShorts$Result.smali": "f2ba2e4cdc74ed453a51b14a3f8c281cfe45ea12ea347f9d7d8348ed97ea7241",
+    "e/e/a/ModernShorts$State.smali": "a99b005dd1510bc9773f47fd40d10dab19423221f919294f42c5e03c240ad2c2",
+    "e/e/a/ModernShorts.smali": "b562dca1f3501fd059f7f17590708f65651af8b930cada14c45861692366a17d"
+  },
+  "inventory": {
+    "actual_methods": 108,
+    "covered": [
+      "<clinit>()V",
+      "<init>()V",
+      "access$0(Landroid/content/Context;I)I",
+      "access$1()Ljava/util/WeakHashMap;",
+      "access$10(Le/e/a/ModernShorts$State;)V",
+      "access$2(Le/e/a/ModernShorts$Feed;)V",
+      "access$3(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;",
+      "access$4()Ljava/util/WeakHashMap;",
+      "access$5(Landroid/app/Activity;I)V",
+      "access$6()Ljava/util/WeakHashMap;",
+      "access$7(Landroid/content/Context;)Landroid/content/SharedPreferences;",
+      "access$8(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;",
+      "access$9(Ljava/lang/Exception;)V",
+      "active(Landroid/app/Activity;)Z",
+      "addMenu(Landroid/content/Context;Ljava/util/ArrayList;)V",
+      "addMenuRow(Ljava/util/ArrayList;ZLjava/lang/String;Ljava/lang/String;Landroid/content/Intent;I)V",
+      "append(Landroid/content/Context;Le/e/a/ModernShorts$Feed;Ljava/util/ArrayList;)I",
+      "button(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/Button;",
+      "cancelPrefetch277(Le/e/a/ModernShorts$State;)V",
+      "cancelRequest(Le/e/a/ModernShorts$State;)V",
+      "clearSearch(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "color(Landroid/content/Context;II)I",
+      "complete(Le/e/a/ModernShorts$State;Le/e/a/NetworkTask;Le/e/a/ModernShorts$Result;Ljava/util/ArrayList;Ljava/lang/Exception;)V",
+      "containsPreferenceKey(Landroid/preference/Preference;Ljava/lang/String;)Z",
+      "cookie()Ljava/lang/String;",
+      "cooldown277(Le/e/a/ModernShorts$Home;)V",
+      "dp(Landroid/content/Context;I)I",
+      "extend(Landroid/app/Activity;Le/e/a/ModernShorts$State;Ljava/lang/String;Z)V",
+      "fillInitialHome(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "find(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;",
+      "finishMenu(Landroid/content/Context;Ljava/util/ArrayList;)V",
+      "hasTitle(Ljava/lang/Object;Ljava/lang/String;)Z",
+      "icon(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Landroid/widget/ImageButton;",
+      "isRefreshing(Landroid/view/View;)Z",
+      "lambda$0([J[ILandroid/preference/PreferenceActivity;Landroid/preference/Preference;)Z",
+      "lambda$1(Landroid/preference/PreferenceActivity;Landroid/preference/Preference;)Z",
+      "lambda$10(Landroid/app/Activity;Le/e/a/ModernShorts$State;ILandroid/view/View;)V",
+      "lambda$11(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "lambda$12(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;Ljava/util/ArrayList;Ljava/lang/Exception;)V",
+      "lambda$13(Landroid/app/Activity;Le/e/a/ModernShorts$State;I)V",
+      "lambda$14(Landroid/app/Activity;Landroid/view/View;)V",
+      "lambda$15(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "lambda$16(Landroid/app/Activity;Landroid/view/View;)V",
+      "lambda$17(Landroid/app/Activity;Landroid/view/View;)V",
+      "lambda$18(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "lambda$19(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "lambda$2(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;)V",
+      "lambda$21(Landroid/app/Activity;Landroid/view/View;)V",
+      "lambda$23(Landroid/app/AlertDialog;ILe/e/a/ModernShorts$State;Landroid/app/Activity;Landroid/view/View;)V",
+      "lambda$24(Landroid/app/AlertDialog;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "lambda$25(Landroid/app/AlertDialog;Landroid/view/View;)V",
+      "lambda$26(Landroid/app/Activity;Le/e/a/ModernShorts$State;Ljava/lang/String;Z)V",
+      "lambda$27(Le/e/a/ModernShorts$State;Landroid/app/Activity;ZLjava/util/ArrayList;Ljava/lang/Exception;)V",
+      "lambda$28(Le/e/a/NetworkTask;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;Ljava/util/ArrayList;Ljava/lang/Exception;)V",
+      "lambda$3(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/view/View;)V",
+      "lambda$31(ILandroid/app/Activity;)V",
+      "lambda$4(Le/e/a/ModernShorts$Home;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "lambda$5(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/view/View;)V",
+      "lambda$6(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z",
+      "lambda$7(Landroid/app/Activity;Landroid/view/View;)V",
+      "lambda$8(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Z)V",
+      "lambda$9(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;ZLjava/util/ArrayList;Ljava/lang/Exception;)V",
+      "liftController(Landroid/app/Activity;)V",
+      "loadFeed(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Z)V",
+      "loadMoreHome(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "loadThumbnail(Ljava/lang/String;Landroid/widget/ImageView;Landroid/widget/TextView;)V",
+      "log(Ljava/lang/Exception;)V",
+      "monitorRefresh(Landroid/app/Activity;I)V",
+      "moveShortPreview(Le/e/a/ModernShorts$State;F)V",
+      "player(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;",
+      "prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;",
+      "remember(Le/e/a/ModernShorts$Feed;)V",
+      "removeMovedMenuRows(Ljava/util/ArrayList;)V",
+      "renderHome(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "resetShortPreview(Le/e/a/ModernShorts$State;)V",
+      "retryHome(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "scopeHome277(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)Z",
+      "search(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "setRefreshing(Landroid/view/View;Z)V",
+      "slideShort(Landroid/app/Activity;I)V",
+      "thumbnail(Lorg/json/JSONObject;Lorg/json/JSONObject;)Ljava/lang/String;",
+      "tint(Landroid/content/Context;Landroid/widget/ProgressBar;)V",
+      "update(Le/e/a/ModernShorts$State;)V",
+      "watchRefresh(Landroid/view/View;)V"
+    ],
+    "new_proofs": [
+      "<clinit>()V",
+      "<init>()V",
+      "addMenu(Landroid/content/Context;Ljava/util/ArrayList;)V",
+      "button(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/Button;",
+      "cancelPrefetch277(Le/e/a/ModernShorts$State;)V",
+      "cancelRequest(Le/e/a/ModernShorts$State;)V",
+      "clearSearch(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "complete(Le/e/a/ModernShorts$State;Le/e/a/NetworkTask;Le/e/a/ModernShorts$Result;Ljava/util/ArrayList;Ljava/lang/Exception;)V",
+      "cookie()Ljava/lang/String;",
+      "cooldown277(Le/e/a/ModernShorts$Home;)V",
+      "extend(Landroid/app/Activity;Le/e/a/ModernShorts$State;Ljava/lang/String;Z)V",
+      "fillInitialHome(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "finishMenu(Landroid/content/Context;Ljava/util/ArrayList;)V",
+      "icon(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Landroid/widget/ImageButton;",
+      "lambda$0([J[ILandroid/preference/PreferenceActivity;Landroid/preference/Preference;)Z",
+      "lambda$1(Landroid/preference/PreferenceActivity;Landroid/preference/Preference;)Z",
+      "lambda$11(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "lambda$12(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;Ljava/util/ArrayList;Ljava/lang/Exception;)V",
+      "lambda$15(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "lambda$18(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "lambda$2(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;)V",
+      "lambda$24(Landroid/app/AlertDialog;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "lambda$26(Landroid/app/Activity;Le/e/a/ModernShorts$State;Ljava/lang/String;Z)V",
+      "lambda$27(Le/e/a/ModernShorts$State;Landroid/app/Activity;ZLjava/util/ArrayList;Ljava/lang/Exception;)V",
+      "lambda$28(Le/e/a/NetworkTask;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;Ljava/util/ArrayList;Ljava/lang/Exception;)V",
+      "lambda$31(ILandroid/app/Activity;)V",
+      "lambda$4(Le/e/a/ModernShorts$Home;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "lambda$6(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z",
+      "lambda$8(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Z)V",
+      "lambda$9(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;ZLjava/util/ArrayList;Ljava/lang/Exception;)V",
+      "liftController(Landroid/app/Activity;)V",
+      "loadFeed(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Z)V",
+      "loadMoreHome(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "loadThumbnail(Ljava/lang/String;Landroid/widget/ImageView;Landroid/widget/TextView;)V",
+      "monitorRefresh(Landroid/app/Activity;I)V",
+      "moveShortPreview(Le/e/a/ModernShorts$State;F)V",
+      "player(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;",
+      "remember(Le/e/a/ModernShorts$Feed;)V",
+      "renderHome(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "resetShortPreview(Le/e/a/ModernShorts$State;)V",
+      "scopeHome277(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)Z",
+      "search(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "slideShort(Landroid/app/Activity;I)V",
+      "update(Le/e/a/ModernShorts$State;)V",
+      "watchRefresh(Landroid/view/View;)V"
+    ],
+    "overlap": [
+      "<init>()V",
+      "cooldown277(Le/e/a/ModernShorts$Home;)V",
+      "lambda$11(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "lambda$26(Landroid/app/Activity;Le/e/a/ModernShorts$State;Ljava/lang/String;Z)V",
+      "lambda$8(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Z)V",
+      "moveShortPreview(Le/e/a/ModernShorts$State;F)V",
+      "resetShortPreview(Le/e/a/ModernShorts$State;)V"
+    ],
+    "prior": [
+      "<init>()V",
+      "access$0(Landroid/content/Context;I)I",
+      "access$1()Ljava/util/WeakHashMap;",
+      "access$10(Le/e/a/ModernShorts$State;)V",
+      "access$2(Le/e/a/ModernShorts$Feed;)V",
+      "access$3(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;",
+      "access$4()Ljava/util/WeakHashMap;",
+      "access$5(Landroid/app/Activity;I)V",
+      "access$6()Ljava/util/WeakHashMap;",
+      "access$7(Landroid/content/Context;)Landroid/content/SharedPreferences;",
+      "access$8(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;",
+      "access$9(Ljava/lang/Exception;)V",
+      "active(Landroid/app/Activity;)Z",
+      "addMenuRow(Ljava/util/ArrayList;ZLjava/lang/String;Ljava/lang/String;Landroid/content/Intent;I)V",
+      "append(Landroid/content/Context;Le/e/a/ModernShorts$Feed;Ljava/util/ArrayList;)I",
+      "color(Landroid/content/Context;II)I",
+      "containsPreferenceKey(Landroid/preference/Preference;Ljava/lang/String;)Z",
+      "cooldown277(Le/e/a/ModernShorts$Home;)V",
+      "dp(Landroid/content/Context;I)I",
+      "find(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;",
+      "hasTitle(Ljava/lang/Object;Ljava/lang/String;)Z",
+      "isRefreshing(Landroid/view/View;)Z",
+      "lambda$10(Landroid/app/Activity;Le/e/a/ModernShorts$State;ILandroid/view/View;)V",
+      "lambda$11(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "lambda$13(Landroid/app/Activity;Le/e/a/ModernShorts$State;I)V",
+      "lambda$14(Landroid/app/Activity;Landroid/view/View;)V",
+      "lambda$16(Landroid/app/Activity;Landroid/view/View;)V",
+      "lambda$17(Landroid/app/Activity;Landroid/view/View;)V",
+      "lambda$19(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "lambda$21(Landroid/app/Activity;Landroid/view/View;)V",
+      "lambda$23(Landroid/app/AlertDialog;ILe/e/a/ModernShorts$State;Landroid/app/Activity;Landroid/view/View;)V",
+      "lambda$25(Landroid/app/AlertDialog;Landroid/view/View;)V",
+      "lambda$26(Landroid/app/Activity;Le/e/a/ModernShorts$State;Ljava/lang/String;Z)V",
+      "lambda$3(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/view/View;)V",
+      "lambda$5(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/view/View;)V",
+      "lambda$7(Landroid/app/Activity;Landroid/view/View;)V",
+      "lambda$8(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Z)V",
+      "log(Ljava/lang/Exception;)V",
+      "moveShortPreview(Le/e/a/ModernShorts$State;F)V",
+      "prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;",
+      "removeMovedMenuRows(Ljava/util/ArrayList;)V",
+      "resetShortPreview(Le/e/a/ModernShorts$State;)V",
+      "setRefreshing(Landroid/view/View;Z)V",
+      "thumbnail(Lorg/json/JSONObject;Lorg/json/JSONObject;)Ljava/lang/String;",
+      "tint(Landroid/content/Context;Landroid/widget/ProgressBar;)V"
+    ],
+    "prior_adopted": [
+      "retryHome(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V"
+    ],
+    "uncovered": [
+      "attach(Landroid/app/Activity;)V",
+      "bootstrap(Landroid/app/Activity;)Z",
+      "buildHome(Landroid/app/Activity;)Le/e/a/ModernShorts$Home;",
+      "completed(Ljava/lang/Object;)Z",
+      "fillVideo(Landroid/app/Activity;)V",
+      "install(Landroid/app/Activity;Le/e/a/ModernShorts$State;I)V",
+      "interactive(Landroid/view/View;FF)Z",
+      "lambda$20(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/widget/LinearLayout;)Z",
+      "lambda$22(Le/e/a/ModernShorts$State;Landroid/app/Activity;Landroid/view/View;)V",
+      "lambda$29(Le/e/a/NetworkTask;Ljava/lang/String;Ljava/lang/String;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;)V",
+      "lambda$30(Le/e/a/NetworkTask;Ljava/lang/String;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;)V",
+      "launch(Landroid/app/Activity;Le/e/a/ModernShorts$State;I)V",
+      "launchFrom(Landroid/app/Activity;Le/e/a/ModernShorts$Feed;I)V",
+      "normalPlayer(Landroid/app/Activity;)V",
+      "openVideos(Landroid/app/Activity;[Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;I)Z",
+      "openVideos(Landroid/app/Activity;[Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;IZZ)Z",
+      "register(Landroid/content/Context;)V",
+      "request(Le/e/a/ModernShorts$State;Ljava/lang/String;Le/e/a/ModernShorts$Result;)V",
+      "requestSearch(Le/e/a/ModernShorts$State;Ljava/lang/String;Le/e/a/ModernShorts$Result;)V",
+      "restoreLayout(Landroid/app/Activity;)V",
+      "settings(Landroid/preference/PreferenceActivity;)V",
+      "showList(Landroid/app/Activity;Le/e/a/ModernShorts$State;)V",
+      "step(Landroid/app/Activity;Le/e/a/ModernShorts$State;I)V",
+      "touch(Landroid/app/Activity;Landroid/view/MotionEvent;)Z"
+    ]
+  },
+  "methods": {
+    "<clinit>()V": {
+      "actual_method": "<clinit>()V",
+      "actual_sha256": "d68033b37e9f5a3411d5433b6d7e99f47f99266556e6620d2963e43fdf5e7dbf",
+      "exception_paths": 0,
+      "generated_sha256": "91923a2321c7dec3e3a408b0d81a8bf0d896647bac78084560296de0e5f56374",
+      "kind": "typed-ordered-effects",
+      "paths": 1
+    },
+    "<init>()V": {
+      "actual_method": "<init>()V",
+      "actual_sha256": "b480740664d81b440e9e0f41b86d73adac95aa171b64df96e84263b30ed2d448",
+      "exception_paths": 0,
+      "generated_sha256": "e8b98fa3a60a2df2313f5877c883184c8c5da081c87914de1af8e795ca5b9645",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "addMenu(Landroid/content/Context;Ljava/util/ArrayList;)V": {
+      "actual_method": "addMenu(Landroid/content/Context;Ljava/util/ArrayList;)V",
+      "actual_sha256": "c58f726c1a60a7e76c0dd23f56e5cc324828e930bade504cdbb4bd7768bb7ecf",
+      "exception_paths": 0,
+      "generated_sha256": "e264757a03a7e72b723678a305392f7628e8239a56ce86c12f1575c7bd5d0423",
+      "kind": "typed-ordered-effects",
+      "paths": 4
+    },
+    "button(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/Button;": {
+      "actual_method": "button(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/Button;",
+      "actual_sha256": "f3f0a9a51c8e1698c6e8e4c64a6b17f8f495b9f2dbbbb7d4056e1c69f23213b7",
+      "exception_paths": 0,
+      "generated_sha256": "0ed489fc6baff47ac74617fab65c1a403c4a349278aeb8c1c9f0b14ada93c983",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "cancelPrefetch277(Le/e/a/ModernShorts$State;)V": {
+      "actual_method": "cancelPrefetch277(Le/e/a/ModernShorts$State;)V",
+      "actual_sha256": "ab2fa5e10deecc41e086973441d4d1efc010771bd85e2f4991330d461d93aa34",
+      "exception_paths": 0,
+      "generated_sha256": "9fa9b14bf13fcf65ae3729ee79c8f7995b5f886f93112233f8a2e30031975d51",
+      "kind": "typed-ordered-effects",
+      "paths": 8
+    },
+    "cancelRequest(Le/e/a/ModernShorts$State;)V": {
+      "actual_method": "cancelRequest(Le/e/a/ModernShorts$State;)V",
+      "actual_sha256": "81b5abf52c4852b3bc9088c83584e3f3c7be3344bae03ad0ba7b17833904b558",
+      "exception_paths": 0,
+      "generated_sha256": "c9a41cff4d6dbc78d0e74371642ae9d8a7c0d2d33740b67ecbb482aef5cdf35a",
+      "kind": "typed-ordered-effects",
+      "paths": 2
+    },
+    "clearSearch(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V": {
+      "actual_method": "clearSearch(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "actual_sha256": "8e23c1437dd5e12e406d696f1548c2392b8fba700a9e14afde3ee7a3825c0c9d",
+      "exception_paths": 0,
+      "generated_sha256": "ff31cf36aa259092211d05e91afff30b57967d136130bfbdd4abe9da243fc16c",
+      "kind": "typed-ordered-effects",
+      "paths": 4
+    },
+    "complete(Le/e/a/ModernShorts$State;Le/e/a/NetworkTask;Le/e/a/ModernShorts$Result;Ljava/util/ArrayList;Ljava/lang/Exception;)V": {
+      "actual_method": "complete(Le/e/a/ModernShorts$State;Le/e/a/NetworkTask;Le/e/a/ModernShorts$Result;Ljava/util/ArrayList;Ljava/lang/Exception;)V",
+      "actual_sha256": "4bae5f8c830aabe80381e2eb270cefa69dfb7d852eeba3a892cc929cd4d82f35",
+      "exception_paths": 0,
+      "generated_sha256": "4a0a93f5ca18de73c0fad7ce52d5915d1e717139fd94e0471406b8b96653b27b",
+      "kind": "typed-ordered-effects",
+      "paths": 1
+    },
+    "cookie()Ljava/lang/String;": {
+      "actual_method": "cookie()Ljava/lang/String;",
+      "actual_sha256": "7f81cb709a36f4e1fca95c251240ed0337fe40068e3cba7ed3869b8eb682b465",
+      "exception_paths": 14,
+      "generated_sha256": "2caf3bf9a71d733155f4cbb955cf7f955be8572dc6a58c42350387b4bb292253",
+      "kind": "typed-ordered-effects",
+      "paths": 2
+    },
+    "cooldown277(Le/e/a/ModernShorts$Home;)V": {
+      "actual_method": "cooldown277(Le/e/a/ModernShorts$Home;)V",
+      "actual_sha256": "2660993f970099ddf76ea3c66e5c7538d8fba424d7fdcd07000f2ad0bf33208e",
+      "exception_paths": 0,
+      "generated_sha256": "2b3e8c2297e1518c369c5eae39409d703fa6e241df5fb0246d9f613a605ea9a1",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "extend(Landroid/app/Activity;Le/e/a/ModernShorts$State;Ljava/lang/String;Z)V": {
+      "actual_method": "extend(Landroid/app/Activity;Le/e/a/ModernShorts$State;Ljava/lang/String;Z)V",
+      "actual_sha256": "5b52429338f0dfbfdba57c32a4f07d45b473deff1848cdff8f24db0973755e92",
+      "exception_paths": 0,
+      "generated_sha256": "ad8591790f20f2468ead2450b6129981e93017421a43de7ee710a40b9f959b00",
+      "kind": "typed-ordered-effects",
+      "paths": 4
+    },
+    "fillInitialHome(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V": {
+      "actual_method": "fillInitialHome(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "actual_sha256": "feaf154db4961bf6b10a23d935adfcb23f7585db91f326fd367640ede57d19a9",
+      "exception_paths": 0,
+      "generated_sha256": "56caa15e7886cffea7372892bbc30f412bb85494182112ef989d58367966f449",
+      "kind": "typed-ordered-effects",
+      "paths": 3
+    },
+    "finishMenu(Landroid/content/Context;Ljava/util/ArrayList;)V": {
+      "actual_method": "finishMenu(Landroid/content/Context;Ljava/util/ArrayList;)V",
+      "actual_sha256": "b49b6134dba9a3435b9627c668a7fbe6ee9cf6ebaee8b855fbf8fe0adef89085",
+      "exception_paths": 0,
+      "generated_sha256": "8486ab4f74b0e252c3d024f6633fde65a2f84c2c81227093946be72fd790af53",
+      "kind": "typed-ordered-effects-with-cutpoints",
+      "paths": 9
+    },
+    "icon(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Landroid/widget/ImageButton;": {
+      "actual_method": "icon(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Landroid/widget/ImageButton;",
+      "actual_sha256": "4bd8f61c15123c5c5630e55b16fce6ed010fc667c6a097ba7b21edf50e13e910",
+      "exception_paths": 0,
+      "generated_sha256": "a20421329cda904d5dda4480c8ca50865311124e8b6bba449e9ac844a5b8792a",
+      "kind": "typed-ordered-effects",
+      "paths": 1
+    },
+    "lambda$0(ILandroid/app/Activity;)V": {
+      "actual_method": "lambda$31(ILandroid/app/Activity;)V",
+      "actual_sha256": "528434fde36f89dd81e8072658967431474ef51339fd76a2d0b2f51b359dfe44",
+      "exception_paths": 0,
+      "generated_sha256": "5edc4f75dd3f24a277647658a99e51cfc6a5258b896a343bcf343105c44f7178",
+      "kind": "typed-ordered-effects",
+      "paths": 3
+    },
+    "lambda$1(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;)V": {
+      "actual_method": "lambda$2(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;)V",
+      "actual_sha256": "50430dd418a3744b309aa62c24a084d24329bb2d3bcff5796dc679d0e01db5a1",
+      "exception_paths": 0,
+      "generated_sha256": "f8730691b0082a0265cff899ff02826448ad7be74d7a61fa77bd9d6983c3b0e1",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "lambda$10(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V": {
+      "actual_method": "lambda$11(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "actual_sha256": "a5dd484c1f5d9ae161e7acec47af3d291b755f33cc1ca2f49fe9da5db4017b86",
+      "exception_paths": 0,
+      "generated_sha256": "8ba33a8d7213a0b1b069d288d30dfd6de5c17cbd92d4a28df5890791c521c7a4",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "lambda$11(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;Ljava/util/ArrayList;Ljava/lang/Exception;)V": {
+      "actual_method": "lambda$12(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;Ljava/util/ArrayList;Ljava/lang/Exception;)V",
+      "actual_sha256": "d1e33ed91fe81e0b0487ad263fe04d51b7cdfb371b2de7309ceaa058435dae86",
+      "exception_paths": 0,
+      "generated_sha256": "99f7b9ee0dfb6cedffd966e8057fd0cba9fb68fc0f065cd4f5add092d98f2ff3",
+      "kind": "typed-ordered-effects",
+      "paths": 17
+    },
+    "lambda$12(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V": {
+      "actual_method": "lambda$15(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "actual_sha256": "a03844ab46bba65a0cf0a547b538c67efa3ee9399521b09c76f52b0f5f3188cb",
+      "exception_paths": 0,
+      "generated_sha256": "e662a1958b21b6d8d20655690cabb107346d2622be8c0a39d8238f1fb05a755f",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "lambda$13(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V": {
+      "actual_method": "lambda$18(Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "actual_sha256": "da1e79e7d3a33f6986bae6dae8d7800680b2cd3a0893f28c500798919ee245fb",
+      "exception_paths": 0,
+      "generated_sha256": "d0711ea46caf21b9ef110ec93fb72d92222c8c28ed452ea78ff73e8f265faae0",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "lambda$14(Landroid/app/AlertDialog;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V": {
+      "actual_method": "lambda$24(Landroid/app/AlertDialog;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "actual_sha256": "22c7f794caa5186db8060e728b0d0b3d5a7c3c736e0e55f9d1f4b00ee19191cd",
+      "exception_paths": 0,
+      "generated_sha256": "8ed2db47aab82b3b8b0f226bc5fd7ec53b948a1f0849b5b39ba4ce7983a83fb9",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "lambda$15([J[ILandroid/preference/PreferenceActivity;Landroid/preference/Preference;)Z": {
+      "actual_method": "lambda$0([J[ILandroid/preference/PreferenceActivity;Landroid/preference/Preference;)Z",
+      "actual_sha256": "ef000a226fd219e8c578e1060a5c534fbff7bc800cf90284cc2e53c4129801fa",
+      "exception_paths": 0,
+      "generated_sha256": "b2b35b8b4013e4504e6c39080b305dbc1bae67c3a2178ca7a89ca9bb0ef59579",
+      "kind": "typed-ordered-effects",
+      "paths": 4
+    },
+    "lambda$16(Landroid/preference/PreferenceActivity;Landroid/preference/Preference;)Z": {
+      "actual_method": "lambda$1(Landroid/preference/PreferenceActivity;Landroid/preference/Preference;)Z",
+      "actual_sha256": "99ca59e3043ebd070577626a5e3dc2aa5f978040f6e4f8337fafa5e45966701f",
+      "exception_paths": 8,
+      "generated_sha256": "23afe8d670353f183bdf80fefb55a490bfc487e916eb1afd297a3bcb989617ae",
+      "kind": "typed-ordered-effects",
+      "paths": 1
+    },
+    "lambda$2(Le/e/a/ModernShorts$Home;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V": {
+      "actual_method": "lambda$4(Le/e/a/ModernShorts$Home;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/View;)V",
+      "actual_sha256": "a3182acdb82b646e10958d44d36d517c6207d985ea56e44d1f1fa103136fdfd0",
+      "exception_paths": 0,
+      "generated_sha256": "c1f185c5f640cc29c5c27a647ea681d9a47c45ffa232685e698cc929e762c43e",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "lambda$3(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z": {
+      "actual_method": "lambda$6(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z",
+      "actual_sha256": "c9d055809f757d9c34359597d61bb613f9018b75f5411eaec43ceb2294c63311",
+      "exception_paths": 0,
+      "generated_sha256": "91b0f1169c60ca40f32a430c51d1d3365f56b9b64ce1d1d242a1c66e38a3c8ac",
+      "kind": "typed-ordered-effects",
+      "paths": 3
+    },
+    "lambda$4(Le/e/a/NetworkTask;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;Ljava/util/ArrayList;Ljava/lang/Exception;)V": {
+      "actual_method": "lambda$28(Le/e/a/NetworkTask;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Result;Ljava/util/ArrayList;Ljava/lang/Exception;)V",
+      "actual_sha256": "e094a60afcf4c95cc387781a561f6b8829c7494d498cf76577784b5e73ed8fe5",
+      "exception_paths": 0,
+      "generated_sha256": "024921afc16c7db0f9fc42355d3e087f35b14f3252d3d651296079d2cda94b5c",
+      "kind": "typed-ordered-effects",
+      "paths": 5
+    },
+    "lambda$5(Landroid/app/Activity;Le/e/a/ModernShorts$State;Ljava/lang/String;Z)V": {
+      "actual_method": "lambda$26(Landroid/app/Activity;Le/e/a/ModernShorts$State;Ljava/lang/String;Z)V",
+      "actual_sha256": "d968aabf5c13762701980c7ef67ff628d89869829db0c8cd2c481d4495417ef7",
+      "exception_paths": 0,
+      "generated_sha256": "8f1f3d1de681cf97dd7682ab782e9d724461d63aa7384a5886def0dcc58edfb7",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "lambda$6(Le/e/a/ModernShorts$State;Landroid/app/Activity;ZLjava/util/ArrayList;Ljava/lang/Exception;)V": {
+      "actual_method": "lambda$27(Le/e/a/ModernShorts$State;Landroid/app/Activity;ZLjava/util/ArrayList;Ljava/lang/Exception;)V",
+      "actual_sha256": "fe4a132bf9d9cfc4b23c4025f55d753fb8a516ed144cd9ca1855a25a60efcfcf",
+      "exception_paths": 0,
+      "generated_sha256": "99cc9e7224c3af51c1ff9e0ae4fbff5a2487e2eb212c0018882cd6371a43d1e4",
+      "kind": "typed-ordered-effects",
+      "paths": 14
+    },
+    "lambda$7(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Z)V": {
+      "actual_method": "lambda$8(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Z)V",
+      "actual_sha256": "f6c80fe08f2e23b705036811e748933a468ab04286440cbbc48ad337e3a6a1c6",
+      "exception_paths": 0,
+      "generated_sha256": "de5bbe9744ef9b78130ba2dcbe75f1d6b66006aebfa95c6dc89124b4e2410841",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "lambda$8(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;ZLjava/util/ArrayList;Ljava/lang/Exception;)V": {
+      "actual_method": "lambda$9(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;ZLjava/util/ArrayList;Ljava/lang/Exception;)V",
+      "actual_sha256": "7ee121a034bf79ca3df5869b0a701140e02845780d30ccd350e4a6bc86d33baf",
+      "exception_paths": 0,
+      "generated_sha256": "b3e724296f4c808b81c6f0d0de76afe130f60bc27a410e9565122ecab0ee0e36",
+      "kind": "typed-ordered-effects",
+      "paths": 9
+    },
+    "lambda$9(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;Ljava/util/ArrayList;Ljava/lang/Exception;)V": {
+      "actual_method": "lambda$12(Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ModernShorts$Home;Ljava/util/ArrayList;Ljava/lang/Exception;)V",
+      "actual_sha256": "d1e33ed91fe81e0b0487ad263fe04d51b7cdfb371b2de7309ceaa058435dae86",
+      "exception_paths": 0,
+      "generated_sha256": "812b283df69dc50b4983136e1ab81334c4d8a8ae9c2b609b52d4c61d7bb989b7",
+      "kind": "typed-ordered-effects",
+      "paths": 17
+    },
+    "liftController(Landroid/app/Activity;)V": {
+      "actual_method": "liftController(Landroid/app/Activity;)V",
+      "actual_sha256": "1233f703a6bf5fab01ddcdcd7f8e5eb724c77e4007d0663ea8ee9711ec1a5074",
+      "exception_paths": 0,
+      "generated_sha256": "b70d86feff14016babdf230506e6f8b50d879f382f708fe579a9c1dfce8e8a8d",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "loadFeed(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Z)V": {
+      "actual_method": "loadFeed(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Z)V",
+      "actual_sha256": "ef05ee205d0f7dad457607277f2bce7e46ad83ae4f177a402c05a775a8c35538",
+      "exception_paths": 0,
+      "generated_sha256": "a2204559812dbdeb6bc2d3cce96d201f12bba9bd7087fd3d28e3eda5a089675b",
+      "kind": "typed-ordered-effects",
+      "paths": 3
+    },
+    "loadMoreHome(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V": {
+      "actual_method": "loadMoreHome(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "actual_sha256": "aaeaeceaed66921b340f540bd15a3f92e7a6cb03b42af41d294010f2637dbaed",
+      "exception_paths": 0,
+      "generated_sha256": "20829090d4ac4c46ca8f381621288bec13a416e8fe800c9e00df3a517706b146",
+      "kind": "typed-ordered-effects",
+      "paths": 11
+    },
+    "loadThumbnail(Ljava/lang/String;Landroid/widget/ImageView;Landroid/widget/TextView;)V": {
+      "actual_method": "loadThumbnail(Ljava/lang/String;Landroid/widget/ImageView;Landroid/widget/TextView;)V",
+      "actual_sha256": "7826a2c6b86ce6cda02ae4e6ad5c8e062b7760899294d30cd4f9942f333b7d10",
+      "exception_paths": 0,
+      "generated_sha256": "3ab34950edd5f70725dc553566f4830b9af9fb412373bb831aa7279eaba4f69c",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "monitorRefresh(Landroid/app/Activity;I)V": {
+      "actual_method": "monitorRefresh(Landroid/app/Activity;I)V",
+      "actual_sha256": "51b2a45c404be985af16f39a69990acb8a142d7de0ac32b284b5a61ed00bdc22",
+      "exception_paths": 0,
+      "generated_sha256": "5ec580aaba25bb9835e5f8153fbc7896c8350bfad4bfaf72af785eb454a48113",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "moveShortPreview(Le/e/a/ModernShorts$State;F)V": {
+      "actual_method": "moveShortPreview(Le/e/a/ModernShorts$State;F)V",
+      "actual_sha256": "028a72db26f6174936c11c999e5a71a17383ab9f0781b00264432ca0c5a943f8",
+      "exception_paths": 0,
+      "generated_sha256": "88d39359297796c8329b6003069ec24d9592663d8064bd7943067d23acc07a8c",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "player(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;": {
+      "actual_method": "player(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;",
+      "actual_sha256": "c10754dc629487412649eaa4a0980d1e87a539d9adf8c620333d0d66b5dab6af",
+      "exception_paths": 0,
+      "generated_sha256": "c4cadc2c00bde4413c2f5fb719295b8e0269d6a7980d6a52c96bdbce1e9d3f8b",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "remember(Le/e/a/ModernShorts$Feed;)V": {
+      "actual_method": "remember(Le/e/a/ModernShorts$Feed;)V",
+      "actual_sha256": "ad2751c40cedc24b3d2b44b9051b48f80d19a6a2b62fac33080891b8159fd476",
+      "exception_paths": 0,
+      "generated_sha256": "4b27cf897d93bcf7d2b3d983c5b1c4de21815d10dcdaa7ce336f2c015f884ba5",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "renderHome(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V": {
+      "actual_method": "renderHome(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "actual_sha256": "14e0bb120ebc2f537a3e76e6387ca89c928354fb495159291a25af087591703e",
+      "exception_paths": 0,
+      "generated_sha256": "5bb1c0c0fb268b52429b8332a653530cd1bbff49d43b11f3f617208d82f1c1fc",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "resetShortPreview(Le/e/a/ModernShorts$State;)V": {
+      "actual_method": "resetShortPreview(Le/e/a/ModernShorts$State;)V",
+      "actual_sha256": "2bd0e236094c8c0a0fe5810f427d6b41c8c4b0818bf350e87117052e554226ac",
+      "exception_paths": 0,
+      "generated_sha256": "813ccd64c3fe5bde54c496b14340c7515d284ca8df7df760fc68e7d26c80ef4e",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "scopeHome277(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)Z": {
+      "actual_method": "scopeHome277(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)Z",
+      "actual_sha256": "9f61bcc79e49832a3faa36c01ce43697ea87fa96544e759e018e8a099deb05dd",
+      "exception_paths": 0,
+      "generated_sha256": "2ab83d5940385ce33e3588469ba257369c7da84d51ca20147a4200ff6c33a340",
+      "kind": "typed-ordered-effects",
+      "paths": 3
+    },
+    "search(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V": {
+      "actual_method": "search(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V",
+      "actual_sha256": "8b5534e7fa61e5ebf8ae248e896f9f1b22eb91a4dc10fd9891c70920f91d8752",
+      "exception_paths": 0,
+      "generated_sha256": "f1746f50036262af1c5d8abd68de5a40165bc04d2fad67462f2dcc762ff908ca",
+      "kind": "typed-ordered-effects",
+      "paths": 4
+    },
+    "slideShort(Landroid/app/Activity;I)V": {
+      "actual_method": "slideShort(Landroid/app/Activity;I)V",
+      "actual_sha256": "29ba95e041f5e90bb8b41c5814c926b37e12bde21cdec6bda190d06a4390b7d2",
+      "exception_paths": 0,
+      "generated_sha256": "a4a66eb4bc1be3022924afb9815585887d2f3198956eb319a1dd3a6716f6dc3f",
+      "kind": "typed-ordered-effects",
+      "paths": 2
+    },
+    "update(Le/e/a/ModernShorts$State;)V": {
+      "actual_method": "update(Le/e/a/ModernShorts$State;)V",
+      "actual_sha256": "12ad7f94fdcc0c50ba74c394ac34c63555d667c921d395518e5d10f394ed16ed",
+      "exception_paths": 0,
+      "generated_sha256": "e926f7d8e8059133e29aaf3922227b061f45ef2910e12ad9738b2fc08af1130d",
+      "kind": "exact-executable",
+      "paths": 0
+    },
+    "watchRefresh(Landroid/view/View;)V": {
+      "actual_method": "watchRefresh(Landroid/view/View;)V",
+      "actual_sha256": "f0f02496c55d9f56ddf6681f5de1f50919defca24703def9f4314579bd1fe291",
+      "exception_paths": 0,
+      "generated_sha256": "c949ed55b4b8b1859a13cac40daee9b1ec782220065d2a069e96759f116cf7d3",
+      "kind": "typed-ordered-effects-with-cutpoints",
+      "paths": 8
+    }
+  },
+  "prior_bridges": {
+    "cooldown277(Le/e/a/ModernShorts$Home;)V": {
+      "after": "2660993f970099ddf76ea3c66e5c7538d8fba424d7fdcd07000f2ad0bf33208e",
+      "before": "6bd17dcb8450d6e0fbd4c124d35fb9f78a3e723c69f0c24f9436d7c5aa9864de",
+      "path": "porting/revisions/v2.7.3-dev.7/shorts-view-logic.json",
+      "sha256": "187bcc5cd56e2601b517f99ebddd309321f20702d2c8cda40218425ee87be170"
+    },
+    "moveShortPreview(Le/e/a/ModernShorts$State;F)V": {
+      "after": "028a72db26f6174936c11c999e5a71a17383ab9f0781b00264432ca0c5a943f8",
+      "before": "67b305e6406d4f94a64ca03a56fdb72f8bdc7de05bb034fea2ef34b44c54528e",
+      "path": "porting/revisions/v2.7.3-dev.6/shorts-flow.json",
+      "sha256": "653e06c1dfb8cdde814819d38dc148c5ea00b0b436d287b6512706f17bbc1758"
+    },
+    "resetShortPreview(Le/e/a/ModernShorts$State;)V": {
+      "after": "2bd0e236094c8c0a0fe5810f427d6b41c8c4b0818bf350e87117052e554226ac",
+      "before": "b6ac3c6d38d32391ff1b1cc76ced390178d1447db09d54572dfc420d5443b03b",
+      "path": "porting/revisions/v2.7.3-dev.6/shorts-flow.json",
+      "sha256": "653e06c1dfb8cdde814819d38dc148c5ea00b0b436d287b6512706f17bbc1758"
+    }
+  },
+  "prior_inventory_sha256": "e2a002cef4ba34124c5f3b5bfc0c2a3778464f61b0e6fd162416b621ceb40c2f",
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/fragments/batch11-modern/java/e/e/a/ModernShorts.java",
+    "sha256": "83d06cca006593a643e49da8d6b9ed8d16de71c40bc5b01424118bc93a1dfb79"
+  },
+  "version": "2.7.3-dev.108"
+}

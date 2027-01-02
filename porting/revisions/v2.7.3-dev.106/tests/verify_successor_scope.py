@@ -25,12 +25,14 @@ def main(parent,candidate,cache,helper,material,native,*,candidate_lock=None):
     if candidate_lock is not None:
         # Explicit successor is version-only. Every old source/binary scope
         # continues to be checked against the same prior contracts.
-        successor_path=REV/'v2.7.3-dev.107/candidate.json'
-        need(Path(candidate_lock).resolve()==successor_path,'unreviewed scope successor')
-        next_pin=json.loads(successor_path.read_text())
+        allowed=[REV/f'v2.7.3-dev.{v}'/'candidate.json' for v in (107,108)]
+        successor_path=Path(candidate_lock).resolve()
+        need(successor_path in allowed,'unreviewed scope successor')
         t='Le/e/a/PatchVersion237;'
-        need(set(next_pin['owners'])=={t} and next_pin['owners'][t]['before']==pin['owners'][t]['after'],'nonversion successor scope')
-        pin=next_pin
+        for path in allowed[:allowed.index(successor_path)+1]:
+            next_pin=json.loads(path.read_text())
+            need(set(next_pin['owners'])=={t} and next_pin['owners'][t]['before']==pin['owners'][t]['after'],'nonversion successor scope')
+            pin=next_pin
     need(sha(candidate)==pin['mpp'],'actual successor candidate identity')
     need(sha(REV/'v2.7.3-dev.102/java/e/e/a/PlaybackTabReturn.java')==lock['source_sha256'],'authoritative playback Java drift')
     for key,root in (('helper',helper),('native',native)):

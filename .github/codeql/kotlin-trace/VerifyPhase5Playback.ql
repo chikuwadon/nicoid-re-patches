@@ -8,7 +8,9 @@ where
     path = "porting/revisions/v2.0.0-dev.1/java/e/e/a/NormalVideoInsets.java" or
     path.matches("porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/%.java") or
     path = "porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/QueueSession265.java" or
-    path = "porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/PlaybackPresentation.java"
+    path = "porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/PlaybackPresentation.java" or
+    path = "porting/source-ownership/fragments/phase5-batch3-playback/java/e/e/a/PlaybackTransfer221.java" or
+    path = "porting/source-ownership/fragments/phase5-batch3-playback/java/e/e/a/PopupReturn244.java"
   ) and
   (
     exists(Callable c |

@@ -1,0 +1,77 @@
+"""Actual current source extraction, one merged Selection and one merged Shorts source."""
+import sys,os,json,hashlib
+from pathlib import Path
+from compose import ROOT,REV,VERSION,module,owners,run,prior106,prior107,modern_proof,need,HERE,phase5_owners,new_owners
+def main(work,android,history,cache,javac):
+    approved,surface,catalog=owners()
+    inherited,seq,stages,oldseq,prior_novel,life,cards,header,allseq,novel=approved
+    trace=module('integrated_current_trace106',REV/'v2.7.3-dev.102/trace_current.py')
+    trace.main(work,android,history,cache,javac,successor={'version':VERSION,'owners':(inherited,allseq,novel),
+               'combined_shorts_trace':True,'combined_selection_trace':True,'catalog_entry_abi':True,'current_surface_trace':True,'combined_catalog_trace':True})
+    area=work/'related-glass';area.mkdir()
+    sys.path.insert(0,str(REV/'v2.7.3-dev.104'))
+    from glass_fix import compile
+    compile(cache,area,run,javac=javac)
+    abi=work/'mixed/compiler-only.jar'
+    surface.compile(abi,cache,work/'surface-current-full',run,javac=javac)
+    life_area=work/'modern-lifecycle';life_area.mkdir()
+    life.compile(abi,cache,life_area,run,javac=javac)
+    programs={l.owner:work/'runtime-leaves'/str(i)/'program' for i,l in enumerate(allseq.stages)}
+    header.compile(abi,cache,work/'selection-current-full',run,programs['Le/e/a/SelectionLogic280;'],javac=javac)
+    catalog.trace_compile(abi,cache,work/'catalog-current',run,{k:programs[k] for k in catalog.support},javac)
+    combined_compile=module('current_shorts_trace107',REV/'v2.7.3-dev.107/shorts_trace_input.py').compile
+    support={k:programs[k] for k in ('Le/e/a/ListLayout279;','Le/e/a/ShortsFlow276;','Le/e/a/ShortsList278;','Le/e/a/ShortsMetadata281;')}
+    combined_compile(ROOT,abi,cache,work/'shorts-current-ui',run,support,javac)
+    modern=modern_proof()
+    prior109=REV/'v2.7.3-dev.109'
+    trace_input=module('modern_complete_trace_input',prior109/'modern_trace_input.py')
+    spec,derived=trace_input.contract(ROOT)
+    need(spec['original_sha256']==modern.data['source']['sha256'] and set(spec['classes'])==set(modern.data['classes']) and len(spec['lambda_positions'])==35,'current full Modern trace source ownership')
+    source=ROOT/spec['source'];source.parent.mkdir(parents=True,exist_ok=True)
+    need(not source.exists() or source.read_bytes()==derived,'stale projected trace source')
+    source.write_bytes(derived)
+    trace_input.verify_ast(source,spec)
+    run(sys.executable,"-B",prior109/"test_modern_complete_trace.py",ROOT/spec["original_source"],source,prior109/"modern-complete-trace.json")
+    ci=module('complete_modern_trace_parent',ROOT/'porting/patcher-compat/ci/current_build.py')
+    contract,_,_=ci.load(ROOT);parent=ci.fetch(cache,contract['public_parent'])
+    from compose import previous
+    net=modern.network(parent,cache,work/'modern-network-abi',run,previous.prior.ensure(cache,full=False))
+    player=work/'ui-0/program'
+    support=[life_area/'program',net,programs['Le/e/a/RuntimeLogic274;'],programs['Le/e/a/ShortsLogic275;'],programs['Le/e/a/ShortsFlow276;'],programs['Le/e/a/ShortsViewLogic277;'],programs['Le/e/a/ShortsList278;'],player,programs['Le/e/a/ListLayout279;'],programs['Le/e/a/ModernShortsLogic279;'],programs['Le/e/a/ModernShortsMenu280;'],programs['Le/e/a/ShortsMetadata281;']]
+    need((player/'e/e/a/ShortsPlayer276.class').is_file() and all(p.is_dir() for p in support),'actual prior helper classes for current Modern trace')
+    out=work/'modern-current-projection';out.mkdir()
+    run(javac,'-source','8','-target','8','-g:lines,source','-encoding','UTF-8','-proc:none','-cp',
+        os.pathsep.join(map(str,[*support,abi,cache/'deps/api28.jar'])),'-d',out,source)
+    need({p.relative_to(out).as_posix() for p in out.rglob('*.class')}==set(spec['classes']),'actual current ModernShorts trace class inventory')
+    print('PASS exact reversible complete ModernShorts trace aliases with original ABI wrappers, actual 6 classes',flush=True)
+    print('PASS actual full SelectionD4/Header and current Shorts source trace, catalog/index/metadata helpers',flush=True)
+    from compose import prior110
+    playback,_,_=prior110.phase5_owners()
+    data=next(g for g in playback.data['groups'] if g['id']=='data')
+    base=work/'phase5-playback-current';base.mkdir();sdk=playback.sdk_abi(cache,base/'sdk-abi',run)
+    omit={'SessionOrder265','QueueSession265','PlaybackPresentation','PlaybackTransfer221','PopupReturn244'}
+    sources=[ROOT/x for x in data['sources'] if Path(x).stem not in omit]
+    out=base/'data';out.mkdir()
+    run(javac,'-source','8','-target','8','-g:lines,source','-encoding','UTF-8','-proc:none','-cp',os.pathsep.join(map(str,[abi,cache/'deps/api28.jar'])),'-d',out,*sources)
+    expected={x for x in data['classes'] if Path(x).stem.split('$',1)[0] not in omit}
+    need({p.relative_to(out).as_posix() for p in out.rglob('*.class')}==expected,'actual retained data trace scope')
+    out=base/'insets';out.mkdir();g=next(g for g in playback.data['groups'] if g['id']=='insets')
+    run(javac,'-source','8','-target','8','-g:lines,source','-encoding','UTF-8','-proc:none','-cp',os.pathsep.join(map(str,[sdk,abi,cache/'deps/api28.jar'])),'-d',out,ROOT/g['sources'][0])
+    need({p.relative_to(out).as_posix() for p in out.rglob('*.class')}==set(g['classes']),'actual normal inset trace scope')
+    ui,comment,video=phase5_owners()
+    oldrev=REV/'v2.7.3-dev.111'
+    verify_ui_ast=module('prior_ui_ast111',oldrev/'phase5_ui_trace.py').verify
+    verify_ui_ast(ROOT,oldrev/'phase5-ui-ownership.json')
+    media3=work/'accepted/current-abi/media3-compiler-only.jar';need(media3.is_file(),'reuse exact verified Media3 trace ABI')
+    ui.compile_trace(abi,cache,work/'phase5-ui-current',run,javac,support=[media3])
+    comment.compile_trace(abi,cache,work/'phase5-comment-current',run,javac)
+    own,mini,vd=new_owners()
+    from playback_current_trace import verify as verify_current_ast
+    verify_current_ast(ROOT,HERE/'playback-current.json')
+    cp=previous.prior.ensure(cache,full=False)
+    own.compile_trace(parent,abi,cache,work/'phase5-state-current',run,cp,javac,[work/'playback/program',work/'playback/compiler-only.jar',media3])
+    mini.compile_trace(abi,cache,work/'phase5-mini-current',run,javac)
+    net=vd.network(parent,cache,work/'video-details-network-abi',run,cp)
+    module('actual_phase5_complete_video_trace',HERE/'video_details_complete_trace.py').compile(ROOT,HERE/'video-details-complete.json',abi,cache,work/'phase5-video-details-complete',run,javac,net)
+    print('PASS actual current Phase5 state, Mini/Direct and complete VideoDetails source extraction; predecessor actual Java coverage retained',flush=True)
+if __name__=='__main__':main(*map(Path,sys.argv[1:]))

@@ -25,7 +25,7 @@ def main(parent,candidate,cache,helper,material,native,*,candidate_lock=None):
     if candidate_lock is not None:
         # Explicit successor is version-only. Every old source/binary scope
         # continues to be checked against the same prior contracts.
-        allowed=[REV/f'v2.7.3-dev.{v}'/'candidate.json' for v in (107,108,109,110,111)]
+        allowed=[REV/f'v2.7.3-dev.{v}'/'candidate.json' for v in (107,108,109,110,111,112)]
         successor_path=Path(candidate_lock).resolve()
         need(successor_path in allowed,'unreviewed scope successor')
         t='Le/e/a/PatchVersion237;'

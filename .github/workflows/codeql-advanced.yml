@@ -120,7 +120,7 @@ jobs:
           python3 -B .github/scripts/trace-cumulative-sources.py "$RUNNER_TEMP/dev265-codeql" "$android" "$RUNNER_TEMP/private-codeql-tools" "$JAVA_HOME_21_X64/bin/javac" "$owner"
       - name: Trace isolated playback-tab Java helper
         if: github.ref == 'refs/heads/fix/playback-tab-return'
-        run: python3 -B porting/revisions/v2.7.3-dev.101/reproduce_ui.py "$RUNNER_TEMP/playback-trace-cache" "$RUNNER_TEMP/playback-trace" --javac "$JAVA_HOME_21_X64/bin/javac"
+        run: python3 -B porting/revisions/v2.7.3-dev.102/reproduce_ui.py "$RUNNER_TEMP/playback-trace-cache" "$RUNNER_TEMP/playback-trace" --javac "$JAVA_HOME_21_X64/bin/javac"
       - name: Verify XXE and URL denial-of-service security regressions
         shell: bash
         run: |

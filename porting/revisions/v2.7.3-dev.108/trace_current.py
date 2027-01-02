@@ -23,15 +23,20 @@ def main(work,android,history,cache,javac):
     support={k:programs[k] for k in ('Le/e/a/ListLayout279;','Le/e/a/ShortsFlow276;','Le/e/a/ShortsList278;','Le/e/a/ShortsMetadata281;')}
     combined_compile(ROOT,abi,cache,work/'shorts-current-ui',run,support,javac)
     modern=modern_proof()
-    spec=json.loads((HERE/'modern-projection-trace.json').read_text())
-    need(spec['sha256']==modern.data['source']['sha256'] and spec['source']==modern.data['source']['path'] and set(spec['classes'])==set(modern.data['classes']) and len(spec['lambda_positions'])==17,'modern trace ownership')
+    run(sys.executable,'-B',HERE/'tests/test_trace_projection.py')
+    trace_input=module('modern_current_trace_input',HERE/'modern_trace_input.py')
+    spec,derived=trace_input.contract(ROOT)
+    need(spec['original_sha256']==modern.data['source']['sha256'] and set(spec['classes'])==set(modern.data['classes']) and len(spec['lambda_positions'])==17,'modern trace ownership')
+    source=ROOT/spec['source'];source.parent.mkdir(parents=True,exist_ok=True)
+    need(not source.exists() or source.read_bytes()==derived,'stale projected trace source')
+    source.write_bytes(derived)
     player=work/'ui-0/program'
     support=[programs['Le/e/a/ShortsViewLogic277;'],programs['Le/e/a/ShortsFlow276;'],player]
     need((player/'e/e/a/ShortsPlayer276.class').is_file() and all(p.is_dir() for p in support),'actual modern trace helper classes')
     out=work/'modern-current-projection';out.mkdir()
     run(javac,'-source','8','-target','8','-g:lines,source','-encoding','UTF-8','-proc:none','-cp',
-        os.pathsep.join(map(str,[*support,abi,cache/'deps/api28.jar'])),'-d',out,modern.source)
+        os.pathsep.join(map(str,[*support,abi,cache/'deps/api28.jar'])),'-d',out,source)
     need({p.relative_to(out).as_posix() for p in out.rglob('*.class')}==set(spec['classes']),'actual current ModernShorts class inventory')
-    print('PASS actual selected ModernShorts source trace, compile-only nested shells excluded from ownership counts',flush=True)
+    print('PASS exact reversible current ModernShorts trace aliases with original ABI wrappers, actual 6 classes',flush=True)
     print('PASS actual full SelectionD4/Header and current Shorts source trace, catalog/index/metadata helpers',flush=True)
 if __name__=='__main__':main(*map(Path,sys.argv[1:]))

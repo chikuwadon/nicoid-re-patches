@@ -10,7 +10,7 @@ where
     // callable. Prove an executable statement from the current, pinned source
     // and its actual enclosing callable instead; do not accept old-source
     // locations or merely archived source text as a missing current method.
-    p = "porting/source-ownership/fragments/batch11-modern/java/e/e/a/ModernShorts.java" and
+    p = "porting/revisions/v2.7.3-dev.108/trace-java/e/e/a/ModernShorts.java" and
     exists(Stmt bodyStatement |
       bodyStatement.getFile().getRelativePath() = p and
       bodyStatement.getEnclosingCallable() = c and
@@ -164,9 +164,9 @@ where
       (c.getName() = "reorder" or c.getName() = "commitCatalog" or c.getName() = "index") or
     p = "porting/source-ownership/java/e/e/a/ShortsMetadata281.java" and
       (c.getName() = "date" or c.getName() = "response") or
-    p = "porting/source-ownership/fragments/batch11-modern/java/e/e/a/ModernShorts.java" and
+    p = "porting/revisions/v2.7.3-dev.108/trace-java/e/e/a/ModernShorts.java" and
       c.getDeclaringType().getName() = "ModernShorts" and
-      (c instanceof Constructor or c.getName() = "addMenu" or c.getName() = "button" or c.getName() = "cancelPrefetch277" or c.getName() = "cancelRequest" or c.getName() = "clearSearch" or c.getName() = "complete" or c.getName() = "cookie" or c.getName() = "cooldown277" or c.getName() = "extend" or c.getName() = "fillInitialHome" or c.getName() = "finishMenu" or c.getName() = "icon" or c.getName() = "liftController" or c.getName() = "loadFeed" or c.getName() = "loadMoreHome" or c.getName() = "loadThumbnail" or c.getName() = "monitorRefresh" or c.getName() = "moveShortPreview" or c.getName() = "player" or c.getName() = "remember" or c.getName() = "renderHome" or c.getName() = "resetShortPreview" or c.getName() = "scopeHome277" or c.getName() = "search" or c.getName() = "slideShort" or c.getName() = "update" or c.getName() = "watchRefresh") or
+      (c instanceof Constructor or c.getName() = "nicoidTraceCurrentAddMenu" or c.getName() = "button" or c.getName() = "cancelPrefetch277" or c.getName() = "cancelRequest" or c.getName() = "clearSearch" or c.getName() = "complete" or c.getName() = "nicoidTraceCurrentCookie" or c.getName() = "cooldown277" or c.getName() = "extend" or c.getName() = "fillInitialHome" or c.getName() = "finishMenu" or c.getName() = "icon" or c.getName() = "liftController" or c.getName() = "loadFeed" or c.getName() = "loadMoreHome" or c.getName() = "loadThumbnail" or c.getName() = "monitorRefresh" or c.getName() = "moveShortPreview" or c.getName() = "player" or c.getName() = "remember" or c.getName() = "renderHome" or c.getName() = "resetShortPreview" or c.getName() = "scopeHome277" or c.getName() = "search" or c.getName() = "slideShort" or c.getName() = "update" or c.getName() = "watchRefresh") or
     p = "extensions/extension/src/main/java/e/e/a/ModernShorts.java" and c.getName() = "retryHome" or
     p = "porting/source-ownership/java/e/e/a/RelatedTabGlass280.java" and c.getName() = "visible" or
     p = "porting/revisions/v2.7.3-dev.102/java/e/e/a/PlaybackTabReturn.java" and

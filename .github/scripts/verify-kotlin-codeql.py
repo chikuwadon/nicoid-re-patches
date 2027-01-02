@@ -163,7 +163,8 @@ if batch9:
 if batch11:
     recipe11=ROOT/'porting/revisions/v2.7.3-dev.108'
     modern_doc=json.loads((recipe11/'modern-projection.json').read_text())
-    modern_path=modern_doc['source']['path'];ui_expected.add(modern_path);new_sources[modern_path]=modern_doc['source']['sha256']
+    modern_trace=json.loads((recipe11/'modern-projection-trace.json').read_text())
+    modern_path=modern_trace['source'];ui_expected.add(modern_path);new_sources[modern_path]=modern_trace['sha256']
 if integrated:ui_expected.add(playback_source)
 with tempfile.TemporaryDirectory() as temp:
     bqrs=Path(temp)/'proof.bqrs';rows=Path(temp)/'proof.csv'
@@ -188,7 +189,7 @@ with tempfile.TemporaryDirectory() as temp:
         if contract['source_owner']!=BATCH6:
             values={v for v in values if Path(v).name not in batch6_names}
         if not batch11:
-            values={v for v in values if '/batch11-catalog/' not in v and '/batch11-modern/' not in v}
+            values={v for v in values if '/batch11-catalog/' not in v and '/v2.7.3-dev.108/trace-java/' not in v}
         if not batch10:
             values={v for v in values if not ('/batch10/' in v or '/batch10-catalog/' in v or '/v2.7.3-dev.107/trace-java/' in v)}
         if not batch9:
@@ -292,6 +293,9 @@ with tempfile.TemporaryDirectory() as temp:
                     print('PASS actual complete SelectionD4 36/Header 9 callables, prior nested sources, retryHome and five new catalog/metadata leaves',flush=True)
             if batch11:
                 names={sig.split('(',1)[0] for sig in modern_doc['methods'] if not sig.startswith(('lambda$','<'))}
+                aliases={r['name']:r['alias'] for r in modern_trace['aliases']}
+                need(set(aliases)=={'addMenu','cookie'} and set(aliases)<=names,'exact trace alias method set')
+                names={aliases.get(n,n) for n in names}
                 seen={r[1] for r in results if r[0]==modern_path and r[2]=='ModernShorts'}
                 need(names<=seen and seen-names in ({'ModernShorts'},{'<init>'}),'actual selected ModernShorts declared callables '+str(sorted(seen)))
                 from verify_modern_projection_trace import verify as verify_modern_trace

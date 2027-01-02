@@ -11,7 +11,8 @@ BATCH4='2.7.3-dev.6'
 BATCH5='2.7.3-dev.7'
 BATCH6='2.7.3-dev.8'
 contract=json.loads((ROOT/'porting/current-build.json').read_text())
-batch12=contract['source_owner']=='2.7.3-dev.109'
+phase5=contract['source_owner']=='2.7.3-dev.110'
+batch12=contract['source_owner']=='2.7.3-dev.109' or phase5
 batch11=contract['source_owner']=='2.7.3-dev.108' or batch12
 batch10=contract['source_owner']=='2.7.3-dev.107' or batch11
 batch9=contract['source_owner']=='2.7.3-dev.106' or batch10
@@ -306,6 +307,16 @@ with tempfile.TemporaryDirectory() as temp:
                 from verify_modern_complete_trace import verify as verify_modern_complete_trace
                 verify_modern_complete_trace(ROOT,path,java[0],recipe12/'modern-complete-trace.json',recipe12/'modern-complete.json')
                 print('PASS current ModernShorts 108/108 method source provenance, 35 natural source lambdas, zero retained uncovered methods',flush=True)
+                if phase5:
+                    p5=ROOT/'porting/revisions/v2.7.3-dev.110'
+                    from verify_phase5_playback_trace import verify as verify_playback_trace
+                    from verify_video_details_trace import verify as verify_details_trace
+                    from verify_comment_phase5_trace import verify as verify_comment_trace
+                    verify_playback_trace(ROOT,path,java[0],p5/'playback-ownership.json')
+                    verify_details_trace(ROOT,path,java[0],p5/'video-details.json')
+                    verify_comment_trace(ROOT,path,java[0],p5/'comment-ownership.json')
+                    print('PASS actual Phase5 current source proof; 67 complete types, 268 selected methods; 147 focused types remain',flush=True)
+
             elif batch11:
                 names={sig.split('(',1)[0] for sig in modern_doc['methods'] if not sig.startswith(('lambda$','<'))}
                 aliases={r['name']:r['alias'] for r in modern_trace['aliases']}

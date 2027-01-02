@@ -1,0 +1,1136 @@
+{
+  "actual": {
+    "VideoDetails": "ff2b676a3e06a29d7de32ffa7e3437bfb30b3adb86865434887e852e7344155b",
+    "VideoDetails$$ExternalSyntheticLambda0": "546bd5e4ddb03ea059c78638360fb82dbd15c15427069c8bd644a45049d29d99",
+    "VideoDetails$$ExternalSyntheticLambda1": "b91ea98dc8b7841c8a63757003de511dfa62a625a59f000ea4c4a306df2e05ea",
+    "VideoDetails$$ExternalSyntheticLambda10": "00be631942838b657fa7ae3e2501ccc1b59fac979c8ccf1e424d4d4a98d69e38",
+    "VideoDetails$$ExternalSyntheticLambda11": "a6377d9b2bdb3572c1f24e2c0a8163a655c2bb25b4a1715c465277b22c1c7e4f",
+    "VideoDetails$$ExternalSyntheticLambda12": "a475af7345ab31455e05cf0678b624250174126aca817407bb99abcc225d8d21",
+    "VideoDetails$$ExternalSyntheticLambda13": "c01f1097110826cd56651b06e92c0bda98fa51c2ec1e88b1c4f0fc4f638c42c7",
+    "VideoDetails$$ExternalSyntheticLambda14": "3fc7e46ba8a491d57ea35e9ce12324ec517e48fb71fbaef31850f82bad3242a1",
+    "VideoDetails$$ExternalSyntheticLambda15": "46bc6d07337423a8db11d282f5184d111521e67bd283351a9f7e49d8bef9510b",
+    "VideoDetails$$ExternalSyntheticLambda16": "58b998d51bbc5adca35bdb960269531624b68a4f4aaa68589c43380e8e4097b3",
+    "VideoDetails$$ExternalSyntheticLambda17": "3ddc392ebcd0ff72ff805e91dbc93285a4f3e14a5eb7fa0a8775d37cc33bd6f3",
+    "VideoDetails$$ExternalSyntheticLambda18": "7bee162185ad15c17259607a3d5d2ecab75cc9ca2c6f6397d81bd1066c44252e",
+    "VideoDetails$$ExternalSyntheticLambda19": "5666c21d575ecfe2d691ecca32a28ee49c98ab872409276dc81fdeffbbd4f04c",
+    "VideoDetails$$ExternalSyntheticLambda2": "2114e460564e517863156cb291d71a6fa675dc6f0bad465a745410049ea712d9",
+    "VideoDetails$$ExternalSyntheticLambda20": "d444a5b21e23989aa0e6ee99188c416a7dbeaa2e839a2bca1cac63893a87f595",
+    "VideoDetails$$ExternalSyntheticLambda21": "b9e3204457b421c156993c644ad7a09dee7a989ac5a25cd626135a30747c4567",
+    "VideoDetails$$ExternalSyntheticLambda22": "6fa0e43c7eb2e8792c948dc4f6bd418dfbf06d69fbaa0dbf7685ef8d88d0db94",
+    "VideoDetails$$ExternalSyntheticLambda23": "93240a62d1cb0fa4543157b00a7801a21a98be575c844b3f056eefa305189ae9",
+    "VideoDetails$$ExternalSyntheticLambda24": "197447cc4832e56910612f339449a2051fffecebe37ad3a9bf1b508f60fb4bb5",
+    "VideoDetails$$ExternalSyntheticLambda25": "4f9f6bf84d17067ff35a8915f097a7c1f6e696c3640624ba4ed882a7cc69b5d9",
+    "VideoDetails$$ExternalSyntheticLambda26": "8f129e8a9ee5d5662212a632d49e83ace05384e2fea02dcf184056a2b62f8429",
+    "VideoDetails$$ExternalSyntheticLambda3": "a95c3834790e71d7f358fa535c8f85fbb858047d2bab0558f98b0ebab843247e",
+    "VideoDetails$$ExternalSyntheticLambda4": "083bc0288beb0434d126943acaa4efe4f4ac26c1c80f8533c9624d37442d274f",
+    "VideoDetails$$ExternalSyntheticLambda5": "425985b87ac2cd399f982816a15cf8e604f0d623069258feb8d6bb9042c831d2",
+    "VideoDetails$$ExternalSyntheticLambda6": "a7f07499b2443c9037833db29194bcd4f2b9939c0e4db452e1e4de9229147689",
+    "VideoDetails$$ExternalSyntheticLambda7": "e9b83f1445847001f287d962a26aa2a350678e5fddbba5c00c4b49927f92bfee",
+    "VideoDetails$$ExternalSyntheticLambda8": "7e1c7f99a4af00cd44dd1ac4891d26024b0ea2f3e1f94e7a8ad6604c3083aee2",
+    "VideoDetails$$ExternalSyntheticLambda9": "0fcf5e4debc965c466b12d9e3fc76c28734d1bfe2a87ec2e3ab47aa1ed3d269a",
+    "VideoDetails$1": "a61097ff480516242f041a3ad61f85f4f7cf41d28b27a1d9e5dfe7dab5aac84e",
+    "VideoDetails$2": "edfdbbae67b7c1b7fb8280177f52fe23e2bcfbbe1a6fa8688ddff58657912991",
+    "VideoDetails$3": "a1caa82099ace424bb42ba9100cce6dd79ac39acc69c8be6bd1ee5a206c865b7",
+    "VideoDetails$FollowIcon": "632ebfce3bc36d09345753391d82a2702bc625710416855204cf8aaa0ae24001",
+    "VideoDetails$LikeIcon": "d445e7d5de55a366f5bdc71a790995a57fd891e0e2ae6a423f262a6acc61f338",
+    "VideoDetails$SeriesPage": "22c8930994e25eef0ed319fd94fd69bd0a9add4e38af844e96e62c6af8173bb2",
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda0": "c3e7f7566d544b1e5ce6c7f354036886262518858552ed6113bea71a05a1c89a",
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda1": "3036a2fffbcd66a4c0f14f4eb2f9d391c63c76022841963e6888c3403ac2c125",
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda2": "6b9a97008c0c187d641bf0526b5d21ddf791da3f76f589d134ea527e761d60a0",
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda3": "0f719c58a7dce35767a0fe175d4561571e94e00517a499541f4a12e558a638ed",
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda4": "f6c43c1794796312e5194167ec86b03d37b410cfef6ba1f9392acba531015bcf",
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda5": "29a89db57e001fe19d2280a40164e4deeb6b8ef4c2f0e085555c5cd015852a8d",
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda6": "2097dfb70a32ff567e2a7e6a3324fe8415065029f8b4b4824583608ebda71ec4",
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda7": "a1c1a78104886f88080f9652dc4a0383fdc18e08ae80bf6f10d4473eb14818b0",
+    "VideoDetails$SeriesPage$1": "6a29b5f1e42ad5f0a970f8a21c0d5af4cedb5959821d3bc4c055c905f22c39da",
+    "VideoDetails$TagFlow": "34fa1ec50b38ba05f285e1656595966d8d7339e58bc7971164cd552978877102",
+    "VideoDetails$TreePage": "13d1020f64cb3bc4b6a5bf930d138a819d7376d5b28325158d8ae3e3d34a89ea",
+    "VideoDetails$TreePage$$ExternalSyntheticLambda0": "f88e65b8b9473fed5cd3d087de765c45a268974431f1002bfde6870b7602fbc7",
+    "VideoDetails$TreePage$$ExternalSyntheticLambda1": "567792650c2dd7dabf58c498ae8db0652ce5cb516b03badc45625a81a8da1a8b",
+    "VideoDetails$TreePage$$ExternalSyntheticLambda2": "f3661eb30eaef5858c4017fa1a6b4a564be916fe0fee01c485a44598d2edd839",
+    "VideoDetails$TreePage$$ExternalSyntheticLambda3": "4b21d14b82a57b9e5c0429f300ed8541bd6b477450316e82160b7f10ccb6c5c5",
+    "VideoDetails$TreePage$$ExternalSyntheticLambda4": "1205c5ead1fe92d2fe65f7b00ee0d629f5db7ce6ad6806cbaa5e81026dc12d62",
+    "VideoDetails$TreePage$1": "6269e2144c3ca3c7a6809b99b433837d6e203a407e018806bf2678798882e151"
+  },
+  "adapters": {
+    "VideoDetails$$ExternalSyntheticLambda0": {
+      "generated": "VideoDetails$0",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$0(Ljava/lang/String;Le/e/a/NetworkTask;Landroid/os/Bundle;Landroid/widget/LinearLayout;Landroid/view/View;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda1": {
+      "generated": "VideoDetails$4",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$16(Landroid/widget/LinearLayout;Lorg/json/JSONObject;Lorg/json/JSONObject;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda10": {
+      "generated": "VideoDetails$13",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$6(Le/e/a/NetworkTask;Landroid/widget/TextView;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda11": {
+      "generated": "VideoDetails$14",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$24(ZLjava/lang/String;[ZLe/e/a/NetworkTask;Ljava/lang/String;Ljava/lang/Runnable;Landroid/widget/Button;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda12": {
+      "generated": "VideoDetails$15",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$17(Ljava/lang/Runnable;Landroid/content/Context;Lorg/json/JSONObject;Landroid/view/View;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda13": {
+      "generated": "VideoDetails$16",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$25(Le/e/a/NetworkTask;[ZLjava/lang/Runnable;Landroid/widget/Button;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda14": {
+      "generated": "VideoDetails$17",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$26(Le/e/a/NetworkTask;Landroid/widget/Button;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda15": {
+      "generated": "VideoDetails$18",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$2(Landroid/app/Activity;Landroid/content/DialogInterface;I)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda16": {
+      "generated": "VideoDetails$19",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$3(Le/e/a/NetworkTask;Landroid/content/DialogInterface;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda17": {
+      "generated": "VideoDetails$20",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$4(Ljava/lang/String;Le/e/a/NetworkTask;Landroid/app/AlertDialog;Landroid/widget/LinearLayout;Landroid/widget/TextView;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda18": {
+      "generated": "VideoDetails$21",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$15(Landroid/widget/LinearLayout;Ljava/lang/String;Landroid/view/View;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda19": {
+      "generated": "VideoDetails$22",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$7(Lorg/json/JSONObject;Landroid/content/Context;Lorg/json/JSONObject;Landroid/view/View;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda2": {
+      "generated": "VideoDetails$5",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$19(Landroid/widget/Button;[Z)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda20": {
+      "generated": "VideoDetails$23",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$8(Landroid/widget/TextView;Landroid/view/View;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda21": {
+      "generated": "VideoDetails$24",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$9(Landroid/content/Context;Ljava/lang/String;Landroid/view/View;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda22": {
+      "generated": "VideoDetails$25",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$21(Le/e/a/NetworkTask;[ZZLjava/lang/Runnable;Landroid/widget/Button;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda23": {
+      "generated": "VideoDetails$26",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$22(Le/e/a/NetworkTask;Landroid/widget/Button;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda24": {
+      "generated": "VideoDetails$27",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$12(Ljava/lang/String;Le/e/a/NetworkTask;Landroid/widget/LinearLayout;Landroid/widget/TextView;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda25": {
+      "generated": "VideoDetails$28",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$13(Le/e/a/NetworkTask;Landroid/widget/LinearLayout;Lorg/json/JSONObject;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda26": {
+      "generated": "VideoDetails$29",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$14(Le/e/a/NetworkTask;Landroid/widget/TextView;Landroid/widget/LinearLayout;Ljava/lang/String;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda3": {
+      "generated": "VideoDetails$6",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$20(Ljava/lang/String;Le/e/a/NetworkTask;[ZLjava/lang/Runnable;Landroid/widget/Button;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda4": {
+      "generated": "VideoDetails$7",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$23(Landroid/widget/Button;Ljava/lang/String;Lorg/json/JSONObject;Z[ZLjava/lang/String;Ljava/lang/Runnable;Landroid/view/View;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda5": {
+      "generated": "VideoDetails$8",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$18(Landroid/view/View;Lorg/json/JSONObject;Landroid/view/View;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda6": {
+      "generated": "VideoDetails$9",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$10(Ljava/lang/reflect/Method;Le/e/a/VideoDetails$LikeIcon;Landroid/os/Bundle;Landroid/widget/LinearLayout;Lorg/json/JSONObject;Landroid/view/View;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda7": {
+      "generated": "VideoDetails$10",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$11(Le/e/a/VideoDetails$LikeIcon;)Z"
+    },
+    "VideoDetails$$ExternalSyntheticLambda8": {
+      "generated": "VideoDetails$11",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$1(Le/e/a/NetworkTask;Lorg/json/JSONObject;Landroid/os/Bundle;Landroid/widget/LinearLayout;Landroid/view/View;)V"
+    },
+    "VideoDetails$$ExternalSyntheticLambda9": {
+      "generated": "VideoDetails$12",
+      "invoke": "static",
+      "target": "Le/e/a/VideoDetails;->lambda$5(Le/e/a/NetworkTask;Landroid/app/AlertDialog;Ljava/lang/String;Lorg/json/JSONObject;Landroid/widget/LinearLayout;)V"
+    },
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda0": {
+      "generated": "VideoDetails$SeriesPage$0",
+      "invoke": "virtual",
+      "target": "Le/e/a/VideoDetails$SeriesPage;->lambda$4$e-e-a-VideoDetails$SeriesPage(Le/e/a/NetworkTask;)V"
+    },
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda1": {
+      "generated": "VideoDetails$SeriesPage$2",
+      "invoke": "virtual",
+      "target": "Le/e/a/VideoDetails$SeriesPage;->lambda$6$e-e-a-VideoDetails$SeriesPage(Lorg/json/JSONObject;)V"
+    },
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda2": {
+      "generated": "VideoDetails$SeriesPage$3",
+      "invoke": "virtual",
+      "target": "Le/e/a/VideoDetails$SeriesPage;->lambda$5$e-e-a-VideoDetails$SeriesPage(Le/e/a/NetworkTask;ILorg/json/JSONArray;)V"
+    },
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda3": {
+      "generated": "VideoDetails$SeriesPage$4",
+      "invoke": "virtual",
+      "target": "Le/e/a/VideoDetails$SeriesPage;->lambda$7$e-e-a-VideoDetails$SeriesPage(Le/e/a/NetworkTask;)V"
+    },
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda4": {
+      "generated": "VideoDetails$SeriesPage$5",
+      "invoke": "virtual",
+      "target": "Le/e/a/VideoDetails$SeriesPage;->lambda$0$e-e-a-VideoDetails$SeriesPage([ZLandroid/widget/LinearLayout;Landroid/widget/CompoundButton;Z)V"
+    },
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda5": {
+      "generated": "VideoDetails$SeriesPage$6",
+      "invoke": "virtual",
+      "target": "Le/e/a/VideoDetails$SeriesPage;->lambda$1$e-e-a-VideoDetails$SeriesPage([ZLandroid/widget/LinearLayout;Landroid/widget/CompoundButton;Z)V"
+    },
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda6": {
+      "generated": "VideoDetails$SeriesPage$7",
+      "invoke": "virtual",
+      "target": "Le/e/a/VideoDetails$SeriesPage;->lambda$2$e-e-a-VideoDetails$SeriesPage(Landroid/view/View;)V"
+    },
+    "VideoDetails$SeriesPage$$ExternalSyntheticLambda7": {
+      "generated": "VideoDetails$SeriesPage$8",
+      "invoke": "virtual",
+      "target": "Le/e/a/VideoDetails$SeriesPage;->lambda$3$e-e-a-VideoDetails$SeriesPage(Landroid/view/View;)V"
+    },
+    "VideoDetails$TreePage$$ExternalSyntheticLambda0": {
+      "generated": "VideoDetails$TreePage$0",
+      "invoke": "virtual",
+      "target": "Le/e/a/VideoDetails$TreePage;->lambda$2$e-e-a-VideoDetails$TreePage(ILe/e/a/NetworkTask;)V"
+    },
+    "VideoDetails$TreePage$$ExternalSyntheticLambda1": {
+      "generated": "VideoDetails$TreePage$2",
+      "invoke": "virtual",
+      "target": "Le/e/a/VideoDetails$TreePage;->lambda$3$e-e-a-VideoDetails$TreePage(Le/e/a/NetworkTask;ILorg/json/JSONArray;)V"
+    },
+    "VideoDetails$TreePage$$ExternalSyntheticLambda2": {
+      "generated": "VideoDetails$TreePage$3",
+      "invoke": "virtual",
+      "target": "Le/e/a/VideoDetails$TreePage;->lambda$4$e-e-a-VideoDetails$TreePage(Le/e/a/NetworkTask;)V"
+    },
+    "VideoDetails$TreePage$$ExternalSyntheticLambda3": {
+      "generated": "VideoDetails$TreePage$4",
+      "invoke": "virtual",
+      "target": "Le/e/a/VideoDetails$TreePage;->lambda$0$e-e-a-VideoDetails$TreePage(Landroid/view/View;)V"
+    },
+    "VideoDetails$TreePage$$ExternalSyntheticLambda4": {
+      "generated": "VideoDetails$TreePage$5",
+      "invoke": "virtual",
+      "target": "Le/e/a/VideoDetails$TreePage;->lambda$1$e-e-a-VideoDetails$TreePage(Landroid/view/View;)V"
+    }
+  },
+  "approved_parent": "ea33cf226ac47f475a4215f10d4a438488437ea5ca884855aed6361767784cb2",
+  "ast_parser_sha256": "2e125f6d434ffeb7c5058c0cbe95804ab853cb751651c9a42947a07d7e5b7ec0",
+  "body_spans": [
+    {
+      "arity": 1,
+      "body": [
+        4,
+        189,
+        4,
+        206
+      ],
+      "name": "removeEldestEntry"
+    },
+    {
+      "arity": 3,
+      "body": [
+        7,
+        54,
+        7,
+        150
+      ],
+      "name": "tr"
+    },
+    {
+      "arity": 2,
+      "body": [
+        8,
+        40,
+        8,
+        64
+      ],
+      "name": "dp"
+    },
+    {
+      "arity": 3,
+      "body": [
+        8,
+        122,
+        8,
+        153
+      ],
+      "name": "text"
+    },
+    {
+      "arity": 0,
+      "body": [
+        44,
+        451,
+        44,
+        664
+      ],
+      "name": "state"
+    },
+    {
+      "arity": 0,
+      "body": [
+        44,
+        689,
+        44,
+        859
+      ],
+      "name": "fixedPath"
+    },
+    {
+      "arity": 1,
+      "body": [
+        44,
+        896,
+        44,
+        961
+      ],
+      "name": "onDraw"
+    },
+    {
+      "arity": 2,
+      "body": [
+        45,
+        176,
+        45,
+        693
+      ],
+      "name": "onMeasure"
+    },
+    {
+      "arity": 5,
+      "body": [
+        45,
+        758,
+        45,
+        1098
+      ],
+      "name": "onLayout"
+    },
+    {
+      "arity": 1,
+      "body": [
+        47,
+        50,
+        47,
+        89
+      ],
+      "name": "watchData"
+    },
+    {
+      "arity": 1,
+      "body": [
+        48,
+        390,
+        48,
+        511
+      ],
+      "name": "onViewAttachedToWindow"
+    },
+    {
+      "arity": 1,
+      "body": [
+        51,
+        39,
+        51,
+        71
+      ],
+      "name": "target"
+    },
+    {
+      "arity": 1,
+      "body": [
+        52,
+        42,
+        52,
+        77
+      ],
+      "name": "thumbnail"
+    },
+    {
+      "arity": 3,
+      "body": [
+        53,
+        70,
+        53,
+        102
+      ],
+      "name": "videoRow"
+    },
+    {
+      "arity": 1,
+      "body": [
+        57,
+        932,
+        57,
+        965
+      ],
+      "name": "onViewDetachedFromWindow"
+    },
+    {
+      "arity": 1,
+      "body": [
+        57,
+        1008,
+        57,
+        1071
+      ],
+      "name": "onViewAttachedToWindow"
+    },
+    {
+      "arity": 1,
+      "body": [
+        63,
+        2095,
+        63,
+        2128
+      ],
+      "name": "onViewDetachedFromWindow"
+    },
+    {
+      "arity": 1,
+      "body": [
+        63,
+        2171,
+        63,
+        2234
+      ],
+      "name": "onViewAttachedToWindow"
+    },
+    {
+      "arity": 0,
+      "body": [
+        67,
+        273,
+        67,
+        318
+      ],
+      "name": "shortStyle"
+    },
+    {
+      "arity": 1,
+      "body": [
+        67,
+        340,
+        67,
+        528
+      ],
+      "name": "state"
+    },
+    {
+      "arity": 1,
+      "body": [
+        67,
+        560,
+        67,
+        615
+      ],
+      "name": "onDraw"
+    },
+    {
+      "arity": 4,
+      "body": [
+        82,
+        108,
+        82,
+        160
+      ],
+      "name": "request"
+    },
+    {
+      "arity": 2,
+      "body": [
+        85,
+        55,
+        85,
+        468
+      ],
+      "name": "scope"
+    },
+    {
+      "arity": 1,
+      "body": [
+        85,
+        173,
+        85,
+        404
+      ],
+      "name": "onViewAttachedToWindow"
+    },
+    {
+      "arity": 1,
+      "body": [
+        85,
+        449,
+        85,
+        464
+      ],
+      "name": "onViewDetachedFromWindow"
+    },
+    {
+      "arity": 3,
+      "body": [
+        86,
+        78,
+        86,
+        117
+      ],
+      "name": "followButton"
+    }
+  ],
+  "classes": [
+    "e/e/a/VideoDetails$1.class",
+    "e/e/a/VideoDetails$2.class",
+    "e/e/a/VideoDetails$3.class",
+    "e/e/a/VideoDetails$FollowIcon.class",
+    "e/e/a/VideoDetails$LikeIcon.class",
+    "e/e/a/VideoDetails$SeriesPage$1.class",
+    "e/e/a/VideoDetails$SeriesPage.class",
+    "e/e/a/VideoDetails$TagFlow.class",
+    "e/e/a/VideoDetails$TreePage$1.class",
+    "e/e/a/VideoDetails$TreePage.class",
+    "e/e/a/VideoDetails.class"
+  ],
+  "complete": {
+    "VideoDetails$1": "raw",
+    "VideoDetails$2": "raw",
+    "VideoDetails$3": "effects",
+    "VideoDetails$FollowIcon": "nondebug",
+    "VideoDetails$LikeIcon": "effects",
+    "VideoDetails$SeriesPage$1": "raw",
+    "VideoDetails$TagFlow": "zero-loop",
+    "VideoDetails$TreePage$1": "raw"
+  },
+  "edits": [
+    {
+      "after": "5d9f7c5ee1722d1513adee17c47fd2425eb0166adee35775da8f997364bc3754",
+      "before": "88f815f1629aa2596064977cb6f40a8c4cb563ca6eba2ce5b53e13e5390c68f7",
+      "line": 44
+    },
+    {
+      "after": "91ca4db6180d1e52818e13191a639cd4c5bd046a4383c64aaabb474956a47170",
+      "before": "61687d58527b5af36b438d2bdcb72c170f62c12b2d4e90b85b00ed4980d1eb53",
+      "line": 48
+    },
+    {
+      "after": "571bbd04ad1a9a392c53f18f95f0c34c198ee9ea6945aa9662415bc5058022f9",
+      "before": "b8102589c2087ac04ca46874c472da356dd1dda52445f59082dc0c407505c146",
+      "line": 67
+    },
+    {
+      "after": "23812b463d279fbc322044d72041f48924c3e9fce252561deee47ecbbecee498",
+      "before": "c3a7cea3027fae776040e45ac8aa133096a535fa89168d2e770031fced3d58cb",
+      "line": 85
+    }
+  ],
+  "generated": {
+    "com/android/tools/r8/annotations/LambdaMethod.smali": "580b7431e46832fc80a158ea731b7c047701383b9109606512ff5cad56d27df6",
+    "e/e/a/VideoDetails$0.smali": "b8ef6d3f9e529c18e6a736dd1725ba8a0783890508ebd00fce564e70e1fcacdd",
+    "e/e/a/VideoDetails$1.smali": "a61097ff480516242f041a3ad61f85f4f7cf41d28b27a1d9e5dfe7dab5aac84e",
+    "e/e/a/VideoDetails$10.smali": "fdaddbaf80239d4ae541c05fa5dbdff5323a315e1f6653b844bee0f9b585c6e4",
+    "e/e/a/VideoDetails$11.smali": "cfbbc5432966379f621f723c87d90f6a629584afc3bee4a7b2695bfe88519033",
+    "e/e/a/VideoDetails$12.smali": "c32a738133c25eb0b9df71541f40b6198883ba4f841e41a803500f19ea9f815a",
+    "e/e/a/VideoDetails$13.smali": "599b5b537da1f880ff36b1c787e8d98b7f1e5aa21e74914eee37676728dce3a9",
+    "e/e/a/VideoDetails$14.smali": "1fb82f3a86e5700df21f0e64100bf8cead0b12ce4d159e1fc38d627ac8ab9400",
+    "e/e/a/VideoDetails$15.smali": "5a06efc2430cf523c19bc9a0454e846b5b1dffc2b1a12173ce81bb611fdf5d46",
+    "e/e/a/VideoDetails$16.smali": "f32a5f435fd38db50def826ad5e878045e46ba7c1a9f90108f3d3e4809f6bd16",
+    "e/e/a/VideoDetails$17.smali": "a9fc542101343acab2bac16addf825ff8ec96ce9ecba87e8f3c901f282ce73ec",
+    "e/e/a/VideoDetails$18.smali": "7b1e39245cd29163cbef9e76239261f722c39b25649ec7c2293fb20fbfabdcbd",
+    "e/e/a/VideoDetails$19.smali": "5be551a0bb9e38e110a4c7870a271f18defc936c3a52d23906a197c63570941a",
+    "e/e/a/VideoDetails$2.smali": "edfdbbae67b7c1b7fb8280177f52fe23e2bcfbbe1a6fa8688ddff58657912991",
+    "e/e/a/VideoDetails$20.smali": "8349ec423c27a18f1c1ede5974ab7d862a130580c40a53c18b94997ab62b8593",
+    "e/e/a/VideoDetails$21.smali": "9f134fbf107119bae5fdc3f3bd41409ed9854f3283241fc250bb52b1b28a56ba",
+    "e/e/a/VideoDetails$22.smali": "c8470758dce5c24e69acbb8ff7b741f7fa98a6acbfec7dc0f5fa63c916fe2ed2",
+    "e/e/a/VideoDetails$23.smali": "8dfc1948b6af49db185919e91bdd11f128edbf42386e1106b1fcc724016c36e3",
+    "e/e/a/VideoDetails$24.smali": "f0b2410eacd7c0aa8ee805cd295c57c5ea4d7ac3552745aa8d61bd952d92e6de",
+    "e/e/a/VideoDetails$25.smali": "472de8c522d72ae9cab4dfe31b0d3d02789ea9a2d1948c26cf9f71c806782917",
+    "e/e/a/VideoDetails$26.smali": "8d20b07dc324b4b1f8ac5e8e593d7f797f1d472df9a29fb3cde644470979517b",
+    "e/e/a/VideoDetails$27.smali": "3763c1707a91f4dfa33d45e825f8772c7e89f904da7d9a9ee98fde92234df9b6",
+    "e/e/a/VideoDetails$28.smali": "7a5abd04419bc985ad679bf9c98cb8d96dc707a200702155c1a44d91e7ae1ca8",
+    "e/e/a/VideoDetails$29.smali": "be05754b3fae1cdd62e1333e63db2b59d2c515ef804bf8cad69e728a08b315b7",
+    "e/e/a/VideoDetails$3.smali": "1507e5e01031c735db98d8104e1b1bd1c8dc1ad9263718d482b2b1cdab913fd2",
+    "e/e/a/VideoDetails$4.smali": "e39251c1e97eae969b08ad4fcceaf31639cc3e72306ecfe3d5264c0c71e5ca57",
+    "e/e/a/VideoDetails$5.smali": "55703b0391e9f784bc99738c2818c120ee69346bfaa12e6e7996ec7bc1dcb680",
+    "e/e/a/VideoDetails$6.smali": "865cecd179f7c87a26fda51937288cecd40f6e900340724d840b2e57c80fa4df",
+    "e/e/a/VideoDetails$7.smali": "fe31e89f5833f43ad942d0ddb2c2553c9587cd7e3b9b3f3fdff4de3549fda65c",
+    "e/e/a/VideoDetails$8.smali": "735c10c5a00b2b57220cdfa61830d18a5007edf71dbaf544d854f86d92a31289",
+    "e/e/a/VideoDetails$9.smali": "7151b51065813053e121367fa740e88ce52991ab068356bab65a23d0121ae994",
+    "e/e/a/VideoDetails$FollowIcon.smali": "91f7de65f85ecbd609a4d310351d86318047863c7fa9dd53329f0a67d5b0bfea",
+    "e/e/a/VideoDetails$LikeIcon.smali": "8a2326eb50d601fb297e89edbf9b9d80482136dde563aa074b90b7bf6f2cda94",
+    "e/e/a/VideoDetails$SeriesPage$0.smali": "681b957f374bfbf8c03af18d9254cbfed3b0ca2045a732f7ad9a66aa99791c33",
+    "e/e/a/VideoDetails$SeriesPage$1.smali": "6a29b5f1e42ad5f0a970f8a21c0d5af4cedb5959821d3bc4c055c905f22c39da",
+    "e/e/a/VideoDetails$SeriesPage$2.smali": "92c4406ed5ec5c784c598964242a9699ae557cd9632f5c582829ed04d68a89a8",
+    "e/e/a/VideoDetails$SeriesPage$3.smali": "932e54506bb824697a9ae64d2eb2cff0b82abb9bb71deb0f87314e9cb9f1c7b2",
+    "e/e/a/VideoDetails$SeriesPage$4.smali": "165582935baf98d494c65878aa2d2df2f15bc2d3e79fc0d76fb1fdc64e6e3985",
+    "e/e/a/VideoDetails$SeriesPage$5.smali": "09bb5a03876cd2b55db920eb574af0cc465777636b8890e7aa164bd25165d784",
+    "e/e/a/VideoDetails$SeriesPage$6.smali": "725b7b7eef559176d48e5e11024400ec91b1ad12ebb199448eaf0f2d786eaacd",
+    "e/e/a/VideoDetails$SeriesPage$7.smali": "ed22c9a89f36841e6f00d2b8936db197bfb7e13b33b98c6ead4fedea564b9c98",
+    "e/e/a/VideoDetails$SeriesPage$8.smali": "57c5942eeb31267acc629af22eca7e867b71d1b731760889c32f0a2add1498f2",
+    "e/e/a/VideoDetails$SeriesPage.smali": "083904e94be8336a433d9b6ed63ec0418ca051e07588a6dc48b7cab854f1bb8b",
+    "e/e/a/VideoDetails$TagFlow.smali": "cbab2f713ae3f4911f934cc7458c70982a0e58e948e584457c30d2f2186b234c",
+    "e/e/a/VideoDetails$TreePage$0.smali": "82227b12c1418585013659d9297d402b01795af34bbb4faedb51d5c372027dc0",
+    "e/e/a/VideoDetails$TreePage$1.smali": "6269e2144c3ca3c7a6809b99b433837d6e203a407e018806bf2678798882e151",
+    "e/e/a/VideoDetails$TreePage$2.smali": "b2a672b7a7fb41d1df5386b3c3128cd7fb7ac258437aaca98a128b9a46f02907",
+    "e/e/a/VideoDetails$TreePage$3.smali": "9c73a95018d3fb5751c5f19c2d7f40cecd347661562ce24b9713938c2411d33f",
+    "e/e/a/VideoDetails$TreePage$4.smali": "d6b40a7c43f68b0b7b59ad33613b897ab89617ff113e40b1ed049d687ba618d4",
+    "e/e/a/VideoDetails$TreePage$5.smali": "87b6414c7c4bffa0331795e43138cb34848de5c34a61db5addade8ec3ca21998",
+    "e/e/a/VideoDetails$TreePage.smali": "fc64fa5521e1491b93c498bd918949f69772237efe2d9c02c5030d479b4c6744",
+    "e/e/a/VideoDetails.smali": "82b9c3df6f108f68859ddc9054e14eff7fd4e4cf40dbadfd5bf94b5392a23657"
+  },
+  "historical_sha256": "bb7dd38af7576c186a06d186cadc9d8e260eaf0985d13ead5f4163756b8cac6a",
+  "historical_source": "extensions/extension/src/main/java/e/e/a/VideoDetails.java",
+  "lambda_spans": [
+    [
+      13,
+      1513,
+      13,
+      1753
+    ],
+    [
+      13,
+      1639,
+      13,
+      1723
+    ],
+    [
+      17,
+      178,
+      17,
+      219
+    ],
+    [
+      22,
+      66,
+      22,
+      81
+    ],
+    [
+      22,
+      100,
+      22,
+      476
+    ],
+    [
+      22,
+      230,
+      22,
+      332
+    ],
+    [
+      22,
+      365,
+      22,
+      472
+    ],
+    [
+      31,
+      87,
+      31,
+      239
+    ],
+    [
+      31,
+      325,
+      31,
+      351
+    ],
+    [
+      33,
+      542,
+      33,
+      601
+    ],
+    [
+      43,
+      741,
+      43,
+      894
+    ],
+    [
+      43,
+      1161,
+      43,
+      1191
+    ],
+    [
+      48,
+      531,
+      48,
+      1395
+    ],
+    [
+      48,
+      739,
+      48,
+      957
+    ],
+    [
+      48,
+      1155,
+      48,
+      1391
+    ],
+    [
+      48,
+      1349,
+      48,
+      1369
+    ],
+    [
+      49,
+      381,
+      49,
+      502
+    ],
+    [
+      54,
+      1274,
+      54,
+      1331
+    ],
+    [
+      57,
+      370,
+      57,
+      523
+    ],
+    [
+      57,
+      667,
+      57,
+      789
+    ],
+    [
+      59,
+      177,
+      59,
+      1163
+    ],
+    [
+      59,
+      550,
+      59,
+      998
+    ],
+    [
+      59,
+      1031,
+      59,
+      1159
+    ],
+    [
+      63,
+      865,
+      63,
+      1157
+    ],
+    [
+      63,
+      1194,
+      63,
+      1478
+    ],
+    [
+      63,
+      1794,
+      63,
+      1884
+    ],
+    [
+      63,
+      1915,
+      63,
+      1974
+    ],
+    [
+      65,
+      152,
+      65,
+      989
+    ],
+    [
+      65,
+      426,
+      65,
+      824
+    ],
+    [
+      65,
+      672,
+      65,
+      764
+    ],
+    [
+      65,
+      857,
+      65,
+      985
+    ],
+    [
+      68,
+      368,
+      68,
+      415
+    ],
+    [
+      88,
+      18,
+      88,
+      115
+    ],
+    [
+      88,
+      272,
+      88,
+      680
+    ],
+    [
+      88,
+      465,
+      88,
+      550
+    ],
+    [
+      88,
+      583,
+      88,
+      676
+    ],
+    [
+      89,
+      30,
+      89,
+      954
+    ],
+    [
+      89,
+      381,
+      89,
+      951
+    ],
+    [
+      89,
+      644,
+      89,
+      735
+    ],
+    [
+      89,
+      768,
+      89,
+      947
+    ]
+  ],
+  "partial": {
+    "VideoDetails": {
+      "methods": {
+        "<clinit>()V": {
+          "generated_sha256": "224941d82e78eedeccde9af9eccd05180c02b9597a9d18eb6dd47be23d925f89",
+          "mode": "raw",
+          "sha256": "224941d82e78eedeccde9af9eccd05180c02b9597a9d18eb6dd47be23d925f89"
+        },
+        "<init>()V": {
+          "generated_sha256": "35d83c26b779d589d670418e757bbd1bd93f6aec91e0df42e5d993a3a27d3a47",
+          "mode": "raw",
+          "sha256": "35d83c26b779d589d670418e757bbd1bd93f6aec91e0df42e5d993a3a27d3a47"
+        },
+        "access$0(Landroid/content/Context;I)I": {
+          "generated_sha256": "5104a26b520505028e0e7990c78ace76a3670b87c5707fbb71b90ebde9320080",
+          "mode": "raw",
+          "sha256": "5104a26b520505028e0e7990c78ace76a3670b87c5707fbb71b90ebde9320080"
+        },
+        "access$1(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": {
+          "generated_sha256": "545321ee4ff9f9c49844bab445a9485092b0c9eef09a78a7d20e36375c8053bd",
+          "mode": "raw",
+          "sha256": "545321ee4ff9f9c49844bab445a9485092b0c9eef09a78a7d20e36375c8053bd"
+        },
+        "access$2(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;": {
+          "generated_sha256": "531b81a00f0b9c1dce8e758a8aa48f536d2bcf1f1d36fc62941e7d46c78e49a5",
+          "mode": "raw",
+          "sha256": "531b81a00f0b9c1dce8e758a8aa48f536d2bcf1f1d36fc62941e7d46c78e49a5"
+        },
+        "access$3(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/Button;": {
+          "generated_sha256": "ce06040f0e21e17ec9b23d45831b2af8ed420387e368f78e28101a9351ec492d",
+          "mode": "raw",
+          "sha256": "ce06040f0e21e17ec9b23d45831b2af8ed420387e368f78e28101a9351ec492d"
+        },
+        "access$4()Ljava/util/concurrent/ExecutorService;": {
+          "generated_sha256": "328ba820ab16cd27f2eee1dfeb65485e7bdb5c0f061adfbb72dfbd2f7b2e85cf",
+          "mode": "raw",
+          "sha256": "328ba820ab16cd27f2eee1dfeb65485e7bdb5c0f061adfbb72dfbd2f7b2e85cf"
+        },
+        "access$5()Landroid/os/Handler;": {
+          "generated_sha256": "ecfd5442de3bcdc2215738bf9baf881e7b4cbfe9fb1c9fc2f23ea2a2a43e2ec2",
+          "mode": "raw",
+          "sha256": "ecfd5442de3bcdc2215738bf9baf881e7b4cbfe9fb1c9fc2f23ea2a2a43e2ec2"
+        },
+        "access$6(Landroid/widget/LinearLayout;Ljava/lang/String;)V": {
+          "generated_sha256": "2103415cb942e18eea07e388b02363b7380bcb80ad8d6da760ef3820d44977e9",
+          "mode": "raw",
+          "sha256": "2103415cb942e18eea07e388b02363b7380bcb80ad8d6da760ef3820d44977e9"
+        },
+        "dp(Landroid/content/Context;I)I": {
+          "generated_sha256": "19bdf70214d4ad53f5ce8194350da1717ad70218075fec2dfdd5c867b4dca64b",
+          "mode": "raw",
+          "sha256": "19bdf70214d4ad53f5ce8194350da1717ad70218075fec2dfdd5c867b4dca64b"
+        },
+        "followButton(Landroid/widget/Button;Ljava/lang/String;Lorg/json/JSONObject;)V": {
+          "generated_sha256": "291bfc9ad18b26e0f358d558dd767439c922c657875f8464637e76b41a30df6c",
+          "mode": "raw",
+          "sha256": "291bfc9ad18b26e0f358d558dd767439c922c657875f8464637e76b41a30df6c"
+        },
+        "lambda$1(Le/e/a/NetworkTask;Lorg/json/JSONObject;Landroid/os/Bundle;Landroid/widget/LinearLayout;Landroid/view/View;)V": {
+          "generated_sha256": "18738b698072446675b16c6a6ec0181a34bda41550316648f82212cf80638948",
+          "mode": "raw",
+          "sha256": "18738b698072446675b16c6a6ec0181a34bda41550316648f82212cf80638948"
+        },
+        "lambda$11(Le/e/a/VideoDetails$LikeIcon;)Z": {
+          "generated_sha256": "f096f6d9cbbdf7f7358375d9595dcd38b63b781fa79a4de527a938862886fb14",
+          "mode": "raw",
+          "sha256": "f096f6d9cbbdf7f7358375d9595dcd38b63b781fa79a4de527a938862886fb14"
+        },
+        "lambda$15(Landroid/widget/LinearLayout;Ljava/lang/String;Landroid/view/View;)V": {
+          "generated_sha256": "21a1d3b3bcc9735f19a522292560d985e2769fdf0317da11cbdd9aa1be0b4427",
+          "mode": "raw",
+          "sha256": "21a1d3b3bcc9735f19a522292560d985e2769fdf0317da11cbdd9aa1be0b4427"
+        },
+        "lambda$17(Ljava/lang/Runnable;Landroid/content/Context;Lorg/json/JSONObject;Landroid/view/View;)V": {
+          "generated_sha256": "0a5b4f277d376b16191fff2fcbf242f4a3827ec5c5927d7a0badde93e17f4d76",
+          "mode": "raw",
+          "sha256": "0a5b4f277d376b16191fff2fcbf242f4a3827ec5c5927d7a0badde93e17f4d76"
+        },
+        "lambda$18(Landroid/view/View;Lorg/json/JSONObject;Landroid/view/View;)V": {
+          "generated_sha256": "c2c6e586bf5d330d1bc449d78ef5b3e56569a2eacf8142f1e9862c89c036ccb2",
+          "mode": "raw",
+          "sha256": "c2c6e586bf5d330d1bc449d78ef5b3e56569a2eacf8142f1e9862c89c036ccb2"
+        },
+        "lambda$19(Landroid/widget/Button;[Z)V": {
+          "generated_sha256": "fb8393983cb08a97892456f36626d71507c88e49eb9cbdcad9100a583406088c",
+          "mode": "nondebug",
+          "sha256": "ec4716c3b32b9146c3652f39e63510c973fdd7166112f4dc761507f80257f979"
+        },
+        "lambda$2(Landroid/app/Activity;Landroid/content/DialogInterface;I)V": {
+          "generated_sha256": "a8f88b7ebf032f98173118701c6c82124937cf734b35f67c148cfbcd974de9d1",
+          "mode": "raw",
+          "sha256": "a8f88b7ebf032f98173118701c6c82124937cf734b35f67c148cfbcd974de9d1"
+        },
+        "lambda$24(ZLjava/lang/String;[ZLe/e/a/NetworkTask;Ljava/lang/String;Ljava/lang/Runnable;Landroid/widget/Button;)V": {
+          "generated_sha256": "3dec3f16265828a5e372f5501a78b7fc8c93f613fdfa6636fde62eecfc626611",
+          "mode": "raw",
+          "sha256": "3dec3f16265828a5e372f5501a78b7fc8c93f613fdfa6636fde62eecfc626611"
+        },
+        "lambda$3(Le/e/a/NetworkTask;Landroid/content/DialogInterface;)V": {
+          "generated_sha256": "41ecf9c8e8823a61718dd93b4324359b8dfc88fdbfd0a5d403320fab52bac7be",
+          "mode": "raw",
+          "sha256": "41ecf9c8e8823a61718dd93b4324359b8dfc88fdbfd0a5d403320fab52bac7be"
+        },
+        "lambda$5(Le/e/a/NetworkTask;Landroid/app/AlertDialog;Ljava/lang/String;Lorg/json/JSONObject;Landroid/widget/LinearLayout;)V": {
+          "generated_sha256": "b7f3121d29659aac2b437e794ccde9a8d9e2c18562343c56bf48207f21e5ba5e",
+          "mode": "raw",
+          "sha256": "b7f3121d29659aac2b437e794ccde9a8d9e2c18562343c56bf48207f21e5ba5e"
+        },
+        "lambda$6(Le/e/a/NetworkTask;Landroid/widget/TextView;)V": {
+          "generated_sha256": "60c84614bc13f97af3c52368c54953e4c0e40668648b1bb0f0b1d756f7fefa03",
+          "mode": "nondebug",
+          "sha256": "9418de1bbb65a5366fb3bc78137fbbfbd574f3a259408f539dadfb7e1462307c"
+        },
+        "lambda$7(Lorg/json/JSONObject;Landroid/content/Context;Lorg/json/JSONObject;Landroid/view/View;)V": {
+          "generated_sha256": "06f56727008c20401ecc82ad0ad5aa3db9299dff13fe312065170fe50d971f84",
+          "mode": "raw",
+          "sha256": "06f56727008c20401ecc82ad0ad5aa3db9299dff13fe312065170fe50d971f84"
+        },
+        "lambda$8(Landroid/widget/TextView;Landroid/view/View;)V": {
+          "generated_sha256": "3bc685b7e4177125530e74f89a7f35ca5f12676a62d6e1f80c32347c3055b073",
+          "mode": "raw",
+          "sha256": "3bc685b7e4177125530e74f89a7f35ca5f12676a62d6e1f80c32347c3055b073"
+        },
+        "lambda$9(Landroid/content/Context;Ljava/lang/String;Landroid/view/View;)V": {
+          "generated_sha256": "82fd7fa4056f0761826b0595fb9f11fee193b2fca51e102018cb6844618bbb24",
+          "mode": "raw",
+          "sha256": "82fd7fa4056f0761826b0595fb9f11fee193b2fca51e102018cb6844618bbb24"
+        },
+        "request(Ljava/lang/String;Ljava/lang/String;ZLe/e/a/NetworkTask;)Lorg/json/JSONObject;": {
+          "generated_sha256": "b999bf926f4ecedb447c24a7542e96d48963c49cce4adde4b937dee8201bf68d",
+          "mode": "raw",
+          "sha256": "b999bf926f4ecedb447c24a7542e96d48963c49cce4adde4b937dee8201bf68d"
+        },
+        "scope(Landroid/view/View;Le/e/a/NetworkTask;)V": {
+          "generated_sha256": "7dc930c4168afc492fdaca142fc46841a2010de3b2d9f8ae7b67b983d1f3478e",
+          "mode": "raw",
+          "sha256": "7dc930c4168afc492fdaca142fc46841a2010de3b2d9f8ae7b67b983d1f3478e"
+        },
+        "target(Lorg/json/JSONObject;)Ljava/lang/String;": {
+          "generated_sha256": "a2287d67a8999a8524b9b20bb4258979eccad7b789b4e2d3ea129c34dfdf89e5",
+          "mode": "raw",
+          "sha256": "a2287d67a8999a8524b9b20bb4258979eccad7b789b4e2d3ea129c34dfdf89e5"
+        },
+        "text(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;": {
+          "generated_sha256": "ff252f84b09ac37a39fc5c27c1ca79ab25776c6730c138b8bcdbdb9000a17dad",
+          "mode": "raw",
+          "sha256": "ff252f84b09ac37a39fc5c27c1ca79ab25776c6730c138b8bcdbdb9000a17dad"
+        },
+        "thumbnail(Lorg/json/JSONObject;)Ljava/lang/String;": {
+          "generated_sha256": "665afe8ec8ceaddfb1b160a6fa5b599653d5a4b5c4b4d047a011f7e698d8290f",
+          "mode": "raw",
+          "sha256": "665afe8ec8ceaddfb1b160a6fa5b599653d5a4b5c4b4d047a011f7e698d8290f"
+        },
+        "tr(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": {
+          "generated_sha256": "871b77dc6029f9a0e18f4399d3b9294b1168ec5fca859186c7567577975a9ab1",
+          "mode": "nondebug",
+          "sha256": "3b64cf54c0e7e6f61ada9ee327906a5323b9ff72541852198d2c71155c927e34"
+        },
+        "videoRow(Landroid/widget/LinearLayout;Lorg/json/JSONObject;Ljava/lang/String;)V": {
+          "generated_sha256": "d00964976400e699fd9b594f0888ea8d88014419c83a3a468f3427a7005f1a3f",
+          "mode": "raw",
+          "sha256": "d00964976400e699fd9b594f0888ea8d88014419c83a3a468f3427a7005f1a3f"
+        },
+        "watchData(Lorg/json/JSONObject;)Lorg/json/JSONObject;": {
+          "generated_sha256": "0784dcb8f0b275dbb0d80c6a15a7c075b9f81d0a16ef906a0251f94d0fe49bfc",
+          "mode": "raw",
+          "sha256": "0784dcb8f0b275dbb0d80c6a15a7c075b9f81d0a16ef906a0251f94d0fe49bfc"
+        }
+      },
+      "total": 77,
+      "unproven": [
+        "addLike(Landroid/widget/LinearLayout;Lorg/json/JSONObject;)V",
+        "addLike(Landroid/widget/LinearLayout;Lorg/json/JSONObject;Z)V",
+        "addMetadata(Landroid/widget/LinearLayout;Lorg/json/JSONObject;I)V",
+        "bind(Ljava/lang/Object;Landroid/view/View;)V",
+        "bindChannel(Landroid/view/View;Lorg/json/JSONObject;)V",
+        "bindOwner(Landroid/widget/LinearLayout;Lorg/json/JSONObject;)V",
+        "button(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/Button;",
+        "capture(Lorg/json/JSONObject;Landroid/os/Bundle;)V",
+        "captureSeriesSource267(Lorg/json/JSONObject;Landroid/os/Bundle;)V",
+        "clearSessionDetails314()V",
+        "cookie()Ljava/lang/String;",
+        "displaySeries267(Landroid/widget/LinearLayout;Ljava/lang/String;Lorg/json/JSONObject;)V",
+        "duration(Lorg/json/JSONObject;)Ljava/lang/String;",
+        "followButton(Landroid/widget/Button;Ljava/lang/String;Lorg/json/JSONObject;Z)V",
+        "initializeCookies(Landroid/content/Context;)V",
+        "json(Landroid/os/Bundle;Ljava/lang/String;)Lorg/json/JSONObject;",
+        "label(Landroid/widget/Button;Ljava/lang/String;Z)V",
+        "lambda$0(Ljava/lang/String;Le/e/a/NetworkTask;Landroid/os/Bundle;Landroid/widget/LinearLayout;Landroid/view/View;)V",
+        "lambda$10(Ljava/lang/reflect/Method;Le/e/a/VideoDetails$LikeIcon;Landroid/os/Bundle;Landroid/widget/LinearLayout;Lorg/json/JSONObject;Landroid/view/View;)V",
+        "lambda$12(Ljava/lang/String;Le/e/a/NetworkTask;Landroid/widget/LinearLayout;Landroid/widget/TextView;)V",
+        "lambda$13(Le/e/a/NetworkTask;Landroid/widget/LinearLayout;Lorg/json/JSONObject;)V",
+        "lambda$14(Le/e/a/NetworkTask;Landroid/widget/TextView;Landroid/widget/LinearLayout;Ljava/lang/String;)V",
+        "lambda$16(Landroid/widget/LinearLayout;Lorg/json/JSONObject;Lorg/json/JSONObject;)V",
+        "lambda$20(Ljava/lang/String;Le/e/a/NetworkTask;[ZLjava/lang/Runnable;Landroid/widget/Button;)V",
+        "lambda$21(Le/e/a/NetworkTask;[ZZLjava/lang/Runnable;Landroid/widget/Button;)V",
+        "lambda$22(Le/e/a/NetworkTask;Landroid/widget/Button;)V",
+        "lambda$23(Landroid/widget/Button;Ljava/lang/String;Lorg/json/JSONObject;Z[ZLjava/lang/String;Ljava/lang/Runnable;Landroid/view/View;)V",
+        "lambda$25(Le/e/a/NetworkTask;[ZLjava/lang/Runnable;Landroid/widget/Button;)V",
+        "lambda$26(Le/e/a/NetworkTask;Landroid/widget/Button;)V",
+        "lambda$4(Ljava/lang/String;Le/e/a/NetworkTask;Landroid/app/AlertDialog;Landroid/widget/LinearLayout;Landroid/widget/TextView;)V",
+        "loadSeries(Landroid/widget/LinearLayout;Ljava/lang/String;)V",
+        "metadata(Lorg/json/JSONObject;)Ljava/lang/String;",
+        "open(Landroid/content/Context;Ljava/lang/String;)V",
+        "queueMetadataCache265(Ljava/lang/String;J)Ljava/lang/String;",
+        "refreshShortTags(Ljava/lang/String;Lorg/json/JSONObject;)V",
+        "rememberDetails(Ljava/lang/String;Lorg/json/JSONObject;)V",
+        "renderDetails(Landroid/widget/LinearLayout;Ljava/lang/String;Lorg/json/JSONObject;)V",
+        "renderSeries(Landroid/widget/LinearLayout;Lorg/json/JSONObject;)V",
+        "request(Ljava/lang/String;Ljava/lang/String;ZLe/e/a/NetworkTask;Ljava/lang/String;)Lorg/json/JSONObject;",
+        "seriesHeader267(Landroid/widget/LinearLayout;Lorg/json/JSONObject;)V",
+        "seriesVideos(Landroid/widget/LinearLayout;Ljava/lang/String;)V",
+        "shortDetails(Landroid/app/Activity;)V",
+        "syncDetailsEpoch314()V",
+        "videoRow(Landroid/widget/LinearLayout;Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/Runnable;)V"
+      ]
+    },
+    "VideoDetails$SeriesPage": {
+      "methods": {
+        "lambda$4$e-e-a-VideoDetails$SeriesPage(Le/e/a/NetworkTask;)V": {
+          "generated_sha256": "5560e8c2a60c44aed917d2f5d4e11dbc06578d10fe9f98444d00face6883f7c2",
+          "mode": "raw",
+          "sha256": "5560e8c2a60c44aed917d2f5d4e11dbc06578d10fe9f98444d00face6883f7c2"
+        }
+      },
+      "total": 11,
+      "unproven": [
+        "<init>(Landroid/widget/LinearLayout;Ljava/lang/String;)V",
+        "buttons()V",
+        "lambda$0$e-e-a-VideoDetails$SeriesPage([ZLandroid/widget/LinearLayout;Landroid/widget/CompoundButton;Z)V",
+        "lambda$1$e-e-a-VideoDetails$SeriesPage([ZLandroid/widget/LinearLayout;Landroid/widget/CompoundButton;Z)V",
+        "lambda$2$e-e-a-VideoDetails$SeriesPage(Landroid/view/View;)V",
+        "lambda$3$e-e-a-VideoDetails$SeriesPage(Landroid/view/View;)V",
+        "lambda$5$e-e-a-VideoDetails$SeriesPage(Le/e/a/NetworkTask;ILorg/json/JSONArray;)V",
+        "lambda$6$e-e-a-VideoDetails$SeriesPage(Lorg/json/JSONObject;)V",
+        "lambda$7$e-e-a-VideoDetails$SeriesPage(Le/e/a/NetworkTask;)V",
+        "load()V"
+      ]
+    },
+    "VideoDetails$TreePage": {
+      "methods": {
+        "lambda$0$e-e-a-VideoDetails$TreePage(Landroid/view/View;)V": {
+          "generated_sha256": "4b8fe20b6ff6578f33ad75b75cde3496908487969df36ee1f5d8e45e9c9b193f",
+          "mode": "raw",
+          "sha256": "4b8fe20b6ff6578f33ad75b75cde3496908487969df36ee1f5d8e45e9c9b193f"
+        },
+        "lambda$1$e-e-a-VideoDetails$TreePage(Landroid/view/View;)V": {
+          "generated_sha256": "93ed74aa3cfe34d98d635f8f296d2fd17083063366669541f9380a36d7e2846c",
+          "mode": "raw",
+          "sha256": "93ed74aa3cfe34d98d635f8f296d2fd17083063366669541f9380a36d7e2846c"
+        },
+        "lambda$2$e-e-a-VideoDetails$TreePage(ILe/e/a/NetworkTask;)V": {
+          "generated_sha256": "782bcaff1109165d24a413cbabe939fa16f29e859a33c4dafe90088215dd09e6",
+          "mode": "raw",
+          "sha256": "782bcaff1109165d24a413cbabe939fa16f29e859a33c4dafe90088215dd09e6"
+        }
+      },
+      "total": 8,
+      "unproven": [
+        "<init>(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;)V",
+        "buttons()V",
+        "lambda$3$e-e-a-VideoDetails$TreePage(Le/e/a/NetworkTask;ILorg/json/JSONArray;)V",
+        "lambda$4$e-e-a-VideoDetails$TreePage(Le/e/a/NetworkTask;)V",
+        "load()V"
+      ]
+    }
+  },
+  "proof_engine_sha256": "cd2b8841aa02fe28145aa243e8912862323c46009b440f3c18e8d93694ae9adf",
+  "public_parent": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+  "schema": 1,
+  "source": "porting/source-ownership/fragments/phase5-batch1-video/java/e/e/a/VideoDetails.java",
+  "source_sha256": "87f3bdb82806476864cad2f68f14aab1ea0f48fd606b9afadab6c52532c827fc"
+}

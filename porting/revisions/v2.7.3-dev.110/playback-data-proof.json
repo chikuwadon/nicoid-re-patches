@@ -1,0 +1,230 @@
+{
+  "PlaybackPresentation$PortraitMode-><init>(Landroid/view/View;)V": {
+    "actual_sha256": "9a7d7fd124f5770d01f872a0a6347aba64d8b3b228e1961ecb304315f01dc834",
+    "generated_sha256": "a1bddf4045cd95011d19788d3b7d4846f434f6afee8c759e37c19f77151c6375",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "PlaybackPresentation->fitBounds(Landroid/graphics/Rect;IIIIF)V": {
+    "actual_sha256": "4a4836ddbc29ecbaa71e6b0d6d2d72681c9a0d55f3a79e9b43d9e62e3b8ee865",
+    "generated_sha256": "acddbb4a3f45c944c82fc15110eadeb4305c250ee6546c8b13db596e69e5c266",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "PlaybackTransfer221$Transfer-><init>()V": {
+    "actual_sha256": "eca829a1151d8cbdb3912a37b358c414e135b15a87301c4587ccd63bda775090",
+    "generated_sha256": "9af5139548631393b449e8da1df6caba9085963a8e478f37b123ead01b136dfb",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "PopupReturn244$Pending-><init>(Landroid/app/Service;)V": {
+    "actual_sha256": "9d80ee3679cfe8f7d9a98867af3cad358c790c5b68fff21daffd904639aa787f",
+    "generated_sha256": "e693a0c482e78c7aa8f38720ad0197a8a084d3927bdbeeda1995cbfcbf515481",
+    "kind": "exact ignored catch-local and label projection",
+    "paths": 0
+  },
+  "QueueSession265$Flight-><init>(Le/e/a/QueueSession265$Trip;)V": {
+    "actual_sha256": "0d0d61e5b6a672530fb37e5a6b7e5b37770e3e24a8eb185f344d3e78fd74136c",
+    "generated_sha256": "0d0d61e5b6a672530fb37e5a6b7e5b37770e3e24a8eb185f344d3e78fd74136c",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "QueueSession265$Flight->resolve()Le/e/a/QueueSession265$Trip;": {
+    "actual_sha256": "b233f8b462f5859b5f9110c5af9aa1822d92cd86e0d00233df00a18a783db21b",
+    "generated_sha256": "b233f8b462f5859b5f9110c5af9aa1822d92cd86e0d00233df00a18a783db21b",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "QueueSession265$State-><init>()V": {
+    "actual_sha256": "fc5b539df9d3f3acbbdec6afd75fa785121c995c46be890a3475e40c0a98ecdd",
+    "generated_sha256": "fc5b539df9d3f3acbbdec6afd75fa785121c995c46be890a3475e40c0a98ecdd",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "QueueSession265$Trip-><init>(Le/e/a/QueueSession265$State;Le/e/a/SessionOrder265$Item;)V": {
+    "actual_sha256": "fe98151fd9c6a75569c97b2f5c31305d646468b5d68391720019e38c4ebd8636",
+    "generated_sha256": "fe98151fd9c6a75569c97b2f5c31305d646468b5d68391720019e38c4ebd8636",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "QueueSession265$Trip-><init>(Le/e/a/QueueSession265$State;Le/e/a/SessionOrder265$Item;J)V": {
+    "actual_sha256": "1b8ca920f113c4029a76fe4573a2a5fdac49644c42d8857cca3fc621ede1cf34",
+    "generated_sha256": "1b8ca920f113c4029a76fe4573a2a5fdac49644c42d8857cca3fc621ede1cf34",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265$Item-><init>(JLjava/lang/Object;Ljava/lang/String;Z)V": {
+    "actual_sha256": "a46e6519699d70055dd28e4ea18ecafb05a06e049d08367e3cbbe40b0ee44cc0",
+    "generated_sha256": "a46e6519699d70055dd28e4ea18ecafb05a06e049d08367e3cbbe40b0ee44cc0",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265-><init>()V": {
+    "actual_sha256": "ad8045c23b0d4459d66d21fe52f233cca126c016f150345cd4a1a81485f6ad45",
+    "generated_sha256": "ad8045c23b0d4459d66d21fe52f233cca126c016f150345cd4a1a81485f6ad45",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->accept(JLe/e/a/SessionOrder265$Item;)Z": {
+    "actual_sha256": "59d3b94b7db009941289120fd5d90f37d8b9b383ce81113526d3f452f557e99b",
+    "generated_sha256": "59d3b94b7db009941289120fd5d90f37d8b9b383ce81113526d3f452f557e99b",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->add(Ljava/lang/Object;Ljava/lang/String;Z)Le/e/a/SessionOrder265$Item;": {
+    "actual_sha256": "76be9e1b8b0af2a765a06029e64b90ed72b87a368984f84361ef3904a6e8e509",
+    "generated_sha256": "76be9e1b8b0af2a765a06029e64b90ed72b87a368984f84361ef3904a6e8e509",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->appendSource(JILjava/util/List;Ljava/util/List;)Z": {
+    "actual_sha256": "9e39648d52dac493e4cc90fce9c9f05924d4bd49fd9b3a47038ecedca6c864eb",
+    "generated_sha256": "9e39648d52dac493e4cc90fce9c9f05924d4bd49fd9b3a47038ecedca6c864eb",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->claim(JJJZZ)Le/e/a/SessionOrder265$Item;": {
+    "actual_sha256": "49d0686a46b3ebe1e08e4f9c32ab3807a738fd6913c3391594524a94c22b5076",
+    "generated_sha256": "49d0686a46b3ebe1e08e4f9c32ab3807a738fd6913c3391594524a94c22b5076",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->current()J": {
+    "actual_sha256": "c9bb7a2b39fc9307429bca1e6dd0f86f95ad4213cc84d06c12816d62c3cddcf0",
+    "generated_sha256": "c9bb7a2b39fc9307429bca1e6dd0f86f95ad4213cc84d06c12816d62c3cddcf0",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->currentPosition()I": {
+    "actual_sha256": "00e0a743271c7b8b571f8ceb9c406e4a855768a811b70fc04f3f4cf03d6b402c",
+    "generated_sha256": "00e0a743271c7b8b571f8ceb9c406e4a855768a811b70fc04f3f4cf03d6b402c",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->currentVideo()Ljava/lang/String;": {
+    "actual_sha256": "babb8c49dcece413d07653e423990bd57967ba8c17f3646fc660a08eef84090c",
+    "generated_sha256": "babb8c49dcece413d07653e423990bd57967ba8c17f3646fc660a08eef84090c",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->cursorBoundary()I": {
+    "actual_sha256": "a5cf42811ccdf54b056a5a5bab0909d315eaebee03e8533699f39e0ba89ec889",
+    "generated_sha256": "a5cf42811ccdf54b056a5a5bab0909d315eaebee03e8533699f39e0ba89ec889",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->find(J)I": {
+    "actual_sha256": "579c1195ec3e3d3c47f3ec011ec5394e0c4efcfdb82ef5232d31c48637affa2f",
+    "generated_sha256": "579c1195ec3e3d3c47f3ec011ec5394e0c4efcfdb82ef5232d31c48637affa2f",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->fresh(Ljava/lang/Object;Ljava/lang/String;Z)Le/e/a/SessionOrder265$Item;": {
+    "actual_sha256": "37b019cdcd5d17a012c94cb1a609f12024af0656bbce54faacf817bdf0807641",
+    "generated_sha256": "37b019cdcd5d17a012c94cb1a609f12024af0656bbce54faacf817bdf0807641",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->generation()J": {
+    "actual_sha256": "6762017f8bac9d03202eb31b8934b6970552ff4b13c856a0fe0a7ac5a45a20b0",
+    "generated_sha256": "6762017f8bac9d03202eb31b8934b6970552ff4b13c856a0fe0a7ac5a45a20b0",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->item(I)Le/e/a/SessionOrder265$Item;": {
+    "actual_sha256": "b03fde0aaf307d31d98d81a71bff044abdf39cde51dd377215ad8e7d5a2737c3",
+    "generated_sha256": "b03fde0aaf307d31d98d81a71bff044abdf39cde51dd377215ad8e7d5a2737c3",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->move(JJ)Z": {
+    "actual_sha256": "b9ca69aeed1de41a76b9352d977976701686c443442dba2dcb5aab431e62125d",
+    "generated_sha256": "b9ca69aeed1de41a76b9352d977976701686c443442dba2dcb5aab431e62125d",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->orderVersion()J": {
+    "actual_sha256": "c2f6f504664103b624ba53699e1b2abf944e779cf3c742c5a8c6e1ab5798a11f",
+    "generated_sha256": "c2f6f504664103b624ba53699e1b2abf944e779cf3c742c5a8c6e1ab5798a11f",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->pending()Le/e/a/SessionOrder265$Item;": {
+    "actual_sha256": "6dcdd48d050c7213259d4e66576e749b7b97d11600cdf7063c9b66f413227e19",
+    "generated_sha256": "6dcdd48d050c7213259d4e66576e749b7b97d11600cdf7063c9b66f413227e19",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->playEpoch()J": {
+    "actual_sha256": "924cf85234058962ac82071dc020b23c638e5b1f76a3bef76562cd3745c43a1b",
+    "generated_sha256": "924cf85234058962ac82071dc020b23c638e5b1f76a3bef76562cd3745c43a1b",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->randomOrder()Z": {
+    "actual_sha256": "84d5d418891c12dea98f61f1f743c8217719c06b94e530d560178af942040d59",
+    "generated_sha256": "84d5d418891c12dea98f61f1f743c8217719c06b94e530d560178af942040d59",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->reject(JLe/e/a/SessionOrder265$Item;)V": {
+    "actual_sha256": "3eeb50b5bf56416ece40f6677e7e081d493064d72e091657c8b4a44bb294b616",
+    "generated_sha256": "3eeb50b5bf56416ece40f6677e7e081d493064d72e091657c8b4a44bb294b616",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->remove(J)Z": {
+    "actual_sha256": "c573810b597947641d33fa66b06d159364c2a0f842954509aeab9e8de418a1a2",
+    "generated_sha256": "c573810b597947641d33fa66b06d159364c2a0f842954509aeab9e8de418a1a2",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->reserve(Le/e/a/SessionOrder265$Item;)Le/e/a/SessionOrder265$Item;": {
+    "actual_sha256": "60301746750ed29a30d23fc9dab5dc8ac017afdd6da88c95eff892599ab25caf",
+    "generated_sha256": "60301746750ed29a30d23fc9dab5dc8ac017afdd6da88c95eff892599ab25caf",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->revision()J": {
+    "actual_sha256": "d48dcf4e4aeca8b934e194285e8d1e93bd1c366acdcfe6a5536aa56c794c7fb0",
+    "generated_sha256": "d48dcf4e4aeca8b934e194285e8d1e93bd1c366acdcfe6a5536aa56c794c7fb0",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->select(JJ)Le/e/a/SessionOrder265$Item;": {
+    "actual_sha256": "a79d573e29f1cf40d2b43427b719ccfd1425b08b4b01e6c1873f73ee47dd4ffc",
+    "generated_sha256": "a79d573e29f1cf40d2b43427b719ccfd1425b08b4b01e6c1873f73ee47dd4ffc",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->size()I": {
+    "actual_sha256": "12ef19d543b3e18fe1a22a2f98927548d389bc45f43478d1826ee2c3a41bdc44",
+    "generated_sha256": "12ef19d543b3e18fe1a22a2f98927548d389bc45f43478d1826ee2c3a41bdc44",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->sourceRead()I": {
+    "actual_sha256": "777aa6c1f3899d1b5da4ef30fea3674a9a4781a6acf03cd765e56fa6569eea47",
+    "generated_sha256": "777aa6c1f3899d1b5da4ef30fea3674a9a4781a6acf03cd765e56fa6569eea47",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "SessionOrder265->start(Ljava/util/List;Ljava/util/List;IZ)V": {
+    "actual_sha256": "0d7db285d18e849da505c60d39a0b71b916f3a14d449ab04a58c3922afd67f82",
+    "generated_sha256": "0d7db285d18e849da505c60d39a0b71b916f3a14d449ab04a58c3922afd67f82",
+    "kind": "exact executable",
+    "paths": 0
+  },
+  "VideoTabInlineController248$Parked-><init>(Le/e/a/VideoTabInlineController248;)V": {
+    "actual_sha256": "6034f12e7bc0463bfc61116b0943b9e3758b719fb5f4459ae927c0af2198524b",
+    "generated_sha256": "02b213c1c98653ae4996088f2c587e8d469ab0e89678d73b64278ae7a631cac6",
+    "kind": "exact initialized final field read + exhaustive paths",
+    "paths": 1
+  },
+  "VideoTabInlineController248$Request-><init>(Le/e/a/SavedTabs227$Tab;Ljava/lang/String;Ljava/lang/String;IILe/e/a/VideoTabMenu248;IZ)V": {
+    "actual_sha256": "6d7aa49036026ddd85c6bcd7be5e7197bf17dc13318feb0505b1847b109df9cb",
+    "generated_sha256": "823176f1d7abc1660d1b0707e83e5574ac58b34cecfab81913545d86f3cdc201",
+    "kind": "exact initialized final field read + exhaustive paths",
+    "paths": 6
+  }
+}

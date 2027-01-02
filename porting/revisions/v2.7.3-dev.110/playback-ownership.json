@@ -1,0 +1,546 @@
+{
+  "actual": {
+    "NormalVideoInsets": "97e9cbbac043d8c899fa5fdd5b0757afceb44d9aeb1ec2b115ee54699b7d4a28",
+    "NormalVideoInsets$Alignment": "7a3bdc11cdae23b975f322ea6e7b69f98b92aedb4b7df2f149e8da8750161de2",
+    "PlaybackPresentation": "c97e86c624177f3e0628d0a1cc814df177b3b6cedb3afd7521dbb94c260d5b30",
+    "PlaybackPresentation$PortraitMode": "2e32e132a3a070103704e57d35a26b97bcb592dadbba4ba2e4abca0d6b39bf64",
+    "PlaybackTransfer221$Transfer": "f91f0dfb8ae483879fe1019b1e54bcf373313bbd58c11392674bd5f3594dde9b",
+    "PlayerIcons": "ecf623fac029ea49d9e7030fe89555d65d861b9a5596e16f05fa04da7fa94f54",
+    "PlayerIcons$0": "6dc78c9b68a94f5a70f29b5e71ead66d60f386179f407314185913ca1f200178",
+    "PlayerIcons$1": "4d2c56e02608772b40d76a4f9c80625b4deff2a95bb63752846acfe768bcf10c",
+    "PlayerIcons$2": "01f71d2b85f3763a4883a7a4c7855a5d350cef846dd3e245c5058d91ab3de06c",
+    "PlayerIcons$Icon": "8024d950627e9febab6afb0e6a23b1ba624bf525654605b8f6baf264ca8c97b5",
+    "PopupReturn244$Pending": "5f77682fc5d05943dcb26d9c35b6fd012d694060cafba517eb80dd72b06b7056",
+    "QueueSession265$Flight": "2448504329f22ab5e54b7ace08f6791f0b522a039bdd1e17e80fc69a8a773c38",
+    "QueueSession265$State": "58cd81cd2d6ac5a503b605de1ba437205e65cafaf7091464385ebed1200e1aa2",
+    "QueueSession265$Trip": "59134a4b039506235a67413adc4db2e9f13c7a5ad2535c3e905e4c90b14da57a",
+    "SessionOrder265": "cd8e6dba6657e897cbb28b3eda42d052923533f4f89d64234a80667cc39ce951",
+    "SessionOrder265$Item": "0e04a346e764fcf04bb34acf0b384bcea1280887687e52fb9fc43468d84d8223",
+    "VideoTabInlineController248$Parked": "3d5e2ce162223b6d41bdcde8af4c8c5c7eb9df5aa10ef40a173dffea4a85fc29",
+    "VideoTabInlineController248$Request": "f8139fc3a98eb32d67e79387effdf29ea9cac522a6734a67a29fc9b2890b65ff"
+  },
+  "approved_candidate": "ea33cf226ac47f475a4215f10d4a438488437ea5ca884855aed6361767784cb2",
+  "approved_playback_source_types": [
+    "Le/e/a/PlaybackTransfer221$Transfer;",
+    "Le/e/a/PopupReturn244$Pending;",
+    "Le/e/a/QueueSession265$Flight;",
+    "Le/e/a/QueueSession265$State;",
+    "Le/e/a/QueueSession265$Trip;",
+    "Le/e/a/VideoTabInlineController248$Parked;",
+    "Le/e/a/VideoTabInlineController248$Request;"
+  ],
+  "full": [
+    "NormalVideoInsets$Alignment",
+    "PlaybackPresentation$PortraitMode",
+    "PlaybackTransfer221$Transfer",
+    "PlayerIcons$0",
+    "PlayerIcons$1",
+    "PlayerIcons$2",
+    "PopupReturn244$Pending",
+    "QueueSession265$Flight",
+    "QueueSession265$State",
+    "QueueSession265$Trip",
+    "SessionOrder265",
+    "SessionOrder265$Item",
+    "VideoTabInlineController248$Parked",
+    "VideoTabInlineController248$Request"
+  ],
+  "groups": [
+    {
+      "classes": [
+        "e/e/a/PlaybackPresentation$PortraitMode.class",
+        "e/e/a/PlaybackPresentation.class",
+        "e/e/a/PlaybackTransfer221$Transfer.class",
+        "e/e/a/PlaybackTransfer221.class",
+        "e/e/a/PopupReturn244$Pending.class",
+        "e/e/a/PopupReturn244.class",
+        "e/e/a/QueueSession265$Flight.class",
+        "e/e/a/QueueSession265$State.class",
+        "e/e/a/QueueSession265$Trip.class",
+        "e/e/a/QueueSession265.class",
+        "e/e/a/SessionOrder265$Item.class",
+        "e/e/a/SessionOrder265.class",
+        "e/e/a/VideoTabInlineController248$Parked.class",
+        "e/e/a/VideoTabInlineController248$Request.class",
+        "e/e/a/VideoTabInlineController248$Return248.class",
+        "e/e/a/VideoTabInlineController248.class"
+      ],
+      "debug": "-g:none",
+      "generated": {
+        "e/e/a/PlaybackPresentation$PortraitMode.smali": "507e39d00c76383739eb1d43f697ef2efb223b8dffba8d5bac7b12a17d99abbf",
+        "e/e/a/PlaybackPresentation.smali": "29a88cdc4115b85bbe1be802abc6485e7a12f0cf1354c622e60dbbcdde8a6491",
+        "e/e/a/PlaybackTransfer221$Transfer.smali": "70c90ba1b6c747e5660ff0640fe86c19701f6e2920fb72a3063c71f7e540ac09",
+        "e/e/a/PlaybackTransfer221.smali": "e0db9909f4a35990035f13f0857bb47670e6c29e292bc706c05a7feb5587adc8",
+        "e/e/a/PopupReturn244$Pending.smali": "3337fb5ce5b2bb3ca267d176d1c7dadcfe2be9272ddde0544dd6b06970dae482",
+        "e/e/a/PopupReturn244.smali": "e3479d297461f5b8e8ef5961ab3b1ba2adfbf07b4bfccb98fe4dada5aae2e2db",
+        "e/e/a/QueueSession265$Flight.smali": "2448504329f22ab5e54b7ace08f6791f0b522a039bdd1e17e80fc69a8a773c38",
+        "e/e/a/QueueSession265$State.smali": "58cd81cd2d6ac5a503b605de1ba437205e65cafaf7091464385ebed1200e1aa2",
+        "e/e/a/QueueSession265$Trip.smali": "59134a4b039506235a67413adc4db2e9f13c7a5ad2535c3e905e4c90b14da57a",
+        "e/e/a/QueueSession265.smali": "660c9c43f93779718ac1859fd76a88a12b6bff64646320af41de869e50674d72",
+        "e/e/a/SessionOrder265$Item.smali": "0e04a346e764fcf04bb34acf0b384bcea1280887687e52fb9fc43468d84d8223",
+        "e/e/a/SessionOrder265.smali": "cd8e6dba6657e897cbb28b3eda42d052923533f4f89d64234a80667cc39ce951",
+        "e/e/a/VideoTabInlineController248$Parked.smali": "30fad163ac8095033274b0f96c1792bbd5306eeb90d2117c730df9722224afdc",
+        "e/e/a/VideoTabInlineController248$Request.smali": "7189e8931e615046a36efab439ca30ec65f945f0d7e1e4260e07e6eefb393273",
+        "e/e/a/VideoTabInlineController248$Return248.smali": "47a7d64cb8a519a6c77d18cd1829fc57d3e66255567afa21a745caf69d822311",
+        "e/e/a/VideoTabInlineController248.smali": "349a9a1425a9d54a3f55731bb49a4941cb7ae783eff2cf089e21b87084b0ee09"
+      },
+      "id": "data",
+      "sources": [
+        "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/PlaybackPresentation.java",
+        "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/PlaybackTransfer221.java",
+        "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/PopupReturn244.java",
+        "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/QueueSession265.java",
+        "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+        "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/VideoTabInlineController248.java"
+      ]
+    },
+    {
+      "classes": [
+        "e/e/a/PlayerIcons$1.class",
+        "e/e/a/PlayerIcons$2.class",
+        "e/e/a/PlayerIcons$Icon.class",
+        "e/e/a/PlayerIcons.class"
+      ],
+      "debug": "-g:lines,source",
+      "generated": {
+        "e/e/a/PlayerIcons$1.smali": "6d1931fdf573db119e067c8d17f701bd4eed7b61627c6d17ae47523484f165c1",
+        "e/e/a/PlayerIcons$2.smali": "7784c21360110aaae9b2489be7b5b98d37aeef9dea45d91b04e91021fb99a2cb",
+        "e/e/a/PlayerIcons$3.smali": "986b2fba0eb80af33edff4f63e8172aae8e96a042b3cdce13745154ffdc9adb8",
+        "e/e/a/PlayerIcons$4.smali": "392c502ff9318986cbc7b9c6f9066177bf58b838f4a888b4ec483e39ad407b7d",
+        "e/e/a/PlayerIcons$5.smali": "274d1cc420f6e20c4fb6846b6c5f872eb91ce3e7ba4f2c59782d1b6c188c05bc",
+        "e/e/a/PlayerIcons$Icon.smali": "e057479aaf718697f0f466b29fd7fe4ead72aa709e4d579141b1941e91adf632",
+        "e/e/a/PlayerIcons.smali": "632693db247b188f51491e17a831d1afbf1a9e7ead2c2a9fa0a12738ac01b208"
+      },
+      "id": "icons",
+      "sources": [
+        "extensions/extension/src/main/java/e/e/a/PlayerIcons.java"
+      ]
+    },
+    {
+      "classes": [
+        "e/e/a/NormalVideoInsets$Alignment.class",
+        "e/e/a/NormalVideoInsets.class"
+      ],
+      "debug": "-g:lines,source",
+      "generated": {
+        "e/e/a/NormalVideoInsets$Alignment.smali": "ccd0d180c5e4ce9a29161dbeb65e73f5ff53864540ab10e079cedcfa4b020764",
+        "e/e/a/NormalVideoInsets.smali": "94949fbc1556a8034f2b4edeff767e8d3320b85c3ae4cb9ddfe17c920edde20b"
+      },
+      "id": "insets",
+      "sources": [
+        "porting/revisions/v2.0.0-dev.1/java/e/e/a/NormalVideoInsets.java"
+      ]
+    }
+  ],
+  "icon_lambda_positions": [
+    [
+      23,
+      771
+    ],
+    [
+      23,
+      827
+    ],
+    [
+      24,
+      1212
+    ]
+  ],
+  "no_runtime_donor": true,
+  "partial": [
+    "NormalVideoInsets",
+    "PlaybackPresentation",
+    "PlayerIcons",
+    "PlayerIcons$Icon"
+  ],
+  "proof": {
+    "path": "porting/revisions/v2.7.3-dev.110/playback-proof.json",
+    "sha256": "42da54b52636c9ddfff0d1dbac19a91f87cacdf2c0e8a76adcee42a174836b27"
+  },
+  "proof_scripts": [
+    {
+      "path": "porting/revisions/v2.7.3-dev.110/tests/verify_playback_data.py",
+      "sha256": "b25df62c60f0499bba843ef5b7728e100f963120f37fbf23200312373ce7f95c"
+    },
+    {
+      "path": "porting/revisions/v2.7.3-dev.110/tests/verify_playback_ui.py",
+      "sha256": "7aeae84feeed753cc50799cb984fa9fd021ddb7a6936dcb6e33850a5e535f9da"
+    },
+    {
+      "path": "porting/revisions/v2.7.3-dev.110/tests/test_playback_proof_negative.py",
+      "sha256": "a730cb10d722f4e29a0c13fe614471c36600136b80b95f7f3c87915cfd526710"
+    },
+    {
+      "path": "porting/revisions/v2.7.3-dev.108/tests/verify_playlist_complete.py",
+      "sha256": "728cf7ba31eae5b663122cd7f3644509f135881ee3bfc5f57919cfa0edd2b8d8"
+    },
+    {
+      "path": "porting/revisions/v2.7.3-dev.109/tests/proof_engine.py",
+      "sha256": "cd2b8841aa02fe28145aa243e8912862323c46009b440f3c18e8d93694ae9adf"
+    }
+  ],
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": [
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/PlaybackPresentation.java",
+      "sha256": "dc78d5c6145ce441cce8e59967a03e9a5079219e7c689aa4ce5df960606f7a28"
+    },
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/PlaybackTransfer221.java",
+      "sha256": "d5a4b1c344f24cb758dfa969ef57cff47d1de6027e89f79a59fb1295b37c7473"
+    },
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/PopupReturn244.java",
+      "sha256": "f5fa0bcf82c9db010faa5a8ab8c0a26f1d5b1f88fcfddd17478eb17287f838aa"
+    },
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/QueueSession265.java",
+      "sha256": "ad08e53dbc88bb6bd22fab9799e8d6c1fc3a8d6f0bdc7a0456a5190def20d0c8"
+    },
+    {
+      "path": "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "sha256": "635a79f3efe5b40ed1391303914311016f7c75be356aae2fe4da9f75db6a2560"
+    },
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/VideoTabInlineController248.java",
+      "sha256": "8600dfdf870d6830f8e247fa2ef4708be2fad0018b6ee351aafc4ab3cfcf2143"
+    },
+    {
+      "path": "extensions/extension/src/main/java/e/e/a/PlayerIcons.java",
+      "sha256": "59a7fa2c148bb0f1a6da7a0d0d94c2201ecdf72ff79abc79b42190ecd9d7d374"
+    },
+    {
+      "path": "porting/revisions/v2.0.0-dev.1/java/e/e/a/NormalVideoInsets.java",
+      "sha256": "9726d423cfae9fbd6592d71f199f0481e05b2f589fff3684f4532ef1e4dc15d0"
+    }
+  ],
+  "stubs": [
+    {
+      "path": "porting/revisions/v2.7.3-dev.110/compile-only/android/graphics/Insets.java",
+      "sha256": "c0e8626c7e25828838d7597234cbc38fc16c04726ab110bea75f40587211ed46"
+    },
+    {
+      "path": "porting/revisions/v2.7.3-dev.110/compile-only/android/view/WindowInsets.java",
+      "sha256": "0f02f58b38391dfe4f6e4d98a0a9ed83efcad657b9ea786496f1c633f1ee1c2f"
+    }
+  ],
+  "trace_expected": [
+    [
+      "extensions/extension/src/main/java/e/e/a/PlayerIcons.java",
+      "Icon",
+      "<init>",
+      2
+    ],
+    [
+      "extensions/extension/src/main/java/e/e/a/PlayerIcons.java",
+      "Icon",
+      "getOpacity",
+      0
+    ],
+    [
+      "extensions/extension/src/main/java/e/e/a/PlayerIcons.java",
+      "Icon",
+      "setColorFilter",
+      1
+    ],
+    [
+      "extensions/extension/src/main/java/e/e/a/PlayerIcons.java",
+      "PlayerIcons",
+      "find",
+      2
+    ],
+    [
+      "extensions/extension/src/main/java/e/e/a/PlayerIcons.java",
+      "PlayerIcons",
+      "gestureIcon",
+      1
+    ],
+    [
+      "extensions/extension/src/main/java/e/e/a/PlayerIcons.java",
+      "PlayerIcons",
+      "miniIcon",
+      2
+    ],
+    [
+      "extensions/extension/src/main/java/e/e/a/PlayerIcons.java",
+      "PlayerIcons",
+      "symbol",
+      2
+    ],
+    [
+      "extensions/extension/src/main/java/e/e/a/PlayerIcons.java",
+      "PlayerIcons",
+      "tablet",
+      2
+    ],
+    [
+      "porting/revisions/v2.0.0-dev.1/java/e/e/a/NormalVideoInsets.java",
+      "Alignment",
+      "<init>",
+      1
+    ],
+    [
+      "porting/revisions/v2.0.0-dev.1/java/e/e/a/NormalVideoInsets.java",
+      "Alignment",
+      "onPreDraw",
+      0
+    ],
+    [
+      "porting/revisions/v2.0.0-dev.1/java/e/e/a/NormalVideoInsets.java",
+      "Alignment",
+      "onViewAttachedToWindow",
+      1
+    ],
+    [
+      "porting/revisions/v2.0.0-dev.1/java/e/e/a/NormalVideoInsets.java",
+      "Alignment",
+      "onViewDetachedFromWindow",
+      1
+    ],
+    [
+      "porting/revisions/v2.0.0-dev.1/java/e/e/a/NormalVideoInsets.java",
+      "Alignment",
+      "remove",
+      1
+    ],
+    [
+      "porting/revisions/v2.0.0-dev.1/java/e/e/a/NormalVideoInsets.java",
+      "NormalVideoInsets",
+      "clear",
+      1
+    ],
+    [
+      "porting/revisions/v2.0.0-dev.1/java/e/e/a/NormalVideoInsets.java",
+      "NormalVideoInsets",
+      "requiredMargin",
+      4
+    ],
+    [
+      "porting/revisions/v2.0.0-dev.1/java/e/e/a/NormalVideoInsets.java",
+      "NormalVideoInsets",
+      "schedule",
+      1
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "Item",
+      "<init>",
+      4
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "accept",
+      2
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "add",
+      3
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "appendSource",
+      4
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "claim",
+      5
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "current",
+      0
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "currentPosition",
+      0
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "currentVideo",
+      0
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "cursorBoundary",
+      0
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "find",
+      1
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "fresh",
+      3
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "generation",
+      0
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "item",
+      1
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "move",
+      2
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "orderVersion",
+      0
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "pending",
+      0
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "playEpoch",
+      0
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "randomOrder",
+      0
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "reject",
+      2
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "remove",
+      1
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "reserve",
+      1
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "revision",
+      0
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "select",
+      2
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "size",
+      0
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "sourceRead",
+      0
+    ],
+    [
+      "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java",
+      "SessionOrder265",
+      "start",
+      4
+    ],
+    [
+      "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/PlaybackPresentation.java",
+      "PlaybackPresentation",
+      "fitBounds",
+      6
+    ],
+    [
+      "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/PlaybackPresentation.java",
+      "PortraitMode",
+      "<init>",
+      1
+    ],
+    [
+      "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/PlaybackTransfer221.java",
+      "Transfer",
+      "<init>",
+      0
+    ],
+    [
+      "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/PopupReturn244.java",
+      "Pending",
+      "<init>",
+      1
+    ],
+    [
+      "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/QueueSession265.java",
+      "Flight",
+      "<init>",
+      1
+    ],
+    [
+      "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/QueueSession265.java",
+      "Flight",
+      "resolve",
+      0
+    ],
+    [
+      "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/QueueSession265.java",
+      "Trip",
+      "<init>",
+      2
+    ],
+    [
+      "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/QueueSession265.java",
+      "Trip",
+      "<init>",
+      3
+    ],
+    [
+      "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/VideoTabInlineController248.java",
+      "Parked",
+      "<init>",
+      1
+    ],
+    [
+      "porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/VideoTabInlineController248.java",
+      "Request",
+      "<init>",
+      8
+    ]
+  ]
+}

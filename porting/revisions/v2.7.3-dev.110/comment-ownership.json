@@ -1,0 +1,658 @@
+{
+  "accepted_candidate": "ea33cf226ac47f475a4215f10d4a438488437ea5ca884855aed6361767784cb2",
+  "actual_scope": {
+    "complete_methods": 42,
+    "complete_types": [
+      "Le/e/a/CommentMotion;",
+      "Le/e/a/CommentMotionRules;",
+      "Le/e/a/CommentStyle$Entry;",
+      "Le/e/a/ScrollingTimeline267$Entry;",
+      "Le/e/a/ScrollingTimeline267$FrameBudget;"
+    ],
+    "methods": 96,
+    "partial_methods": 14,
+    "partial_types": [
+      "Le/e/a/CommentFrames;",
+      "Le/e/a/CommentRate221;",
+      "Le/e/a/CommentStyle;",
+      "Le/e/a/ScrollingTimeline267;"
+    ],
+    "registered": {
+      "Le/e/a/CommentFrames;": {
+        "jvm": false,
+        "manager": false
+      },
+      "Le/e/a/CommentMotion;": {
+        "jvm": false,
+        "manager": false
+      },
+      "Le/e/a/CommentMotionRules;": {
+        "jvm": false,
+        "manager": false
+      },
+      "Le/e/a/CommentRate221;": {
+        "jvm": true,
+        "manager": true
+      },
+      "Le/e/a/CommentStyle$$ExternalSyntheticLambda0;": {
+        "jvm": false,
+        "manager": false
+      },
+      "Le/e/a/CommentStyle$Entry;": {
+        "jvm": false,
+        "manager": false
+      },
+      "Le/e/a/CommentStyle;": {
+        "jvm": false,
+        "manager": false
+      },
+      "Le/e/a/ScrollingTimeline267$Entry;": {
+        "jvm": false,
+        "manager": false
+      },
+      "Le/e/a/ScrollingTimeline267$FrameBudget;": {
+        "jvm": false,
+        "manager": false
+      },
+      "Le/e/a/ScrollingTimeline267;": {
+        "jvm": false,
+        "manager": false
+      }
+    },
+    "selected_frozen_direct_targets_overlap": 0,
+    "selected_frozen_incoming_overlap": 0,
+    "types": 10,
+    "uncovered_callback_type": "Le/e/a/CommentStyle$$ExternalSyntheticLambda0;",
+    "uncovered_methods": 40
+  },
+  "compiler_groups": [
+    {
+      "classes": [
+        "e/e/a/CommentMotionRules.class"
+      ],
+      "compiler": "release-g:none",
+      "dex_sha256": "c37e572f282b9dcb0a9638aa4f2847d7ab90ec152c4b66113df6b088bed31308",
+      "generated": {
+        "e/e/a/CommentMotionRules.smali": "27c08fd6a1fcbbc51d9a6def162b826dfcdb309aa18f7f50c8ecdfe5031086f9"
+      },
+      "id": "motion-rules",
+      "sources": [
+        "CommentMotionRules.java"
+      ]
+    },
+    {
+      "classes": [
+        "e/e/a/CommentFrames.class",
+        "e/e/a/CommentMotion.class",
+        "e/e/a/CommentRate221.class",
+        "e/e/a/CommentStyle$Entry.class",
+        "e/e/a/CommentStyle.class",
+        "e/e/a/ScrollingTimeline267$Entry.class",
+        "e/e/a/ScrollingTimeline267$FrameBudget.class",
+        "e/e/a/ScrollingTimeline267.class"
+      ],
+      "compiler": "debug-g:lines,source",
+      "dex_sha256": "bc5d2c3b790f64c5877089e5f682604f8ef7b6678eec00e2e53c99c9d071fed1",
+      "generated": {
+        "e/e/a/CommentFrames.smali": "7a366a5c2ec09b06430a245a1007409c5dbb41ed0db9ceb722dd614673172120",
+        "e/e/a/CommentMotion.smali": "0a4d24e1a39792344fad413eb274682a86ac677d2e0c9b529b59fba363a6cef9",
+        "e/e/a/CommentRate221.smali": "64a004e4cbd6ca7c85c3c3f5dabbbbb42eefd7e0e16a379e51d7f99b151a7456",
+        "e/e/a/CommentStyle$Entry.smali": "8bf51a57de3f1bb89d9f9aa0e16c083f2eb6d12e0892e27c59cf977c35ad8fe8",
+        "e/e/a/CommentStyle.smali": "bea3ad177f4ab7a6dfa866a958210ceae6fa7a63baa767ba686e6faae547f39c",
+        "e/e/a/ScrollingTimeline267$Entry.smali": "41b32f9694e0472c6431a90dbe35935f5411530369b7ef74960818702322e9fd",
+        "e/e/a/ScrollingTimeline267$FrameBudget.smali": "09c1b27f2f63b245b0be171e7141030ad60fb8b2d0fab84b514e5a6548067e20",
+        "e/e/a/ScrollingTimeline267.smali": "5c43a0df3a29a3bb2d97716e57a29e800278d3bef9086a4de3aacd3a9f7d0df5"
+      },
+      "id": "comment-current",
+      "sources": [
+        "CommentFrames.java",
+        "CommentMotion.java",
+        "CommentRate221.java",
+        "CommentStyle.java",
+        "ScrollingTimeline267.java"
+      ]
+    }
+  ],
+  "negative_test_sha256": "36b9c47a0e09f8f1df2905723ccc8b019a31f6f5333afc3b3396eca06fc7daec",
+  "negatives": 14,
+  "no_runtime_donor": true,
+  "proof": {
+    "methods": {
+      "Le/e/a/CommentFrames;": {
+        "actual_method_count": 17,
+        "actual_sha256": "6715d53f232d0bdba740e2d2821a05d4e74f34c638f5d98e6c88d2a8ea140d4d",
+        "complete": false,
+        "generated_method_count": 7,
+        "generated_sha256": "7a366a5c2ec09b06430a245a1007409c5dbb41ed0db9ceb722dd614673172120",
+        "methods": {
+          "appendTiming117(Ljava/lang/StringBuilder;)V": {
+            "actual_sha256": "84a4e34eb44e0e668df1714b4a85d25b3dfd3eb6e56f6a484fd4996ee01a21c6",
+            "caught_paths": 0,
+            "generated_sha256": "9706bdb2abf607f36d5eabb425347d920ec079118b8d2b70c1ef2a864811776b",
+            "kind": "typed-symbolic-effects",
+            "paths": 1
+          },
+          "earlySkip117()V": {
+            "actual_sha256": "78ab194114945c72e21ae4adb361ceb5691890444feea7d0da088fbfc5cde2c9",
+            "caught_paths": 0,
+            "generated_sha256": "46f01a6b3b9665f94bd0ff2e8c27e9d1d828dc8a16ef65edfed471ef86eb6f5a",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "nextDeadline(JJJ)J": {
+            "actual_sha256": "08f80a94498b4eb51ab651858f2dacd47b170b62e82ac37a203e2ffaf3f0b855",
+            "caught_paths": 0,
+            "generated_sha256": "544ed0178a0adda7c1a757f14757f220e894188d943c2d8b401286a8f90b00c5",
+            "kind": "typed-symbolic-effects",
+            "paths": 4
+          },
+          "nextDeadline279(JJJLe/e/a/CommentFrames;)J": {
+            "actual_sha256": "9d686b5c761b88be48137f479601edcca7431bc051df6f08c2feda62423fc8e5",
+            "caught_paths": 0,
+            "generated_sha256": "53688ba75dd6d44317efa1f9831f94c65064d71bd3634fce714f20641480f988",
+            "kind": "typed-symbolic-effects",
+            "paths": 6
+          },
+          "resetTiming117()V": {
+            "actual_sha256": "351e3795800bb19f60e04fcd12bf1d3f32ecbec2159273345ff339397c59ccee",
+            "caught_paths": 0,
+            "generated_sha256": "663963c92f47475540e5c7e610c8dc0a057fc61a243bcd9a9837228231648932",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "sampleCallback117(J)V": {
+            "actual_sha256": "1ae433f6e1ecde5b517c56494ce33616eae4566017cfa95d853968131453cbcc",
+            "caught_paths": 0,
+            "generated_sha256": "a52c10df247f700588e4c1df60ba6daf3e2f11e0c3f6fdcfc993c9a93ba9de8b",
+            "kind": "typed-symbolic-effects",
+            "paths": 4
+          }
+        }
+      },
+      "Le/e/a/CommentMotion;": {
+        "actual_method_count": 22,
+        "actual_sha256": "af4dc5b01624af79e95d3bde6e065196317a872050deb2dd1a2cdd21b10a4e2c",
+        "complete": true,
+        "generated_method_count": 22,
+        "generated_sha256": "0a4d24e1a39792344fad413eb274682a86ac677d2e0c9b529b59fba363a6cef9",
+        "methods": {
+          "<clinit>()V": {
+            "actual_sha256": "5b8acb0062f7ea5edbd1a59adf6602176eefb0d4982373d5bd3ae95365b31e5a",
+            "caught_paths": 0,
+            "generated_sha256": "9d7304fd07e3fd071dace95734b441eeac98730284fe6d72b23e6db9dd646cfa",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "<init>()V": {
+            "actual_sha256": "e0f463b7c8c748adebb96a227edeecad409cf70410dccb4705bf3c900cdd0ad4",
+            "caught_paths": 0,
+            "generated_sha256": "56d9a7125ad3e812a623b22b4af0983e8ffccad17d093310498d89df24c92999",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "adaptiveSurface(Ljava/lang/Object;)Z": {
+            "actual_sha256": "1f859cbe9710b6dc6d0eabae88d6ca282960ff94f17febb40830306129bf15ce",
+            "caught_paths": 0,
+            "generated_sha256": "38507bf8f3e9463c428924794fb76a36bb2da66bafb6f31719c44b042c8e8ec0",
+            "kind": "typed-symbolic-effects",
+            "paths": 2
+          },
+          "configuredFps(Landroid/content/SharedPreferences;)I": {
+            "actual_sha256": "ac5946e348b9f26325fcdd7883cd0d3b1172483435360368eeb6c8f5f41000d6",
+            "caught_paths": 0,
+            "generated_sha256": "f99489ed2f887881feb3a6e9b2c11c8d7d44e5eebb9ea625b877515376ab0c89",
+            "kind": "typed-symbolic-effects",
+            "paths": 1
+          },
+          "configuredFps(Landroid/content/SharedPreferences;Ljava/lang/String;)I": {
+            "actual_sha256": "aa73f1c588510ac56d6a4d591f6a63bcd9766e97795dd8f7639f601e69901af5",
+            "caught_paths": 7,
+            "generated_sha256": "096ddc5161cecafa3eb6eef79b9c966c0a15f13a8b0110d5da214b05198ddce5",
+            "kind": "typed-symbolic-effects",
+            "paths": 2
+          },
+          "fps(Ljava/lang/Object;)I": {
+            "actual_sha256": "51391487a6f91e77c98c2b192529eb4afc3be7b3a2d5099c8737ae77e6175916",
+            "caught_paths": 12,
+            "generated_sha256": "65ce70c783563db8ee989233910c9c8230d94830f106921b24a3f7a687105bf8",
+            "kind": "typed-symbolic-effects",
+            "paths": 3
+          },
+          "frame(Ljava/lang/Object;)V": {
+            "actual_sha256": "9863e92aa39e1191f9b3a5d9b1e0a51d779b1a8419c1241e3e9ae3f271ad49d8",
+            "caught_paths": 0,
+            "generated_sha256": "2de276bec01976c4b2c64b195ca96faf2444351b66895aa1f09ef521928cfd79",
+            "kind": "typed-symbolic-effects",
+            "paths": 1
+          },
+          "generation(Ljava/lang/Object;)J": {
+            "actual_sha256": "b98b88866c071dde418e461348edba664a82be57a3881139a6f2f201d7d4b6d0",
+            "caught_paths": 0,
+            "generated_sha256": "548313207ce96c820115ebda9ce37c5721b64393b3a73b04dd8f6d646c1a5bfd",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "legacyRate(Landroid/view/View;)I": {
+            "actual_sha256": "2f101c7aaf8f7467e07f184ee7d88bcde716eda614db56067100e8093116fbef",
+            "caught_paths": 10,
+            "generated_sha256": "b35930b1311c9073643e82b054ccc34b5adefa547d5ac27d44506fbfe39c5fd7",
+            "kind": "typed-symbolic-effects",
+            "paths": 4
+          },
+          "nowQ16()J": {
+            "actual_sha256": "6c71f8cce5fa01099be609a2088237af0a0282186da5c5d6cfcde8484813b2c0",
+            "caught_paths": 0,
+            "generated_sha256": "80316b31d51214441718e00e17c7fea385a6f21bff788bba7a71e52ce0432add",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "period(Ljava/lang/Object;)J": {
+            "actual_sha256": "7e68e4b35aa5e1f1c86f906978eb1c7213de3146dc84d12039809d4e6dd3ce96",
+            "caught_paths": 0,
+            "generated_sha256": "a2e7b85c0a4de87a52b61705b784558995359b462a28fa2deb6ecea684dc86e5",
+            "kind": "typed-symbolic-effects",
+            "paths": 2
+          },
+          "position(Ljava/lang/Object;)F": {
+            "actual_sha256": "607bce40090a087aa06287eae4f6b0151ebb4c35147e900e1bcf3b0775a219a1",
+            "caught_paths": 0,
+            "generated_sha256": "bb8a959f8e27020edf714e45feed483cb78b45b5ccdf9a0a8ba26ef647140310",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "relativePosition(Ljava/lang/Object;)F": {
+            "actual_sha256": "a5d1fcc7b8193bde23919b1b547dd638052614ad5d7fe44bb2de245f5b83a50a",
+            "caught_paths": 0,
+            "generated_sha256": "0cd402d8685ee9e7bb606600a78ea077357c186ce8c7346ea10d0280ca2ac09d",
+            "kind": "typed-symbolic-effects",
+            "paths": 1
+          },
+          "relativePositionPrecise(Ljava/lang/Object;)D": {
+            "actual_sha256": "337084a2625e16a7dc377d61b883e87461645358c08414b87952daa4c6a4c31d",
+            "caught_paths": 0,
+            "generated_sha256": "73de4cfba5fbdd64bcc9bee8c1322f86f96a4be852422c9144ccd63e22ba5a95",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "requestSurfaceRate(Ljava/lang/Object;I)V": {
+            "actual_sha256": "ba33b9799c67eb0237ec8f2a66bfcee64dbf6d26a95d6f83715967d95e3af879",
+            "caught_paths": 2,
+            "generated_sha256": "68606507b256a0226668b14bfa985bac5c730737a918fee5b743287f509acbfa",
+            "kind": "typed-symbolic-effects",
+            "paths": 1
+          },
+          "sleepQ16(J)V": {
+            "actual_sha256": "7003d96931ff9a44cfbfb8431a370c87720757e689817bda062f876fbcdde17f",
+            "caught_paths": 0,
+            "generated_sha256": "de92990e570945cd5a0a6b2f03c336937f9dac8d288f07e86925dd0a98836c17",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "start(Ljava/lang/Object;Ljava/lang/Object;F)F": {
+            "actual_sha256": "42a0465c08415c9d3aca2375eef6ada1344f3b21404a4d350bab282e382b1d7a",
+            "caught_paths": 0,
+            "generated_sha256": "a53e81cab41f3cd0295297e095d1b4df30a9bf593945f13187cd3ac253ede0f7",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "state(Ljava/lang/Object;)Le/e/a/CommentMotionRules;": {
+            "actual_sha256": "1fdf93e8a0dd405e3e58cd0852fc52e497d750714cd01ef783bbd621a4384f57",
+            "caught_paths": 10,
+            "generated_sha256": "b150a4102e2d79a1332e7c94135a20ddb53924c0d4e3a59587ad65503caa1aaf",
+            "kind": "typed-symbolic-effects",
+            "paths": 2
+          },
+          "surfaceFps(Ljava/lang/Object;)I": {
+            "actual_sha256": "43b8fe43cd95008c3d41e6cd482c973c826db667b8dfac2dd14ac2d87ae40466",
+            "caught_paths": 32,
+            "generated_sha256": "36c63ec2f4b1514dcac5b3192cc16cc765ca3404af44a86fc6c39fcaddc4ca35",
+            "kind": "typed-symbolic-effects",
+            "paths": 4
+          },
+          "surfacePeriod(Ljava/lang/Object;)J": {
+            "actual_sha256": "3a6ebc7305a13f695719af6217f595983dfd5c280c827b0faeee458e2bd5325e",
+            "caught_paths": 0,
+            "generated_sha256": "0bf4ef69ac714db95683e3febb981d27b63f2c01af784d1d3a0efd6b881bab4e",
+            "kind": "typed-symbolic-effects",
+            "paths": 1
+          },
+          "surfacePeriodFor(Ljava/lang/Object;I)J": {
+            "actual_sha256": "b4aa06d0194096740560cb77482ec6ac94f30317ef1e73ab8770d27082bb7b79",
+            "caught_paths": 12,
+            "generated_sha256": "bc76392d0ead8e4dfe5f0fc86575eb14f7dcae3dfc4f9d0e2cdc532a959b274e",
+            "kind": "typed-symbolic-effects",
+            "paths": 5
+          },
+          "synchronizedSpeed(Ljava/lang/Object;)Z": {
+            "actual_sha256": "8bebcf9aeaf46a7c258e88ad41e895cfd1aa753a364b016a0754698be7693802",
+            "caught_paths": 0,
+            "generated_sha256": "7e2f4967e4b23cd1fdef356cfa7f8a35d64eac5ee8c72b949c4644ba058f9ba3",
+            "kind": "exact-executable",
+            "paths": 0
+          }
+        }
+      },
+      "Le/e/a/CommentMotionRules;": {
+        "actual_method_count": 10,
+        "actual_sha256": "27c08fd6a1fcbbc51d9a6def162b826dfcdb309aa18f7f50c8ecdfe5031086f9",
+        "complete": true,
+        "generated_method_count": 10,
+        "generated_sha256": "27c08fd6a1fcbbc51d9a6def162b826dfcdb309aa18f7f50c8ecdfe5031086f9",
+        "methods": {
+          "<init>()V": {
+            "actual_sha256": "2880af7333dde2c0ec542b32579d93e014ddd4ec2724de90806432137e5a62d6",
+            "caught_paths": 0,
+            "generated_sha256": "2880af7333dde2c0ec542b32579d93e014ddd4ec2724de90806432137e5a62d6",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "frame(JIFZ)V": {
+            "actual_sha256": "4b850c14f52ce089042cb26df739018e05adac992ad34896d1d0b2edbd97407d",
+            "caught_paths": 0,
+            "generated_sha256": "4b850c14f52ce089042cb26df739018e05adac992ad34896d1d0b2edbd97407d",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "frame(JIFZZ)V": {
+            "actual_sha256": "5fad2fb32cd7a793c63ccb9fcc199ccc6f2da4e0d211bda397bca7404b00aac1",
+            "caught_paths": 0,
+            "generated_sha256": "5fad2fb32cd7a793c63ccb9fcc199ccc6f2da4e0d211bda397bca7404b00aac1",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "frameNanos(JIFZZ)V": {
+            "actual_sha256": "8cb220fa9bc92e3703c11d3b93fd1fe9f3c0bdd57b514cf8beaf5a3fd314832f",
+            "caught_paths": 0,
+            "generated_sha256": "8cb220fa9bc92e3703c11d3b93fd1fe9f3c0bdd57b514cf8beaf5a3fd314832f",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "generation()J": {
+            "actual_sha256": "6e278fdd0832b16fd91d591682541171848e90e3e40162ba8ba6d8d52aed77f0",
+            "caught_paths": 0,
+            "generated_sha256": "6e278fdd0832b16fd91d591682541171848e90e3e40162ba8ba6d8d52aed77f0",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "position()F": {
+            "actual_sha256": "064750512dc397e9836d754dbb7c33ead56bf0adb87067527d98c6783deee9d8",
+            "caught_paths": 0,
+            "generated_sha256": "064750512dc397e9836d754dbb7c33ead56bf0adb87067527d98c6783deee9d8",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "relativePosition()F": {
+            "actual_sha256": "ed0141a0471b1119fa9b9c6f550dcf1487672bcf82fc5ec8d10d4f22594dd542",
+            "caught_paths": 0,
+            "generated_sha256": "ed0141a0471b1119fa9b9c6f550dcf1487672bcf82fc5ec8d10d4f22594dd542",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "relativePositionPrecise()D": {
+            "actual_sha256": "10b29968074185e82496a341d35e13da1476e38d693b04b2de2e98226bf4d0e7",
+            "caught_paths": 0,
+            "generated_sha256": "10b29968074185e82496a341d35e13da1476e38d693b04b2de2e98226bf4d0e7",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "start(Ljava/lang/Object;F)F": {
+            "actual_sha256": "0dbcad04924edb759b636678622659522f86394731957264a390bc85eca66dd1",
+            "caught_paths": 0,
+            "generated_sha256": "0dbcad04924edb759b636678622659522f86394731957264a390bc85eca66dd1",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "synchronizedSpeed()Z": {
+            "actual_sha256": "83aa514aef85cabdadb808f05f5e2326e045266b0cf4d0a418e31dba75821855",
+            "caught_paths": 0,
+            "generated_sha256": "83aa514aef85cabdadb808f05f5e2326e045266b0cf4d0a418e31dba75821855",
+            "kind": "exact-executable",
+            "paths": 0
+          }
+        }
+      },
+      "Le/e/a/CommentRate221;": {
+        "actual_method_count": 13,
+        "actual_sha256": "4f00fa1af82b1d25c34aea496a2adcd3e8b1309c11f4505803c79cc82100ef26",
+        "complete": false,
+        "generated_method_count": 6,
+        "generated_sha256": "64a004e4cbd6ca7c85c3c3f5dabbbbb42eefd7e0e16a379e51d7f99b151a7456",
+        "methods": {
+          "beat(JZ)V": {
+            "actual_sha256": "5d431b96e5c2ace6e96cc1f2ede879c70b443df9d5903ab95e2b0b478a2a5566",
+            "caught_paths": 0,
+            "generated_sha256": "111f9f994ee4dea2d98bc440514ab4655b3e785bdea0487e94b17aed20070d1f",
+            "kind": "typed-symbolic-effects",
+            "paths": 5
+          },
+          "pulse(Ljava/lang/Object;JZ)V": {
+            "actual_sha256": "e23a3b83c353da0c01316d433c09acf6455324b55fe84fe002ed65a4f5b490f9",
+            "caught_paths": 0,
+            "generated_sha256": "18a4786e4b904f5fcbd6c6b5e2effc359430f550a252a905cd16543106ce6c22",
+            "kind": "typed-symbolic-effects",
+            "paths": 2
+          },
+          "setDesired(I)V": {
+            "actual_sha256": "1a421cc2256c18102ae4b019f2e436b8c58d3d96683bb22b96b721ff204161b6",
+            "caught_paths": 0,
+            "generated_sha256": "85328f5c9fba3714f57d12b253f0746aac647aa2d4c2e994a2104dfbc4dfaed7",
+            "kind": "typed-symbolic-effects",
+            "paths": 1
+          }
+        }
+      },
+      "Le/e/a/CommentStyle$Entry;": {
+        "actual_method_count": 1,
+        "actual_sha256": "8bf51a57de3f1bb89d9f9aa0e16c083f2eb6d12e0892e27c59cf977c35ad8fe8",
+        "complete": true,
+        "generated_method_count": 1,
+        "generated_sha256": "8bf51a57de3f1bb89d9f9aa0e16c083f2eb6d12e0892e27c59cf977c35ad8fe8",
+        "methods": {
+          "<init>(Landroid/graphics/Typeface;)V": {
+            "actual_sha256": "b208b36364ace40a14175a3da1287124b32a8b19c5a09eaa8a4407510a8a0efe",
+            "caught_paths": 0,
+            "generated_sha256": "b208b36364ace40a14175a3da1287124b32a8b19c5a09eaa8a4407510a8a0efe",
+            "kind": "exact-executable",
+            "paths": 0
+          }
+        }
+      },
+      "Le/e/a/CommentStyle;": {
+        "actual_method_count": 11,
+        "actual_sha256": "4fa8985bd7a968921317dc9b5ce19c2edf0ad820da3468e842a9559d94ddc8b3",
+        "complete": false,
+        "generated_method_count": 5,
+        "generated_sha256": "bea3ad177f4ab7a6dfa866a958210ceae6fa7a63baa767ba686e6faae547f39c",
+        "methods": {
+          "applyFont(Landroid/graphics/Paint;ILandroid/graphics/Typeface;)Z": {
+            "actual_sha256": "a05217f50aab0855319cdb6b2206dbcdd35c36fb2d88848d10fc5e3fb2249b0c",
+            "caught_paths": 0,
+            "generated_sha256": "a44b43d3c9068e4427694fe593fe30fd0d2cac9d39f39af641ae607e939a842e",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "applyWeight(Landroid/graphics/Paint;I)Z": {
+            "actual_sha256": "4c773f2bfa57b37c60dc8fc1599d4bf9b9fc414e561a6ea208d0bb908613e575",
+            "caught_paths": 0,
+            "generated_sha256": "ca826a8603af188a90faa2e1e445c7d81cbec4706f659d5d52d379b2ba73ed69",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "weight(Landroid/content/SharedPreferences;)I": {
+            "actual_sha256": "5ee2365180d6e13bb8bfe561510e932eca00805fe9d39121e8560d4183dccc89",
+            "caught_paths": 0,
+            "generated_sha256": "77579ac1c61db8a7b1460a70bece8b087202e3df9805f4ac6c42f640d0653609",
+            "kind": "typed-symbolic-effects",
+            "paths": 2
+          }
+        }
+      },
+      "Le/e/a/ScrollingTimeline267$Entry;": {
+        "actual_method_count": 5,
+        "actual_sha256": "98e020ab790fba1a53b212fc3815e2a6255e7ad4e4afaab11cf42f7247cf4617",
+        "complete": true,
+        "generated_method_count": 5,
+        "generated_sha256": "41b32f9694e0472c6431a90dbe35935f5411530369b7ef74960818702322e9fd",
+        "methods": {
+          "<init>(Ljava/lang/Object;[Ljava/lang/String;IFFFFFFFFF)V": {
+            "actual_sha256": "a3b44af7709f9e2d8a6d9090d4d2d99719196812d9dd0347bf246cdd97489c99",
+            "caught_paths": 0,
+            "generated_sha256": "e4f1420f696a048f1e6ea30ef1bf25c03252b33c3b43b7a061c4716857c7a610",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "left(F)F": {
+            "actual_sha256": "16744e3a22fc6b7eafd11c44e835c033f49f94c3c77d770798c272dd4fdee17c",
+            "caught_paths": 0,
+            "generated_sha256": "ef0f5ec9cd7b741f4ea45b8e44af574d03660b09b86c97482909446869b808b8",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "place(FFFF)V": {
+            "actual_sha256": "d1d0b7dbcf11e634b50f15a49a713bfda4b041588bd859ebec840c628034edad",
+            "caught_paths": 0,
+            "generated_sha256": "1e79aa036efe93b92825f7091661f8d8d3dc8664df8b947c0a90b0b2cd2bb0b0",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "right(F)F": {
+            "actual_sha256": "c6879467658a8d1d4ce9925298c27d154f9f307e9128bffe11bde45e6df83ad0",
+            "caught_paths": 0,
+            "generated_sha256": "a013e7c38b25a1aac0c27150f2f85da3cfda067cbf5f7f91e7007e407655d6a0",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "shiftClock(F)V": {
+            "actual_sha256": "598dc95ad8c1f106b1ef4e87adf7313c47591ab2c08124cee2b7b4b797e5a33c",
+            "caught_paths": 0,
+            "generated_sha256": "d2fcf2e8a74c5d640b0688682d6bbc89c9107755d88f58ca7d2c4f5114d983f8",
+            "kind": "exact-executable",
+            "paths": 0
+          }
+        }
+      },
+      "Le/e/a/ScrollingTimeline267$FrameBudget;": {
+        "actual_method_count": 4,
+        "actual_sha256": "8fda8de553422e00ee0d110c9d7e60f611a78e3fa24244fdd8eec258662ef08d",
+        "complete": true,
+        "generated_method_count": 4,
+        "generated_sha256": "09c1b27f2f63b245b0be171e7141030ad60fb8b2d0fab84b514e5a6548067e20",
+        "methods": {
+          "<init>()V": {
+            "actual_sha256": "71cb00da2c22018c8208998d9cfec5280183addb74815cb152b5b33e60fbe195",
+            "caught_paths": 0,
+            "generated_sha256": "51aea822b542f9bcf0aa9d4e21fb450733cc7e0193f3d36b924a8930ca94e33d",
+            "kind": "typed-symbolic-effects",
+            "paths": 1
+          },
+          "remaining()I": {
+            "actual_sha256": "3d14e41b998554ce92d51c754aa4182120c9ff9ae47aa0a4ea1cbad0cca79a90",
+            "caught_paths": 0,
+            "generated_sha256": "e784cfbb42008ea2c5c4a06c56c73e86cd976baf53de17efb730c8ba97c6c22f",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "reset()V": {
+            "actual_sha256": "f3674a72bee96109a8851753341a12f95ceaaa97bb6213a5355b5194029e0a86",
+            "caught_paths": 0,
+            "generated_sha256": "891bcf481226e2c5ace18192dff328060bb52e8a2f1e93bf87e56c89b922596b",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "take()Z": {
+            "actual_sha256": "35e77250a639913e5d27959c2cd8c15ab1cfc6e0157b5fde007e224612681fe5",
+            "caught_paths": 0,
+            "generated_sha256": "7a969b4260d753eb7bb6b7a90fe4b11799f8f9c55e689920966150765fda4927",
+            "kind": "exact-executable",
+            "paths": 0
+          }
+        }
+      },
+      "Le/e/a/ScrollingTimeline267;": {
+        "actual_method_count": 11,
+        "actual_sha256": "7bf5bad36944bcc1f845819c48cbdeb8c598d0ac1ac9fd57ee1ee4d8401752d7",
+        "complete": false,
+        "generated_method_count": 3,
+        "generated_sha256": "5c43a0df3a29a3bb2d97716e57a29e800278d3bef9086a4de3aacd3a9f7d0df5",
+        "methods": {
+          "admissionStart(ZFFFFFFF)F": {
+            "actual_sha256": "49489d0901479397197e58c70f8e15d71fe427c62d090a86b122f8f279007cec",
+            "caught_paths": 0,
+            "generated_sha256": "1d78a7fc07f5455666fe01ec9ae9708b2472518c4a46984203d850e56b509de3",
+            "kind": "typed-symbolic-effects",
+            "paths": 5
+          },
+          "start(FFFFFFZ)F": {
+            "actual_sha256": "55ad8a43f91f63e0079033bfb1f4dba42f4c71fd99f7453901a1a33d9ff7dcb0",
+            "caught_paths": 0,
+            "generated_sha256": "0b987dda17c6d8494c8712106744cd71b243ad64a865520a6500877bc9e42405",
+            "kind": "typed-symbolic-effects",
+            "paths": 4
+          }
+        }
+      }
+    },
+    "sha256": "764f25a23f152f40f16e57f0573ff57fc5dfd3a974908e57c9ef8879a31efb6d"
+  },
+  "proof_only_generated_methods": {
+    "Le/e/a/CommentFrames;": [
+      "<init>(Landroid/view/TextureView;)V"
+    ],
+    "Le/e/a/CommentRate221;": [
+      "<clinit>()V",
+      "<init>()V",
+      "run()V"
+    ],
+    "Le/e/a/CommentStyle;": [
+      "<init>()V",
+      "set(Landroid/graphics/Paint;ILandroid/graphics/Typeface;)Z"
+    ],
+    "Le/e/a/ScrollingTimeline267;": [
+      "<init>()V"
+    ]
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "CommentFrames.java": {
+      "path": "porting/source-ownership/fragments/phase5-comments/java/e/e/a/CommentFrames.java",
+      "sha256": "26b728ec851e32306f825fcd1b4d8531048775f684076474c8f8882d85aa496d"
+    },
+    "CommentMotion.java": {
+      "path": "porting/source-ownership/fragments/phase5-comments/java/e/e/a/CommentMotion.java",
+      "sha256": "492061df96b11a21ae9216e4166596052b91bb9c9453f8828e736ab7e2d74873"
+    },
+    "CommentMotionRules.java": {
+      "path": "porting/source-ownership/fragments/phase5-comments/java/e/e/a/CommentMotionRules.java",
+      "sha256": "3aec880466d9b4c62909da01405f157a52f27d114e98dd9062ca5e0de355f9cc"
+    },
+    "CommentRate221.java": {
+      "path": "porting/source-ownership/fragments/phase5-comments/java/e/e/a/CommentRate221.java",
+      "sha256": "d72bce09d8e2c7be0e1805f6a147f617a79662b290d222c78ece44ea56e3e60d"
+    },
+    "CommentStyle.java": {
+      "path": "porting/source-ownership/fragments/phase5-comments/java/e/e/a/CommentStyle.java",
+      "sha256": "1c75a6c73af79a5fed987b855f8c65332da6e6399e9d9a1224f5d75b24623d09"
+    },
+    "ScrollingTimeline267.java": {
+      "path": "porting/source-ownership/fragments/phase5-comments/java/e/e/a/ScrollingTimeline267.java",
+      "sha256": "dffd97fdc612b5bd3289ba74f34a39b8e0ddb89c7529629d440483cd910d521d"
+    }
+  },
+  "trace_classes": [
+    "e/e/a/CommentFrames.class",
+    "e/e/a/CommentMotion.class",
+    "e/e/a/CommentMotionRules.class",
+    "e/e/a/CommentRate221.class",
+    "e/e/a/CommentStyle$Entry.class",
+    "e/e/a/CommentStyle.class",
+    "e/e/a/ScrollingTimeline267$Entry.class",
+    "e/e/a/ScrollingTimeline267$FrameBudget.class",
+    "e/e/a/ScrollingTimeline267.class"
+  ],
+  "verifier_sha256": "62b67ec843c5d57952b36102757f3e8ab2a88f5ffeaed127028003f62b76e1c4"
+}

@@ -198,3 +198,5 @@ approved binary compatibility form, playback/Glass scope, registrations
 and all previous regressions remain unchanged; Phase 5 is separate.
 
 [Current dev.109](../revisions/v2.7.3-dev.109/README.md) completes the selected Phase4 method-source provenance (ModernShorts 108/108, all 32 existing SAMs, no proof-only donor). Prior approved runtime definitions remain byte-exact apart from the patch version. Phase5 high-risk native, controller, service and Fragment owners are intentionally deferred.
+
+[Current dev.110 Phase5 first batch](../revisions/v2.7.3-dev.110/README.md) pins the complete MPP inventory, 67 current complete types and 11 explicitly partial types (268 actual methods). The selected high-risk priority scope still has 147 types to complete. Runtime DEX ownership is preserved; source proof and future actual runtime replacement are distinct.

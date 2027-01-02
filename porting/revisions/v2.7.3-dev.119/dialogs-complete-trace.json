@@ -1,0 +1,2183 @@
+{
+  "body_count": 215,
+  "implicit_or_empty": [
+    "NormalVideoInsets.<clinit>",
+    "NormalVideoInsets.<init>",
+    "NormalVideoInsets$Alignment.onViewAttachedToWindow",
+    "UiDialogs.<init>",
+    "UiDialogs.glassSortTouch33",
+    "UiDialogs$0.a(int)"
+  ],
+  "parser_sha256": "4bbe398a598abb255fe15aa78e4d28c16b7665cf3c3ba377f53ca27a3368f50f",
+  "selected_methods": 221,
+  "sources": {
+    "NormalVideoInsets.java": {
+      "bodies": [
+        {
+          "arity": 1,
+          "body": [
+            21,
+            44,
+            30,
+            5
+          ],
+          "name": "schedule"
+        },
+        {
+          "arity": 1,
+          "body": [
+            32,
+            41,
+            35,
+            5
+          ],
+          "name": "clear"
+        },
+        {
+          "arity": 4,
+          "body": [
+            37,
+            85,
+            39,
+            5
+          ],
+          "name": "requiredMargin"
+        },
+        {
+          "arity": 1,
+          "body": [
+            42,
+            53,
+            50,
+            5
+          ],
+          "name": "addGlassPanel253"
+        },
+        {
+          "arity": 1,
+          "body": [
+            51,
+            51,
+            68,
+            5
+          ],
+          "name": "applyPanels276"
+        },
+        {
+          "arity": 2,
+          "body": [
+            69,
+            63,
+            71,
+            5
+          ],
+          "name": "applyShortGlass276"
+        },
+        {
+          "arity": 2,
+          "body": [
+            72,
+            54,
+            83,
+            5
+          ],
+          "name": "bindGlass255"
+        },
+        {
+          "arity": 1,
+          "body": [
+            84,
+            47,
+            84,
+            76
+          ],
+          "name": "clearShortPanel276"
+        },
+        {
+          "arity": 1,
+          "body": [
+            85,
+            48,
+            105,
+            5
+          ],
+          "name": "glassAfterLayout255"
+        },
+        {
+          "arity": 1,
+          "body": [
+            106,
+            54,
+            120,
+            5
+          ],
+          "name": "glassPreferenceChanged255"
+        },
+        {
+          "arity": 1,
+          "body": [
+            121,
+            52,
+            124,
+            5
+          ],
+          "name": "nativeBackground253"
+        },
+        {
+          "arity": 2,
+          "body": [
+            125,
+            53,
+            135,
+            5
+          ],
+          "name": "nativeColor253"
+        },
+        {
+          "arity": 2,
+          "body": [
+            136,
+            64,
+            145,
+            5
+          ],
+          "name": "nativeDrawable253"
+        },
+        {
+          "arity": 1,
+          "body": [
+            146,
+            50,
+            148,
+            5
+          ],
+          "name": "nativeShortRoot276"
+        },
+        {
+          "arity": 1,
+          "body": [
+            149,
+            54,
+            157,
+            5
+          ],
+          "name": "ownedGlass253"
+        },
+        {
+          "arity": 1,
+          "body": [
+            158,
+            56,
+            163,
+            5
+          ],
+          "name": "removeGlassPanel253"
+        },
+        {
+          "arity": 1,
+          "body": [
+            164,
+            44,
+            172,
+            5
+          ],
+          "name": "restoreGlass253"
+        },
+        {
+          "arity": 2,
+          "body": [
+            173,
+            60,
+            183,
+            5
+          ],
+          "name": "syncShortPanel276"
+        },
+        {
+          "arity": 2,
+          "body": [
+            184,
+            56,
+            200,
+            5
+          ],
+          "name": "updateGlass253"
+        },
+        {
+          "arity": 1,
+          "body": [
+            209,
+            30,
+            209,
+            82
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 0,
+          "body": [
+            211,
+            46,
+            242,
+            9
+          ],
+          "name": "onPreDraw"
+        },
+        {
+          "arity": 1,
+          "body": [
+            244,
+            32,
+            252,
+            9
+          ],
+          "name": "remove"
+        },
+        {
+          "arity": 1,
+          "body": [
+            255,
+            67,
+            255,
+            82
+          ],
+          "name": "onViewDetachedFromWindow"
+        }
+      ],
+      "path": "porting/source-ownership/fragments/phase5-batch5-insets/java/e/e/a/NormalVideoInsets.java",
+      "sha256": "85eca6de3a992552ad909c176edebcf3337933962f1d51f9d8aa8403a3144b54"
+    },
+    "UiDialogs$0.java": {
+      "bodies": [
+        {
+          "arity": 0,
+          "body": [
+            23,
+            25,
+            23,
+            42
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 1,
+          "body": [
+            24,
+            39,
+            24,
+            83
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 1,
+          "body": [
+            25,
+            34,
+            25,
+            77
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 2,
+          "body": [
+            26,
+            47,
+            26,
+            78
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 2,
+          "body": [
+            27,
+            79,
+            27,
+            102
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 1,
+          "body": [
+            28,
+            38,
+            28,
+            63
+          ],
+          "name": "<init>"
+        },
+        {
+          "arity": 2,
+          "body": [
+            29,
+            64,
+            34,
+            5
+          ],
+          "name": "forwardDrawer29"
+        },
+        {
+          "arity": 1,
+          "body": [
+            35,
+            59,
+            51,
+            5
+          ],
+          "name": "installDrawer29"
+        },
+        {
+          "arity": 1,
+          "body": [
+            53,
+            29,
+            53,
+            57
+          ],
+          "name": "a"
+        },
+        {
+          "arity": 2,
+          "body": [
+            54,
+            41,
+            54,
+            83
+          ],
+          "name": "a"
+        },
+        {
+          "arity": 1,
+          "body": [
+            55,
+            29,
+            55,
+            58
+          ],
+          "name": "b"
+        },
+        {
+          "arity": 1,
+          "body": [
+            56,
+            35,
+            56,
+            72
+          ],
+          "name": "onClick"
+        },
+        {
+          "arity": 9,
+          "body": [
+            57,
+            131,
+            60,
+            5
+          ],
+          "name": "onLayoutChange"
+        },
+        {
+          "arity": 1,
+          "body": [
+            61,
+            48,
+            61,
+            95
+          ],
+          "name": "onPixelCopyFinished"
+        },
+        {
+          "arity": 1,
+          "body": [
+            62,
+            51,
+            62,
+            106
+          ],
+          "name": "onPreferenceClick"
+        },
+        {
+          "arity": 3,
+          "body": [
+            63,
+            73,
+            63,
+            117
+          ],
+          "name": "onProgressChanged"
+        },
+        {
+          "arity": 1,
+          "body": [
+            64,
+            50,
+            64,
+            88
+          ],
+          "name": "onStartTrackingTouch"
+        },
+        {
+          "arity": 1,
+          "body": [
+            65,
+            49,
+            65,
+            102
+          ],
+          "name": "onStopTrackingTouch"
+        },
+        {
+          "arity": 2,
+          "body": [
+            66,
+            53,
+            66,
+            103
+          ],
+          "name": "onTouch"
+        },
+        {
+          "arity": 1,
+          "body": [
+            67,
+            50,
+            67,
+            112
+          ],
+          "name": "onViewAttachedToWindow"
+        },
+        {
+          "arity": 1,
+          "body": [
+            68,
+            52,
+            68,
+            117
+          ],
+          "name": "onViewDetachedFromWindow"
+        },
+        {
+          "arity": 0,
+          "body": [
+            69,
+            28,
+            84,
+            5
+          ],
+          "name": "run"
+        }
+      ],
+      "path": "porting/source-ownership/fragments/phase5-batch6-dialogs/java/e/e/a/UiDialogs$0.java",
+      "sha256": "dbb9916c9c382efeb3f6d1792c22fc1636464d2a80f5313240282b328496bf94"
+    },
+    "UiDialogs.java": {
+      "bodies": [
+        {
+          "arity": 1,
+          "body": [
+            18,
+            36,
+            26,
+            5
+          ],
+          "name": "owner"
+        },
+        {
+          "arity": 1,
+          "body": [
+            27,
+            40,
+            27,
+            79
+          ],
+          "name": "accent"
+        },
+        {
+          "arity": 4,
+          "body": [
+            31,
+            89,
+            92,
+            5
+          ],
+          "name": "glassDrawerDraw31"
+        },
+        {
+          "arity": 2,
+          "body": [
+            95,
+            60,
+            128,
+            5
+          ],
+          "name": "glassInfoButton35"
+        },
+        {
+          "arity": 1,
+          "body": [
+            132,
+            44,
+            132,
+            102
+          ],
+          "name": "actionTextAccent"
+        },
+        {
+          "arity": 3,
+          "body": [
+            133,
+            59,
+            141,
+            5
+          ],
+          "name": "choiceMix"
+        },
+        {
+          "arity": 3,
+          "body": [
+            142,
+            65,
+            144,
+            5
+          ],
+          "name": "choiceReadable"
+        },
+        {
+          "arity": 1,
+          "body": [
+            145,
+            44,
+            145,
+            158
+          ],
+          "name": "drawerHost289"
+        },
+        {
+          "arity": 1,
+          "body": [
+            146,
+            49,
+            146,
+            84
+          ],
+          "name": "glassEdge20"
+        },
+        {
+          "arity": 1,
+          "body": [
+            147,
+            49,
+            149,
+            5
+          ],
+          "name": "glassEdgeEnabled22"
+        },
+        {
+          "arity": 1,
+          "body": [
+            150,
+            51,
+            155,
+            5
+          ],
+          "name": "glassElevated36"
+        },
+        {
+          "arity": 1,
+          "body": [
+            156,
+            53,
+            158,
+            5
+          ],
+          "name": "glassEnabled17"
+        },
+        {
+          "arity": 1,
+          "body": [
+            159,
+            52,
+            161,
+            5
+          ],
+          "name": "glassFrost17"
+        },
+        {
+          "arity": 1,
+          "body": [
+            162,
+            51,
+            164,
+            5
+          ],
+          "name": "glassHome24"
+        },
+        {
+          "arity": 1,
+          "body": [
+            165,
+            44,
+            169,
+            5
+          ],
+          "name": "glassId17"
+        },
+        {
+          "arity": 1,
+          "body": [
+            170,
+            49,
+            175,
+            5
+          ],
+          "name": "glassManaged30"
+        },
+        {
+          "arity": 1,
+          "body": [
+            176,
+            48,
+            180,
+            5
+          ],
+          "name": "glassMaySample24"
+        },
+        {
+          "arity": 4,
+          "body": [
+            181,
+            87,
+            190,
+            5
+          ],
+          "name": "glassModalAlpha259"
+        },
+        {
+          "arity": 2,
+          "body": [
+            191,
+            63,
+            194,
+            5
+          ],
+          "name": "glassRadius23"
+        },
+        {
+          "arity": 1,
+          "body": [
+            195,
+            43,
+            197,
+            5
+          ],
+          "name": "glassStrength22"
+        },
+        {
+          "arity": 2,
+          "body": [
+            198,
+            65,
+            198,
+            111
+          ],
+          "name": "glassTint20"
+        },
+        {
+          "arity": 2,
+          "body": [
+            199,
+            63,
+            202,
+            5
+          ],
+          "name": "glassTint23"
+        },
+        {
+          "arity": 2,
+          "body": [
+            203,
+            64,
+            203,
+            109
+          ],
+          "name": "glassTopOwner7"
+        },
+        {
+          "arity": 1,
+          "body": [
+            204,
+            47,
+            204,
+            114
+          ],
+          "name": "primaryAccent"
+        },
+        {
+          "arity": 1,
+          "body": [
+            205,
+            43,
+            205,
+            92
+          ],
+          "name": "splitStrength265"
+        },
+        {
+          "arity": 1,
+          "body": [
+            207,
+            62,
+            215,
+            5
+          ],
+          "name": "feedAppOverflowAtBottom259"
+        },
+        {
+          "arity": 2,
+          "body": [
+            216,
+            65,
+            216,
+            93
+          ],
+          "name": "glassApply17"
+        },
+        {
+          "arity": 3,
+          "body": [
+            217,
+            73,
+            217,
+            110
+          ],
+          "name": "glassApply257"
+        },
+        {
+          "arity": 3,
+          "body": [
+            218,
+            88,
+            225,
+            5
+          ],
+          "name": "glassApplyStyle281"
+        },
+        {
+          "arity": 9,
+          "body": [
+            226,
+            113,
+            228,
+            5
+          ],
+          "name": "glassBackdrop24"
+        },
+        {
+          "arity": 10,
+          "body": [
+            229,
+            123,
+            231,
+            5
+          ],
+          "name": "glassBackdrop27"
+        },
+        {
+          "arity": 2,
+          "body": [
+            232,
+            66,
+            236,
+            5
+          ],
+          "name": "glassBarOriginal27"
+        },
+        {
+          "arity": 4,
+          "body": [
+            237,
+            93,
+            241,
+            5
+          ],
+          "name": "glassCheck20"
+        },
+        {
+          "arity": 1,
+          "body": [
+            242,
+            51,
+            252,
+            5
+          ],
+          "name": "glassClearPanel257"
+        },
+        {
+          "arity": 2,
+          "body": [
+            253,
+            57,
+            258,
+            5
+          ],
+          "name": "glassClip258"
+        },
+        {
+          "arity": 1,
+          "body": [
+            259,
+            43,
+            259,
+            66
+          ],
+          "name": "glassCrop22"
+        },
+        {
+          "arity": 2,
+          "body": [
+            260,
+            55,
+            260,
+            81
+          ],
+          "name": "glassCustom257"
+        },
+        {
+          "arity": 1,
+          "body": [
+            261,
+            45,
+            267,
+            5
+          ],
+          "name": "glassDetach21"
+        },
+        {
+          "arity": 1,
+          "body": [
+            268,
+            47,
+            271,
+            5
+          ],
+          "name": "glassDialog18"
+        },
+        {
+          "arity": 1,
+          "body": [
+            272,
+            54,
+            275,
+            5
+          ],
+          "name": "glassDialogControls36"
+        },
+        {
+          "arity": 3,
+          "body": [
+            276,
+            72,
+            276,
+            109
+          ],
+          "name": "glassDrawer27"
+        },
+        {
+          "arity": 2,
+          "body": [
+            277,
+            67,
+            283,
+            5
+          ],
+          "name": "glassDrawerCategory41"
+        },
+        {
+          "arity": 2,
+          "body": [
+            284,
+            73,
+            290,
+            5
+          ],
+          "name": "glassFeedAppOverflow259"
+        },
+        {
+          "arity": 1,
+          "body": [
+            291,
+            49,
+            295,
+            5
+          ],
+          "name": "glassInfoBind36"
+        },
+        {
+          "arity": 2,
+          "body": [
+            296,
+            64,
+            303,
+            5
+          ],
+          "name": "glassInlineChild35"
+        },
+        {
+          "arity": 3,
+          "body": [
+            304,
+            75,
+            308,
+            5
+          ],
+          "name": "glassListPadding33"
+        },
+        {
+          "arity": 9,
+          "body": [
+            309,
+            111,
+            311,
+            5
+          ],
+          "name": "glassModal258"
+        },
+        {
+          "arity": 3,
+          "body": [
+            312,
+            80,
+            316,
+            5
+          ],
+          "name": "glassModalFace259"
+        },
+        {
+          "arity": 2,
+          "body": [
+            317,
+            70,
+            320,
+            5
+          ],
+          "name": "glassModalRadius258"
+        },
+        {
+          "arity": 4,
+          "body": [
+            321,
+            81,
+            325,
+            5
+          ],
+          "name": "glassPlate27"
+        },
+        {
+          "arity": 2,
+          "body": [
+            326,
+            54,
+            330,
+            5
+          ],
+          "name": "glassPref27"
+        },
+        {
+          "arity": 3,
+          "body": [
+            331,
+            75,
+            334,
+            5
+          ],
+          "name": "glassRadio20"
+        },
+        {
+          "arity": 2,
+          "body": [
+            335,
+            60,
+            339,
+            5
+          ],
+          "name": "glassSampleDim26"
+        },
+        {
+          "arity": 2,
+          "body": [
+            340,
+            68,
+            345,
+            5
+          ],
+          "name": "glassSearchFooter37"
+        },
+        {
+          "arity": 1,
+          "body": [
+            346,
+            56,
+            348,
+            5
+          ],
+          "name": "glassSearchSpinner36"
+        },
+        {
+          "arity": 4,
+          "body": [
+            349,
+            74,
+            349,
+            107
+          ],
+          "name": "glassSeek22"
+        },
+        {
+          "arity": 2,
+          "body": [
+            350,
+            59,
+            353,
+            5
+          ],
+          "name": "glassSeekLabel22"
+        },
+        {
+          "arity": 2,
+          "body": [
+            354,
+            67,
+            362,
+            5
+          ],
+          "name": "glassSetView24"
+        },
+        {
+          "arity": 1,
+          "body": [
+            363,
+            53,
+            363,
+            81
+          ],
+          "name": "glassSortInstall33"
+        },
+        {
+          "arity": 1,
+          "body": [
+            364,
+            48,
+            368,
+            5
+          ],
+          "name": "glassSortQueue38"
+        },
+        {
+          "arity": 1,
+          "body": [
+            369,
+            55,
+            372,
+            5
+          ],
+          "name": "glassSortScreenRect253"
+        },
+        {
+          "arity": 2,
+          "body": [
+            374,
+            58,
+            377,
+            5
+          ],
+          "name": "glassStyleChoice281"
+        },
+        {
+          "arity": 2,
+          "body": [
+            378,
+            64,
+            381,
+            5
+          ],
+          "name": "glassTabSelection36"
+        },
+        {
+          "arity": 3,
+          "body": [
+            382,
+            61,
+            384,
+            5
+          ],
+          "name": "menuBackdropDim263"
+        },
+        {
+          "arity": 1,
+          "body": [
+            385,
+            44,
+            387,
+            5
+          ],
+          "name": "nativeChoice260"
+        },
+        {
+          "arity": 1,
+          "body": [
+            388,
+            45,
+            397,
+            5
+          ],
+          "name": "ownedBackdrop261"
+        },
+        {
+          "arity": 9,
+          "body": [
+            398,
+            106,
+            401,
+            5
+          ],
+          "name": "popupBackdrop260"
+        },
+        {
+          "arity": 1,
+          "body": [
+            402,
+            41,
+            405,
+            5
+          ],
+          "name": "popupToken260"
+        },
+        {
+          "arity": 1,
+          "body": [
+            406,
+            42,
+            410,
+            5
+          ],
+          "name": "preserveColors"
+        },
+        {
+          "arity": 2,
+          "body": [
+            411,
+            81,
+            422,
+            5
+          ],
+          "name": "releaseGlassCornerAmbient253"
+        },
+        {
+          "arity": 3,
+          "body": [
+            423,
+            61,
+            427,
+            5
+          ],
+          "name": "reportMenu263"
+        },
+        {
+          "arity": 1,
+          "body": [
+            428,
+            49,
+            428,
+            99
+          ],
+          "name": "secondaryButton"
+        },
+        {
+          "arity": 1,
+          "body": [
+            429,
+            43,
+            429,
+            115
+          ],
+          "name": "show"
+        },
+        {
+          "arity": 1,
+          "body": [
+            430,
+            65,
+            430,
+            108
+          ],
+          "name": "showBuilder"
+        },
+        {
+          "arity": 1,
+          "body": [
+            431,
+            46,
+            433,
+            5
+          ],
+          "name": "splitCanRead265"
+        },
+        {
+          "arity": 1,
+          "body": [
+            434,
+            40,
+            434,
+            123
+          ],
+          "name": "splitRead265"
+        },
+        {
+          "arity": 1,
+          "body": [
+            435,
+            48,
+            435,
+            76
+          ],
+          "name": "splitRestoreLegacy265"
+        },
+        {
+          "arity": 1,
+          "body": [
+            436,
+            43,
+            436,
+            77
+          ],
+          "name": "splitScreenRect265"
+        },
+        {
+          "arity": 2,
+          "body": [
+            437,
+            56,
+            444,
+            5
+          ],
+          "name": "wirePopup262"
+        },
+        {
+          "arity": 2,
+          "body": [
+            445,
+            88,
+            447,
+            5
+          ],
+          "name": "lambda$inputs$0"
+        },
+        {
+          "arity": 2,
+          "body": [
+            449,
+            55,
+            492,
+            5
+          ],
+          "name": "glassPane24"
+        },
+        {
+          "arity": 1,
+          "body": [
+            494,
+            51,
+            502,
+            5
+          ],
+          "name": "glassSortReset253"
+        },
+        {
+          "arity": 1,
+          "body": [
+            505,
+            44,
+            511,
+            5
+          ],
+          "name": "blackPanels"
+        },
+        {
+          "arity": 1,
+          "body": [
+            512,
+            58,
+            520,
+            5
+          ],
+          "name": "builder"
+        },
+        {
+          "arity": 1,
+          "body": [
+            521,
+            40,
+            533,
+            5
+          ],
+          "name": "drawerLayout289"
+        },
+        {
+          "arity": 1,
+          "body": [
+            534,
+            47,
+            549,
+            5
+          ],
+          "name": "drawerTarget289"
+        },
+        {
+          "arity": 1,
+          "body": [
+            550,
+            52,
+            561,
+            5
+          ],
+          "name": "glassAmbientClear37"
+        },
+        {
+          "arity": 9,
+          "body": [
+            562,
+            123,
+            572,
+            5
+          ],
+          "name": "glassBackdrop257"
+        },
+        {
+          "arity": 5,
+          "body": [
+            573,
+            93,
+            578,
+            5
+          ],
+          "name": "glassFace17"
+        },
+        {
+          "arity": 4,
+          "body": [
+            579,
+            76,
+            587,
+            5
+          ],
+          "name": "glassLose257"
+        },
+        {
+          "arity": 2,
+          "body": [
+            588,
+            60,
+            592,
+            5
+          ],
+          "name": "glassOverflow24"
+        },
+        {
+          "arity": 5,
+          "body": [
+            593,
+            84,
+            598,
+            5
+          ],
+          "name": "glassOverlap258"
+        },
+        {
+          "arity": 1,
+          "body": [
+            599,
+            45,
+            607,
+            5
+          ],
+          "name": "glassPlain36"
+        },
+        {
+          "arity": 3,
+          "body": [
+            608,
+            73,
+            616,
+            5
+          ],
+          "name": "glassSafe17"
+        },
+        {
+          "arity": 3,
+          "body": [
+            617,
+            67,
+            625,
+            5
+          ],
+          "name": "glassStatic24"
+        },
+        {
+          "arity": 2,
+          "body": [
+            626,
+            63,
+            631,
+            5
+          ],
+          "name": "glassPopup24"
+        },
+        {
+          "arity": 1,
+          "body": [
+            632,
+            50,
+            640,
+            5
+          ],
+          "name": "glassPopupLayout24"
+        },
+        {
+          "arity": 1,
+          "body": [
+            641,
+            47,
+            650,
+            5
+          ],
+          "name": "glassRepaint21"
+        },
+        {
+          "arity": 2,
+          "body": [
+            651,
+            63,
+            656,
+            5
+          ],
+          "name": "glassScreenSort36"
+        },
+        {
+          "arity": 4,
+          "body": [
+            657,
+            83,
+            668,
+            5
+          ],
+          "name": "glassSeekView260"
+        },
+        {
+          "arity": 2,
+          "body": [
+            669,
+            68,
+            677,
+            5
+          ],
+          "name": "glassSortEnable37"
+        },
+        {
+          "arity": 2,
+          "body": [
+            678,
+            75,
+            683,
+            5
+          ],
+          "name": "glassSortSameGeometry253"
+        },
+        {
+          "arity": 1,
+          "body": [
+            684,
+            49,
+            694,
+            5
+          ],
+          "name": "glassSortUnbind38"
+        },
+        {
+          "arity": 1,
+          "body": [
+            695,
+            44,
+            695,
+            69
+          ],
+          "name": "insetContent"
+        },
+        {
+          "arity": 2,
+          "body": [
+            696,
+            55,
+            704,
+            5
+          ],
+          "name": "mayUseWindow260"
+        },
+        {
+          "arity": 1,
+          "body": [
+            705,
+            49,
+            710,
+            5
+          ],
+          "name": "menuAdapter262"
+        },
+        {
+          "arity": 3,
+          "body": [
+            711,
+            64,
+            734,
+            5
+          ],
+          "name": "inputs"
+        },
+        {
+          "arity": 4,
+          "body": [
+            735,
+            85,
+            802,
+            5
+          ],
+          "name": "glassTabInset33"
+        },
+        {
+          "arity": 3,
+          "body": [
+            803,
+            72,
+            836,
+            5
+          ],
+          "name": "glassNav27"
+        },
+        {
+          "arity": 2,
+          "body": [
+            837,
+            57,
+            848,
+            5
+          ],
+          "name": "glassRadius17"
+        },
+        {
+          "arity": 3,
+          "body": [
+            849,
+            59,
+            849,
+            82
+          ],
+          "name": "access$000"
+        },
+        {
+          "arity": 8,
+          "body": [
+            850,
+            97,
+            856,
+            5
+          ],
+          "name": "splitFrost265"
+        },
+        {
+          "arity": 3,
+          "body": [
+            857,
+            108,
+            866,
+            5
+          ],
+          "name": "ripple233"
+        },
+        {
+          "arity": 1,
+          "body": [
+            867,
+            57,
+            874,
+            5
+          ],
+          "name": "pickGlassSlider260"
+        },
+        {
+          "arity": 1,
+          "body": [
+            875,
+            63,
+            884,
+            5
+          ],
+          "name": "pickGlassSegments281"
+        },
+        {
+          "arity": 1,
+          "body": [
+            885,
+            49,
+            891,
+            5
+          ],
+          "name": "glassPreview17"
+        },
+        {
+          "arity": 2,
+          "body": [
+            892,
+            52,
+            899,
+            5
+          ],
+          "name": "plainCoords263"
+        },
+        {
+          "arity": 2,
+          "body": [
+            900,
+            66,
+            909,
+            5
+          ],
+          "name": "glassClearLayer30"
+        },
+        {
+          "arity": 2,
+          "body": [
+            910,
+            62,
+            918,
+            5
+          ],
+          "name": "glassSearchBind36"
+        },
+        {
+          "arity": 2,
+          "body": [
+            919,
+            59,
+            928,
+            5
+          ],
+          "name": "tokenDialog260"
+        },
+        {
+          "arity": 2,
+          "body": [
+            929,
+            73,
+            944,
+            5
+          ],
+          "name": "glassCornerAmbient253"
+        },
+        {
+          "arity": 1,
+          "body": [
+            945,
+            56,
+            956,
+            5
+          ],
+          "name": "idSearchFooter297"
+        },
+        {
+          "arity": 1,
+          "body": [
+            957,
+            47,
+            966,
+            5
+          ],
+          "name": "surface"
+        },
+        {
+          "arity": 1,
+          "body": [
+            967,
+            44,
+            975,
+            5
+          ],
+          "name": "modalAudit260"
+        },
+        {
+          "arity": 2,
+          "body": [
+            976,
+            52,
+            986,
+            5
+          ],
+          "name": "splitColors265"
+        },
+        {
+          "arity": 1,
+          "body": [
+            987,
+            48,
+            998,
+            5
+          ],
+          "name": "glassTrack257"
+        },
+        {
+          "arity": 3,
+          "body": [
+            999,
+            73,
+            1006,
+            5
+          ],
+          "name": "glassSearchRows36"
+        },
+        {
+          "arity": 1,
+          "body": [
+            1007,
+            51,
+            1016,
+            5
+          ],
+          "name": "glassControlClick20"
+        },
+        {
+          "arity": 2,
+          "body": [
+            1017,
+            64,
+            1026,
+            5
+          ],
+          "name": "glassSettingList21"
+        },
+        {
+          "arity": 2,
+          "body": [
+            1027,
+            55,
+            1035,
+            5
+          ],
+          "name": "glassClear17"
+        },
+        {
+          "arity": 1,
+          "body": [
+            1036,
+            57,
+            1048,
+            5
+          ],
+          "name": "secondaryButton233Base"
+        },
+        {
+          "arity": 1,
+          "body": [
+            1049,
+            49,
+            1062,
+            5
+          ],
+          "name": "style"
+        },
+        {
+          "arity": 2,
+          "body": [
+            1063,
+            63,
+            1083,
+            5
+          ],
+          "name": "actionButton"
+        },
+        {
+          "arity": 1,
+          "body": [
+            1085,
+            63,
+            1095,
+            5
+          ],
+          "name": "glassLiveRestore43"
+        },
+        {
+          "arity": 2,
+          "body": [
+            1096,
+            70,
+            1109,
+            5
+          ],
+          "name": "glassUnderlines34"
+        },
+        {
+          "arity": 1,
+          "body": [
+            1110,
+            52,
+            1119,
+            5
+          ],
+          "name": "glassAlready18"
+        },
+        {
+          "arity": 2,
+          "body": [
+            1120,
+            66,
+            1130,
+            5
+          ],
+          "name": "glassDrawerSlide31"
+        },
+        {
+          "arity": 1,
+          "body": [
+            1131,
+            61,
+            1140,
+            5
+          ],
+          "name": "glassManagesAnimation18"
+        },
+        {
+          "arity": 2,
+          "body": [
+            1141,
+            63,
+            1149,
+            5
+          ],
+          "name": "glassNative17"
+        },
+        {
+          "arity": 3,
+          "body": [
+            1150,
+            74,
+            1164,
+            5
+          ],
+          "name": "glassNativeMenu24"
+        },
+        {
+          "arity": 1,
+          "body": [
+            1165,
+            50,
+            1182,
+            5
+          ],
+          "name": "glassParent257"
+        },
+        {
+          "arity": 4,
+          "body": [
+            1183,
+            70,
+            1206,
+            5
+          ],
+          "name": "glassTopOwner7"
+        },
+        {
+          "arity": 4,
+          "body": [
+            1207,
+            77,
+            1218,
+            5
+          ],
+          "name": "glassVisibleList25"
+        },
+        {
+          "arity": 3,
+          "body": [
+            1219,
+            69,
+            1234,
+            5
+          ],
+          "name": "ownedPopup262"
+        },
+        {
+          "arity": 2,
+          "body": [
+            1235,
+            50,
+            1250,
+            5
+          ],
+          "name": "popupSource260"
+        },
+        {
+          "arity": 3,
+          "body": [
+            1251,
+            64,
+            1275,
+            5
+          ],
+          "name": "anchoredSource263"
+        },
+        {
+          "arity": 3,
+          "body": [
+            1276,
+            64,
+            1283,
+            5
+          ],
+          "name": "glassDrawerX31"
+        },
+        {
+          "arity": 6,
+          "body": [
+            1284,
+            97,
+            1312,
+            5
+          ],
+          "name": "glassBar27"
+        },
+        {
+          "arity": 3,
+          "body": [
+            1313,
+            69,
+            1342,
+            5
+          ],
+          "name": "glassBars27"
+        },
+        {
+          "arity": 4,
+          "body": [
+            1343,
+            86,
+            1369,
+            5
+          ],
+          "name": "glassDrawerInset35"
+        },
+        {
+          "arity": 6,
+          "body": [
+            1370,
+            105,
+            1389,
+            5
+          ],
+          "name": "cropGeometry261"
+        },
+        {
+          "arity": 3,
+          "body": [
+            1390,
+            72,
+            1401,
+            5
+          ],
+          "name": "glassBlend23"
+        },
+        {
+          "arity": 6,
+          "body": [
+            1402,
+            108,
+            1423,
+            5
+          ],
+          "name": "glassBox22"
+        },
+        {
+          "arity": 11,
+          "body": [
+            1424,
+            165,
+            1458,
+            5
+          ],
+          "name": "glassCompose258"
+        },
+        {
+          "arity": 2,
+          "body": [
+            1459,
+            60,
+            1484,
+            5
+          ],
+          "name": "glassSort33"
+        },
+        {
+          "arity": 4,
+          "body": [
+            1485,
+            92,
+            1498,
+            5
+          ],
+          "name": "glassSortCrop253"
+        },
+        {
+          "arity": 1,
+          "body": [
+            1499,
+            61,
+            1508,
+            5
+          ],
+          "name": "glassSortGeometry253"
+        },
+        {
+          "arity": 2,
+          "body": [
+            1509,
+            73,
+            1520,
+            5
+          ],
+          "name": "glassSortPane38"
+        },
+        {
+          "arity": 2,
+          "body": [
+            1521,
+            61,
+            1542,
+            5
+          ],
+          "name": "glassAmbient37"
+        },
+        {
+          "arity": 2,
+          "body": [
+            1543,
+            67,
+            1571,
+            5
+          ],
+          "name": "glassUndoHud263"
+        },
+        {
+          "arity": 1,
+          "body": [
+            1572,
+            38,
+            1598,
+            5
+          ],
+          "name": "cropGlass264"
+        },
+        {
+          "arity": 1,
+          "body": [
+            1599,
+            49,
+            1616,
+            5
+          ],
+          "name": "glassSortPopup37"
+        },
+        {
+          "arity": 3,
+          "body": [
+            1617,
+            71,
+            1658,
+            5
+          ],
+          "name": "paintGlass264"
+        },
+        {
+          "arity": 9,
+          "body": [
+            1659,
+            118,
+            1679,
+            5
+          ],
+          "name": "glassBind22"
+        },
+        {
+          "arity": 1,
+          "body": [
+            1680,
+            55,
+            1694,
+            5
+          ],
+          "name": "glassFindOverflow24"
+        },
+        {
+          "arity": 3,
+          "body": [
+            1695,
+            77,
+            1725,
+            5
+          ],
+          "name": "glassInfoRaise37"
+        },
+        {
+          "arity": 1,
+          "body": [
+            1726,
+            59,
+            1739,
+            5
+          ],
+          "name": "feedAppOverflowOwner259"
+        },
+        {
+          "arity": 1,
+          "body": [
+            1740,
+            56,
+            1793,
+            5
+          ],
+          "name": "glassSettings20"
+        },
+        {
+          "arity": 2,
+          "body": [
+            1794,
+            71,
+            1845,
+            5
+          ],
+          "name": "glassLiveNav41"
+        },
+        {
+          "arity": 2,
+          "body": [
+            1846,
+            66,
+            1905,
+            5
+          ],
+          "name": "glassSortCopy38"
+        }
+      ],
+      "path": "porting/source-ownership/fragments/phase5-batch9-dialogs/java/e/e/a/UiDialogs.java",
+      "sha256": "a6f7bb3c9d3c29de6036b723033c9f84a9fc3ca8d06574251f13c4dd902598fa"
+    }
+  }
+}

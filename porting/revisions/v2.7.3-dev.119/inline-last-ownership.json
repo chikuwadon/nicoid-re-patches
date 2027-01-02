@@ -1,0 +1,90 @@
+{
+  "accepted_candidate": "da22e7446c9694da2a2c1c94c346a0c43aa5f2f023bc14248b12708118624290",
+  "actual_sha256": "25023eff628e168dee842d19b2ade99e612649bb8cf31d8442e86377d5104322",
+  "generated_sha256": "d580d40cfd4818e60a768aaff53227304c0a97bd18fe22f178d1a25fef31ef0b",
+  "install_proof_sha256": "87d5f740927b1b6acfad2d2bca5a532e634437f8057e1405568760fb285154aa",
+  "methods": {
+    "install(Le/e/a/VideoTabInlineController248$Request;Landroid/os/Bundle;)V": {
+      "actual_sha256": "a61aac46ea0b57b8534df93775383a84b70ea72ae57e8cda8f68597605357c14",
+      "generated_sha256": "8a850a8572898309aa50119dd0e53e1f8c9181404b7fef7b7362fd585b4561a2",
+      "mode": "typed-handler-cutpoint",
+      "paths": [
+        3632,
+        36
+      ],
+      "source_span": "    private void install(Request p,Bundle info) {\n        if(!current(p)){discard(p);return;}\n        boolean replacing=false;\n        installBody: try {\n            ensureArea();\n            if(p.page==0&&active==p.tab&&p.id.equals(p.tab.item))snapshot(false);\n            int start;if(p.returning248!=null)start=0;else{int value=p.start;if(value==Integer.MIN_VALUE)start=0;else if(value>0)start=p.start;else if(p.jump!=null)start=p.jump.positionMs();else if(p.id.equals(p.tab.item))start=Math.max(0,p.tab.position);else start=0;}\n            Object page;\n            if(p.warm!=null)page=p.warm.page;\n            else if(p.page==1)page=mount.prepareInformation(p.infoVideoId,info);\n            else if(p.page==2)page=mount.prepareRelated(p.id);\n            else page=mount.preparePlayback(p.id,p.title,start,tablet());\n            if(!current(p)){discard(p);break installBody;}\n            if(p.returning248!=null){Bundle b=p.returning248.prepared.getBundleExtra(\"infodata\");if(b!=null)((Bundle)MultiTabs227.get(page,\"f\")).putBundle(\"infodata\",new Bundle(b));}\n            switching=true;\n            if(p.warm==null&&!drop248(p.tab.id))throw new IllegalStateException(\"Stale tab\");\n            if(p.warm==null&&active!=p.tab){String victim;while((victim=TabWarmBudget309.victim(parked,active,p.page,owner))!=null){if(!drop248(victim))throw new IllegalStateException(\"Tab capacity\");}}\n            replacing=true;\n            boolean canPark=acquiring248==null;\n            releaseReturn248();\n            if(active==null){listId=host.currentId;host.capture();}\n            else {\n                deactivateLinks();snapshot(p.selectionOnly ^ true);\n                canPark=canPark&&active!=p.tab&&!fullscreen&&!PlaybackTransfer221.retaining(owner);\n                releasePlayerChrome();\n                boolean didPark=false;if(canPark){boolean quiet=p.selectionOnly;if(TabKeepD7.canParkAnother(this)&&parkD7(quiet)){didPark=true;if(p.warm==null)newFrame248();}}\n                if(!didPark){if(p.selectionOnly)snapshot(true);if(p.warm!=null)removeFragment();}\n            }\n            selection=null;fragment=page;PlaylistReadyD6.register(p,page);\n            if(p.page==0)INLINE_PLAYERS.put(page,Boolean.TRUE);\n            if(p.returning248!=null){acquiring248=p.returning248;acquiring248.player=page;}\n            if(p.warm!=null)show248(p.warm);\n            else {\n                boolean quiet=p.selectionOnly&&p.page==0;\n                if(quiet)mountingQuiet248=page;\n                try{mount.mount(page);if(quiet&&!PlaybackTabReturn.isPassive(page)){Object v=MultiTabs227.get(page,\"a0\");quietPlayer248(v,true);if(v!=null)MultiTabs227.invoke(v,\"pause\",new Class[0],new Object[0]);}}\n                finally{if(quiet)mountingQuiet248=null;}\n            }\n            if(p.returning248!=null){PopupReturn244.Pending handoff=p.returning248.handoff;if(handoff!=PopupReturn244.pending||handoff.target!=owner||handoff.owner!=page||!handoff.adopted||handoff.loader==null)throw new IllegalStateException(\"Retained decoder was not adopted\");}\n            View v=(View)MultiTabs227.invoke(page,\"V\",new Class[0],new Object[0]);\n            if(v==null||v.getParent()!=content||!current(p))throw new IllegalStateException(\"Page not attached\");\n            area.showVideo();finishInfo313(v,p.page);\n            String title=p.warm!=null?p.warm.entry.title:titleFor248(p,info);\n            if(p.jump!=null&&!p.jump.commit())throw new IllegalStateException(\"Expired history\");\n            if(!VideoTabPersistence248.record(p.tab,p.id,title,p.page))throw new IllegalStateException(\"Invalid page\");\n            if(p.page==0){if(p.returning248!=null)start=livePosition248(p);p.tab.position=start;p.tab.videoHistory248.rememberPosition(start);}\n            if(p.create)p.data.add(p.tab);\n            active=p.tab;activeSignedIn248=v0.e(owner);\n            SavedTabs227.Tab list=listId==null?null:p.data.find(listId);\n            active.videoHistory248.origin248=list248(list)?list.id:null;\n            lastVideoId=p.tab.id;\n            MultiTabs227.Host h=host;SavedTabs227 d=p.data;String id=p.tab.id;d.selected=id;h.currentId=id;\n            transferredSelection248=null;selection=new Object();\n            if(infoPlay!=null)InfoSplitLayout265.visibility(infoPlay,p.page==1?0:8);\n            switching=false;\n            SavedTabs227.Tab t=p.tab;String video=p.id;int kind=p.page;Return248 r=p.returning248;\n            if(r!=null)PlaylistHandoffD6.importTab(t,video,r.prepared);\n            PlaylistTabD5.bind(t,page,video,kind);TabNativeD7.bind(t,page,video,kind);BookPlayback268.mounted(host,page);\n            registerBack248();MultiTabs227.save();updateVideoTitle();host.bar();\n            if(p.page==0){FullscreenScreen203.update(page);enterRequestedFullscreen(p,page);}\n            owner.invalidateOptionsMenu();activateLinks();pending=null;PlaylistReadyD6.commit(p,page);\n            if(p.page==1&&p.create&&!p.selectionOnly&&!hasInfoFade313(v))NavigationEntrance264.information311(v);\n        }catch(Exception|LinkageError e){\n            clearInfoFade313();\n            try { if(replacing){\n                if(p.returning248!=null&&acquiring248==p.returning248){PopupReturn244.Pending handoff=acquiring248.handoff;if(handoff.target==null&&handoff.loader==null&&!handoff.adopted)acquiring248=null;else releaseReturn248();}\n                try{removeFragment();}catch(Exception|LinkageError failure){logFailure(failure);}\n                restoreList();if(live())try{MultiTabs227.save();host.bar();}catch(RuntimeException|LinkageError failure){logFailure(failure);}\n            }\n            failed(p,e);\n            }catch(Throwable failure){clearInfoFade313();hideInfoLoading266();switching=false;throw failure;}\n        }catch(Throwable e){clearInfoFade313();hideInfoLoading266();switching=false;throw e;}\n        switching=false;\n    }",
+      "source_span_sha256": "bc7bdc47ffede2e27a49985a0f247e6d203529eb3c2cc08281d83b9c7a6ef10e"
+    },
+    "leaveD7(ZZ)Z": {
+      "actual_sha256": "50902cb1472467932285e236a446bca463ef1f40dc6254a717e33f901d759d26",
+      "generated_sha256": "cabbdccd5d59aaec89ecd6569b12c026ebe37d870df18a7c37793572adb6e0f3",
+      "mode": "typed-finally-effects",
+      "paths": [
+        23,
+        335
+      ],
+      "source_span": "    private boolean leaveD7(boolean preserve,boolean quiet){TabPreview309.park(host);cancel();if(active==null)return true;switching=true;try{deactivateLinks();if(quiet)snapshot(false);else snapshot(true);boolean park=preserve&&acquiring248==null&&!fullscreen&&!PlaybackTransfer221.retaining(owner);if(park)releasePlayerChrome();if(!park||!parkD7(quiet)){if(quiet)snapshot(true);removeFragment();}restoreList();return true;}catch(Exception|LinkageError e){logFailure(e);if(cause(e) instanceof LinkageError){restoreList();return true;}notice(\"\u4e00\u89a7\u306b\u623b\u308c\u307e\u305b\u3093\u3067\u3057\u305f\",\"Could not return to the list\",\"\u7121\u6cd5\u8fd4\u56de\u6e05\u55ae\");return false;}finally{switching=false;}}",
+      "source_span_sha256": "64930d3b3a8e8906fb170326d9c784f474de8124b1b75f65207c5fb39fca961b"
+    },
+    "park248()Z": {
+      "actual_sha256": "9a3ef2688a802bdf686b600fd7d8fd9ffe7f985161e738c67a2bde259a32d724",
+      "generated_sha256": "e9002ce5ecae99be8c4918d0ab9eb9e8c5aed1f2e37d8ac5401c1cb882ea477e",
+      "mode": "throws-abi-projection-exact",
+      "paths": [
+        0,
+        0
+      ],
+      "source_span": "    private boolean park248() throws Exception{return parkD7(false);}",
+      "source_span_sha256": "3a8cd12a2e3983d9303b0ed177c2a7d68075ee92c69392d151a719e978a37db1"
+    },
+    "quietD7(Ljava/lang/Object;)V": {
+      "actual_sha256": "31fe2d9431aebca4f5c8d3ea57b94ba4edee965779411cb002e3cd45ed964940",
+      "generated_sha256": "9c4b4efd332086fb260ad83610652f1b5ff8098291ad98b4e36bfd52875d637b",
+      "mode": "exact",
+      "paths": [
+        0,
+        0
+      ],
+      "source_span": "     void quietD7(Object player){quietPlayer248(player,true);((com.devbrackets.android.exomedia.ui.widget.VideoView)player).pause();}",
+      "source_span_sha256": "919b8f6f27266e4859aa6f9ed5ac0ed8d8f3b1701bb43ba387f2b9383711a6bd"
+    }
+  },
+  "owner": "Le/e/a/VideoTabInlineController248;",
+  "prior_receipt_sha256": "9339a03104184b19834b0176eed1730a184fea0613a6f3f4c3bc22c5ceb32642",
+  "prior_source": {
+    "path": "porting/source-ownership/fragments/phase5-batch8-inline/java/e/e/a/VideoTabInlineController248.java",
+    "sha256": "f34bb7a6153ac4e3e9a8ffeaecc7a25d8303c09800736b795cdfcb24e2409ed5"
+  },
+  "proof_files": {
+    "tests/test_inline_last_negative.py": "b3888745c6d2257083f7ffdbe7e1afb0ef8e43924a550cf2093f2a986404c177",
+    "tests/test_install_negative.py": "2d74b4ffc83077852c8774b337efe6f3a4e3be2e7bde385ea9c09ed943caea63",
+    "tests/verify_inline_last.py": "adce3407ca9d13c3ec03e48798f2c08edaf76793bb2bf82c265ea4dc0057af41",
+    "tests/verify_install.py": "87d5f740927b1b6acfad2d2bca5a532e634437f8057e1405568760fb285154aa"
+  },
+  "proof_sha256": "adce3407ca9d13c3ec03e48798f2c08edaf76793bb2bf82c265ea4dc0057af41",
+  "public_parent_sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+  "remaining": [],
+  "runtime_donor": false,
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/fragments/phase5-batch9-inline/java/e/e/a/VideoTabInlineController248.java",
+    "sha256": "5074c31f2d90b7fb4f764e5ec675d5762d40650da2ec60a0f5d48c45f51c5412"
+  },
+  "source_sha256": "5074c31f2d90b7fb4f764e5ec675d5762d40650da2ec60a0f5d48c45f51c5412",
+  "stock_abi": {
+    "class_sha256": "6ea993ed3f3bc65a375333bb21e89794b5348a6f0f379ab796ee0e4f39df9653",
+    "declaration": ".method public pause()V",
+    "method_sha256": "82d3188b80ac2d4d20e38a496565ec5efe56042f635932a2d6e213b69f20a0af",
+    "stock_input_sha256": "17fc6b46228af184437ade7e6f5573915bc655b86996307ff3270fdf35279cce",
+    "stub_class_sha256": "43800f00293e08c71feee9f3ab4f897d00893428259d1b5c8d1c3459bac23a72",
+    "stub_source_sha256": "432f1691990a61147137a70f0d6561f77d25e2365bd165328e938ea66e6955a0"
+  },
+  "stub": {
+    "path": "porting/revisions/v2.7.3-dev.119/compile-only/inline/com/devbrackets/android/exomedia/ui/widget/VideoView.java",
+    "sha256": "432f1691990a61147137a70f0d6561f77d25e2365bd165328e938ea66e6955a0"
+  },
+  "total": [
+    3655,
+    371
+  ]
+}

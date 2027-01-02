@@ -1,0 +1,147 @@
+{
+  "all_dex_payloads": [
+    {
+      "dotted_owner_count": 0,
+      "owner_string_count": 0,
+      "path": "classes.dex",
+      "sha256": "2d177e821610c88049fcac15e0b5a276edbb7cd4a6af8903cd4a88d4d71dd7a1",
+      "target_name_count": 0
+    },
+    {
+      "dotted_owner_count": 0,
+      "owner_string_count": 0,
+      "path": "nicoid/cast-sdk.zip/entrypoints.dex",
+      "sha256": "819b81bbd7519c00ec9d5e2c4a3fc01381c6e8b7fe2547ae0cb33d31d9032197",
+      "target_name_count": 0
+    },
+    {
+      "dotted_owner_count": 0,
+      "owner_string_count": 0,
+      "path": "nicoid/cast-sdk.zip/sdk-1.dex",
+      "sha256": "e7e03e25730466da29dd873432709accc72226a924cc199bd09097e8a7a8c329",
+      "target_name_count": 0
+    },
+    {
+      "dotted_owner_count": 0,
+      "owner_string_count": 0,
+      "path": "nicoid/cast-sdk.zip/sdk-2.dex",
+      "sha256": "c597f2ba6c1b6dff524eb25c172287efc57780e3e75b0d190457fa66d807644e",
+      "target_name_count": 0
+    },
+    {
+      "dotted_owner_count": 0,
+      "owner_string_count": 0,
+      "path": "nicoid/cast-sdk.zip/sdk-3.dex",
+      "sha256": "567800b3b7f95c121d75a5cbeb14a9a86f6cfa35f2cb120413f74491aa85fe56",
+      "target_name_count": 0
+    },
+    {
+      "dotted_owner_count": 0,
+      "owner_string_count": 1,
+      "path": "nicoid/helpers.mpe",
+      "sha256": "8db372c50d9b8d66ea9408a69d7b9ea34f4663782ddc0ddcb108e43d9e747914",
+      "target_name_count": 1
+    },
+    {
+      "dotted_owner_count": 0,
+      "owner_string_count": 0,
+      "path": "nicoid/helpers-stable.mpe",
+      "sha256": "80559fbe75b24287639b6399c78dd516ea344da3dc04b7294a6cecf72a184be1",
+      "target_name_count": 0
+    },
+    {
+      "dotted_owner_count": 0,
+      "owner_string_count": 0,
+      "path": "nicoid/method-delta.dex",
+      "sha256": "ebe6dc9821d343c90f47f06cf03be8e5d1e71d83fc3e7b828455cb2047d6ed17",
+      "target_name_count": 0
+    },
+    {
+      "dotted_owner_count": 0,
+      "owner_string_count": 0,
+      "path": "nicoid/material-slider.mpe",
+      "sha256": "d44a5ec7c4ffa7bb48b68f4d0f7635fbd1ac701d6f08e1bc0a5c397325f6b589",
+      "target_name_count": 0
+    },
+    {
+      "dotted_owner_count": 0,
+      "owner_string_count": 0,
+      "path": "nicoid/material-stable.mpe",
+      "sha256": "26339d4a040e49b547708d63956ffdbdac09889c1c6beda4e1dd345c8d028766",
+      "target_name_count": 0
+    },
+    {
+      "dotted_owner_count": 0,
+      "owner_string_count": 0,
+      "path": "nicoid/helpers-media3.mpe",
+      "sha256": "4b4076188aaef2576e20f0a8b69e455656e660e85ea870db6669f204d3d6d1da",
+      "target_name_count": 0
+    }
+  ],
+  "binary_string_hits": [
+    {
+      "dotted_owner_count": 0,
+      "owner_string_count": 1,
+      "path": "nicoid/helpers.mpe",
+      "sha256": "8db372c50d9b8d66ea9408a69d7b9ea34f4663782ddc0ddcb108e43d9e747914",
+      "target_name_count": 1
+    }
+  ],
+  "candidate_sha256": "da22e7446c9694da2a2c1c94c346a0c43aa5f2f023bc14248b12708118624290",
+  "classification": "historical emitted synthetic adapter with no direct static incoming usage in actual stock, target descriptor absent; same old raw, unknown dynamic computed reflection; not source proven/not deleted",
+  "prior_stock": {
+    "actual_dex": "classes3.dex",
+    "definition_rows": [
+      "def\tclasses11.dex\tLe/e/a/PlaybackState;",
+      "def\tclasses11.dex\tLe/e/a/PlayerActions281;",
+      "def\tclasses2.dex\tLcom/devbrackets/android/exomedia/ui/widget/VideoView;",
+      "def\tclasses3.dex\tLe/e/a/MiniSession225$SurfaceKeeper$$ExternalSyntheticLambda0;",
+      "def\tclasses3.dex\tLe/e/a/TabKeepD7$Held;"
+    ],
+    "incoming_actual_all_dex": [],
+    "not_new": true,
+    "owner": "Le/e/a/MiniSession225$SurfaceKeeper$$ExternalSyntheticLambda0;",
+    "raw_sha256": "572e4050ddb495934e587c7c9faafd342199e35537360b4f2936e468e54ff539",
+    "same_mpp": true,
+    "target": "Le/e/a/MiniSession225$SurfaceKeeper;->lambda$0$e-e-a-MiniSession225$SurfaceKeeper(Landroid/view/View;)V",
+    "target_defined": false
+  },
+  "scope": {
+    "owner": [
+      [
+        "e/e/a/MiniSession225$SurfaceKeeper$$ExternalSyntheticLambda0.smali",
+        1,
+        ".class public final synthetic Le/e/a/MiniSession225$SurfaceKeeper$$ExternalSyntheticLambda0;"
+      ],
+      [
+        "e/e/a/MiniSession225$SurfaceKeeper$$ExternalSyntheticLambda0.smali",
+        22,
+        "iput-object p1, p0, Le/e/a/MiniSession225$SurfaceKeeper$$ExternalSyntheticLambda0;->f$0:Le/e/a/MiniSession225$SurfaceKeeper;"
+      ],
+      [
+        "e/e/a/MiniSession225$SurfaceKeeper$$ExternalSyntheticLambda0.smali",
+        24,
+        "iput-object p2, p0, Le/e/a/MiniSession225$SurfaceKeeper$$ExternalSyntheticLambda0;->f$1:Landroid/view/View;"
+      ],
+      [
+        "e/e/a/MiniSession225$SurfaceKeeper$$ExternalSyntheticLambda0.smali",
+        35,
+        "iget-object v0, p0, Le/e/a/MiniSession225$SurfaceKeeper$$ExternalSyntheticLambda0;->f$0:Le/e/a/MiniSession225$SurfaceKeeper;"
+      ],
+      [
+        "e/e/a/MiniSession225$SurfaceKeeper$$ExternalSyntheticLambda0.smali",
+        37,
+        "iget-object v1, p0, Le/e/a/MiniSession225$SurfaceKeeper$$ExternalSyntheticLambda0;->f$1:Landroid/view/View;"
+      ]
+    ],
+    "reflection_owner": [],
+    "reflection_target": [],
+    "target": [
+      [
+        "e/e/a/MiniSession225$SurfaceKeeper$$ExternalSyntheticLambda0.smali",
+        39,
+        "invoke-virtual {v0, v1}, Le/e/a/MiniSession225$SurfaceKeeper;->lambda$0$e-e-a-MiniSession225$SurfaceKeeper(Landroid/view/View;)V"
+      ]
+    ]
+  }
+}

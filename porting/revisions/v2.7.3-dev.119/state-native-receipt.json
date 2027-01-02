@@ -1,0 +1,53 @@
+{
+  "approved_mpp_sha256": "da22e7446c9694da2a2c1c94c346a0c43aa5f2f023bc14248b12708118624290",
+  "compile_only": true,
+  "native_payload": "nicoid/method-delta.dex",
+  "nested_payload": "nicoid/cast-sdk.zip/sdk-3.dex",
+  "no_runtime_donor": true,
+  "selected_actual": {
+    "ExoVideoDelegate": {
+      "class": ".class public Lcom/devbrackets/android/exomedia/core/video/exo/ExoVideoDelegate;",
+      "members": {
+        ".field public media3Player:Le/e/a/Media3VideoPlayer;": "8306d1d65fede1c70122713daa93fe51b813efecc825833efabe67d70bf320ed"
+      },
+      "sha256": "41e4df0b8363832df0fee7f055bd98af64ef9969e4972636254d410543aeb770",
+      "super": ".super Ljava/lang/Object;"
+    },
+    "LandscapeDivider": {
+      "class": ".class public final Le/e/a/LandscapeDivider;",
+      "members": {
+        "<init>(Landroid/widget/RelativeLayout;Landroid/view/View;Landroid/view/View;Landroid/view/View;)V": "8905cf89ea75cf2a24f424371dc7dff0ec9221f4ebc53b72205607f1286db408",
+        "onGlobalLayout()V": "b8e90b66df59236dd247e43caa8d870965cbc7b2287628859f3dc171cb1ab54e",
+        "popupReturned(Landroid/view/View;)V": "8bc92acf839f0f781520be6385674f8d55e0d0f389c722b74897bf6f5d286ff8",
+        "run()V": "6c9d2ed196b4ca4a43d4d746d73d028f8697b3571fbcb15403299487a9e9a7fc"
+      },
+      "sha256": "1b5084cb7a92d3920159e7a1b951fe84bee3c03168c1fe4d81a1591fd0eaad8e",
+      "super": ".super Landroid/view/View;"
+    },
+    "VideoViewApi": {
+      "class": ".class public interface abstract Lcom/devbrackets/android/exomedia/core/api/VideoViewApi;",
+      "members": {},
+      "sha256": "16c07be4082abff8a35a903604bf644300a0aa23868cda132c8c2bec13c73d0b",
+      "super": ".super Ljava/lang/Object;"
+    },
+    "VideoViewDelta": {
+      "class": ".class public Lcom/devbrackets/android/exomedia/ui/widget/VideoView;",
+      "members": {
+        ".field public videoUri:Landroid/net/Uri;": "d0da65be5cd9234f169f966b57ac3f07d28ba0489ddf884da2fa0f8f81be3119",
+        ".field public videoViewImpl:Lcom/devbrackets/android/exomedia/core/api/VideoViewApi;": "0065435e6462598ffcc631c5996ef92c79eb1b5b15831249e4e784802f3dae48"
+      },
+      "sha256": "5b10e2c636d5bec84b872e59d97322b318670cf0430b04c9c419c24ba50598ad",
+      "super": ".super Landroid/widget/RelativeLayout;"
+    },
+    "VideoViewOriginal": {
+      "class": ".class public Lcom/devbrackets/android/exomedia/ui/widget/VideoView;",
+      "members": {
+        "release()V": "28da648e8847ecc019a7a9259febdf657602b5b900ab4d0d7a5cf78a61ebc644"
+      },
+      "sha256": "6ea993ed3f3bc65a375333bb21e89794b5348a6f0f379ab796ee0e4f39df9653",
+      "super": ".super Landroid/widget/RelativeLayout;"
+    }
+  },
+  "stock_payload": "classes.dex",
+  "stock_sha256": "17fc6b46228af184437ade7e6f5573915bc655b86996307ff3270fdf35279cce"
+}

@@ -26,6 +26,7 @@
 
 - 通常のdev CIは [現行のビルド契約](porting/current-build.json) を読み、前の公開安定版からソースを直接累積適用する。手順・指定可能な入力・安全な並列検証は [汎用ビルド入口](porting/canonical/README.md) を参照。CI短縮を理由に対象版のソース再現・Patcherホスト・回帰・CodeQLを省略しない。
 
+- v2.7.3-dev.119 は [Phase5 第9便正本契約](porting/revisions/v2.7.3-dev.119/README.md) を現行とする。dev.118の実行rawを版表示以外完全保全、6完全型/23追加方法、優先216中212完全＋先行2、残は生存Icon.draw1方法と歴史孤立adapter2方法。実source provenanceとruntime donor、全アプリの広義候補/native部分/SDK境界は区別する。再生修正、Glass、全実抽出・必須CI・代表stockを保全し、正式公開しない。
 ## v2.6.3
 
 - v2.6.3 の検証の正本は `porting/revisions/v2.6.3-dev.9/`。同版の `reproduce.py` で公開 v2.6.2 の固定 MPP からバイト一致した dev.8 を経て段階的に構築する。dev.9 は最終品質監査の型限定修正であり、資源および第三者依存は dev.8 を維持する。通常 Gradle 成果物とは異なる。監査ブランチの CI は候補を公開せず、専用経路と SHA-256 を検査する。

@@ -1,0 +1,270 @@
+{
+  "debug_icons": {
+    "e/e/a/PlayerIcons$3.smali": "3daa092e2cca5a393423e3ce1013dc32f764ffaa75285d36caff12b336ada9a1",
+    "e/e/a/PlayerIcons$4.smali": "e6d4305eb891e9b6d93d021ae966b5c5558a07cdc7da984799037401877e92ef",
+    "e/e/a/PlayerIcons$5.smali": "5ffddad0b9d2fc374dfb270ce685b69747eb8161191886abef86463f3754a774",
+    "e/e/a/PlayerIcons$Icon$1.smali": "7297360e816735461bb47d5508c36e0c4c7af0d294ea4e6637d11ed3733bd495",
+    "e/e/a/PlayerIcons$Icon.smali": "212aba98af4290370efbbf9ec679c08988a89b102c9b6cdcbc22b4e3d1c27d98",
+    "e/e/a/PlayerIcons$PlaybackWatcher.smali": "de860a45038482e9e9a137d23c25fe593f409247125daaf54376b973f537e9ec",
+    "e/e/a/PlayerIcons.smali": "b5a5b3554ccfc99293e822fb639f0ca1fe14a3a6144dab2f8fe4218ae8f556d5"
+  },
+  "debug_presentation": {
+    "e/e/a/PlaybackPresentation$0.smali": "0bc1e4ebcc69f5f78ca3508640c07e23ea084b6680a7dbed531207c7345633cc",
+    "e/e/a/PlaybackPresentation$1.smali": "0dbd3112e0035cbda6ba9847d7922cf52cd55f07ca48f518d18f0f95df5d1dc6",
+    "e/e/a/PlaybackPresentation$2.smali": "b46293070a4fc109d37f1515c4159547a9c655e417b17e8f2041028e8501420a",
+    "e/e/a/PlaybackPresentation$PortraitMode.smali": "f44012695dc0cf0d8a307fa3ddaf81482d6ce6f96461419f061c6b938a238693",
+    "e/e/a/PlaybackPresentation$RankingButton.smali": "862415298018c8df1d66f48d21c8d96dcc32544d8785d1729a8f4f162e696642",
+    "e/e/a/PlaybackPresentation.smali": "a48de0621e4a2fc568e55f43aa86c29f08ff2bb177513891059f93ec9b0a78fa"
+  },
+  "groups": [
+    {
+      "generated": {
+        "e/e/a/PlaybackPresentation$0.smali": "b06c87e2c7e40031bd2eca7a7d9ab81a3b4f4c3bce536e581603f8cdb2815019",
+        "e/e/a/PlaybackPresentation$1.smali": "75396f78286fb60c4ea09e7649646cc554db631591020928967d932d5afe5cc5",
+        "e/e/a/PlaybackPresentation$2.smali": "901fa1a6127f4a38a6c24d11c67a88a198d6f9972c0e3775df995b0b3c08bdb1",
+        "e/e/a/PlaybackPresentation$PortraitMode.smali": "d6e1e37f39410d8de71beea022fb5f6cb99333c39211c1b88c6f39e26d7f7f98",
+        "e/e/a/PlaybackPresentation$RankingButton.smali": "ae824de1704fa90f08be23f7462287048560e8ea5ecdbf596ca0d917d932cc72",
+        "e/e/a/PlaybackPresentation.smali": "619323aabf7cdd5414b3403e0e4698ff33e607c48c66b39c44b8ac23f86bee0d"
+      },
+      "id": "presentation",
+      "owners": {
+        "PlaybackPresentation": {
+          "actual_count": 25,
+          "actual_sha256": "c97e86c624177f3e0628d0a1cc814df177b3b6cedb3afd7521dbb94c260d5b30",
+          "complete": true,
+          "generated_sha256": "619323aabf7cdd5414b3403e0e4698ff33e607c48c66b39c44b8ac23f86bee0d",
+          "methods": {
+            "touch(Landroid/app/Activity;Landroid/view/MotionEvent;)Z": {
+              "actual_sha256": "36a62e9ee3a340d27ccb9ef242fc85010f1e5e333682b0de3824e0e01b0f72ce",
+              "generated_sha256": "bdc9a4c23f5f2a4e52122859b0ccbd5c7452213935acd5e168e0bfe1c1a8e76e",
+              "mode": "touch-selector",
+              "proof": [
+                81,
+                0
+              ]
+            },
+            "update(Ljava/lang/Object;Landroid/app/Activity;Landroid/view/View;)V": {
+              "actual_sha256": "087d0258744f5cd5c74dc50aa080694c4c7b917d9cdb65244fa03279946b9c7d",
+              "generated_sha256": "ca2ca8dc42239e5e10d80781eab56d6e237671b61aaf3bbfa798cfde46c3fdab",
+              "mode": "nested-presentation-debug",
+              "proof": [
+                1018,
+                2268
+              ]
+            }
+          },
+          "prior_methods": [
+            "<clinit>()V",
+            "<init>()V",
+            "ambientChildIndex(Landroid/view/ViewGroup;Landroid/view/View;)I",
+            "ambientHost(Landroid/view/View;Landroid/view/View;Landroid/view/ViewGroup;)Landroid/view/ViewGroup;",
+            "back(Landroid/app/Activity;)Z",
+            "fit(Landroid/view/View;)V",
+            "fitBounds(Landroid/graphics/Rect;IIIIF)V",
+            "fitComments(Landroid/view/View;)V",
+            "lambda$shortsHeader$0(Landroid/app/Activity;Landroid/view/View;)V",
+            "lambda$shortsRanking$1(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/view/View;)V",
+            "lambda$update$2(Landroid/app/Activity;Landroid/view/View;Landroid/view/View;)V",
+            "miniRatio(Ljava/lang/Object;)F",
+            "modeFor(Landroid/app/Activity;)Le/e/a/PlaybackPresentation$PortraitMode;",
+            "normalPortraitMode(Landroid/view/View;)Le/e/a/PlaybackPresentation$PortraitMode;",
+            "normalShort(Landroid/app/Activity;Le/e/a/ModernShorts$State;)V",
+            "pictureBounds(Landroid/view/View;Landroid/graphics/Rect;)Z",
+            "ratioOf(Ljava/lang/Object;)F",
+            "restoreHeight(Landroid/view/View;)V",
+            "shortsHeader(Landroid/app/Activity;Landroid/widget/LinearLayout;)V",
+            "shortsRanking(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;Landroid/view/View;)V",
+            "shortsSearch(Landroid/widget/EditText;)V",
+            "show(Landroid/view/View;Ljava/lang/String;)V",
+            "toggleFullscreen(Landroid/app/Activity;Le/e/a/PlaybackPresentation$PortraitMode;Landroid/view/View;)V"
+          ],
+          "unproven": []
+        }
+      },
+      "sources": [
+        {
+          "path": "porting/source-ownership/fragments/phase5-batch9-playback/presentation/java/e/e/a/PlaybackPresentation.java",
+          "sha256": "cdd8bcf956182f96000b25e6a09fa9c2fdd1c7051ca8c9c1d64c5970437a9fd3"
+        }
+      ]
+    },
+    {
+      "generated": {
+        "e/e/a/PlayerIcons$3.smali": "986b2fba0eb80af33edff4f63e8172aae8e96a042b3cdce13745154ffdc9adb8",
+        "e/e/a/PlayerIcons$4.smali": "392c502ff9318986cbc7b9c6f9066177bf58b838f4a888b4ec483e39ad407b7d",
+        "e/e/a/PlayerIcons$5.smali": "274d1cc420f6e20c4fb6846b6c5f872eb91ce3e7ba4f2c59782d1b6c188c05bc",
+        "e/e/a/PlayerIcons$Icon$1.smali": "76cd7da8b94e9e0620cc3df2644f6b933a48190be4528e0b32cdc1ade9ec13ac",
+        "e/e/a/PlayerIcons$Icon.smali": "26dd5f9bf2415229220e23bcf8359823f8d8e3c4f897556b197eafcae083552b",
+        "e/e/a/PlayerIcons$PlaybackWatcher.smali": "91fc425a4875a87073b0757f19e951ea3539f5dfed0e8b773603e046fe5f580f",
+        "e/e/a/PlayerIcons.smali": "2e3f37c946965b31a346952a50ee273394ddd955bcdfe772158c517e442743bb"
+      },
+      "id": "icons",
+      "owners": {
+        "PlayerIcons": {
+          "actual_count": 26,
+          "actual_sha256": "ecf623fac029ea49d9e7030fe89555d65d861b9a5596e16f05fa04da7fa94f54",
+          "complete": true,
+          "generated_sha256": "2e3f37c946965b31a346952a50ee273394ddd955bcdfe772158c517e442743bb",
+          "methods": {
+            "apply(Landroid/view/View;Ljava/lang/String;Z)V": {
+              "actual_sha256": "e85e71a74c1a5d6d4105aeadc8ff6bf24a07f48f700d143072a8b18902ff0d25",
+              "generated_sha256": "2a7cb4577eddbb7c65023442dc6b16ea405b381d59fdbec9a2378a6d0e37cb38",
+              "mode": "typed-boolean",
+              "proof": [
+                16,
+                0
+              ]
+            },
+            "attach(Landroid/view/View;)V": {
+              "actual_sha256": "b1c2c3c2f780357e46a47fc93d254a4c1c4b694f7de8cf9eb6f2fae4d270dfb3",
+              "generated_sha256": "10c8b3deb9885af1ed2ff3145089836dc1c47b7f8f703130c921f94cbe500fd9",
+              "mode": "loop-array",
+              "proof": [
+                10,
+                0
+              ]
+            },
+            "lambda$2(Landroid/view/View;Landroid/view/View;)V": {
+              "actual_sha256": "4eec59b1b7d73d68006ce573cf9aca06dfd85913b421aa1f12bd3e25610e87c8",
+              "generated_sha256": "b7a67b2dcb63b4138eebbaf55122906a1d7f51a8e4edad7708492d0090643e3a",
+              "mode": "nested-debug",
+              "proof": [
+                9,
+                147
+              ]
+            },
+            "watchPlayback(Landroid/view/View;)V": {
+              "actual_sha256": "f5c492d277126be2b8717014787c348d264c77c309bc1f6556728b0a6c44622c",
+              "generated_sha256": "b1f17fcbde7cfeee28c1cec8ce6f89f1fc0a4e75e1532d6817a8f0bd6665443d",
+              "mode": "exact",
+              "proof": [
+                1,
+                0
+              ]
+            }
+          },
+          "prior_methods": [
+            "<clinit>()V",
+            "<init>()V",
+            "access$0(Landroid/content/Context;)Landroid/app/Activity;",
+            "access$1(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;",
+            "access$2()Ljava/util/Map;",
+            "access$3(Landroid/view/View;Ljava/lang/String;)V",
+            "activity(Landroid/content/Context;)Landroid/app/Activity;",
+            "apply(Landroid/view/View;Ljava/lang/String;)V",
+            "background(Landroid/view/View;I)V",
+            "center(Landroid/view/View;)V",
+            "find(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;",
+            "fullscreenIcon(Landroid/view/View;)Z",
+            "gestureIcon(I)Landroid/graphics/drawable/Drawable;",
+            "lambda$0(Landroid/view/View;Landroid/view/View;IIIIIIII)V",
+            "lambda$1(Landroid/view/View;)V",
+            "miniIcon(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;",
+            "normalCenter(Landroid/view/View;)V",
+            "playing(Ljava/lang/Object;Z)V",
+            "supported(Ljava/lang/String;)Z",
+            "symbol(Landroid/view/View;Ljava/lang/String;)V",
+            "symbolFlat(Landroid/view/View;Ljava/lang/String;)V",
+            "tablet(Landroid/view/View;Z)V"
+          ],
+          "unproven": []
+        }
+      },
+      "sources": [
+        {
+          "path": "porting/source-ownership/fragments/phase5-batch9-playback/icons/java/e/e/a/PlayerIcons.java",
+          "sha256": "e11f9fea855b43b5416834b0c2093c129e3fd38246df4ff5fc3859a0050743f0"
+        }
+      ]
+    }
+  ],
+  "profiles": {
+    "icons-final": {
+      "classes": {
+        "e/e/a/PlayerIcons$Icon$1.class": "bb106e0c89d8348af716f5119e357e939e572e9e1e19fc72f95d52bd7bd0fef3",
+        "e/e/a/PlayerIcons$Icon.class": "0069b62c8ffa843e5e7b9087cdd84bcc8ceaefc6e19e608fa2e618b9d7a85628",
+        "e/e/a/PlayerIcons$PlaybackWatcher.class": "f60824e265a3c1f6b4d47bf7d09318b573518778a7b758d4dbe3d8dfe62c7870",
+        "e/e/a/PlayerIcons.class": "f493b512cefc6763cb1091c60782145a610fa68ebc2bd368189f70f34a54fc76"
+      },
+      "dex_sha256": "89e3bc588d7c04229ef1c9f85fef4cca828ef261738381282d275fb603cbe41a",
+      "generated": {
+        "e/e/a/PlayerIcons$3.smali": "986b2fba0eb80af33edff4f63e8172aae8e96a042b3cdce13745154ffdc9adb8",
+        "e/e/a/PlayerIcons$4.smali": "392c502ff9318986cbc7b9c6f9066177bf58b838f4a888b4ec483e39ad407b7d",
+        "e/e/a/PlayerIcons$5.smali": "274d1cc420f6e20c4fb6846b6c5f872eb91ce3e7ba4f2c59782d1b6c188c05bc",
+        "e/e/a/PlayerIcons$Icon$1.smali": "76cd7da8b94e9e0620cc3df2644f6b933a48190be4528e0b32cdc1ade9ec13ac",
+        "e/e/a/PlayerIcons$Icon.smali": "26dd5f9bf2415229220e23bcf8359823f8d8e3c4f897556b197eafcae083552b",
+        "e/e/a/PlayerIcons$PlaybackWatcher.smali": "91fc425a4875a87073b0757f19e951ea3539f5dfed0e8b773603e046fe5f580f",
+        "e/e/a/PlayerIcons.smali": "2e3f37c946965b31a346952a50ee273394ddd955bcdfe772158c517e442743bb"
+      }
+    },
+    "icons-final-debug": {
+      "classes": {
+        "e/e/a/PlayerIcons$Icon$1.class": "8e12d6db8439213d1aee3bf541ed1bb67d03b185c3d68c8fa2bed8b2ef302c30",
+        "e/e/a/PlayerIcons$Icon.class": "19f098a4397c5fc6fc9e8becc9094c568b945466a51b1b2cffd51ee224dc291e",
+        "e/e/a/PlayerIcons$PlaybackWatcher.class": "6941d041675fddfe9243cda85f07ee549c1f4a90545784ac12f5ba182a1c6505",
+        "e/e/a/PlayerIcons.class": "61550ec7d8958ac812b6f3ffe9234395287296ec98ceb7e865ce33d3c3905e19"
+      },
+      "dex_sha256": "f97e497f165f1ed30d1c8f577a7b46daabeb4145dfd4b2081b829a6f22155afe",
+      "generated": {
+        "com/android/tools/r8/annotations/LambdaMethod.smali": "580b7431e46832fc80a158ea731b7c047701383b9109606512ff5cad56d27df6",
+        "e/e/a/PlayerIcons$3.smali": "3daa092e2cca5a393423e3ce1013dc32f764ffaa75285d36caff12b336ada9a1",
+        "e/e/a/PlayerIcons$4.smali": "e6d4305eb891e9b6d93d021ae966b5c5558a07cdc7da984799037401877e92ef",
+        "e/e/a/PlayerIcons$5.smali": "5ffddad0b9d2fc374dfb270ce685b69747eb8161191886abef86463f3754a774",
+        "e/e/a/PlayerIcons$Icon$1.smali": "7297360e816735461bb47d5508c36e0c4c7af0d294ea4e6637d11ed3733bd495",
+        "e/e/a/PlayerIcons$Icon.smali": "212aba98af4290370efbbf9ec679c08988a89b102c9b6cdcbc22b4e3d1c27d98",
+        "e/e/a/PlayerIcons$PlaybackWatcher.smali": "de860a45038482e9e9a137d23c25fe593f409247125daaf54376b973f537e9ec",
+        "e/e/a/PlayerIcons.smali": "b5a5b3554ccfc99293e822fb639f0ca1fe14a3a6144dab2f8fe4218ae8f556d5"
+      }
+    },
+    "presentation-final": {
+      "classes": {
+        "e/e/a/PlaybackPresentation$PortraitMode.class": "bd274108e0c03bdbf77868433ba1fb95d0e208c3f84c542c77ca3e2a5a87bfce",
+        "e/e/a/PlaybackPresentation$RankingButton.class": "600914634a4df1889d5a91f54e2fe052437568240715a024e5498adb65e5342f",
+        "e/e/a/PlaybackPresentation.class": "7ad4377a340c0e5e473c9ba4f5fc756d82b060b03d62160531834fd8339b8199"
+      },
+      "dex_sha256": "1571072dea408be8ccf9b252a384fd57999e71175488cdb165ea583f14121ed8",
+      "generated": {
+        "e/e/a/PlaybackPresentation$0.smali": "b06c87e2c7e40031bd2eca7a7d9ab81a3b4f4c3bce536e581603f8cdb2815019",
+        "e/e/a/PlaybackPresentation$1.smali": "75396f78286fb60c4ea09e7649646cc554db631591020928967d932d5afe5cc5",
+        "e/e/a/PlaybackPresentation$2.smali": "901fa1a6127f4a38a6c24d11c67a88a198d6f9972c0e3775df995b0b3c08bdb1",
+        "e/e/a/PlaybackPresentation$PortraitMode.smali": "d6e1e37f39410d8de71beea022fb5f6cb99333c39211c1b88c6f39e26d7f7f98",
+        "e/e/a/PlaybackPresentation$RankingButton.smali": "ae824de1704fa90f08be23f7462287048560e8ea5ecdbf596ca0d917d932cc72",
+        "e/e/a/PlaybackPresentation.smali": "619323aabf7cdd5414b3403e0e4698ff33e607c48c66b39c44b8ac23f86bee0d"
+      }
+    },
+    "presentation-final-debug": {
+      "classes": {
+        "e/e/a/PlaybackPresentation$PortraitMode.class": "08815d572725debf7542e09a7253f37b70f741fd8494ca5c8e90f395abc46bb9",
+        "e/e/a/PlaybackPresentation$RankingButton.class": "d338e87b741eeedd0150f76861d0f1fd7d90ddc6677ced4cc6f1e78a80dcd847",
+        "e/e/a/PlaybackPresentation.class": "c9ecd8a0260b5d65c4039bfefb9063f47f925ea93b5463062d7214d8554aacae"
+      },
+      "dex_sha256": "d4495a2d255b68745b9e6bc1753e2f54c24809925239714f57379d556a4ed905",
+      "generated": {
+        "com/android/tools/r8/annotations/LambdaMethod.smali": "580b7431e46832fc80a158ea731b7c047701383b9109606512ff5cad56d27df6",
+        "e/e/a/PlaybackPresentation$0.smali": "0bc1e4ebcc69f5f78ca3508640c07e23ea084b6680a7dbed531207c7345633cc",
+        "e/e/a/PlaybackPresentation$1.smali": "0dbd3112e0035cbda6ba9847d7922cf52cd55f07ca48f518d18f0f95df5d1dc6",
+        "e/e/a/PlaybackPresentation$2.smali": "b46293070a4fc109d37f1515c4159547a9c655e417b17e8f2041028e8501420a",
+        "e/e/a/PlaybackPresentation$PortraitMode.smali": "f44012695dc0cf0d8a307fa3ddaf81482d6ce6f96461419f061c6b938a238693",
+        "e/e/a/PlaybackPresentation$RankingButton.smali": "862415298018c8df1d66f48d21c8d96dcc32544d8785d1729a8f4f162e696642",
+        "e/e/a/PlaybackPresentation.smali": "a48de0621e4a2fc568e55f43aa86c29f08ff2bb177513891059f93ec9b0a78fa"
+      }
+    }
+  },
+  "proof_files": {
+    "playback-b9-proof.json": "8f510de3a0cec028e6dccce9763c8ad3aac1b5419d30cb9a0588b24ba545c685",
+    "sdk3-abi-receipt.json": "7ea38db825fbc434654607ddde914013f62504491c3420412e8cefff40d02136",
+    "sdk3_abi_receipt.py": "44ea474e0b88dbc542794bdffc0b306571f09f32b157a5c7fbf2f5c9cc259339",
+    "tests/test_playback_b9_negative.py": "386d4831597e68a0e9435713bf3557f6873ecb48dedae3cdbc3873bc416548b6",
+    "tests/verify_playback_b9.py": "760528137f4715ee381c1dc4d2c88dad294989f3b0cbae2497fc908876927eb3"
+  },
+  "stubs": [
+    {
+      "path": "porting/revisions/v2.7.3-dev.119/compile-only/icons/e/e/a/CastGlyph282.java",
+      "sha256": "261fd5556e1fc0f46eedc2f683a90fc72b5cc3cf8aa4453a5b3f9f6d247aa01d"
+    },
+    {
+      "path": "porting/revisions/v2.7.3-dev.119/compile-only/icons/e/e/a/PlayerActions281.java",
+      "sha256": "4415e19fe30c9c88f2b5268a9987aeee1cda1dc2765f7384e6562c6d937055a6"
+    }
+  ]
+}

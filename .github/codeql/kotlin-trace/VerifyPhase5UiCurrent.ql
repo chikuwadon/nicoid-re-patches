@@ -11,8 +11,8 @@ where
     path.matches("porting/source-ownership/fragments/phase5-batch6-ui/java/e/e/a/%.java") or
     path.matches("porting/source-ownership/fragments/phase5-batch7-ui/java/e/e/a/%.java") or
     path.matches("porting/source-ownership/fragments/phase5-batch8-ui/java/e/e/a/%.java") or
-    path.matches("porting/source-ownership/fragments/phase5-batch8-playback/presentation/java/e/e/a/%.java") or
-    path.matches("porting/source-ownership/fragments/phase5-batch8-playback/icons/java/e/e/a/%.java") or
+    (path.matches("porting/source-ownership/fragments/phase5-batch8-playback/presentation/java/e/e/a/%.java") or path.matches("porting/source-ownership/fragments/phase5-batch9-playback/presentation/java/e/e/a/%.java")) or
+    (path.matches("porting/source-ownership/fragments/phase5-batch8-playback/icons/java/e/e/a/%.java") or path.matches("porting/source-ownership/fragments/phase5-batch9-playback/icons/java/e/e/a/%.java")) or
     path = "porting/source-ownership/fragments/phase5-batch5-playback/presentation/java/e/e/a/PlaybackPresentation.java"
   ) and
   (

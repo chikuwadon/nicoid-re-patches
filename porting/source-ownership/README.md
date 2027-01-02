@@ -211,3 +211,7 @@ and all previous regressions remain unchanged; Phase 5 is separate.
 [Current dev.114 Phase5 fourth batch](../revisions/v2.7.3-dev.114/README.md) adds 19 complete selected types and 142 unique methods; cumulative 180 complete and 18 partial (927 methods), 34 focused remaining. Exact device-approved dev.113 playback/backup fixes, ABI and runtime raw are retained except version; no generated proof-only class is distributed.
 
 [Current dev.115 Phase5 fifth batch](../revisions/v2.7.3-dev.115/README.md) adds 13 complete selected types and 111 unique actual methods; cumulative 193 complete and 15 partial (1,038 methods), 21 focused remaining (486 methods). Current Mini/Direct outer sources, material UI, nested controller/dialog listeners and complete inset source are proved through actual Java/D8; selected UiDialogs methods remain partial. Approved dev.113 corrective runtime, registries and Glass are retained byte-exact except the version literal; no proof-only compiler output is distributed.
+
+## フェーズ5 / 第9便
+
+[v2.7.3-dev.119 正本契約](../revisions/v2.7.3-dev.119/README.md)。既存承認済み実行定義を保持したまま6型23方法を追加証明。優先216型の残は生存1方法と歴史孤立adapter2方法のまま保持する。全DEX型・方法のcoverageと実生成された新runtime ownerを分離した実台帳を追加し、広義未分類母数は未調査のまま区別する。

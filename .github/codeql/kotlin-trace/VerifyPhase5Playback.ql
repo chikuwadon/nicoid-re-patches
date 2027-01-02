@@ -19,9 +19,9 @@ where
     path = "porting/source-ownership/fragments/phase5-batch6-inline/java/e/e/a/VideoTabInlineController248.java" or
     path = "porting/source-ownership/fragments/phase5-batch7-inline/java/e/e/a/VideoTabInlineController248.java" or
     path.matches("porting/source-ownership/fragments/phase5-batch7-playback/state/java/e/e/a/%.java") or
-    path.matches("porting/source-ownership/fragments/phase5-batch8-playback/state/java/e/e/a/%.java") or
-    path = "porting/source-ownership/fragments/phase5-batch8-inline/java/e/e/a/VideoTabInlineController248.java" or
-    path = "porting/source-ownership/fragments/phase5-batch8-playback/presentation/java/e/e/a/PlaybackPresentation.java"
+    (path.matches("porting/source-ownership/fragments/phase5-batch8-playback/state/java/e/e/a/%.java") or path.matches("porting/source-ownership/fragments/phase5-batch9-playback/state/java/e/e/a/%.java")) or
+    (path = "porting/source-ownership/fragments/phase5-batch8-inline/java/e/e/a/VideoTabInlineController248.java" or path = "porting/source-ownership/fragments/phase5-batch9-inline/java/e/e/a/VideoTabInlineController248.java") or
+    (path = "porting/source-ownership/fragments/phase5-batch8-playback/presentation/java/e/e/a/PlaybackPresentation.java" or path = "porting/source-ownership/fragments/phase5-batch9-playback/presentation/java/e/e/a/PlaybackPresentation.java")
   ) and
   (
     exists(Callable c |

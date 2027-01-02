@@ -1,0 +1,327 @@
+{
+  "accepted_candidate": "da22e7446c9694da2a2c1c94c346a0c43aa5f2f023bc14248b12708118624290",
+  "adapters": {
+    "PopupReturn244$0": {
+      "actual": "PopupReturn244$$ExternalSyntheticLambda2",
+      "actual_sha256": "b7fd1a51cad4b48279740150d7ad77a85e88db2ac431192192c759b01a818cbe",
+      "alias_duplicate": "PopupReturn244$$ExternalSyntheticLambda0",
+      "duplicate_sha256": "439a98126c4a7bb3b7a11f5f24858bb69e124bf98746273fd527f9afe8a3bff4",
+      "generated_sha256": "f8446e3e7e374041282d6f1dd50df8eec6455ce17262187fdecf1ef65b4ef125",
+      "target": "lambda$1(Le/e/a/PopupReturn244$Pending;Ljava/lang/Object;)V"
+    },
+    "PopupReturn244$1": {
+      "actual": "PopupReturn244$$ExternalSyntheticLambda3",
+      "actual_sha256": "acef695fb433daaa2f37c829bec0f015775799d84c929de24aed7b5ecaff33cf",
+      "alias_duplicate": "PopupReturn244$$ExternalSyntheticLambda1",
+      "duplicate_sha256": "8a489c5409ac209979c194aa693b429391a2d91f12f18d0797d122a960a0e90d",
+      "generated_sha256": "ad873cca0d0a122d2cfe23fe6a9e7d462b3f80bf44cc5eda8a5f50fab872c282",
+      "target": "lambda$0(Le/e/a/PopupReturn244$Pending;)V"
+    }
+  },
+  "classes": {
+    "native": {
+      "com/devbrackets/android/exomedia/core/api/VideoViewApi.class": "a63ed8d635d3dc7bd48c5f134928a9bc4c232f746d635ea2b8e6d7523ec81549",
+      "com/devbrackets/android/exomedia/core/video/exo/ExoVideoDelegate.class": "8f08dd00ce595b62e1d5ded411351e67c805ef9d35bbcb05f5732087da8db24f",
+      "com/devbrackets/android/exomedia/ui/widget/VideoView.class": "d305e31e2aba4ec19d51dbdde81fac0964ebe57a5df67171f68619181248b451",
+      "e/e/a/LandscapeDivider.class": "e0252a2f04599ec85e3665d1a838b4a7bc57c293f1fe3e083ea7dd8513077cda"
+    },
+    "standard": {
+      "e/e/a/PlaybackTransfer221$1.class": "86870a6f299e32d031186e75634bba1411f03ef15f291d7704694869aa343d95",
+      "e/e/a/PlaybackTransfer221$2.class": "c93c7ba14cb2cb3daf3c8e11d323b60353a7d979dc45011746aa0b3fdd1848d0",
+      "e/e/a/PlaybackTransfer221$3.class": "9972c58e927a5e8cd662b0df1281c3b75c287595fb53ba06f722d5276a1ab501",
+      "e/e/a/PlaybackTransfer221$Transfer.class": "8759a6f11c478eed7661a7fcbab55db8921d0c9cb6bcc2cd93a5ad96805f775e",
+      "e/e/a/PlaybackTransfer221.class": "5efcd03f1dcf9e65b62cacc88f7e4dff5936ab1affdbc930b75fb19c31a74043",
+      "e/e/a/PopupReturn244$Pending.class": "4143b47fb37c0856b9fd2bc24dc880fedab522be364e872ffac5ef70b49eadcc",
+      "e/e/a/PopupReturn244.class": "49cfd8673e94f83d0bea2fde3a367460d436b5e53396d5d1499116efb3f5b9cc",
+      "e/e/a/TabKeepD7$Held.class": "ec8483ef1093ce26f54030c8f4932ff9c214693479c0b8eaa957fa0816f5bc1b",
+      "e/e/a/TabKeepD7.class": "72f3514633d1c5215f4e6612a67c29660ffa89551a23401cf7a1b065a607b890"
+    },
+    "vars": {
+      "e/e/a/PlaybackTransfer221$1.class": "59d64fa2ced58a6c13f6b5fe72c6d7d4347b673cb1aec373d4bd4e2a7be3126c",
+      "e/e/a/PlaybackTransfer221$2.class": "e24dba4aa2d449fb442217a9ea3c9baa9e624de17e5cc2369f22ec6da0eebc82",
+      "e/e/a/PlaybackTransfer221$3.class": "3fed0a9ceae82c658a8c289b772b6bc78a981524b958fa253703c07534c09934",
+      "e/e/a/PlaybackTransfer221$Transfer.class": "34ff81e4be97a2576b43109f78fbd327e42a68adde303696af43774e81dff16a",
+      "e/e/a/PlaybackTransfer221.class": "a7a1d8320c4f8eb7bea7c8476d40a4af38576a327ad2b67ffd33bbea338720a0",
+      "e/e/a/PopupReturn244$Pending.class": "9fa4b09597056d2123d7db8d845b215e3bf6fe72bd5819503c83cad3bc5d111e",
+      "e/e/a/PopupReturn244.class": "291d80267ab636451d01842afaafe69e43988af5e7b804705728b5e9123a2a53",
+      "e/e/a/TabKeepD7$Held.class": "7db2137c0a0417df29f5c3216970813aa74db0b4baee857a1ab297d2259734fd",
+      "e/e/a/TabKeepD7.class": "414549ec3fa95e59968e8d6f323394e241ccdc844c84ff3aad5806d120c71476"
+    }
+  },
+  "compile_only_sources": [
+    {
+      "path": "porting/revisions/v2.7.3-dev.119/compile-only/state/com/devbrackets/android/exomedia/core/api/VideoViewApi.java",
+      "sha256": "9b1ecf1b94c2b89dddf1a7563f9b160aadf5cbefad1401650b8ce41540b0faac"
+    },
+    {
+      "path": "porting/revisions/v2.7.3-dev.119/compile-only/state/com/devbrackets/android/exomedia/core/video/exo/ExoVideoDelegate.java",
+      "sha256": "3dd16448cb8473750cbc0034b30166c81e010f2072c6b1c6e4ea034d9a269201"
+    },
+    {
+      "path": "porting/revisions/v2.7.3-dev.119/compile-only/state/com/devbrackets/android/exomedia/ui/widget/VideoView.java",
+      "sha256": "959cea59bc8622763fbe4ff49eda22357459e323c2edbe1ffabba4e8da6fc778"
+    },
+    {
+      "path": "porting/revisions/v2.7.3-dev.119/compile-only/state/e/e/a/LandscapeDivider.java",
+      "sha256": "39e117f80e42228ec966e9fdeb30bd9c1569a0a5f0b8bff0a9b5fec0cf7e7ad8"
+    }
+  ],
+  "dex_sha256": {
+    "standard": "39ad2a18b4f5b3b17a529ec99098475d97c03d02886b62842ee8553489994486",
+    "vars": "4c69c302b7d08bab1819e639cfb1ee8d791b51920dd74d8ceb5c6774a7a75990"
+  },
+  "effects_sha256": "7d6af390670bbcc8994c71ade77c53c47167e94848999936f40b727d06a9c6a9",
+  "full_types_added": 2,
+  "generated": {
+    "com/android/tools/r8/annotations/LambdaMethod.smali": "580b7431e46832fc80a158ea731b7c047701383b9109606512ff5cad56d27df6",
+    "e/e/a/PlaybackTransfer221$1.smali": "55357823c83ec24b997b9e2104fdf91048a5c2c803f4c776049506411314cf95",
+    "e/e/a/PlaybackTransfer221$2.smali": "fd3034bb5b30234e1cae2a4bd59171688ff6db866679f5621f7398abcd431786",
+    "e/e/a/PlaybackTransfer221$3.smali": "870c7851596939075e4c3b5224df9aec74d6601dd0a101d4fe59bfb3619cedab",
+    "e/e/a/PlaybackTransfer221$Transfer.smali": "804bbfd5f20f1d49ab594c74e9cc133d8e8e2e2a8d7f99b2853a45a2e47e57b7",
+    "e/e/a/PlaybackTransfer221.smali": "3524e9b232a8ec4fc8a72ae683916a84d07dc568c27278710c1cffd37cada606",
+    "e/e/a/PopupReturn244$0.smali": "f8446e3e7e374041282d6f1dd50df8eec6455ce17262187fdecf1ef65b4ef125",
+    "e/e/a/PopupReturn244$1.smali": "ad873cca0d0a122d2cfe23fe6a9e7d462b3f80bf44cc5eda8a5f50fab872c282",
+    "e/e/a/PopupReturn244$Pending.smali": "4625534e196cde687844b0b96380f9d8ac8ff0d1fa59b3b8467bab58735718d3",
+    "e/e/a/PopupReturn244.smali": "f223ed91c839013cdf6a0a774c65d1bc4e1c0be34c63431790dfda1a629265bb",
+    "e/e/a/TabKeepD7$Held.smali": "e32d8b10fcd865f13401b9ffa01c33eff4d4958943ba760f55ddad83ce9d421f",
+    "e/e/a/TabKeepD7.smali": "c261ec7b2595a3af9efa5d48c388e276756a4331fa190ed9db5cb2264fa9be29"
+  },
+  "native_receipt_sha256": "4430b49a453f88a00f0fb97aeb20e5bd67d79a2f7143940bf7bac946936c72b2",
+  "new_methods": 10,
+  "no_runtime_donor": true,
+  "owner_proof_sha256": "cc940bf0a92e34cd0185589d710fa379ed302c38e300d972bb872dac1e4740c5",
+  "owners": {
+    "PlaybackTransfer221": {
+      "actual_count": 28,
+      "actual_sha256": "1b178a04c607fdbca8439b67c06cee10dda95250ad61dd4454786985785b40fe",
+      "complete": true,
+      "generated_sha256": "3524e9b232a8ec4fc8a72ae683916a84d07dc568c27278710c1cffd37cada606",
+      "methods": {
+        "popup(Ljava/lang/Object;Z)Z": {
+          "actual_sha256": "7d5a7874ba7720bcb052ce13dc45a046f1b31392927ec60387cf2f381c812c88",
+          "generated_sha256": "52e83fa63b86404211528935556c280c8b074cec8f073129ba45f46d8d15660d",
+          "mode": "vars",
+          "paths": [
+            [
+              14,
+              240
+            ]
+          ],
+          "standard_sha256": "f80396536f8f671333e3ddfac593ff8f1b20f9d04ac9fae2514b70e97e9ca476"
+        },
+        "prepared(Ljava/lang/Object;Z)V": {
+          "actual_sha256": "cba0d1960ffe75b978efac0f15e498f7b9541e8f1f1b39163f5bacf31a0d9468",
+          "generated_sha256": "655f578bb0d1009ed94698d2982fc959efb3fb3f04c4501e74c9951caf8f7610",
+          "mode": "vars",
+          "paths": [
+            [
+              37,
+              271
+            ]
+          ],
+          "standard_sha256": "6aba38e00291124a7c11387e025c526e5b6e24b38ddc5c30bead211f3a36118c"
+        },
+        "restore(Ljava/lang/Object;Z)Z": {
+          "actual_sha256": "3737540de741a4b1df23ccc87092597f22fa64993f71091929e66c3b69e7cb2d",
+          "generated_sha256": "e0703e240e068c36e51446412e656f60a33b015d4c8299e976e86fbf7dc2f6b5",
+          "mode": "vars",
+          "paths": [
+            [
+              6,
+              165
+            ]
+          ],
+          "standard_sha256": "cd5a3ef53bde7c48e6485e9368289bf92154807176a40148a0c569e3ed188122"
+        }
+      },
+      "prior_methods": [
+        "<clinit>()V",
+        "<init>()V",
+        "access$0()Le/e/a/PlaybackTransfer221$Transfer;",
+        "allowStart(Ljava/lang/Object;)Z",
+        "awaitStart(Le/e/a/PlaybackTransfer221$Transfer;I)V",
+        "bindService(Ljava/lang/Object;Landroid/content/Intent;)V",
+        "call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;",
+        "cancel(Le/e/a/PlaybackTransfer221$Transfer;)V",
+        "capture(Ljava/lang/Object;Z)Le/e/a/PlaybackTransfer221$Transfer;",
+        "complete(Le/e/a/PlaybackTransfer221$Transfer;)V",
+        "destroyed(Ljava/lang/Object;)V",
+        "get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;",
+        "id(Ljava/lang/Object;Z)Ljava/lang/String;",
+        "isPlaying(Ljava/lang/Object;)Z",
+        "keepPopupModel(Ljava/lang/Object;)Ljava/lang/Object;",
+        "matches(Le/e/a/PlaybackTransfer221$Transfer;Ljava/lang/Object;Z)Z",
+        "policy(Ljava/lang/Object;Z)I",
+        "popupControls(Ljava/lang/Object;)V",
+        "portrait(Ljava/lang/Object;)V",
+        "position(Ljava/lang/Object;)J",
+        "retaining(Landroid/app/Activity;)Z",
+        "serviceIntent(Landroid/content/Context;Le/e/a/PlaybackTransfer221$Transfer;Z)Landroid/content/Intent;",
+        "set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V",
+        "stopService(Landroid/content/Context;Landroid/content/Intent;)Z",
+        "valid(Le/e/a/PlaybackTransfer221$Transfer;)Z"
+      ],
+      "unproven": [],
+      "vars_sha256": "fe637f284ade834a6f6dc57db2d28ac5e695d7442d6bc0051688745189eae7cc"
+    },
+    "PopupReturn244": {
+      "actual_count": 18,
+      "actual_sha256": "95fd248ac60a51244a9abd86921aab4af96a80e8ef0454b6864161ce9ce67390",
+      "complete": true,
+      "generated_sha256": "f223ed91c839013cdf6a0a774c65d1bc4e1c0be34c63431790dfda1a629265bb",
+      "methods": {
+        "adopt(Ljava/lang/Object;)Z": {
+          "actual_sha256": "d32994d5a3beb4de778e689a9a28e147df3ab0a35d6a6bfccaee5dc676167085",
+          "generated_sha256": "87aa19a7c5ea8a7c03ad1c02baf41d38835964f439fb1c2bdbc7dbcee2bf4e9f",
+          "mode": "effects",
+          "paths": [
+            [
+              31,
+              579
+            ]
+          ],
+          "standard_sha256": "87aa19a7c5ea8a7c03ad1c02baf41d38835964f439fb1c2bdbc7dbcee2bf4e9f"
+        },
+        "adoptNativeSurface(Le/e/a/PopupReturn244$Pending;Ljava/lang/Object;)Z": {
+          "actual_sha256": "b6e70a4933644a35843b39382c85e05f69d4e6398bf008103633551cb7fabaa8",
+          "generated_sha256": "43b91ebdc3ef9fdd2f54e2be4c7d4ddaff3dfd535e9e01bcd8c22ba4dd47ba0c",
+          "mode": "effects",
+          "paths": [
+            [
+              9,
+              0
+            ]
+          ],
+          "standard_sha256": "43b91ebdc3ef9fdd2f54e2be4c7d4ddaff3dfd535e9e01bcd8c22ba4dd47ba0c"
+        },
+        "cancel(Le/e/a/PopupReturn244$Pending;)V": {
+          "actual_sha256": "574aa04bc0bfff10b88f7b42a769f6f9d77b8e535777f46dd4118a523680d401",
+          "generated_sha256": "8d038bbdb04c8f34fcca69e0ca5823fa7dbad298118c76b7eb69ad652668250f",
+          "mode": "cancel-cuts",
+          "paths": [
+            [
+              5,
+              12
+            ],
+            [
+              20,
+              1765
+            ],
+            [
+              21,
+              6
+            ]
+          ],
+          "standard_sha256": "8d038bbdb04c8f34fcca69e0ca5823fa7dbad298118c76b7eb69ad652668250f"
+        },
+        "lambda$0(Le/e/a/PopupReturn244$Pending;)V": {
+          "actual_sha256": "c1e6685409db64bc4741582e6cdb5ac91b2ff2fa52458ee55ed9e43f6113da61",
+          "generated_sha256": "c33dec4df89f2e9987bf97b82ef9c74b5d95b90f1f88e4e429f9ba78b164ffe7",
+          "mode": "exact",
+          "paths": [
+            [
+              1,
+              0
+            ]
+          ],
+          "standard_sha256": "c33dec4df89f2e9987bf97b82ef9c74b5d95b90f1f88e4e429f9ba78b164ffe7"
+        },
+        "lambda$1(Le/e/a/PopupReturn244$Pending;Ljava/lang/Object;)V": {
+          "actual_sha256": "c294734bcc2e171d510e0c84dd6383f5d8e8e55044f69ed8840872ff2c6a4140",
+          "generated_sha256": "5acfc099b0d528675a46a27488bf6ae2dfc96b046b94f7996f8b413e850a810d",
+          "mode": "lambda-cuts",
+          "paths": [
+            [
+              10,
+              336
+            ],
+            [
+              16,
+              534
+            ],
+            [
+              12,
+              654
+            ]
+          ],
+          "standard_sha256": "5acfc099b0d528675a46a27488bf6ae2dfc96b046b94f7996f8b413e850a810d"
+        },
+        "ready(Ljava/lang/Object;)V": {
+          "actual_sha256": "4eea75c0c8dcd3eca98c13b586d88f1d9610685a8937df763ac37575198a925e",
+          "generated_sha256": "59957fca90cd3d4bd08d23923bc6b8a29163ab4ff13505effab915f99e578307",
+          "mode": "effects",
+          "paths": [
+            [
+              5,
+              0
+            ]
+          ],
+          "standard_sha256": "59957fca90cd3d4bd08d23923bc6b8a29163ab4ff13505effab915f99e578307"
+        },
+        "start(Landroid/app/Service;)Z": {
+          "actual_sha256": "68021d3876d774480930396f274de93282a4a228f8ab93db77e75e2f6d688ded",
+          "generated_sha256": "d2fa91006f0e087ad6c3b59f5e3a649585fa2772ca9ee0f58a0c032014c43e3c",
+          "mode": "effects",
+          "paths": [
+            [
+              26,
+              4752
+            ]
+          ],
+          "standard_sha256": "d2fa91006f0e087ad6c3b59f5e3a649585fa2772ca9ee0f58a0c032014c43e3c"
+        }
+      },
+      "prior_methods": [
+        "<clinit>()V",
+        "<init>()V",
+        "created(Ljava/lang/Object;)V",
+        "deliverMetadata(Le/e/a/PopupReturn244$Pending;Ljava/lang/Object;)V",
+        "finishNativeCancel252(Le/e/a/PopupReturn244$Pending;)V",
+        "keep(Ljava/lang/Object;)Ljava/lang/Object;",
+        "matches(Landroid/app/Activity;)Z",
+        "restore(Ljava/lang/Object;)Z",
+        "retainedLoader(Ljava/lang/Object;)Z",
+        "retaining(Landroid/content/Context;Landroid/content/Intent;)Z",
+        "reuseLoader(Ljava/lang/Object;)Z"
+      ],
+      "unproven": [],
+      "vars_sha256": "0ca22e2944a24cf7febe545bbe179c5e00eae504ef78d76436a38b473eaa1b19"
+    }
+  },
+  "public_parent_sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+  "schema": 1,
+  "sources": [
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch9-playback/state/java/e/e/a/PlaybackTransfer221.java",
+      "prior_path": "porting/source-ownership/fragments/phase5-batch8-playback/state/java/e/e/a/PlaybackTransfer221.java",
+      "prior_sha256": "32496811c775a3f8e1514729959a670a4bb6177945153b58b09921a7262a568c",
+      "sha256": "158720a0230b76e5fa38ea5a010fe488593074237481bc6359646d97ddce5514"
+    },
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch9-playback/state/java/e/e/a/PopupReturn244.java",
+      "prior_path": "porting/source-ownership/fragments/phase5-batch8-playback/state/java/e/e/a/PopupReturn244.java",
+      "prior_sha256": "70708fcf3cb8090eb90fd96daf355c73759343ed794333248c14ffcb74b42339",
+      "sha256": "6edbe300085c93ee3d9c46f46fdcd10df938b591f7fa3549f23c371526f2ca5a"
+    },
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch7-playback/state/java/e/e/a/TabKeepD7.java",
+      "prior_path": "porting/source-ownership/fragments/phase5-batch7-playback/state/java/e/e/a/TabKeepD7.java",
+      "prior_sha256": "374654164dc995ebb6ed76e60a9b465d57a51f957f94d76f588e59b177673aba",
+      "sha256": "374654164dc995ebb6ed76e60a9b465d57a51f957f94d76f588e59b177673aba"
+    }
+  ],
+  "vars_generated": {
+    "com/android/tools/r8/annotations/LambdaMethod.smali": "580b7431e46832fc80a158ea731b7c047701383b9109606512ff5cad56d27df6",
+    "e/e/a/PlaybackTransfer221$1.smali": "55357823c83ec24b997b9e2104fdf91048a5c2c803f4c776049506411314cf95",
+    "e/e/a/PlaybackTransfer221$2.smali": "fd3034bb5b30234e1cae2a4bd59171688ff6db866679f5621f7398abcd431786",
+    "e/e/a/PlaybackTransfer221$3.smali": "39a6d52a53e1e893fca78ebe4c72ec961383f9ead64f56db106310fcbebd2e40",
+    "e/e/a/PlaybackTransfer221$Transfer.smali": "804bbfd5f20f1d49ab594c74e9cc133d8e8e2e2a8d7f99b2853a45a2e47e57b7",
+    "e/e/a/PlaybackTransfer221.smali": "fe637f284ade834a6f6dc57db2d28ac5e695d7442d6bc0051688745189eae7cc",
+    "e/e/a/PopupReturn244$0.smali": "f8446e3e7e374041282d6f1dd50df8eec6455ce17262187fdecf1ef65b4ef125",
+    "e/e/a/PopupReturn244$1.smali": "ad873cca0d0a122d2cfe23fe6a9e7d462b3f80bf44cc5eda8a5f50fab872c282",
+    "e/e/a/PopupReturn244$Pending.smali": "700142c1f12dcc94d8ae69f0dd0b8c235cac03c09ac53b04797eeaed552918c1",
+    "e/e/a/PopupReturn244.smali": "0ca22e2944a24cf7febe545bbe179c5e00eae504ef78d76436a38b473eaa1b19",
+    "e/e/a/TabKeepD7$Held.smali": "ba8a608cad2314bbd7938da700412981810628a40b17680f2c94f53fcb443421",
+    "e/e/a/TabKeepD7.smali": "9b0ba4c3ea1caed78167128155cd82fce4669b37d3902548babca52aec5ed38e"
+  }
+}

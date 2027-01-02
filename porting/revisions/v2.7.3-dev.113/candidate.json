@@ -1,0 +1,49 @@
+{
+  "bytes": 11703400,
+  "mpp": "f88f87bb5a22c0a19c1fc6147632741ca0624a3e7fc1cce1f78b3b844f416215",
+  "owners": {
+    "Le/e/a/PatchVersion237;": {
+      "after": "0813931ca64ad724eac72c0c920790f721b0e5e68fb73e9e68d789ed5b5fc8da",
+      "before": "389404f086befdcc5edaa98e7857b2f4300bae9260c2df961171194743468820"
+    },
+    "Le/e/a/PlaybackTabReturn;": {
+      "after": "812637a8bff0f035993cc980195a203b4f772409785bd7edfdbd5f21e2da61be",
+      "before": "a65bd488f8048b1abdb15bf0c524b8dfe84314601c17aca47a39fdb301c49c17"
+    },
+    "Le/e/a/SettingsBackup;": {
+      "after": "125f13bc0cb579769565f6d57f4af5afde3b9256349dde83d9269aec2e078c5f",
+      "before": "953740a3b33f09b41f5887dad1fe7cab049fbc0784060509c4698a2fad1c838a"
+    },
+    "Le/e/a/VideoTabInlineController248;": {
+      "after": "25023eff628e168dee842d19b2ade99e612649bb8cf31d8442e86377d5104322",
+      "before": "744522c5d341eac72b6d47b3447c7cb822e578dc0eb8d833a9560bf59ecfd47f"
+    }
+  },
+  "raw": "20c3a10ad29c6bd0d8897a3bb9a5c9fe4ac0e6aec9faf4326cfa39c9633a8969",
+  "scopes": {
+    "helper": {
+      "Le/e/a/PatchVersion237;": {
+        "after": "0813931ca64ad724eac72c0c920790f721b0e5e68fb73e9e68d789ed5b5fc8da",
+        "before": "389404f086befdcc5edaa98e7857b2f4300bae9260c2df961171194743468820"
+      },
+      "Le/e/a/PlaybackTabReturn;": {
+        "after": "812637a8bff0f035993cc980195a203b4f772409785bd7edfdbd5f21e2da61be",
+        "before": "a65bd488f8048b1abdb15bf0c524b8dfe84314601c17aca47a39fdb301c49c17"
+      },
+      "Le/e/a/SettingsBackup;": {
+        "after": "125f13bc0cb579769565f6d57f4af5afde3b9256349dde83d9269aec2e078c5f",
+        "before": "953740a3b33f09b41f5887dad1fe7cab049fbc0784060509c4698a2fad1c838a"
+      },
+      "Le/e/a/VideoTabInlineController248;": {
+        "after": "25023eff628e168dee842d19b2ade99e612649bb8cf31d8442e86377d5104322",
+        "before": "744522c5d341eac72b6d47b3447c7cb822e578dc0eb8d833a9560bf59ecfd47f"
+      }
+    },
+    "native": {
+      "Lcom/sauzask/nicoid/NicoidVideoFragment;": {
+        "after": "e16168fd811e139dc1730a61a4d0eb92b03bf06b6f3a4c1c8d8fb4a8cbdbe22f",
+        "before": "a3c5c20d125d7f265c6b4e36ec9ce82ce29c3371ecad4fa75e4b69ac043ce699"
+      }
+    }
+  }
+}

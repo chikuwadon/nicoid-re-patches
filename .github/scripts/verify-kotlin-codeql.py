@@ -11,7 +11,8 @@ BATCH4='2.7.3-dev.6'
 BATCH5='2.7.3-dev.7'
 BATCH6='2.7.3-dev.8'
 contract=json.loads((ROOT/'porting/current-build.json').read_text())
-phase5_third=contract['source_owner']=='2.7.3-dev.112'
+cross_tab=contract['source_owner']=='2.7.3-dev.113'
+phase5_third=contract['source_owner']=='2.7.3-dev.112' or cross_tab
 phase5_next=contract['source_owner']=='2.7.3-dev.111' or phase5_third
 phase5=contract['source_owner']=='2.7.3-dev.110' or phase5_next
 batch12=contract['source_owner']=='2.7.3-dev.109' or phase5
@@ -23,7 +24,7 @@ batch8=contract['source_owner']=='2.7.3-dev.105' or batch9
 glass_fix=contract['source_owner']=='2.7.3-dev.104' or batch8
 successor=contract['source_owner']=='2.7.3-dev.103' or glass_fix
 integrated=contract['source_owner']=='2.7.3-dev.102' or successor
-playback_source='porting/revisions/v2.7.3-dev.102/java/e/e/a/PlaybackTabReturn.java'
+playback_source='porting/revisions/v2.7.3-dev.'+('113' if cross_tab else '102')+'/java/e/e/a/PlaybackTabReturn.java'
 # The integrated owner inherits the complete batch6 extraction inventory;
 # additionally require the actual approved playback Java callables below.
 if integrated:
@@ -368,7 +369,7 @@ with tempfile.TemporaryDirectory() as temp:
             if glass_fix:print('PASS actual related-list glass selector callable and manifest-pinned source archive',flush=True)
         if integrated:
             from zipfile import ZipFile
-            owner=json.loads((ROOT/'porting/revisions/v2.7.3-dev.102/integration-ownership.json').read_text())
+            owner=json.loads((ROOT/('porting/revisions/v2.7.3-dev.113/scope.json' if cross_tab else 'porting/revisions/v2.7.3-dev.102/integration-ownership.json')).read_text())
             raw=(ROOT/playback_source).read_bytes()
             need(hashlib.sha256(raw).hexdigest()==owner['source_sha256'],'playback source owner SHA')
             with ZipFile(java[0]/'src.zip') as z:
@@ -376,8 +377,9 @@ with tempfile.TemporaryDirectory() as temp:
                 need(len(members)==1 and z.read(members[0])==raw,'actual playback source extraction bytes')
             names={'PlaybackTabReturn':{'started','destroyed','matches','install','isPassive'},
                    'Card':{'run','onClick','refreshArtwork','displayedThumbnail','cachedThumbnail','blurredCrop','boxBlur'}}
+            if cross_tab:names['PlaybackTabReturn'].update({'protectsOther','explicitOther'})
             need({(r[2],r[1]) for r in results if r[0]==playback_source}=={(k,n) for k,v in names.items() for n in v},
                  'actual playback Java callable extraction')
-            print('PASS actual playback owner and Card source archive and 12 callables',flush=True)
+            print('PASS actual playback owner and Card source archive and '+str(sum(map(len,names.values())))+' callables',flush=True)
         print('PASS CodeQL actual current Java UI/CommentSearch callables; earlier audit paths',len(values&older),flush=True)
     print('PASS CodeQL actual parse callables extracted from both authoritative current sources',flush=True)

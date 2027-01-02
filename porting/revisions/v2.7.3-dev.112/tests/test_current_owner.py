@@ -6,7 +6,12 @@ class Test(unittest.TestCase):
     def test_current_owner(self):
         old,surface,catalog=owners()
         lock=json.loads((H/'candidate.json').read_text());cfg=json.loads((ROOT/'porting/current-build.json').read_text())
-        self.assertEqual((cfg['version'],cfg['source_owner'],cfg['sha256']),(VERSION,VERSION,lock['mpp']))
+        if cfg['source_owner']==VERSION:self.assertEqual((cfg['version'],cfg['source_owner'],cfg['sha256']),(VERSION,VERSION,lock['mpp']))
+        else:
+            self.assertEqual(cfg['source_owner'],'2.7.3-dev.113')
+            next_pin=json.loads((REV/'v2.7.3-dev.113/candidate.json').read_text())
+            self.assertEqual((cfg['version'],cfg['sha256']),('2.7.3-dev.113',next_pin['mpp']))
+            self.assertEqual(next_pin['owners']['Le/e/a/PatchVersion237;']['before'],lock['owners']['Le/e/a/PatchVersion237;']['after'])
         self.assertEqual(json.loads((REV/'v2.7.3-dev.111/candidate.json').read_text())['mpp'],ACCEPTED)
         self.assertEqual(set(lock['owners']),{'Le/e/a/PatchVersion237;'})
         self.assertEqual(sum(sum(map(len,s.data['methods'].values())) for s in old[8].stages),71)

@@ -170,9 +170,9 @@ where
     p = "porting/revisions/v2.7.3-dev.109/trace-java/e/e/a/ModernShorts.java" and c.getDeclaringType().getName() = "ModernShorts" and c.getName().matches("nicoidTraceComplete%") or
     p = "extensions/extension/src/main/java/e/e/a/ModernShorts.java" and c.getName() = "retryHome" or
     p = "porting/source-ownership/java/e/e/a/RelatedTabGlass280.java" and c.getName() = "visible" or
-    p = "porting/revisions/v2.7.3-dev.102/java/e/e/a/PlaybackTabReturn.java" and
+    (p = "porting/revisions/v2.7.3-dev.102/java/e/e/a/PlaybackTabReturn.java" or p = "porting/revisions/v2.7.3-dev.113/java/e/e/a/PlaybackTabReturn.java") and
       (c.getDeclaringType().getName() = "PlaybackTabReturn" and
-        (c.getName() = "started" or c.getName() = "destroyed" or c.getName() = "matches" or c.getName() = "install" or c.getName() = "isPassive") or
+        (c.getName() = "started" or c.getName() = "destroyed" or c.getName() = "matches" or c.getName() = "install" or c.getName() = "isPassive" or c.getName() = "protectsOther" or c.getName() = "explicitOther") or
        c.getDeclaringType().getName() = "Card" and
         (c.getName() = "run" or c.getName() = "onClick" or c.getName() = "refreshArtwork" or
          c.getName() = "displayedThumbnail" or c.getName() = "cachedThumbnail" or c.getName() = "blurredCrop" or c.getName() = "boxBlur")) or

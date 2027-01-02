@@ -1,0 +1,21 @@
+{
+  "baseline_scope_sha256": {
+    "direct_resolved_targets": "780d26ce31905da01b0363f952c3773297d98b3e58df469a68a6d85ae23dacd6",
+    "direct_target_unresolved_or_inherited": "5d22e1b60f4b2362b7f5007c38dfcc73613f7f56aead00eb9a4b470fa53eada6",
+    "frozen": "9cbcdb630ca2aa48fbcdada2bd3643e413184f22e9eaf0e23fc91e05c7dde927",
+    "incoming_hooks": "c1526b1b6ecba1ca9e55ba78274f1a025a3a9e786d4f0fd3bd3105fee444177f"
+  },
+  "scope_counts": {
+    "direct_resolved_targets": 1530,
+    "direct_target_unresolved_or_inherited": 835,
+    "frozen": 103,
+    "incoming_hooks": 413
+  },
+  "scope_sha256": {
+    "direct_resolved_targets": "79111832b0edcf7b2373e332217e7eef3c4e371bd5e6ba8b800627cd40b2c349",
+    "direct_target_unresolved_or_inherited": "5d22e1b60f4b2362b7f5007c38dfcc73613f7f56aead00eb9a4b470fa53eada6",
+    "frozen": "a4d3c80ab3767ac69ebec947b5c30c9190cad886fddaeb2839fb58bd3fc0d4c7",
+    "incoming_hooks": "c1526b1b6ecba1ca9e55ba78274f1a025a3a9e786d4f0fd3bd3105fee444177f"
+  },
+  "source_sha256": "3f56f90b3f1651df68bbf8c3dd4776754f8addb789ee179bbe2bf5c6dec0160a"
+}

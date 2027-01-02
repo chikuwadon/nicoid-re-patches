@@ -2,7 +2,21 @@
 import java
 
 from Callable c, string p
-where p = c.getFile().getRelativePath() and
+where
+  (
+    p = c.getFile().getRelativePath() or
+    // The historical Gradle compilation also declares ModernShorts. The
+    // normalized database can choose that declaration's location for a shared
+    // callable. Prove an executable statement from the current, pinned source
+    // and its actual enclosing callable instead; do not accept old-source
+    // locations or merely archived source text as a missing current method.
+    p = "porting/source-ownership/fragments/batch11-modern/java/e/e/a/ModernShorts.java" and
+    exists(Stmt bodyStatement |
+      bodyStatement.getFile().getRelativePath() = p and
+      bodyStatement.getEnclosingCallable() = c and
+      not bodyStatement instanceof BlockStmt
+    )
+  ) and
   (
     c.getName() = "parse" and
     (p.matches("%/e/e/a/ShortsCard274.java") or p.matches("%/e/e/a/ShortsPostedTime272.kt")) or

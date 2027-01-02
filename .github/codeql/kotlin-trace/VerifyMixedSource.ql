@@ -82,6 +82,12 @@ where p = c.getFile().getRelativePath() and
        c.getDeclaringType().getName() = "Tail" and (c.getName() = "update" or c.getName() = "onApplyWindowInsets")) or
     p.matches("%/source-ownership/fragments/batch6/java/e/e/a/SelectionD4.java") and
       c.getDeclaringType().getName() = "Mark" and c.getName() = "draw" or
+    p = "porting/revisions/v2.7.3-dev.102/java/e/e/a/PlaybackTabReturn.java" and
+      (c.getDeclaringType().getName() = "PlaybackTabReturn" and
+        (c.getName() = "started" or c.getName() = "destroyed" or c.getName() = "matches" or c.getName() = "install" or c.getName() = "isPassive") or
+       c.getDeclaringType().getName() = "Card" and
+        (c.getName() = "run" or c.getName() = "onClick" or c.getName() = "refreshArtwork" or
+         c.getName() = "displayedThumbnail" or c.getName() = "cachedThumbnail" or c.getName() = "blurredCrop" or c.getName() = "boxBlur")) or
     c instanceof Constructor and
       (p.matches("%/source-ownership/fragments/java/e/e/a/ModernShorts.java") and
         (c.getDeclaringType().getName() = "Item" or c.getDeclaringType().getName() = "Feed") or

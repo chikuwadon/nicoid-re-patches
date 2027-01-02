@@ -1,5 +1,5 @@
 """Verify the finalized current Java/Kotlin CodeQL database without uploading it."""
-import csv,json,os,subprocess,tempfile
+import csv,hashlib,json,os,subprocess,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 OWNER='2.7.3-dev.1'
@@ -11,6 +11,12 @@ BATCH4='2.7.3-dev.6'
 BATCH5='2.7.3-dev.7'
 BATCH6='2.7.3-dev.8'
 contract=json.loads((ROOT/'porting/current-build.json').read_text())
+integrated=contract['source_owner']=='2.7.3-dev.102'
+playback_source='porting/revisions/v2.7.3-dev.102/java/e/e/a/PlaybackTabReturn.java'
+# The integrated owner inherits the complete batch6 extraction inventory;
+# additionally require the actual approved playback Java callables below.
+if integrated:
+    contract={**contract,'source_owner':BATCH6}
 if contract['source_owner'] not in (OWNER,PHASE3,PHASE4,BATCH2,BATCH3,BATCH4,BATCH5,BATCH6):
     print('No phase-2 current trace contract on this revision')
     raise SystemExit(0)
@@ -95,6 +101,7 @@ if contract['source_owner']==BATCH6:
     recipe6=ROOT/'porting/revisions'/('v'+BATCH6)
     path_name=json.loads((recipe6/'shorts-list.json').read_text())['source']['path']
     ui_expected.add(path_name);new_helpers[path_name]={'appended','filters','storedOrder','sortNames','round','text','showCounts','bindThumbnail','bindOrderRow'}
+if integrated:ui_expected.add(playback_source)
 with tempfile.TemporaryDirectory() as temp:
     bqrs=Path(temp)/'proof.bqrs';rows=Path(temp)/'proof.csv'
     # Use the same official CodeQL bundle and already installed library packs
@@ -164,5 +171,18 @@ with tempfile.TemporaryDirectory() as temp:
             from verify_list_factories import verify as verify_lists
             verify_lists(ROOT,path,java[0],recipe6/'list-callbacks.json')
             print('PASS CodeQL actual nine list leaves, Mark and Tail current source and 25 captured list callbacks',flush=True)
+        if integrated:
+            from zipfile import ZipFile
+            owner=json.loads((ROOT/'porting/revisions/v2.7.3-dev.102/integration-ownership.json').read_text())
+            raw=(ROOT/playback_source).read_bytes()
+            need(hashlib.sha256(raw).hexdigest()==owner['source_sha256'],'playback source owner SHA')
+            with ZipFile(java[0]/'src.zip') as z:
+                members=[n for n in z.namelist() if n==playback_source or n.endswith('/'+playback_source)]
+                need(len(members)==1 and z.read(members[0])==raw,'actual playback source extraction bytes')
+            names={'PlaybackTabReturn':{'started','destroyed','matches','install','isPassive'},
+                   'Card':{'run','onClick','refreshArtwork','displayedThumbnail','cachedThumbnail','blurredCrop','boxBlur'}}
+            need({(r[2],r[1]) for r in results if r[0]==playback_source}=={(k,n) for k,v in names.items() for n in v},
+                 'actual playback Java callable extraction')
+            print('PASS actual playback owner and Card source archive and 12 callables',flush=True)
         print('PASS CodeQL actual current Java UI/CommentSearch callables; earlier audit paths',len(values&older),flush=True)
     print('PASS CodeQL actual parse callables extracted from both authoritative current sources',flush=True)

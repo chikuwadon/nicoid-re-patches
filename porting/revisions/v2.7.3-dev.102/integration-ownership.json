@@ -1,0 +1,69 @@
+{
+  "approved_mpp": "ea86eab30373dc2851f3eec6f71f10787fa7dbbbcfead1f4ce4092e7ce90491d",
+  "family_counts": {
+    "DirectBackground235": 22,
+    "MiniSession225": 30,
+    "NicoidPopupViewService": 8,
+    "NicoidVideoFragment": 12,
+    "PlaybackTabReturn": 2,
+    "PlaybackTransfer221": 5,
+    "PopupReturn244": 6,
+    "QueueSession265": 5,
+    "TabKeepD7": 2,
+    "VideoTabInlineController248": 11
+  },
+  "native_sha256": "e0636005f58178dd774f4457a2c99ad9516977ad67df5b8b66630e78dd4e1544",
+  "owners": {
+    "helper": {
+      "Le/e/a/PatchVersion237;": {
+        "after": "97c2361f2495644e39f049c66a7d8da310263e863ab999efedebfbb3b444811c",
+        "before": "a63c6f18a59bdddb0526d29db03b59f4ef3f1458eb080da2806b43dcc4d5622a"
+      },
+      "Le/e/a/PlaybackTabReturn$Card;": {
+        "after": "c634b5b76b08a1a8ed375c3b311f087a485f4e9b5976027abe2b3ab29e35042f",
+        "before": null
+      },
+      "Le/e/a/PlaybackTabReturn;": {
+        "after": "a65bd488f8048b1abdb15bf0c524b8dfe84314601c17aca47a39fdb301c49c17",
+        "before": null
+      },
+      "Le/e/a/PopupReturn244;": {
+        "after": "95fd248ac60a51244a9abd86921aab4af96a80e8ef0454b6864161ce9ce67390",
+        "before": "92b04b2b57f7de7592627af532da46617d2a7fb63403e47dced938cc2fe49efb"
+      },
+      "Le/e/a/VideoTabInlineController248;": {
+        "after": "744522c5d341eac72b6d47b3447c7cb822e578dc0eb8d833a9560bf59ecfd47f",
+        "before": "96b8da7362d4ac32a58b3893b19280c39ea55c4e29e8574e7efbd64b82222a08"
+      }
+    },
+    "native": {
+      "Lcom/sauzask/nicoid/NicoidPopupViewService;": {
+        "after": "132e7d2bbbeadee60781c74f9a3637b9171c0376c75849ca7ed9a388302543d0",
+        "before": "1be8f8472d4945a5526d21688896ef1bd2805098b4cb29cc1c8a9fba6033797d"
+      },
+      "Lcom/sauzask/nicoid/NicoidVideoFragment$a0;": {
+        "after": "93c97782852b1de904fa0b1682b403dea0b2a198a452e8334e900155a4cd3d45",
+        "before": "cadb47db2096c24499614703f50088833a25242b5256eae696c3b14d391e6e3c"
+      },
+      "Lcom/sauzask/nicoid/NicoidVideoFragment;": {
+        "after": "a3c5c20d125d7f265c6b4e36ec9ce82ce29c3371ecad4fa75e4b69ac043ce699",
+        "before": "dca36a11c7925da3f0120b2e69d4c63c1004c6f4d8952794cbfecb7f32dfb149"
+      }
+    }
+  },
+  "public_parent": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+  "schema": 1,
+  "scope_counts": {
+    "direct_resolved_targets": 1527,
+    "direct_target_unresolved_or_inherited": 835,
+    "frozen": 103,
+    "incoming_hooks": 413
+  },
+  "scope_sha256": {
+    "direct_resolved_targets": "780d26ce31905da01b0363f952c3773297d98b3e58df469a68a6d85ae23dacd6",
+    "direct_target_unresolved_or_inherited": "5d22e1b60f4b2362b7f5007c38dfcc73613f7f56aead00eb9a4b470fa53eada6",
+    "frozen": "9cbcdb630ca2aa48fbcdada2bd3643e413184f22e9eaf0e23fc91e05c7dde927",
+    "incoming_hooks": "ed295e0552b9efbf87ce3cc4ebe662f6ffaf137a26595eb28eb026b3bbcfdf0e"
+  },
+  "source_sha256": "314a46b6498cfb2d4f20859fa40a569bee43210b12c24bb48605bc2a00a2dafc"
+}

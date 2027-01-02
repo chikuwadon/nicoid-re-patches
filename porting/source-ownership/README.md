@@ -133,3 +133,19 @@ factory provenance. Their existing target implementations and registration
 remain unchanged. The new list helper adds nine presentation leaves to the
 disjoint existing owner sequence; all previous and new method bridges
 and whole-definition transitions remain pinned.
+
+
+## Integrated playback tab return — v2.7.3-dev.102
+
+The accepted batch-6 owners remain authoritative without re-migration. The
+approved playback fix is the current source recipe, with the exact same
+candidate hash. See [integration contract](../revisions/v2.7.3-dev.102/README.md)
+and its `integration-ownership.json`. `PlaybackTabReturn` and Card are
+actual Java owners; the controller/PopupReturn and native fragment/service
+hooks remain their existing effective source plus reviewed anchored edits.
+The former frozen families and the additional service/bridge types now have
+a reviewed final definition/ABI/incoming/outgoing reference boundary.
+Future staged migration may proceed from this boundary after CI verification;
+retain the passive mount, exclusive service ownership and explicit return
+invariants, and re-pin each changed owner independently. Historical
+batch-6 reserved-scope tests remain unchanged.

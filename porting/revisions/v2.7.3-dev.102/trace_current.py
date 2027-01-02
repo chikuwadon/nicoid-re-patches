@@ -41,12 +41,12 @@ def main(work,android,history,cache,javac,*,successor=None):
         mixed,abi,_=previous.compile_sources(roots,area,cache,javac=javac)
         for index,group in enumerate([ui,*groups]):
             if successor is not None and successor.get('current_surface_trace') and group.names=={'SelectionSurface263'}:
-                need(version in ('2.7.3-dev.107','2.7.3-dev.108','2.7.3-dev.109','2.7.3-dev.110') and set(group.defs)=={'Le/e/a/SelectionSurface263;'},'superseded composite surface trace scope')
+                need(version in ('2.7.3-dev.107','2.7.3-dev.108','2.7.3-dev.109','2.7.3-dev.110','2.7.3-dev.111') and set(group.defs)=={'Le/e/a/SelectionSurface263;'},'superseded composite surface trace scope')
                 # Old composite owner is still reproduced for historical raw
                 # checkpoints, but the current full Java source is traced once.
                 continue
             if successor is not None and successor.get('combined_shorts_trace') and group.names=={'ShortsBrowser'}:
-                need(version in ('2.7.3-dev.105','2.7.3-dev.106','2.7.3-dev.107','2.7.3-dev.108','2.7.3-dev.109','2.7.3-dev.110') and set(group.defs)=={'Le/e/a/ShortsBrowser$Cards;','Le/e/a/ShortsBrowser$OrderRows;','Le/e/a/ShortsBrowser$1;','Le/e/a/ShortsBrowser$SearchGlyph;'},'unexpected skipped duplicate shell scope')
+                need(version in ('2.7.3-dev.105','2.7.3-dev.106','2.7.3-dev.107','2.7.3-dev.108','2.7.3-dev.109','2.7.3-dev.110','2.7.3-dev.111') and set(group.defs)=={'Le/e/a/ShortsBrowser$Cards;','Le/e/a/ShortsBrowser$OrderRows;','Le/e/a/ShortsBrowser$1;','Le/e/a/ShortsBrowser$SearchGlyph;'},'unexpected skipped duplicate shell scope')
                 # The four owned actual adapter bodies are traced verbatim in
                 # one combined compilation with the real Card/OrderRow below
                 # the current successor, not the prior compile-only shells.
@@ -57,22 +57,22 @@ def main(work,android,history,cache,javac,*,successor=None):
                 group.compile(abi,cache,ui_dir,run,javac=javac,trace_abi=extra,
                               supplemental_reuse=(phase1.source,search_program))
             elif successor is not None and successor.get('combined_selection_trace') and 'SelectionD4' in getattr(group,'names',()):
-                need(version in ('2.7.3-dev.106','2.7.3-dev.107','2.7.3-dev.108','2.7.3-dev.109','2.7.3-dev.110') and index==5,'combined Selection trace group mismatch')
+                need(version in ('2.7.3-dev.106','2.7.3-dev.107','2.7.3-dev.108','2.7.3-dev.109','2.7.3-dev.110','2.7.3-dev.111') and index==5,'combined Selection trace group mismatch')
                 omit=('SelectionD4','CatalogReorder98','PlaylistCatalogD2') if successor.get('combined_catalog_trace') else ('SelectionD4',)
-                need(len(omit)==1 or version in ('2.7.3-dev.107','2.7.3-dev.108','2.7.3-dev.109','2.7.3-dev.110'),'combined catalog trace exclusion scope')
+                need(len(omit)==1 or version in ('2.7.3-dev.107','2.7.3-dev.108','2.7.3-dev.109','2.7.3-dev.110','2.7.3-dev.111'),'combined catalog trace exclusion scope')
                 group.compile(abi,cache,ui_dir,run,javac=javac,trace_abi=extra,omit_owners=omit)
             else:group.compile(abi,cache,ui_dir,run,javac=javac,trace_abi=extra)
         pure=work/'runtime-leaves';pure.mkdir()
         for i,stage in enumerate(leaves.stages):
             out=pure/str(i);out.mkdir()
             if successor is not None and successor.get('combined_catalog_trace') and stage.owner=='Le/e/a/CatalogData281;':
-                need(version in ('2.7.3-dev.107','2.7.3-dev.108','2.7.3-dev.109','2.7.3-dev.110'),'combined CatalogData trace scope')
+                need(version in ('2.7.3-dev.107','2.7.3-dev.108','2.7.3-dev.109','2.7.3-dev.110','2.7.3-dev.111'),'combined CatalogData trace scope')
                 # Real CatalogData and the real current nested Entry are
                 # compiled together in the current successor trace.
                 continue
             stage_abi=abi
             if successor is not None and successor.get('catalog_entry_abi') and stage.owner=='Le/e/a/CatalogData281;':
-                need(version in ('2.7.3-dev.106','2.7.3-dev.107','2.7.3-dev.108','2.7.3-dev.109','2.7.3-dev.110'),'catalog Entry trace scope')
+                need(version in ('2.7.3-dev.106','2.7.3-dev.107','2.7.3-dev.108','2.7.3-dev.109','2.7.3-dev.110','2.7.3-dev.111'),'catalog Entry trace scope')
                 tool=module('catalog_entry_trace',REV/'v2.7.3-dev.106/entry_abi.py')
                 stage_abi=out/'compiler-entry.jar'
                 tool.build(abi,work/'ui-5/program/e/e/a/PlaylistCatalogD2$Entry.class',stage_abi,

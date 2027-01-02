@@ -1,0 +1,266 @@
+{
+  "cast_zip_bytes": 4169438,
+  "cast_zip_sha256": "bb259741bee08bae064af25d1735760caa8fd99e1eaecc697e362d59f35422d0",
+  "cross_layer_overlap": [
+    "Lcom/sauzask/nicoid/NicoidChormecastSenderService$a;",
+    "Lcom/sauzask/nicoid/NicoidChormecastSenderService;",
+    "Lcom/sauzask/nicoid/NicoidChromecastReceiverSelect;"
+  ],
+  "distinct_combined_descriptors": 20105,
+  "full_nested_census_sha256": "b891aabcdb562d768287130ddd9bcd3322bbff1c2cff95f010458e4c1176f6ee",
+  "limitation": "Nested cast-sdk layer has app-specific wrappers, native-entrypoint overlay duplicates and third party SDK; separate classification required. MPP layer count is not effective APK count, which includes stock-retained code and pruning.",
+  "members": {
+    "entrypoints.dex": {
+      "bytes": 15276,
+      "definitions": 3,
+      "fields": 54,
+      "methods": 31,
+      "sha256": "819b81bbd7519c00ec9d5e2c4a3fc01381c6e8b7fe2547ae0cb33d31d9032197"
+    },
+    "sdk-1.dex": {
+      "bytes": 4308152,
+      "definitions": 2843,
+      "fields": 8760,
+      "methods": 20139,
+      "sha256": "e7e03e25730466da29dd873432709accc72226a924cc199bd09097e8a7a8c329"
+    },
+    "sdk-2.dex": {
+      "bytes": 4897892,
+      "definitions": 3570,
+      "fields": 10153,
+      "methods": 24122,
+      "sha256": "c597f2ba6c1b6dff524eb25c172287efc57780e3e75b0d190457fa66d807644e"
+    },
+    "sdk-3.dex": {
+      "bytes": 3337348,
+      "definitions": 2602,
+      "fields": 7988,
+      "methods": 15626,
+      "sha256": "567800b3b7f95c121d75a5cbeb14a9a86f6cfa35f2cb120413f74491aa85fe56"
+    }
+  },
+  "mpp_sha256": "d315d8823e5781c65ef8578aba22ccf37d0595fd0b8186509093803b8c7b2dec",
+  "nested_castmigration": {
+    "Lapp/nicoid/castmigration/CastSdkBridge;": {
+      "fields": 0,
+      "member": "sdk-2.dex",
+      "methods": 12
+    },
+    "Lapp/nicoid/castmigration/CastSessionChannel;": {
+      "fields": 3,
+      "member": "sdk-3.dex",
+      "methods": 7
+    },
+    "Lapp/nicoid/castmigration/NicoidCastOptionsProvider;": {
+      "fields": 2,
+      "member": "sdk-1.dex",
+      "methods": 3
+    },
+    "Lapp/nicoid/castmigration/NicoidCastPickerConnection$$ExternalSyntheticLambda0;": {
+      "fields": 1,
+      "member": "sdk-2.dex",
+      "methods": 2
+    },
+    "Lapp/nicoid/castmigration/NicoidCastPickerConnection$$ExternalSyntheticLambda1;": {
+      "fields": 4,
+      "member": "sdk-3.dex",
+      "methods": 2
+    },
+    "Lapp/nicoid/castmigration/NicoidCastPickerConnection;": {
+      "fields": 3,
+      "member": "sdk-1.dex",
+      "methods": 8
+    },
+    "Lapp/nicoid/castmigration/NicoidCastRoutes$1;": {
+      "fields": 1,
+      "member": "sdk-2.dex",
+      "methods": 4
+    },
+    "Lapp/nicoid/castmigration/NicoidCastRoutes$Device;": {
+      "fields": 3,
+      "member": "sdk-3.dex",
+      "methods": 2
+    },
+    "Lapp/nicoid/castmigration/NicoidCastRoutes$Listener;": {
+      "fields": 0,
+      "member": "sdk-1.dex",
+      "methods": 1
+    },
+    "Lapp/nicoid/castmigration/NicoidCastRoutes-IA;": {
+      "fields": 0,
+      "member": "sdk-2.dex",
+      "methods": 0
+    },
+    "Lapp/nicoid/castmigration/NicoidCastRoutes;": {
+      "fields": 6,
+      "member": "sdk-3.dex",
+      "methods": 9
+    },
+    "Lapp/nicoid/castmigration/NicoidCastServiceConnection$$ExternalSyntheticLambda0;": {
+      "fields": 0,
+      "member": "sdk-1.dex",
+      "methods": 2
+    },
+    "Lapp/nicoid/castmigration/NicoidCastServiceConnection$ServiceCallbacks;": {
+      "fields": 0,
+      "member": "sdk-2.dex",
+      "methods": 3
+    },
+    "Lapp/nicoid/castmigration/NicoidCastServiceConnection;": {
+      "fields": 5,
+      "member": "sdk-3.dex",
+      "methods": 13
+    },
+    "Lapp/nicoid/castmigration/NicoidCastSession$$ExternalSyntheticLambda0;": {
+      "fields": 2,
+      "member": "sdk-1.dex",
+      "methods": 2
+    },
+    "Lapp/nicoid/castmigration/NicoidCastSession$$ExternalSyntheticLambda1;": {
+      "fields": 2,
+      "member": "sdk-2.dex",
+      "methods": 2
+    },
+    "Lapp/nicoid/castmigration/NicoidCastSession$Listener;": {
+      "fields": 0,
+      "member": "sdk-3.dex",
+      "methods": 5
+    },
+    "Lapp/nicoid/castmigration/NicoidCastSession;": {
+      "fields": 5,
+      "member": "sdk-1.dex",
+      "methods": 30
+    },
+    "Lapp/nicoid/castmigration/R;": {
+      "fields": 0,
+      "member": "sdk-2.dex",
+      "methods": 1
+    }
+  },
+  "nested_definitions": 9018,
+  "nested_fields": 26955,
+  "nested_methods": 59918,
+  "nested_named_app_e_e_a": {
+    "Le/e/a/AsyncDelivery;": {
+      "fields": 0,
+      "member": "sdk-3.dex",
+      "methods": 2
+    },
+    "Le/e/a/CastGlyph282;": {
+      "fields": 0,
+      "member": "sdk-3.dex",
+      "methods": 2
+    },
+    "Le/e/a/CastPickerLifecycle;": {
+      "fields": 3,
+      "member": "sdk-3.dex",
+      "methods": 12
+    },
+    "Le/e/a/CastPlaybackStart244;": {
+      "fields": 2,
+      "member": "sdk-3.dex",
+      "methods": 3
+    },
+    "Le/e/a/FloatingInertia$Flight;": {
+      "fields": 24,
+      "member": "sdk-3.dex",
+      "methods": 6
+    },
+    "Le/e/a/FloatingInertia$Gesture;": {
+      "fields": 4,
+      "member": "sdk-3.dex",
+      "methods": 8
+    },
+    "Le/e/a/FloatingInertia;": {
+      "fields": 5,
+      "member": "sdk-3.dex",
+      "methods": 18
+    },
+    "Le/e/a/LandscapeDivider$$ExternalSyntheticLambda0;": {
+      "fields": 3,
+      "member": "sdk-3.dex",
+      "methods": 2
+    },
+    "Le/e/a/LandscapeDivider$$ExternalSyntheticLambda1;": {
+      "fields": 5,
+      "member": "sdk-3.dex",
+      "methods": 2
+    },
+    "Le/e/a/LandscapeDivider$$ExternalSyntheticLambda2;": {
+      "fields": 1,
+      "member": "sdk-3.dex",
+      "methods": 2
+    },
+    "Le/e/a/LandscapeDivider;": {
+      "fields": 46,
+      "member": "sdk-3.dex",
+      "methods": 41
+    },
+    "Le/e/a/MediaCardClose;": {
+      "fields": 0,
+      "member": "sdk-3.dex",
+      "methods": 3
+    },
+    "Le/e/a/PlatformBackRegistration;": {
+      "fields": 1,
+      "member": "sdk-3.dex",
+      "methods": 3
+    },
+    "Le/e/a/PlaybackHandoffOptions;": {
+      "fields": 5,
+      "member": "sdk-3.dex",
+      "methods": 16
+    },
+    "Le/e/a/PlaybackPreferences;": {
+      "fields": 1,
+      "member": "sdk-3.dex",
+      "methods": 9
+    },
+    "Le/e/a/PlaybackState;": {
+      "fields": 0,
+      "member": "sdk-3.dex",
+      "methods": 6
+    },
+    "Le/e/a/PlayerActions281$ControlRipple;": {
+      "fields": 0,
+      "member": "sdk-3.dex",
+      "methods": 2
+    },
+    "Le/e/a/PlayerActions281$DeviceRows;": {
+      "fields": 0,
+      "member": "sdk-3.dex",
+      "methods": 2
+    },
+    "Le/e/a/PlayerActions281$OpenPicker;": {
+      "fields": 12,
+      "member": "sdk-3.dex",
+      "methods": 30
+    },
+    "Le/e/a/PlayerActions281;": {
+      "fields": 3,
+      "member": "sdk-3.dex",
+      "methods": 12
+    },
+    "Le/e/a/PlayerSettings;": {
+      "fields": 3,
+      "member": "sdk-3.dex",
+      "methods": 5
+    },
+    "Le/e/a/SettingsCastActions$1;": {
+      "fields": 1,
+      "member": "sdk-3.dex",
+      "methods": 2
+    },
+    "Le/e/a/SettingsCastActions;": {
+      "fields": 4,
+      "member": "sdk-3.dex",
+      "methods": 39
+    },
+    "Le/e/a/VideoBack;": {
+      "fields": 1,
+      "member": "sdk-3.dex",
+      "methods": 2
+    }
+  },
+  "top_level_definitions": 11090
+}

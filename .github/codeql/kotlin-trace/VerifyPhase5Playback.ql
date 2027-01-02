@@ -6,7 +6,9 @@ where
     path = "porting/revisions/v2.6.5-dev.12/java/e/e/a/SessionOrder265.java" or
     path = "extensions/extension/src/main/java/e/e/a/PlayerIcons.java" or
     path = "porting/revisions/v2.0.0-dev.1/java/e/e/a/NormalVideoInsets.java" or
-    path.matches("porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/%.java")
+    path.matches("porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/%.java") or
+    path = "porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/QueueSession265.java" or
+    path = "porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/PlaybackPresentation.java"
   ) and
   (
     exists(Callable c |

@@ -1,0 +1,827 @@
+{
+  "accepted_candidate": "d315d8823e5781c65ef8578aba22ccf37d0595fd0b8186509093803b8c7b2dec",
+  "accepted_candidate_receipt": {
+    "bytes": 11702662,
+    "raw_sha256": "05d30656efefbb20f2dd28ea6f74246327d511dfad83158cea879f99b0af7c78",
+    "sha256": "d315d8823e5781c65ef8578aba22ccf37d0595fd0b8186509093803b8c7b2dec",
+    "version": "2.7.3-dev.110"
+  },
+  "actual_counts": {
+    "all_methods": 96,
+    "caught_paths": 5156,
+    "complete_types": 10,
+    "new_complete_types": 5,
+    "new_methods": 40,
+    "ordered_paths": 432
+  },
+  "bounded_normalizations": {
+    "showWaiting": "one first padding + finite int width conversion operand reorder, all remaining arithmetic and effect order exact",
+    "window": "SDK>=min26 permits D8 removing API23 guard, exact existing source guard and runtime raw retained"
+  },
+  "compile_only": {
+    "path": "porting/revisions/v2.7.3-dev.111/compile-only/android/view/View.java",
+    "sha256": "63ba3eac51ce50416ca15b60cbc05ecef095f793a14c288c4fb7e6964e682fb8"
+  },
+  "compile_only_classes": {
+    "android/view/View.class": "9522d5d8568c546eff43af429a87fbe9f158b8b74e412b9576c4dc75b8a224d9"
+  },
+  "compiler_groups": [
+    {
+      "classes": [
+        "e/e/a/CommentFrames.class",
+        "e/e/a/CommentMotion.class",
+        "e/e/a/CommentStyle$Entry.class",
+        "e/e/a/CommentStyle.class",
+        "e/e/a/ScrollingTimeline267$Entry.class",
+        "e/e/a/ScrollingTimeline267$FrameBudget.class",
+        "e/e/a/ScrollingTimeline267.class"
+      ],
+      "dex_sha256": "a039a089bd356c3f8ad38cd3caee24937557b70f84dc101747a38ffebdcd5694",
+      "generated": {
+        "com/android/tools/r8/annotations/LambdaMethod.smali": "580b7431e46832fc80a158ea731b7c047701383b9109606512ff5cad56d27df6",
+        "e/e/a/CommentFrames.smali": "4c6bdfc78b0ea110d6a64270105b29bc33fb1ed33aab8ac4cc2344600cff40f5",
+        "e/e/a/CommentMotion.smali": "0a4d24e1a39792344fad413eb274682a86ac677d2e0c9b529b59fba363a6cef9",
+        "e/e/a/CommentStyle$0.smali": "f6e5da658cdb27676c1b906f7f3ff37d2843aa2d1befd440b783a57a5d5672c6",
+        "e/e/a/CommentStyle$Entry.smali": "a5e99cc802b59248dde07c876d89d4902c77b9348494b04b28498d5e5db7e56b",
+        "e/e/a/CommentStyle.smali": "9efb542ca89ea8e2a03952bae0573a34ce9df219540ba20768c1a004797f2193",
+        "e/e/a/ScrollingTimeline267$Entry.smali": "b77a58a0a742ec4456aab51f4170ce938296651d938fc34b1e6fb76a77fe517b",
+        "e/e/a/ScrollingTimeline267$FrameBudget.smali": "bda9160118962a6d29d10d6d35002621714cbabd82879634016b4f2a5c367cf5",
+        "e/e/a/ScrollingTimeline267.smali": "42588c3d85e45dcf204ddbbf0ca04f6e773600a1d97d5b2a5386f64f7cd7e83d"
+      },
+      "id": "current",
+      "sources": [
+        "CommentFrames.java",
+        "CommentMotion.java",
+        "CommentStyle.java",
+        "ScrollingTimeline267.java"
+      ]
+    },
+    {
+      "classes": [
+        "e/e/a/CommentRate221.class"
+      ],
+      "dex_sha256": "45eae30fc9f55ec4fa2617cf72a01cdb48b64f44c99b2d0f26417245f114b23a",
+      "generated": {
+        "e/e/a/CommentRate221.smali": "d5fb3bf8999dd51378c935b458b88673ce50ed8cd6c57746eeda3414b49485e0"
+      },
+      "id": "rate",
+      "sources": [
+        "CommentRate221.java"
+      ]
+    }
+  ],
+  "lambda_position": [
+    22,
+    86
+  ],
+  "negative_sha256": "04de92a9c1253514fd5685a193b446a5daef2cdbb02312140aee8d189d3c346f",
+  "negative_tests": 17,
+  "no_runtime_donor": true,
+  "prior_manifest_sha256": "926c9880c5e4466f9c56c17ada625053d611e6be8132dc05bb073998a02c4e3e",
+  "prior_rules_compile_classes": {
+    "e/e/a/CommentMotionRules.class": "578453e80b3207706bc6009eb4d74417e87c1cfa96ad0a711bec9c799b8e562c"
+  },
+  "proof": {
+    "methods": {
+      "CommentFrames": {
+        "actual_count": 17,
+        "actual_sha256": "6715d53f232d0bdba740e2d2821a05d4e74f34c638f5d98e6c88d2a8ea140d4d",
+        "full": true,
+        "generated_sha256": "4c6bdfc78b0ea110d6a64270105b29bc33fb1ed33aab8ac4cc2344600cff40f5",
+        "methods": {
+          "<clinit>()V": {
+            "actual_sha256": "9ed424767f931c5dbe640eb60e31ed0be5ba7084729ecaa7dd475072b8fb1f41",
+            "caught_paths": 0,
+            "generated_sha256": "e34ee99bbdc4bda590e012d6e87c93915b001775de389416549f82fddd896dbf",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "<init>(Landroid/view/TextureView;Ljava/lang/Runnable;I)V": {
+            "actual_sha256": "998485185cbe5fd4e75d57cce603c84f36ae90c36ae2a2c0a4661def99d8d6a8",
+            "caught_paths": 0,
+            "generated_sha256": "4f525798aba440f1105d684429b39768f9707ab5d05a871ef23892c0e4eed5b1",
+            "kind": "symbolic",
+            "paths": 2
+          },
+          "appendTiming117(Ljava/lang/StringBuilder;)V": {
+            "actual_sha256": "84a4e34eb44e0e668df1714b4a85d25b3dfd3eb6e56f6a484fd4996ee01a21c6",
+            "caught_paths": 0,
+            "generated_sha256": "c9123cc0ccd646e8f0a3cf50a82a0b099469c17de26d715b4416dbdb8510739c",
+            "kind": "symbolic",
+            "paths": 1
+          },
+          "cancel(Le/e/a/CommentFrames;)V": {
+            "actual_sha256": "b25e87a22c496bf610cebc17d35cd2d862341abb7ee332b0254a7faed2d9e465",
+            "caught_paths": 0,
+            "generated_sha256": "0637cc991d18c12b2ecf2d506f8581ad61b0e81871b384099246ca51559a820b",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "doFrame(J)V": {
+            "actual_sha256": "6a9f3f8c47a42ea244997c3680ebdc9603a6420591ef72bc89559f9085fa7ed7",
+            "caught_paths": 70,
+            "generated_sha256": "8347efaf736bd99cf32e0c63969683ab8aa0342d4eb5cc020ca327b93276bfaf",
+            "kind": "symbolic",
+            "paths": 17
+          },
+          "drawAndMeasure()V": {
+            "actual_sha256": "29d8f71d45f75809685bd51a3f4f95601acfb50b6539de1a99ea3aacac470883",
+            "caught_paths": 0,
+            "generated_sha256": "fd063134530f1f4f0ac230b6c21619fe8fcb659d7fc573107882bc33e157e43b",
+            "kind": "symbolic",
+            "paths": 4
+          },
+          "earlySkip117()V": {
+            "actual_sha256": "78ab194114945c72e21ae4adb361ceb5691890444feea7d0da088fbfc5cde2c9",
+            "caught_paths": 0,
+            "generated_sha256": "ee66751bcd898715a839ec7db99f573e78513200320922ea6ade4586f87bad57",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "isCurrent()Z": {
+            "actual_sha256": "8bd6a7ff009b447663ff4c6b757e67cba0dfb326ec72a9993e8717df5924a322",
+            "caught_paths": 8,
+            "generated_sha256": "36239beae1ca24494a4896cbcafb663be1e5ddf6f19e24576633d1bd321e9661",
+            "kind": "symbolic",
+            "paths": 2
+          },
+          "nextDeadline(JJJ)J": {
+            "actual_sha256": "08f80a94498b4eb51ab651858f2dacd47b170b62e82ac37a203e2ffaf3f0b855",
+            "caught_paths": 0,
+            "generated_sha256": "a62973b9a2ee14b36e2c360bb74dcd3d5aeeeb3d06dd8740599ae388f3a95c37",
+            "kind": "symbolic",
+            "paths": 4
+          },
+          "nextDeadline279(JJJLe/e/a/CommentFrames;)J": {
+            "actual_sha256": "9d686b5c761b88be48137f479601edcca7431bc051df6f08c2feda62423fc8e5",
+            "caught_paths": 0,
+            "generated_sha256": "57a4efa222261cea24d5de7b77103081c5738cae387af9dec3037f687e7810a3",
+            "kind": "symbolic",
+            "paths": 6
+          },
+          "refreshActiveFps()V": {
+            "actual_sha256": "1af5672695617725f69e118dc7a43ea8074d46e5c88b6174576f3ddb70ecb639",
+            "caught_paths": 33,
+            "generated_sha256": "0d7bada153a31e564ae5fad6ee2bec97e37337e3c211ca8dd9dbcf23a28b0a44",
+            "kind": "induction-cuts",
+            "paths": 6
+          },
+          "resetTiming117()V": {
+            "actual_sha256": "351e3795800bb19f60e04fcd12bf1d3f32ecbec2159273345ff339397c59ccee",
+            "caught_paths": 0,
+            "generated_sha256": "b84aa1928f4c8203145eb0b9dcc1652be665b1a5913fb504a3921f9132743ae4",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "run()V": {
+            "actual_sha256": "f37dc1041aa685d5427ee016ccada8d1aa8721b4f7cb1095eadf1c8736c3d57d",
+            "caught_paths": 12,
+            "generated_sha256": "218d0566d843fbc55256c8a400b66bdf6cd57daebe7d60c90ad11353a548ef49",
+            "kind": "symbolic",
+            "paths": 5
+          },
+          "sampleCallback117(J)V": {
+            "actual_sha256": "1ae433f6e1ecde5b517c56494ce33616eae4566017cfa95d853968131453cbcc",
+            "caught_paths": 0,
+            "generated_sha256": "db835a6841b505517872b2edc8742759b3c49f287e5fc1a4319db14443c57da8",
+            "kind": "symbolic",
+            "paths": 4
+          },
+          "start(Landroid/view/TextureView;Ljava/lang/Runnable;I)V": {
+            "actual_sha256": "c5753fa60a562a31d7a443eadd693b3806fd4000d92e79b0efbb9c4c7f2b14cb",
+            "caught_paths": 16,
+            "generated_sha256": "178760cbd8f03c2d448dcf5df2ecca830131a6360af254cf1988d1f21301e730",
+            "kind": "symbolic",
+            "paths": 4
+          },
+          "stop(Landroid/view/TextureView;)V": {
+            "actual_sha256": "f3891cc175f612844e841c0d8e3c9dcbb0986158278c4146b1c94a4fa8132667",
+            "caught_paths": 5,
+            "generated_sha256": "d1a33b3ade609e29e6acc50bde35fd12e628b88de3ce5f0e27380a77728acfd9",
+            "kind": "symbolic",
+            "paths": 1
+          },
+          "stopIfCurrent()V": {
+            "actual_sha256": "28c497f04194a3a3b3026f676804c3da01f905916fdf77630624ef6decc2c07d",
+            "caught_paths": 13,
+            "generated_sha256": "3b8df3818fc6fe6b748c946345d92bd0cbca9f0c465701e6f484cdcb4dfb3ed5",
+            "kind": "symbolic",
+            "paths": 2
+          }
+        }
+      },
+      "CommentMotion": {
+        "actual_count": 22,
+        "actual_sha256": "af4dc5b01624af79e95d3bde6e065196317a872050deb2dd1a2cdd21b10a4e2c",
+        "full": true,
+        "generated_sha256": "0a4d24e1a39792344fad413eb274682a86ac677d2e0c9b529b59fba363a6cef9",
+        "methods": {
+          "<clinit>()V": {
+            "actual_sha256": "5b8acb0062f7ea5edbd1a59adf6602176eefb0d4982373d5bd3ae95365b31e5a",
+            "caught_paths": 0,
+            "generated_sha256": "9d7304fd07e3fd071dace95734b441eeac98730284fe6d72b23e6db9dd646cfa",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "<init>()V": {
+            "actual_sha256": "e0f463b7c8c748adebb96a227edeecad409cf70410dccb4705bf3c900cdd0ad4",
+            "caught_paths": 0,
+            "generated_sha256": "56d9a7125ad3e812a623b22b4af0983e8ffccad17d093310498d89df24c92999",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "adaptiveSurface(Ljava/lang/Object;)Z": {
+            "actual_sha256": "1f859cbe9710b6dc6d0eabae88d6ca282960ff94f17febb40830306129bf15ce",
+            "caught_paths": 0,
+            "generated_sha256": "38507bf8f3e9463c428924794fb76a36bb2da66bafb6f31719c44b042c8e8ec0",
+            "kind": "symbolic",
+            "paths": 2
+          },
+          "configuredFps(Landroid/content/SharedPreferences;)I": {
+            "actual_sha256": "ac5946e348b9f26325fcdd7883cd0d3b1172483435360368eeb6c8f5f41000d6",
+            "caught_paths": 0,
+            "generated_sha256": "f99489ed2f887881feb3a6e9b2c11c8d7d44e5eebb9ea625b877515376ab0c89",
+            "kind": "symbolic",
+            "paths": 1
+          },
+          "configuredFps(Landroid/content/SharedPreferences;Ljava/lang/String;)I": {
+            "actual_sha256": "aa73f1c588510ac56d6a4d591f6a63bcd9766e97795dd8f7639f601e69901af5",
+            "caught_paths": 7,
+            "generated_sha256": "096ddc5161cecafa3eb6eef79b9c966c0a15f13a8b0110d5da214b05198ddce5",
+            "kind": "symbolic",
+            "paths": 2
+          },
+          "fps(Ljava/lang/Object;)I": {
+            "actual_sha256": "51391487a6f91e77c98c2b192529eb4afc3be7b3a2d5099c8737ae77e6175916",
+            "caught_paths": 12,
+            "generated_sha256": "65ce70c783563db8ee989233910c9c8230d94830f106921b24a3f7a687105bf8",
+            "kind": "symbolic",
+            "paths": 3
+          },
+          "frame(Ljava/lang/Object;)V": {
+            "actual_sha256": "9863e92aa39e1191f9b3a5d9b1e0a51d779b1a8419c1241e3e9ae3f271ad49d8",
+            "caught_paths": 0,
+            "generated_sha256": "2de276bec01976c4b2c64b195ca96faf2444351b66895aa1f09ef521928cfd79",
+            "kind": "symbolic",
+            "paths": 1
+          },
+          "generation(Ljava/lang/Object;)J": {
+            "actual_sha256": "b98b88866c071dde418e461348edba664a82be57a3881139a6f2f201d7d4b6d0",
+            "caught_paths": 0,
+            "generated_sha256": "548313207ce96c820115ebda9ce37c5721b64393b3a73b04dd8f6d646c1a5bfd",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "legacyRate(Landroid/view/View;)I": {
+            "actual_sha256": "2f101c7aaf8f7467e07f184ee7d88bcde716eda614db56067100e8093116fbef",
+            "caught_paths": 10,
+            "generated_sha256": "b35930b1311c9073643e82b054ccc34b5adefa547d5ac27d44506fbfe39c5fd7",
+            "kind": "symbolic",
+            "paths": 4
+          },
+          "nowQ16()J": {
+            "actual_sha256": "6c71f8cce5fa01099be609a2088237af0a0282186da5c5d6cfcde8484813b2c0",
+            "caught_paths": 0,
+            "generated_sha256": "80316b31d51214441718e00e17c7fea385a6f21bff788bba7a71e52ce0432add",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "period(Ljava/lang/Object;)J": {
+            "actual_sha256": "7e68e4b35aa5e1f1c86f906978eb1c7213de3146dc84d12039809d4e6dd3ce96",
+            "caught_paths": 0,
+            "generated_sha256": "a2e7b85c0a4de87a52b61705b784558995359b462a28fa2deb6ecea684dc86e5",
+            "kind": "symbolic",
+            "paths": 2
+          },
+          "position(Ljava/lang/Object;)F": {
+            "actual_sha256": "607bce40090a087aa06287eae4f6b0151ebb4c35147e900e1bcf3b0775a219a1",
+            "caught_paths": 0,
+            "generated_sha256": "bb8a959f8e27020edf714e45feed483cb78b45b5ccdf9a0a8ba26ef647140310",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "relativePosition(Ljava/lang/Object;)F": {
+            "actual_sha256": "a5d1fcc7b8193bde23919b1b547dd638052614ad5d7fe44bb2de245f5b83a50a",
+            "caught_paths": 0,
+            "generated_sha256": "0cd402d8685ee9e7bb606600a78ea077357c186ce8c7346ea10d0280ca2ac09d",
+            "kind": "symbolic",
+            "paths": 1
+          },
+          "relativePositionPrecise(Ljava/lang/Object;)D": {
+            "actual_sha256": "337084a2625e16a7dc377d61b883e87461645358c08414b87952daa4c6a4c31d",
+            "caught_paths": 0,
+            "generated_sha256": "73de4cfba5fbdd64bcc9bee8c1322f86f96a4be852422c9144ccd63e22ba5a95",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "requestSurfaceRate(Ljava/lang/Object;I)V": {
+            "actual_sha256": "ba33b9799c67eb0237ec8f2a66bfcee64dbf6d26a95d6f83715967d95e3af879",
+            "caught_paths": 2,
+            "generated_sha256": "68606507b256a0226668b14bfa985bac5c730737a918fee5b743287f509acbfa",
+            "kind": "symbolic",
+            "paths": 1
+          },
+          "sleepQ16(J)V": {
+            "actual_sha256": "7003d96931ff9a44cfbfb8431a370c87720757e689817bda062f876fbcdde17f",
+            "caught_paths": 0,
+            "generated_sha256": "de92990e570945cd5a0a6b2f03c336937f9dac8d288f07e86925dd0a98836c17",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "start(Ljava/lang/Object;Ljava/lang/Object;F)F": {
+            "actual_sha256": "42a0465c08415c9d3aca2375eef6ada1344f3b21404a4d350bab282e382b1d7a",
+            "caught_paths": 0,
+            "generated_sha256": "a53e81cab41f3cd0295297e095d1b4df30a9bf593945f13187cd3ac253ede0f7",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "state(Ljava/lang/Object;)Le/e/a/CommentMotionRules;": {
+            "actual_sha256": "1fdf93e8a0dd405e3e58cd0852fc52e497d750714cd01ef783bbd621a4384f57",
+            "caught_paths": 10,
+            "generated_sha256": "b150a4102e2d79a1332e7c94135a20ddb53924c0d4e3a59587ad65503caa1aaf",
+            "kind": "symbolic",
+            "paths": 2
+          },
+          "surfaceFps(Ljava/lang/Object;)I": {
+            "actual_sha256": "43b8fe43cd95008c3d41e6cd482c973c826db667b8dfac2dd14ac2d87ae40466",
+            "caught_paths": 32,
+            "generated_sha256": "36c63ec2f4b1514dcac5b3192cc16cc765ca3404af44a86fc6c39fcaddc4ca35",
+            "kind": "symbolic",
+            "paths": 4
+          },
+          "surfacePeriod(Ljava/lang/Object;)J": {
+            "actual_sha256": "3a6ebc7305a13f695719af6217f595983dfd5c280c827b0faeee458e2bd5325e",
+            "caught_paths": 0,
+            "generated_sha256": "0bf4ef69ac714db95683e3febb981d27b63f2c01af784d1d3a0efd6b881bab4e",
+            "kind": "symbolic",
+            "paths": 1
+          },
+          "surfacePeriodFor(Ljava/lang/Object;I)J": {
+            "actual_sha256": "b4aa06d0194096740560cb77482ec6ac94f30317ef1e73ab8770d27082bb7b79",
+            "caught_paths": 12,
+            "generated_sha256": "bc76392d0ead8e4dfe5f0fc86575eb14f7dcae3dfc4f9d0e2cdc532a959b274e",
+            "kind": "symbolic",
+            "paths": 5
+          },
+          "synchronizedSpeed(Ljava/lang/Object;)Z": {
+            "actual_sha256": "8bebcf9aeaf46a7c258e88ad41e895cfd1aa753a364b016a0754698be7693802",
+            "caught_paths": 0,
+            "generated_sha256": "7e2f4967e4b23cd1fdef356cfa7f8a35d64eac5ee8c72b949c4644ba058f9ba3",
+            "kind": "exact-executable",
+            "paths": 0
+          }
+        }
+      },
+      "CommentRate221": {
+        "actual_count": 13,
+        "actual_sha256": "4f00fa1af82b1d25c34aea496a2adcd3e8b1309c11f4505803c79cc82100ef26",
+        "full": true,
+        "generated_sha256": "d5fb3bf8999dd51378c935b458b88673ce50ed8cd6c57746eeda3414b49485e0",
+        "methods": {
+          "<clinit>()V": {
+            "actual_sha256": "b1c3b11f42062761e6131dbce43218c105284fcbf40ee44cd1f61c0d28b6bd24",
+            "caught_paths": 0,
+            "generated_sha256": "d7d55d1f66c1637d4668c8a0ba17b198401f9114fa289ac6593f1d495c03cf66",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "<init>(Landroid/view/View;)V": {
+            "actual_sha256": "75c298ad53a667930b4c42b9486437d4669beeab5a175d3f9778193c4eae5157",
+            "caught_paths": 0,
+            "generated_sha256": "3eb37a7d12834d5c9017701c897bde25e428c7975889c908471775dccef088a8",
+            "kind": "symbolic",
+            "paths": 1
+          },
+          "apply(Landroid/view/View;I)V": {
+            "actual_sha256": "35ade1df53b3443e7139ffa88e6ee4693a07bf840bebba7d90f9fb7debae4cd7",
+            "caught_paths": 0,
+            "generated_sha256": "6366a12a72d398039f54cf7063295ee16a8c22fd76b2996441e1e3524a2f9e6b",
+            "kind": "symbolic",
+            "paths": 46
+          },
+          "beat(JZ)V": {
+            "actual_sha256": "5d431b96e5c2ace6e96cc1f2ede879c70b443df9d5903ab95e2b0b478a2a5566",
+            "caught_paths": 0,
+            "generated_sha256": "36b70f6f84930c23c2f0de28272b33304cf4f669c0a2d9d7f6af497bb7bf5684",
+            "kind": "symbolic",
+            "paths": 5
+          },
+          "configure(Landroid/view/View;I)V": {
+            "actual_sha256": "e33304b0ffd83acbda767df4c051cd861c7432d85bda3a5e8af28e4d022ac6ec",
+            "caught_paths": 1,
+            "generated_sha256": "16c426e1d5849a4b81721f2365bb50ff40fcaff6adda8aa41cf1d1d68c6de2f2",
+            "kind": "typed-lock-handler-paths",
+            "paths": 1
+          },
+          "configureLocked(Landroid/view/View;I)V": {
+            "actual_sha256": "158214d9b5df56963ae03a83aed1decc5b013d79ed254b33c07f6f435f00fe5c",
+            "caught_paths": 0,
+            "generated_sha256": "005628cb9079345d4f0a1b271eedad7cc345400ad3eec15768de51b6866730c9",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "log(Landroid/view/View;I)V": {
+            "actual_sha256": "84b3cfc6a77fa10aacf7bc7ff1c705001cf1ac5f4fe54e833c1efca09c9667ef",
+            "caught_paths": 0,
+            "generated_sha256": "588f351e3e27bb94acd7992dd3d8b847a55e61804a75a0c6997ece3f52231f8d",
+            "kind": "symbolic",
+            "paths": 2
+          },
+          "pulse(Ljava/lang/Object;JZ)V": {
+            "actual_sha256": "e23a3b83c353da0c01316d433c09acf6455324b55fe84fe002ed65a4f5b490f9",
+            "caught_paths": 0,
+            "generated_sha256": "816d98d9030cfffe1a246157f7f1140a7f6332bcdfd88234ea070e3b8799e580",
+            "kind": "symbolic",
+            "paths": 2
+          },
+          "release(Landroid/view/View;)V": {
+            "actual_sha256": "7341940fae2ad98489d018d88a6f1b05e721e8b3c7c293919c1bde831c07ae29",
+            "caught_paths": 0,
+            "generated_sha256": "251d5fec01995a4637405b1aa7c812cf7be7c07ca7b3fbb8a6715d13fd6e2fb0",
+            "kind": "symbolic",
+            "paths": 13
+          },
+          "run()V": {
+            "actual_sha256": "60a1cf14ed445b358fc82d4bac2996248a26c3225396b49c098af60f9a454f2d",
+            "caught_paths": 416,
+            "generated_sha256": "b0ae91f26ce442bb1e6bb659e7a4b84ca7ecd2be919a81788bb0dcf4bfc8dd8c",
+            "kind": "symbolic",
+            "paths": 29
+          },
+          "setDesired(I)V": {
+            "actual_sha256": "1a421cc2256c18102ae4b019f2e436b8c58d3d96683bb22b96b721ff204161b6",
+            "caught_paths": 0,
+            "generated_sha256": "819bfb14b9e2de06471096005066febdc787a723c7d545d2e840e6f9620d699b",
+            "kind": "symbolic",
+            "paths": 1
+          },
+          "viewHint(Landroid/view/View;I)V": {
+            "actual_sha256": "2018d1ce3502f0ae7079ed2c903151af9d68205ffd44807ff623764c39fdb745",
+            "caught_paths": 4,
+            "generated_sha256": "5310a2e34aae9fc5137f18e8f8557b497b784a46a2bbbd5fc8130c8c20504be6",
+            "kind": "typed-lock-handler-paths",
+            "paths": 3
+          },
+          "window(Landroid/view/View;)Landroid/view/Window;": {
+            "actual_sha256": "e42a98ecf2c23dff86252fa36b1d10b4d449c29f54ae668533bc3bc7f16d990e",
+            "caught_paths": 0,
+            "generated_sha256": "378e668fbfcdceb048c85659d4ad077d5630eb47d27cd9b34a5f63299fab873d",
+            "kind": "induction-cuts",
+            "paths": 6
+          }
+        }
+      },
+      "CommentStyle": {
+        "actual_count": 11,
+        "actual_sha256": "4fa8985bd7a968921317dc9b5ce19c2edf0ad820da3468e842a9559d94ddc8b3",
+        "full": true,
+        "generated_sha256": "9efb542ca89ea8e2a03952bae0573a34ce9df219540ba20768c1a004797f2193",
+        "methods": {
+          "<clinit>()V": {
+            "actual_sha256": "5f2b3288db9414a46d4926d6b6a3fbf4356cb105e9792c55a4086980a02c6385",
+            "caught_paths": 0,
+            "generated_sha256": "90c78b839a81e7400e6198faad56a9d630e2e9053cdb4367e9835e9dc4ddee2b",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "<init>()V": {
+            "actual_sha256": "e0f463b7c8c748adebb96a227edeecad409cf70410dccb4705bf3c900cdd0ad4",
+            "caught_paths": 0,
+            "generated_sha256": "f4075dfde165dc49e1a9c9e835f83f9c7e99b9bb47f8b6ddd13bd7683e1c3ab2",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "apply(Landroid/graphics/Paint;Landroid/content/Context;)Z": {
+            "actual_sha256": "0927f68b17704d7238492924d3a2de51ac0d83599c26a36a58bfc5ef86992dee",
+            "caught_paths": 0,
+            "generated_sha256": "9883c00daea3a7489205461a3557b8cdffba4682f4e7b1f924096856e405f369",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "applyFont(Landroid/graphics/Paint;ILandroid/graphics/Typeface;)Z": {
+            "actual_sha256": "a05217f50aab0855319cdb6b2206dbcdd35c36fb2d88848d10fc5e3fb2249b0c",
+            "caught_paths": 0,
+            "generated_sha256": "5ef139288e9ec13e1230c30478f8e608757abf4358d8ddb1d98e1f50c2b316c5",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "applyWeight(Landroid/graphics/Paint;I)Z": {
+            "actual_sha256": "4c773f2bfa57b37c60dc8fc1599d4bf9b9fc414e561a6ea208d0bb908613e575",
+            "caught_paths": 0,
+            "generated_sha256": "a1f1fad43f6b1b227f9ff545b158e30262b80b86c4a2ce3373fbf816b9402bd5",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "bind(Landroid/view/View;)V": {
+            "actual_sha256": "60ffa54408e8856582751e9b9c415783d3dcf58eb34247469fc01c467a78f959",
+            "caught_paths": 0,
+            "generated_sha256": "7956d41a034cb295712cc87d976769caccec49a913c32cbf1c35448028cb5ef0",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "initialize(Landroid/content/Context;)V": {
+            "actual_sha256": "48440c6995c29cd37c8cdd3337229c6cb1c1af298c4290a83b89f47e076e7c7b",
+            "caught_paths": 14,
+            "generated_sha256": "339d05d4922e767411e3a3072badb213134b297c24b098a2b99129e57071e79d",
+            "kind": "typed-lock-handler-paths",
+            "paths": 2
+          },
+          "lambda$0(Landroid/content/SharedPreferences;Ljava/lang/String;)V": {
+            "actual_sha256": "df997deedba70eb1bf124a284b4267ac3f1792e9676c2b93e89523d045cb7e62",
+            "caught_paths": 0,
+            "generated_sha256": "3a43c102ca4a5444534eccd7b3bf7933ee44e009012dbaf3d8c578a07239060e",
+            "kind": "symbolic",
+            "paths": 9
+          },
+          "refresh(Ljava/lang/Object;)V": {
+            "actual_sha256": "d2adb21d2e1465bbe9ff4570a7b036d48206d393ccd38a5749c1acf698ce9c0f",
+            "caught_paths": 0,
+            "generated_sha256": "07ade68e704ba96519bf215ac681aaedc6b23206c3f74c511888a0338e2bec63",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "set(Landroid/graphics/Paint;ILandroid/graphics/Typeface;)Z": {
+            "actual_sha256": "10756eb440fe250c9d713810b3bfc1fc9c6aefad9064a8be552ed8169f3d91b1",
+            "caught_paths": 4479,
+            "generated_sha256": "44bedb94868793b6fe03d42274430c3bfc83419c216b7e36e67f637cae080e0b",
+            "kind": "symbolic",
+            "paths": 150
+          },
+          "weight(Landroid/content/SharedPreferences;)I": {
+            "actual_sha256": "5ee2365180d6e13bb8bfe561510e932eca00805fe9d39121e8560d4183dccc89",
+            "caught_paths": 0,
+            "generated_sha256": "a71b62afa7b4f28b5d6a54481c2e01bbe3728be15835478dafe1a6dc5079e01a",
+            "kind": "symbolic",
+            "paths": 2
+          }
+        }
+      },
+      "CommentStyle$$ExternalSyntheticLambda0": {
+        "actual_count": 2,
+        "actual_sha256": "6cdfa41a9f8df074fe708db6c1b7f1dfa4228d5462040b9aa54930a3761b0c9c",
+        "full": true,
+        "generated_sha256": "f6e5da658cdb27676c1b906f7f3ff37d2843aa2d1befd440b783a57a5d5672c6",
+        "methods": {
+          "<init>()V": {
+            "actual_sha256": "eac89f16bdcb87de4cee3acecf2fa295af6c52d151dadcce8dc96d2b72492e59",
+            "caught_paths": 0,
+            "generated_sha256": "eac89f16bdcb87de4cee3acecf2fa295af6c52d151dadcce8dc96d2b72492e59",
+            "kind": "natural-adapter",
+            "paths": 0
+          },
+          "onSharedPreferenceChanged(Landroid/content/SharedPreferences;Ljava/lang/String;)V": {
+            "actual_sha256": "c051f14aa9e31f7bcbe50c72a225b67f42adb021800325e70629d28dd6b2778e",
+            "caught_paths": 0,
+            "generated_sha256": "c051f14aa9e31f7bcbe50c72a225b67f42adb021800325e70629d28dd6b2778e",
+            "kind": "natural-adapter",
+            "paths": 0
+          }
+        }
+      },
+      "CommentStyle$Entry": {
+        "actual_count": 1,
+        "actual_sha256": "8bf51a57de3f1bb89d9f9aa0e16c083f2eb6d12e0892e27c59cf977c35ad8fe8",
+        "full": true,
+        "generated_sha256": "a5e99cc802b59248dde07c876d89d4902c77b9348494b04b28498d5e5db7e56b",
+        "methods": {
+          "<init>(Landroid/graphics/Typeface;)V": {
+            "actual_sha256": "b208b36364ace40a14175a3da1287124b32a8b19c5a09eaa8a4407510a8a0efe",
+            "caught_paths": 0,
+            "generated_sha256": "2f4bc084a465d71761a3f396eec1473dd18598d8f47d6dd075561b141e546555",
+            "kind": "exact-executable",
+            "paths": 0
+          }
+        }
+      },
+      "ScrollingTimeline267": {
+        "actual_count": 11,
+        "actual_sha256": "7bf5bad36944bcc1f845819c48cbdeb8c598d0ac1ac9fd57ee1ee4d8401752d7",
+        "full": true,
+        "generated_sha256": "42588c3d85e45dcf204ddbbf0ca04f6e773600a1d97d5b2a5386f64f7cd7e83d",
+        "methods": {
+          "<init>()V": {
+            "actual_sha256": "bf19a96cb9b91ac1f5ddbb5e9bf785e88fe2c588e2409141f8e556ff0779b045",
+            "caught_paths": 0,
+            "generated_sha256": "25481aecc55fd7911684c6d07a603604c13b6969ee681f04b8e898c046e1de7e",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "admissionStart(ZFFFFFFF)F": {
+            "actual_sha256": "49489d0901479397197e58c70f8e15d71fe427c62d090a86b122f8f279007cec",
+            "caught_paths": 0,
+            "generated_sha256": "b5d6069ed8c4c8b5aa95360eae0a8cd466cfd981181965266a6cf020519ae5b8",
+            "kind": "symbolic",
+            "paths": 5
+          },
+          "frame(JFF)V": {
+            "actual_sha256": "82da25a0c80fd7bb107bdb27dac393962e27d1e837d73bc20cc8a58df850b738",
+            "caught_paths": 0,
+            "generated_sha256": "3e4c078218230430af58fc21d2d852717eb4d938abf7780a1158e112d583c2e9",
+            "kind": "induction-cuts",
+            "paths": 8
+          },
+          "overlaps(FII)Z": {
+            "actual_sha256": "c1c63ec4432fff22339e8f828b86ffc9df10ec433c0fb59546dec4ee1fe6d502",
+            "caught_paths": 0,
+            "generated_sha256": "ffbdf61b2e22a30ab54e0d337c8daa513f0feb0eeb0176a05e9063f98949ad09",
+            "kind": "symbolic",
+            "paths": 2
+          },
+          "resize(Le/e/a/ScrollingTimeline267$Entry;IIFFIF)V": {
+            "actual_sha256": "8833cf42aeeb100e858c9957217caa9747995fe3de5d4eb7c29a94b315cb5185",
+            "caught_paths": 0,
+            "generated_sha256": "68f68305b4c194abf44fbe580ea03507ec819178ee8827e9da67e3d76807ee43",
+            "kind": "symbolic",
+            "paths": 1
+          },
+          "resizeViewport(JIIFFLjava/util/ArrayDeque;)V": {
+            "actual_sha256": "12cb69882e5375ac1efe33010d3d6326ccff3f7138560ea982c1be1f65cb387f",
+            "caught_paths": 0,
+            "generated_sha256": "711d1674ab571672a99c0b5ea89bbdb4a526b79e2f8a3ed87298ce9fc7962918",
+            "kind": "induction-cuts",
+            "paths": 18
+          },
+          "restoreHistorical(Le/e/a/ScrollingTimeline267$Entry;FII)V": {
+            "actual_sha256": "4c2491897866cc1f3e4b3567dadc2a25cb5f551f04953f62484f301ab773f69e",
+            "caught_paths": 0,
+            "generated_sha256": "fa2864d737d9915a6fa0d2b26bf0c422512e20927a1eaa79eda6273f1244c8f9",
+            "kind": "symbolic",
+            "paths": 3
+          },
+          "showWaiting(Ljava/util/ArrayDeque;ZIIIF)V": {
+            "actual_sha256": "376afe440bd82b631cfd80ca5ac18dc1ee0421657528783d5eecb870e54483f9",
+            "caught_paths": 0,
+            "generated_sha256": "ae288b3635b6f1c5e5582443d57ae713254c43a2ff83aee297ecdc0c246431e6",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "showWaiting(Ljava/util/ArrayDeque;ZIIIFLe/e/a/ScrollingTimeline267$FrameBudget;)V": {
+            "actual_sha256": "0b12d2c1392878a6d4a91ca4fe93a35ff1fa7c6ce51d8d40d9568952fa4820a2",
+            "caught_paths": 0,
+            "generated_sha256": "8436eff951d9abb040971d5efb4d6262128533dd5fd0036c67f3f6896847c867",
+            "kind": "induction-cuts",
+            "paths": 15
+          },
+          "start(FFFFFFZ)F": {
+            "actual_sha256": "55ad8a43f91f63e0079033bfb1f4dba42f4c71fd99f7453901a1a33d9ff7dcb0",
+            "caught_paths": 0,
+            "generated_sha256": "d239da01f3069544c3db5eb81de9a0c12c841e379c4e1107d8fc0ff03f1fe471",
+            "kind": "symbolic",
+            "paths": 4
+          },
+          "top(FFFFFFII)F": {
+            "actual_sha256": "fc481a7b1bb74185dee3204549c8f239ded32c1d5798430b01f0869db61ff4ce",
+            "caught_paths": 0,
+            "generated_sha256": "c970275afae6e827e9a1a4e3b26217365c8555fa6b28ca63779b8730358949e6",
+            "kind": "induction-cuts",
+            "paths": 16
+          }
+        }
+      },
+      "ScrollingTimeline267$Entry": {
+        "actual_count": 5,
+        "actual_sha256": "98e020ab790fba1a53b212fc3815e2a6255e7ad4e4afaab11cf42f7247cf4617",
+        "full": true,
+        "generated_sha256": "b77a58a0a742ec4456aab51f4170ce938296651d938fc34b1e6fb76a77fe517b",
+        "methods": {
+          "<init>(Ljava/lang/Object;[Ljava/lang/String;IFFFFFFFFF)V": {
+            "actual_sha256": "a3b44af7709f9e2d8a6d9090d4d2d99719196812d9dd0347bf246cdd97489c99",
+            "caught_paths": 0,
+            "generated_sha256": "359cc13543d93ed29f7edc691244a2a2c0588dc2b399f555e7b9e87e8094580b",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "left(F)F": {
+            "actual_sha256": "16744e3a22fc6b7eafd11c44e835c033f49f94c3c77d770798c272dd4fdee17c",
+            "caught_paths": 0,
+            "generated_sha256": "4072864e623bae8ebc58892f8eaf4c0cb79a8b2967868b43001c0be51e69c6bc",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "place(FFFF)V": {
+            "actual_sha256": "d1d0b7dbcf11e634b50f15a49a713bfda4b041588bd859ebec840c628034edad",
+            "caught_paths": 0,
+            "generated_sha256": "e40f26966b5cc00e720aa43e120bb6fdaea30a7a834d0a6a7259b057824f1b46",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "right(F)F": {
+            "actual_sha256": "c6879467658a8d1d4ce9925298c27d154f9f307e9128bffe11bde45e6df83ad0",
+            "caught_paths": 0,
+            "generated_sha256": "dbacabfc3030045f5d9b693581450bede3da42b4e573e81a3ea1fec97a11222e",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "shiftClock(F)V": {
+            "actual_sha256": "598dc95ad8c1f106b1ef4e87adf7313c47591ab2c08124cee2b7b4b797e5a33c",
+            "caught_paths": 0,
+            "generated_sha256": "3e48287ce748f8b9029dc4682244d19d91610c32a1c0b39f2efdecbc89c9b13a",
+            "kind": "exact-executable",
+            "paths": 0
+          }
+        }
+      },
+      "ScrollingTimeline267$FrameBudget": {
+        "actual_count": 4,
+        "actual_sha256": "8fda8de553422e00ee0d110c9d7e60f611a78e3fa24244fdd8eec258662ef08d",
+        "full": true,
+        "generated_sha256": "bda9160118962a6d29d10d6d35002621714cbabd82879634016b4f2a5c367cf5",
+        "methods": {
+          "<init>()V": {
+            "actual_sha256": "71cb00da2c22018c8208998d9cfec5280183addb74815cb152b5b33e60fbe195",
+            "caught_paths": 0,
+            "generated_sha256": "aec7a9dc0306c93c1f82c5b546c02c695951fd0de283d2139264e9cfae3c7a8b",
+            "kind": "symbolic",
+            "paths": 1
+          },
+          "remaining()I": {
+            "actual_sha256": "3d14e41b998554ce92d51c754aa4182120c9ff9ae47aa0a4ea1cbad0cca79a90",
+            "caught_paths": 0,
+            "generated_sha256": "174e77add585a1dd97df15d2dbdb3ef05b14155079cff083334277e59b8196ee",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "reset()V": {
+            "actual_sha256": "f3674a72bee96109a8851753341a12f95ceaaa97bb6213a5355b5194029e0a86",
+            "caught_paths": 0,
+            "generated_sha256": "badff7cab8571abd467301956660be56d07ab64243de278ac584b6b4ecb0d93f",
+            "kind": "exact-executable",
+            "paths": 0
+          },
+          "take()Z": {
+            "actual_sha256": "35e77250a639913e5d27959c2cd8c15ab1cfc6e0157b5fde007e224612681fe5",
+            "caught_paths": 0,
+            "generated_sha256": "88e9d9594fa7b21b6d146eca0874ddcc69f7cf2712e71d76ef0537ee4fc8a937",
+            "kind": "exact-executable",
+            "paths": 0
+          }
+        }
+      }
+    },
+    "sha256": "f37579402ba356e98163ab193bcfab435105961c36bfda239ba32b496bee13a6"
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "CommentFrames.java": {
+      "path": "porting/source-ownership/fragments/phase5-comments-current/java/e/e/a/CommentFrames.java",
+      "sha256": "6abc9ce69b619f0a23db744d3809fa7a4a05ac99e9378eeb9c2ef1a2c029c149"
+    },
+    "CommentMotion.java": {
+      "path": "porting/source-ownership/fragments/phase5-comments/java/e/e/a/CommentMotion.java",
+      "sha256": "492061df96b11a21ae9216e4166596052b91bb9c9453f8828e736ab7e2d74873"
+    },
+    "CommentMotionRules.java": {
+      "path": "porting/source-ownership/fragments/phase5-comments/java/e/e/a/CommentMotionRules.java",
+      "sha256": "3aec880466d9b4c62909da01405f157a52f27d114e98dd9062ca5e0de355f9cc"
+    },
+    "CommentRate221.java": {
+      "path": "porting/source-ownership/fragments/phase5-comments-current/java/e/e/a/CommentRate221.java",
+      "sha256": "43d9b48ca7de24e14f4965009560613cb90e53d3e39da9059b6ba8997077f194"
+    },
+    "CommentStyle.java": {
+      "path": "porting/source-ownership/fragments/phase5-comments-current/java/e/e/a/CommentStyle.java",
+      "sha256": "51dfc304e5de4985919de9f9cd0b430326510d4de19920309904d4f262453ee5"
+    },
+    "ScrollingTimeline267.java": {
+      "path": "porting/source-ownership/fragments/phase5-comments-current/java/e/e/a/ScrollingTimeline267.java",
+      "sha256": "e571fd9df0a481fbaae83bea319e54b3c03063d01e4c74acb5083820d82b1ce0"
+    }
+  },
+  "trace_groups": [
+    {
+      "classes": [
+        "e/e/a/CommentFrames.class",
+        "e/e/a/CommentMotion.class",
+        "e/e/a/CommentMotionRules.class",
+        "e/e/a/CommentStyle$Entry.class",
+        "e/e/a/CommentStyle.class",
+        "e/e/a/ScrollingTimeline267$Entry.class",
+        "e/e/a/ScrollingTimeline267$FrameBudget.class",
+        "e/e/a/ScrollingTimeline267.class"
+      ],
+      "id": "current",
+      "sources": [
+        "CommentFrames.java",
+        "CommentMotion.java",
+        "CommentStyle.java",
+        "ScrollingTimeline267.java",
+        "CommentMotionRules.java"
+      ]
+    },
+    {
+      "classes": [
+        "e/e/a/CommentRate221.class"
+      ],
+      "id": "rate",
+      "sources": [
+        "CommentRate221.java"
+      ]
+    }
+  ],
+  "verifier_sha256": "f3a5dfdfc73808bbfdc6630d4a7deabfa0a0ac096105a771b265d49ff3b55c4d"
+}

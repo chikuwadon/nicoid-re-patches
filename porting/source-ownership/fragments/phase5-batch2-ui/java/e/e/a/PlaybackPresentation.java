@@ -1,0 +1,57 @@
+package e.e.a;
+import android.graphics.*;
+import android.app.Activity;
+import android.view.ViewParent;
+import android.view.ViewGroup;
+import android.widget.*;
+import java.util.WeakHashMap;
+import android.view.View;
+import java.lang.ref.WeakReference;
+/** Current portrait state and exact geometry fragment, no enclosing donor. */
+final class PlaybackPresentation {
+    private static final float LANDSCAPE_HEIGHT_PER_WIDTH=.5625f;
+    private static final WeakHashMap<View,Integer> originalHeights=new WeakHashMap<>();
+    private static final WeakHashMap<View,Boolean> portraitSurfaces=new WeakHashMap<>();
+    private static final WeakHashMap<Activity,PortraitMode> modes=new WeakHashMap<>();
+    private static final class PortraitMode {
+        final int[] ambientPosition, framePosition;
+        Rect bounds;
+        WeakReference<View> button=new WeakReference<>(null);
+        boolean compact,fullscreen,tracking,windowFullscreen;
+        int details,orientation,systemUi,tabs;
+        final WeakReference<View> frame;
+        float ratio,startX,startY;
+        PortraitMode(View source) {
+            framePosition=new int[2];ambientPosition=new int[2];frame=new WeakReference<>(source);
+        }
+    }
+    static void fitBounds(Rect out,int x,int y,int w,int h,float ratio) {
+        int width=Math.min(w,Math.round(h/ratio));
+        int height=Math.min(h,Math.round(w*ratio));
+        x+=(w-width)/2;
+        y+=(h-height)/2;
+        out.set(x,y,x+width,y+height);
+    }
+    static int ambientChildIndex(ViewGroup group,View child){
+        while(child!=null&&child!=group){ViewParent parent=child.getParent();if(parent==group)return group.indexOfChild(child);child=parent instanceof View?(View)parent:null;}return -1;
+    }
+    private static void fit(View v){ViewGroup.LayoutParams p=v.getLayoutParams();if(p!=null&&(p.width!=-1||p.height!=-1)){p.width=-1;p.height=-1;v.setLayoutParams(p);}}
+    private static void fitComments(View v){ViewGroup.LayoutParams p=v.getLayoutParams();if(p instanceof ViewGroup.MarginLayoutParams){ViewGroup.MarginLayoutParams m=(ViewGroup.MarginLayoutParams)p;if(m.leftMargin!=0||m.rightMargin!=0){m.leftMargin=0;m.rightMargin=0;v.setLayoutParams(m);}}fit(v);}
+    static float miniRatio(Object state){Object video=null;if(state instanceof MiniSession225.Session)video=PlaybackSession.get(((MiniSession225.Session)state).owner,"a0");else if(state instanceof DirectBackground235.State){android.app.Service service=((DirectBackground235.State)state).service;if(service!=null)video=PlaybackSession.get(service,"e");}float ratio=ratioOf(video);return ratio>1f?ratio:LANDSCAPE_HEIGHT_PER_WIDTH;}
+    static float ratioOf(Object candidate){if(!(candidate instanceof View))return 0;try{Media3VideoPlayer p=Dev139.player((View)candidate);return p==null?0:p.presentationRatio();}catch(ReflectiveOperationException|RuntimeException ignored){return 0;}}
+    private static PortraitMode modeFor(Activity a){return modes.get(a);}
+    private static void restoreHeight(View v){Integer h=originalHeights.remove(v);if(h==null||v==null)return;ViewGroup.LayoutParams p=v.getLayoutParams();if(p!=null&&p.height!=h){p.height=h;v.setLayoutParams(p);}}
+    static void shortsHeader(Activity a,LinearLayout bar){View b=ShortsChrome274.button(a,"back");String text=PanelUi.tr(a,"戻る","Back","返回");b.setContentDescription(text);ControlChrome270.tooltip(b,text);b.setOnClickListener(v->a.finish());int side=PanelUi.dp(a,48);bar.addView(b,new LinearLayout.LayoutParams(side,side));PressFeedback.apply(b);}
+    static void shortsRanking(Activity a,ModernShorts.State s,ModernShorts.Home h,View view){if(!(view.getParent() instanceof FrameLayout))return;FrameLayout parent=(FrameLayout)view.getParent();String text=PanelUi.tr(a,"取得済みショート","Loaded Shorts","已載入的短片");View b=ShortsChrome274.button(a,"ranking");b.setContentDescription(text);ControlChrome270.tooltip(b,text);b.setOnClickListener(v->ShortsBrowser.showOrder(a,s,h));int side=PanelUi.dp(a,48);parent.addView(b,new FrameLayout.LayoutParams(side,side,0x800013));PressFeedback.apply(b);}
+    static void shortsSearch(EditText e){ShortsChrome274.prepareQuery(e);e.setHint(PanelUi.tr(((View)e).getContext(),"ショート動画を検索","Search Shorts","搜尋短影片"));}
+    private static void show(View root,String name){View v=PortraitTimeline213.find(root,name);if(v!=null&&v.getVisibility()!=View.VISIBLE)v.setVisibility(View.VISIBLE);}
+    private static final class RankingButton extends View {
+        private final Paint paint=new Paint(1);
+        RankingButton(Activity a){super(a);paint.setColor(UiDialogs.accent(a));paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(PanelUi.dp(a,2));}
+        @Override protected void onDraw(Canvas canvas){int unit=PanelUi.dp(getContext(),6);float left=getWidth()/2f-unit*2;float bottom=getHeight()/2f+unit*2;
+            canvas.drawRect(left,bottom-unit*2,left+unit,bottom,paint);
+            canvas.drawRect(left+1.5f*unit,bottom-unit*4,left+2.5f*unit,bottom,paint);
+            canvas.drawRect(left+unit*3,bottom-unit*3,left+unit*4,bottom,paint);
+        }
+    }
+}

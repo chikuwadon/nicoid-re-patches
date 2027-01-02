@@ -5629,10 +5629,10 @@
         "name": "onScrollStateChanged",
         "path": "extensions/extension/src/main/java/e/e/a/UiDialogs.java",
         "span": [
-          9,
-          82,
-          9,
-          143
+          72,
+          86,
+          72,
+          147
         ]
       },
       {
@@ -5641,13 +5641,14 @@
         "name": "onScroll",
         "path": "extensions/extension/src/main/java/e/e/a/UiDialogs.java",
         "span": [
-          9,
-          212,
-          9,
-          291
+          72,
+          216,
+          72,
+          295
         ]
       }
     ],
+    "guard_sha256": "bd386b6a1b4358373fdf1047da02b1a9776953e46bd7a5f2ec632fb78e9f10ee",
     "historical_dialog_source": {
       "path": "extensions/extension/src/main/java/e/e/a/UiDialogs.java",
       "sha256": "7633cc70b4af68630fb1e1c17d4db545d497ea166af4a30ac1e0ea547d972bb6"

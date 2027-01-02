@@ -121,6 +121,7 @@ def trace_new(work,cache,parent,abi,media3,ui,own,mini,cp,javac,output=None):
     stub=own.stubs(parent,cache,output/'state-stub',run,cp)
     support=[stub,work/'playback/program',work/'playback/compiler-only.jar',media3,abi]
     from compose import BASE
+    run(sys.executable,'-B',CURRENT/'inline_trace_contract.py')
     InlineFinalOwner(ROOT,BASE,'58f8532aa4e2494c5ea5b10486e7a0978cc9fc34da245ebfb648ce36ba7642ab').compile_trace(cache,output/'inline-final',[work/'playback/program',stub,media3,abi],run,javac)
     exact=StateNextOwner(ROOT,PARENT,'cd6803fedb48dd6a28571880162805fb35d27a781dfe24c84c3ec25c2e395b54')
     mini5=MiniNextOwner(ROOT,PARENT,'ef96d00e60f4644082ebe304317533584e06bcfc2bea6cd1077fb0b3d749780c')

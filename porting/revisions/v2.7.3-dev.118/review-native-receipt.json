@@ -1,5 +1,10 @@
 {
   "base_abi_sha256": "de3e2f44e0af96bcfd2bcbb4a49f37c9c4efc74fa9bd1b22c830780de7ef940c",
+  "canonical_base_abi_projection_sha256": {
+    "com/sauzask/nicoid/NicoidActivity.class": "bc994ca8210626298d6b71dd2e5e8a47fdc9691225051490e1cf747d4da1778d",
+    "com/sauzask/nicoid/NicoidVideoFragment.class": "09e606c18e2cadf1e1774d7e7ede1da9f1e8438841ced6d65a621b74e163d9c5",
+    "com/sauzask/nicoid/NicoidVideoListActivity.class": "0ea86a13746ed0afdf85e5848379106a643f6486976a5c6e5831b0afd286c66a"
+  },
   "canonical_base_member_sha256": {
     "com/sauzask/nicoid/NicoidActivity.class": "e5cc7b53c1df45a76712be010113a0b07e61b65bbc98dcf9be08a8785b35a508",
     "com/sauzask/nicoid/NicoidVideoFragment.class": "91dec401453014726e403f6b24fe5c74f447629c9c6fcff4ba4c44fb51c7600e",

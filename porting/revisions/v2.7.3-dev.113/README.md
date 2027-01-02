@@ -1,6 +1,6 @@
-# v2.7.3-dev.113 独立検証候補
+# v2.7.3-dev.113 現行正本契約
 
-基点は dev.112 `79df90814a1a6c51e53b113129d47607edd4fd7d`。公開親 v2.7.2 の SHA-256 `b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90` から dev.112 raw `a7366863593b2c5225db40193dbdc523133a822c7d3b0978f08b719292b1be6a` を厳密再現し、その後に2件の修正を適用する。実機承認まで dev 統合・正式公開禁止。非公開候補を GitHub にアップロードしない。
+基点は dev.112 `79df90814a1a6c51e53b113129d47607edd4fd7d`。公開親 v2.7.2 の SHA-256 `b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90` から dev.112 raw `a7366863593b2c5225db40193dbdc523133a822c7d3b0978f08b719292b1be6a` を厳密再現し、その後に2件の修正を適用する。2027-01-02 ユーザー実機承認済み。dev 統合対象。正式公開は別途承認が必要。非公開候補を GitHub にアップロードしない。
 
 ## 別動画タブ移動
 
@@ -20,7 +20,7 @@
 - 既存のSmali現行型の限定差分: `VideoTabInlineController248.explicitPlay248`、`NicoidVideoFragment.a0`、`SettingsBackup.known` および版表示。Dotの既存Phase5ソース証明・nested型・その他のABIをそのまま保持する
 - 実DEX全定義比較: 変更helper4、native1、型追加/削除0。新しい外側Java型のメソッド2・private field1のみ追加。他のメソッド、双方向登録、全413 incoming hooksは不変。1530 direct targets（従来1527）/835 unresolved or inherited keys。既存71 leaf、Phase5 785 selected証明を維持し、別のJava正本に2方法追加
 - `candidate.json` / `scope.json` にraw/MPP/所有型・Java・全スコープのSHAを固定。`verify.py` は現行候補を使って全継承回帰、新しいバックアップ/タブ復帰の実DEXホスト試験、全DEX inventoryを実行する。Android実機試験とは区別する
-- `test_current.sh` は既存ソース契約を継承する。独立ブランチの既存Private patch build/CodeQL全ジョブを有効化するが、リリースワークフローは変更しない。統合時に独立ブランチ限定トリガーを除去する
+- `test_current.sh` は既存ソース契約を継承する。独立ブランチの既存Private patch build/CodeQL全ジョブを有効化するが、リリースワークフローは変更しない。統合では独立ブランチ限定トリガーを除去し通常dev必須CIに戻す
 
 ## 実機受入
 

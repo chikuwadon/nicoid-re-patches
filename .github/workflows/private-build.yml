@@ -2,7 +2,7 @@ name: Private patch build
 
 on:
   push:
-    branches: [dev, fix/playback-cross-tab]
+    branches: [dev]
   workflow_dispatch:
 
 permissions:
@@ -21,7 +21,7 @@ env:
 jobs:
   build:
     name: Additional regression coverage
-    if: github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/fix/playback-cross-tab')
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     timeout-minutes: 65
     steps:
@@ -289,7 +289,7 @@ jobs:
             porting/tests/AmbientSampling148Test.java
           java -cp /tmp/nicoid-ambient19 e.e.a.AmbientSampling148Test
   release-tools-smoke:
-    if: (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/fix/playback-cross-tab')
+    if: github.ref == 'refs/heads/dev'
     name: Validate lockfile and release tooling without publishing
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -318,11 +318,11 @@ jobs:
           NODE
 
       - name: Test version and release-note calculation using a local-only remote
-        if: (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/fix/playback-cross-tab')
+        if: github.ref == 'refs/heads/dev'
         run: node .github/scripts/dry-run-release.mjs
 
   actions-lock-verify:
-    if: (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/fix/playback-cross-tab')
+    if: github.ref == 'refs/heads/dev'
     name: Verify GitHub official workflow lockfile
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -344,7 +344,7 @@ jobs:
 
   v2-source-test:
     name: Current Patch Validation
-    if: (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/fix/playback-cross-tab')
+    if: github.ref == 'refs/heads/dev'
     outputs:
       pin: ${{ steps.ready.outputs.pin }}
       host-mode: ${{ steps.ready.outputs.host_mode }}
@@ -417,7 +417,7 @@ jobs:
           echo "pin=$pin" >> "$GITHUB_OUTPUT"
 
   canonical-compile:
-    if: (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/fix/playback-cross-tab')
+    if: github.ref == 'refs/heads/dev'
     name: Compile current Morphe sources
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -448,7 +448,7 @@ jobs:
         run: ./gradlew :patches:compileJava :patches:compileKotlin --no-daemon
 
   public-hosts:
-    if: (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/fix/playback-cross-tab')
+    if: github.ref == 'refs/heads/dev'
     name: Check Patcher hosts against exact public bytes
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -487,7 +487,7 @@ jobs:
   dev-mpp:
     # Keep the required check context; validate the current candidate job.
     needs: [v2-source-test, canonical-compile, public-hosts]
-    if: always() && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/fix/playback-cross-tab')
+    if: always() && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

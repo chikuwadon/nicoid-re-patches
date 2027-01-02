@@ -40,6 +40,12 @@ def main(work,android,history,cache,javac,*,successor=None):
         roots=previous.inputs(parent,Path(t),cp);previous.check_inherited_owners(roots)
         mixed,abi,_=previous.compile_sources(roots,area,cache,javac=javac)
         for index,group in enumerate([ui,*groups]):
+            if successor is not None and successor.get('combined_shorts_trace') and group.names=={'ShortsBrowser'}:
+                need(version=='2.7.3-dev.105' and set(group.defs)=={'Le/e/a/ShortsBrowser$Cards;','Le/e/a/ShortsBrowser$OrderRows;','Le/e/a/ShortsBrowser$1;','Le/e/a/ShortsBrowser$SearchGlyph;'},'unexpected skipped duplicate shell scope')
+                # The four owned actual adapter bodies are traced verbatim in
+                # one combined compilation with the real Card/OrderRow below
+                # the current successor, not the prior compile-only shells.
+                continue
             ui_dir=work/('ui-'+str(index));ui_dir.mkdir()
             extra=(media3,) if 'SeriesProgress268' in group.names else ()
             if 'CommentSearchUi268' in group.names:

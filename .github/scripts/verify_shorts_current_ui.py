@@ -1,21 +1,24 @@
 """Verify actual extraction from the reviewed new Java source, no extra build."""
-import csv,hashlib,json,subprocess,tempfile
+import csv,hashlib,json,subprocess,tempfile,importlib.util
 from pathlib import Path
 from zipfile import ZipFile
 
-SOURCE='porting/source-ownership/fragments/batch8-cards/java/e/e/a/ShortsBrowser.java'
+SOURCE='porting/revisions/v2.7.3-dev.105/trace-java/e/e/a/ShortsBrowser.java'
 # Independently measured via the Java compiler AST at the source manifest SHA.
-POSITIONS={(35,86),(36,86),(37,84),(80,43),(88,55),(152,45),(153,36),(154,32),(201,45)}
+POSITIONS={(41,86),(42,86),(43,84),(86,43),(94,55),(164,45),(165,36),(166,32),(213,45)}
 
 def need(ok,msg):
     if not ok:raise ValueError(msg)
 
 def source(root,db,manifest):
     spec=json.loads(manifest.read_text())
+    module_spec=importlib.util.spec_from_file_location('combined_shorts_trace_input',manifest.with_name('shorts_trace_input.py'))
+    module=importlib.util.module_from_spec(module_spec);module_spec.loader.exec_module(module)
+    lock,expected=module.contract(root)
+    need(lock==spec and {tuple(v) for v in spec['lambda_positions']}==POSITIONS,'combined source manifest/AST drift')
     path=root/SOURCE
-    need(path.is_file() and path.resolve()==path and spec['source']['path']==SOURCE and len(spec['full_definitions'])==11 and len(spec['outer_methods'])==14,
-         'unexpected factory source ownership')
-    raw=path.read_bytes();need(hashlib.sha256(raw).hexdigest()==spec['source']['sha256'],'factory source SHA drift')
+    need(path.is_file() and path.resolve()==path and spec['source']==SOURCE,'unexpected combined source ownership')
+    raw=path.read_bytes();need(raw==expected and hashlib.sha256(raw).hexdigest()==spec['sha256'],'combined source SHA drift')
     with ZipFile(db/'src.zip') as z:
         members=[n for n in z.namelist() if n==SOURCE or n.endswith('/'+SOURCE)]
         need(len(members)==1 and z.read(members[0])==raw,'missing/ambiguous/mismatched CodeQL factory source')

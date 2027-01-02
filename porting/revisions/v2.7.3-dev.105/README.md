@@ -12,3 +12,5 @@
 新出力の定義・raw/MPP pinは `candidate.json`、各使用する実ソースと生成pinは隣接manifestに固定される。証明用のclass、殻、factory、追加runtime libraryは出力しない。CodeQLは既存DB上でソース・実callable及び自然な9 lambda各位置を証明する。
 
 対象210型の残りは、6部分Smali型（ModernShorts、ShortsBrowser、CatalogReorder98、PlaylistCatalogD2、SelectionD4、SelectionD4.Header）とSelectionSurface263の歴史3段複合型1。これらを全Java化済みと数えない。再生/通信/表示ライフサイクルの危険な置換を避ける。SelectionSurface263は既存Root guard、dirty/invalidate/cache、Glassの既存動作を維持する。Phase5再生凍結10群は別の証明境界とする。
+
+CodeQL の現行 ShortsBrowser は旧 fragment と今回の両実Javaから、旧 Card/OrderRow 空殻と新 Cards 空殻を除いた単一派生ソースを SHA 固定で生成して1回だけ javac 抽出する。両実ソースの保持対象本文を正確に再利用し、既存4 adapter、今回2型、14選定メソッド、9 lambda の抽出を取りこぼさない。派生ソースはビルド入力・配布物ではなく、Gitにも重複保存しない。

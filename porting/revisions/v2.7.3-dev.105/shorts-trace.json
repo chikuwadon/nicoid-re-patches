@@ -1,0 +1,52 @@
+{
+  "classes": [
+    "e/e/a/ShortsBrowser$1.class",
+    "e/e/a/ShortsBrowser$Card.class",
+    "e/e/a/ShortsBrowser$Cards.class",
+    "e/e/a/ShortsBrowser$OrderRow.class",
+    "e/e/a/ShortsBrowser$OrderRows.class",
+    "e/e/a/ShortsBrowser$SearchGlyph.class",
+    "e/e/a/ShortsBrowser.class"
+  ],
+  "lambda_positions": [
+    [
+      41,
+      86
+    ],
+    [
+      42,
+      86
+    ],
+    [
+      43,
+      84
+    ],
+    [
+      86,
+      43
+    ],
+    [
+      94,
+      55
+    ],
+    [
+      164,
+      45
+    ],
+    [
+      165,
+      36
+    ],
+    [
+      166,
+      32
+    ],
+    [
+      213,
+      45
+    ]
+  ],
+  "schema": 1,
+  "sha256": "225a1e8fb06755042ea30608cf1f4f1ffc5a4ababbbda58d381ba04d7bf83e90",
+  "source": "porting/revisions/v2.7.3-dev.105/trace-java/e/e/a/ShortsBrowser.java"
+}

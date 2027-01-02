@@ -74,9 +74,14 @@ if contract['source_owner'] in (BATCH2,BATCH3,BATCH4,BATCH5,BATCH6):
         recipe_path=ROOT/'porting/revisions'/('v'+BATCH5) if filename=='shorts-adapters' and contract['source_owner']==BATCH6 else fragment_recipe
         fragment=json.loads((recipe_path/(filename+'.json')).read_text())
         for name,row in fragment['sources'].items():
-            path_name=row['path'];ui_expected.add(path_name)
+            path_name=row['path']
+            if batch8 and filename=='shorts-adapters':
+                trace_short=json.loads((fragment_recipe/'shorts-trace.json').read_text())
+                path_name=trace_short['source']
+            ui_expected.add(path_name)
             fragments[path_name]={t.rsplit('$',1)[1][:-1] for t in fragment['definitions']
                                   if t.split('/')[-1].startswith(name+'$') and not t.rsplit('$',1)[1][:-1].isdigit()}
+            if batch8 and filename=='shorts-adapters':fragments[path_name]|={'Card','OrderRow','ShortsBrowser'}
 new_names={'CatalogLogic275.java','ShortsLogic275.java'}
 new_helpers={}
 if contract['source_owner'] in (BATCH3,BATCH4,BATCH5,BATCH6):
@@ -122,7 +127,7 @@ if batch8:
     recipe8=ROOT/'porting/revisions/v2.7.3-dev.105'
     playlist=json.loads((recipe8/'data-fragments.json').read_text())['sources']['PlaylistCatalogD2']
     new_sources[playlist['path']]=playlist['sha256']
-    current_card=json.loads((recipe8/'shorts-ui-ownership.json').read_text())['source']
+    current_card={'path':trace_short['source'],'sha256':trace_short['sha256']}
     lifecycle=json.loads((recipe8/'modern-lifecycle.json').read_text())['source']
     for row in (current_card,lifecycle):
         ui_expected.add(row['path']);new_sources[row['path']]=row['sha256']
@@ -153,7 +158,7 @@ with tempfile.TemporaryDirectory() as temp:
         if contract['source_owner']!=BATCH6:
             values={v for v in values if Path(v).name not in batch6_names}
         if not batch8:
-            values={v for v in values if not ("/batch8/" in v or "/batch8-cards/" in v or v.endswith(('/SelectionLogic280.java','/ModernShortsMenu280.java')))}
+            values={v for v in values if not ("/batch8/" in v or "/batch8-cards/" in v or "/v2.7.3-dev.105/trace-java/" in v or v.endswith(('/SelectionLogic280.java','/ModernShortsMenu280.java')))}
         if not glass_fix:
             values={v for v in values if not v.endswith('/RelatedTabGlass280.java')}
     if contract['source_owner']==OWNER:
@@ -181,7 +186,7 @@ with tempfile.TemporaryDirectory() as temp:
             need(any(row==[glyph_path,'draw','Glyph'] for row in results),'actual current Glyph Java extraction missing')
             print('PASS CodeQL actual Catalog/Shorts successor leaf callables',sum(map(len,new_helpers.values())),flush=True)
         if contract['source_owner'] in (BATCH4,BATCH5,BATCH6):
-            browser='porting/source-ownership/fragments/'+('batch5' if contract['source_owner'] in (BATCH5,BATCH6) else 'batch4')+'/java/e/e/a/ShortsBrowser.java'
+            browser=current_card['path'] if batch8 else 'porting/source-ownership/fragments/'+('batch5' if contract['source_owner'] in (BATCH5,BATCH6) else 'batch4')+'/java/e/e/a/ShortsBrowser.java'
             need({row[1] for row in results if row[0]==browser and row[1] in {'onScroll','onScrollStateChanged'}}==
                  {'onScroll','onScrollStateChanged'},'actual scroll callback source extraction drift')
             print('PASS CodeQL actual new nested adapter constructors/scroll callback and seven Java flow/order methods',flush=True)
@@ -215,9 +220,11 @@ with tempfile.TemporaryDirectory() as temp:
                 need({r[1] for r in results if r[0]==playlist['path'] and r[2]=='Tools' and r[1] in {'onMeasure','onLayout'}}=={'onMeasure','onLayout'},'actual Tools layout')
                 need({r[1] for r in results if r[0]==lifecycle['path']}=={'onActivityCreated','onActivityStarted','onActivityResumed','onActivityPaused','onActivityStopped','onActivitySaveInstanceState','onActivityDestroyed'},'actual current lifecycle')
                 need({r[1] for r in results if r[0]==current_card['path'] and r[2]=='ShortsBrowser'}=={'date','firstIndex277','merge','prefs','label','applyOrder','sort'},'actual selected Shorts methods')
-                need({(r[2],r[1]) for r in results if r[0]==current_card['path'] and r[1] in {'bind','onMeasure'}}=={('Card','bind'),('Card','onMeasure'),('OrderRow','bind')},'actual Shorts Card/OrderRow')
+                cards_actual={(r[2],r[1]) for r in results if r[0]==current_card['path'] and r[1] in {'bind','onMeasure'}}
+                need(cards_actual=={('Card','bind'),('Card','onMeasure'),('OrderRow','bind')},'actual Shorts Card/OrderRow '+str(sorted(cards_actual)))
+                print('PASS combined source current three Card/OrderRow actual methods and earlier four adapter definitions',flush=True)
                 from verify_shorts_current_ui import verify as verify_current_ui
-                verify_current_ui(ROOT,path,java[0],recipe8/'shorts-ui-ownership.json')
+                verify_current_ui(ROOT,path,java[0],recipe8/'shorts-trace.json')
                 print('PASS actual Tools, lifecycle, Card/OrderRow, seven selected outer methods and thirteen successor leaves',flush=True)
             from zipfile import ZipFile
             with ZipFile(java[0]/'src.zip') as z:

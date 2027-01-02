@@ -102,11 +102,15 @@ where p = c.getFile().getRelativePath() and
        c.getName() = "onClick" or c.getName() = "onTextChanged" or c.getName() = "onEditorAction" or
        c.getDeclaringType().getName() = "Tail" and (c.getName() = "update" or c.getName() = "onApplyWindowInsets") or
        c.getDeclaringType().getName() = "Tools" and (c.getName() = "onMeasure" or c.getName() = "onLayout")) or
-    p = "porting/source-ownership/fragments/batch8-cards/java/e/e/a/ShortsBrowser.java" and
+    p = "porting/revisions/v2.7.3-dev.105/trace-java/e/e/a/ShortsBrowser.java" and
       (c.getDeclaringType().getName() = "ShortsBrowser" and
        (c.getName() = "date" or c.getName() = "firstIndex277" or c.getName() = "merge" or c.getName() = "prefs" or c.getName() = "label" or c.getName() = "applyOrder" or c.getName() = "sort") or
        (c.getDeclaringType().getName() = "Card" or c.getDeclaringType().getName() = "OrderRow") and
-       (c instanceof Constructor or c.getName() = "bind" or c.getName() = "onMeasure")) or
+       (c instanceof Constructor or c.getName() = "bind" or c.getName() = "onMeasure") or
+       c instanceof Constructor and
+       (c.getDeclaringType().getName() = "Cards" or c.getDeclaringType().getName() = "OrderRows" or c.getDeclaringType().getName() = "SearchGlyph") or
+       c.getName() = "onScroll" or c.getName() = "onScrollStateChanged" or
+       c.getDeclaringType().getName() = "SearchGlyph" and c.getName() = "draw") or
     p = "porting/source-ownership/java/batch8/e/e/a/ModernShorts$2.java" and
       (c.getName() = "onActivityCreated" or c.getName() = "onActivityStarted" or c.getName() = "onActivityResumed" or
        c.getName() = "onActivityPaused" or c.getName() = "onActivityStopped" or c.getName() = "onActivitySaveInstanceState" or c.getName() = "onActivityDestroyed") or

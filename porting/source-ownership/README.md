@@ -207,3 +207,5 @@ and all previous regressions remain unchanged; Phase 5 is separate.
 
 
 [Device-approved dev.113 corrective successor](../revisions/v2.7.3-dev.113/README.md): preserves dev.112 proofs and the complete approved Card definition; the new Java outer PlaybackTabReturn owner supersedes the dev.102 outer only. The current Smali controller, native fragment and backup method are narrowly patched; their nested/source-proof owners are unchanged. Device approval recorded 2027-01-02; normal dev validation applies after integration. Phase5 proof-only sources remain distinct from emitted runtime; successor migrations must preserve the new cross-tab and portable-backup invariants.
+
+[Current dev.114 Phase5 fourth batch](../revisions/v2.7.3-dev.114/README.md) adds 19 complete selected types and 142 unique methods; cumulative 180 complete and 18 partial (927 methods), 34 focused remaining. Exact device-approved dev.113 playback/backup fixes, ABI and runtime raw are retained except version; no generated proof-only class is distributed.

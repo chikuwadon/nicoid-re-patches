@@ -2,7 +2,12 @@
 import java
 from string path, string kind, string name, int arity, Location location
 where
-  path.matches("porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/%.java") and
+  (
+    path.matches("porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/%.java") or
+    path.matches("porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/%.java") or
+    path.matches("porting/source-ownership/fragments/phase5-batch4-nicolive/java/e/e/a/%.java") or
+    path.matches("porting/source-ownership/fragments/phase5-batch4-playback/ui/java/e/e/a/%.java")
+  ) and
   (
     exists(LambdaExpr expression |
       expression.getFile().getRelativePath() = path and kind = "lambda" and

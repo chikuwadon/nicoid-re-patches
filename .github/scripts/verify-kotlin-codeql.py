@@ -11,7 +11,8 @@ BATCH4='2.7.3-dev.6'
 BATCH5='2.7.3-dev.7'
 BATCH6='2.7.3-dev.8'
 contract=json.loads((ROOT/'porting/current-build.json').read_text())
-cross_tab=contract['source_owner']=='2.7.3-dev.113'
+phase5_fourth=contract['source_owner']=='2.7.3-dev.114'
+cross_tab=contract['source_owner']=='2.7.3-dev.113' or phase5_fourth
 phase5_third=contract['source_owner']=='2.7.3-dev.112' or cross_tab
 phase5_next=contract['source_owner']=='2.7.3-dev.111' or phase5_third
 phase5=contract['source_owner']=='2.7.3-dev.110' or phase5_next
@@ -328,17 +329,26 @@ with tempfile.TemporaryDirectory() as temp:
                             current=json.loads((third/'playback-current.json').read_text())
                             replacements.update({('porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/'+Path(r['path']).name):r for r in current['sources'] if Path(r['path']).name in {'PlaybackTransfer221.java','PopupReturn244.java'}})
                             need(len(replacements)==4,'exact approved current playback state extracted source succession')
+                        if phase5_fourth:
+                            fourth=ROOT/'porting/revisions/v2.7.3-dev.114'
+                            rr=json.loads((fourth/'playback-residual.json').read_text())
+                            from zipfile import ZipFile
+                            with ZipFile(java[0]/'src.zip') as z:
+                                for g in rr['groups']:
+                                    for r in g['sources']:
+                                        if r['path']!=r['prior_path']:need(not any(n==r['prior_path'] or n.endswith('/'+r['prior_path']) for n in z.namelist()),'superseded duplicate playback source '+r['prior_path'])
+                            replacements.update({('porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/'+Path(r['path']).name):r for g in rr['groups'] for r in g['sources'] if Path(r['path']).name in {'PopupReturn244.java','PlaybackPresentation.java'}})
                         verify_playback_trace(ROOT,path,java[0],p5/'playback-ownership.json',replacements)
-                        verify_ui_current(ROOT,path,java[0],nextp/'phase5-ui-ownership.json')
+                        verify_ui_current(ROOT,path,java[0],fourth/'ui-trace-successor.json' if phase5_fourth else nextp/'phase5-ui-ownership.json')
                         verify_comment_current(ROOT,path,java[0],nextp/'comment-current.json')
                         if phase5_third:
                             from verify_playback_current_trace import verify as verify_state_current
                             from verify_mini_background_trace import verify as verify_mini_background
                             from verify_video_details_complete_trace import verify as verify_details_complete
-                            verify_state_current(ROOT,path,java[0],third/'playback-current.json')
-                            verify_mini_background(ROOT,path,java[0],third/'mini-background-ownership.json')
+                            verify_state_current(ROOT,path,java[0],fourth/'state-trace-successor.json' if phase5_fourth else third/'playback-current.json')
+                            verify_mini_background(ROOT,path,java[0],fourth/'mini-trace-successor.json' if phase5_fourth else third/'mini-background-ownership.json')
                             verify_details_complete(ROOT,path,java[0],third/'video-details-complete.json')
-                            print('PASS actual Phase5 third source proof; 161 complete types, 785 selected methods; 53 focused types remain',flush=True)
+                            print('PASS actual Phase5 fourth source proof; 180 complete types, 927 selected methods; 34 focused types remain' if phase5_fourth else 'PASS actual Phase5 third source proof; 161 complete types, 785 selected methods; 53 focused types remain',flush=True)
                         else:
                             verify_details_next(ROOT,path,java[0],nextp/'video-details-next.json')
                             print('PASS actual Phase5 successor source proof; 105 complete types, 527 selected methods; 109 focused types remain',flush=True)

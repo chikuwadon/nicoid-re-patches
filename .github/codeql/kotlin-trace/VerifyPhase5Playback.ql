@@ -10,7 +10,9 @@ where
     path = "porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/QueueSession265.java" or
     path = "porting/source-ownership/fragments/phase5-batch2-ui/java/e/e/a/PlaybackPresentation.java" or
     path = "porting/source-ownership/fragments/phase5-batch3-playback/java/e/e/a/PlaybackTransfer221.java" or
-    path = "porting/source-ownership/fragments/phase5-batch3-playback/java/e/e/a/PopupReturn244.java"
+    path = "porting/source-ownership/fragments/phase5-batch3-playback/java/e/e/a/PopupReturn244.java" or
+    path = "porting/source-ownership/fragments/phase5-batch4-playback/state/java/e/e/a/PopupReturn244.java" or
+    path = "porting/source-ownership/fragments/phase5-batch4-playback/ui/java/e/e/a/PlaybackPresentation.java"
   ) and
   (
     exists(Callable c |

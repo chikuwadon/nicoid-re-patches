@@ -8,9 +8,9 @@ class Test(unittest.TestCase):
         lock=json.loads((H/'candidate.json').read_text());cfg=json.loads((ROOT/'porting/current-build.json').read_text())
         if cfg['source_owner']==VERSION:self.assertEqual((cfg['version'],cfg['source_owner'],cfg['sha256']),(VERSION,VERSION,lock['mpp']))
         else:
-            self.assertEqual(cfg['source_owner'],'2.7.3-dev.113')
+            self.assertIn(cfg['source_owner'],('2.7.3-dev.113','2.7.3-dev.114'))
             next_pin=json.loads((REV/'v2.7.3-dev.113/candidate.json').read_text())
-            self.assertEqual((cfg['version'],cfg['sha256']),('2.7.3-dev.113',next_pin['mpp']))
+            self.assertEqual((cfg['version'],cfg['sha256']),(cfg['source_owner'],json.loads((REV/('v'+cfg['source_owner'])/'candidate.json').read_text())['mpp']))
             self.assertEqual(next_pin['owners']['Le/e/a/PatchVersion237;']['before'],lock['owners']['Le/e/a/PatchVersion237;']['after'])
         self.assertEqual(json.loads((REV/'v2.7.3-dev.111/candidate.json').read_text())['mpp'],ACCEPTED)
         self.assertEqual(set(lock['owners']),{'Le/e/a/PatchVersion237;'})

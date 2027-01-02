@@ -5,9 +5,11 @@ from zipfile import ZipFile
 from verify_shorts_current_ui import validate,need
 
 def verify(root,cli,db,manifest):
-    root=Path(root);db=Path(db);s=json.loads(Path(manifest).read_text());spec={x['path']:x for x in s['trace']['sources'].values()}
-    need(len(spec)==7,'exact current queue/Glass/legacy source trace scope')
+    root=Path(root);db=Path(db);s=json.loads(Path(manifest).read_text());successor='replaced' in s;spec={x['path']:x for x in (s['sources'] if successor else s['trace']['sources']).values()}
+    need(len(spec)==(11 if successor else 7),'exact current queue/Glass/legacy source trace scope')
     with ZipFile(db/'src.zip') as z:
+        if successor:
+            for old in s['replaced']:need(not any(n==old or n.endswith('/'+old) for n in z.namelist()),'superseded duplicate UI source '+old)
         for path,x in spec.items():
             raw=(root/path).read_bytes();need(hashlib.sha256(raw).hexdigest()==x['sha256'],'reviewed current source SHA')
             members=[n for n in z.namelist() if n==path or n.endswith('/'+path)];need(len(members)==1 and z.read(members[0])==raw,'actual source archive '+path)
@@ -28,5 +30,5 @@ def verify(root,cli,db,manifest):
             name,arity=r[2],int(r[3]);a,b,c,d=map(int,r[4:]);match=[i for i,z in enumerate(spans) if name==z['name'] and arity==z['arity'] and tuple(z['body'][:2])<(a,b)<=(c,d)<tuple(z['body'][2:])]
             need(len(match)<=1,'ambiguous selected body extraction '+path);seen.update(match)
         need(seen==set(range(len(spans))),'missing actual current selected method body(s) '+path+' '+str([spans[i] for i in set(range(len(spans)))-seen]));m+=len(seen)
-    need((l,ref,m)==(21,1,107),'exact actual current source proof coverage')
-    print('PASS CodeQL actual Phase5 current UI 21 natural lambdas, 1 method reference, 107 method body positions and seven source archives',flush=True)
+    need([l,ref,m]==(s['counts'] if successor else [21,1,107]),'exact actual current source proof coverage')
+    print('PASS CodeQL actual Phase5 current UI',l,'natural lambdas',ref,'method references',m,'body positions',len(spec),'source archives',flush=True)

@@ -1,0 +1,2080 @@
+{
+  "accepted_candidate": "f88f87bb5a22c0a19c1fc6147632741ca0624a3e7fc1cce1f78b3b844f416215",
+  "aliases": {
+    "PlaylistChromeD3$3": "PlaylistChromeD3$2",
+    "PlaylistChromeD3$4": "PlaylistChromeD3$1",
+    "PlaylistChromeD3$5": "PlaylistChromeD3$0"
+  },
+  "classes": [
+    "e/e/a/CompactFeed257$1.class",
+    "e/e/a/CompactFeed257$2.class",
+    "e/e/a/CompactFeed257$3.class",
+    "e/e/a/CompactFeed257$Glyph.class",
+    "e/e/a/CompactFeed257.class",
+    "e/e/a/MyPageLayout298$Bio.class",
+    "e/e/a/MyPageLayout298$Service.class",
+    "e/e/a/MyPageLayout298.class",
+    "e/e/a/MyPageWebChrome300.class",
+    "e/e/a/PlaylistChromeD3$Bar.class",
+    "e/e/a/PlaylistChromeD3$Center.class",
+    "e/e/a/PlaylistChromeD3$ModeGlyph.class",
+    "e/e/a/PlaylistChromeD3$Shelf.class",
+    "e/e/a/PlaylistChromeD3.class",
+    "e/e/a/Review181$1.class",
+    "e/e/a/Review181$2.class",
+    "e/e/a/Review181$3.class",
+    "e/e/a/Review181$4.class",
+    "e/e/a/Review181$Heart.class",
+    "e/e/a/Review181$Taps.class",
+    "e/e/a/Review181.class"
+  ],
+  "generated": {
+    "CompactFeed257$1.smali": "05cf47efb0151ee692345c02aceb9fedfc89fde7137fe414de220ee7b566f690",
+    "CompactFeed257$2.smali": "f7ac87419241ccf2672fb1fa32701f36f620b4004038325f00948b0311c5ecd4",
+    "CompactFeed257$3.smali": "f0a6dce1ef66ffe159bfde594ca53f1ef017b1626454563998548093899d2daf",
+    "CompactFeed257$Glyph.smali": "c01e03f347a0d04113f92bf37937af9823bca178ff11f487e5059662b697bb37",
+    "CompactFeed257.smali": "ba58b6c96e012bfd73b92aa5dc7a69d16578ca24b953022feba13218c43c1126",
+    "MyPageLayout298$Bio.smali": "68f5341e39e81254bc81c96e9365fc5157e14f98925f21711c4b7d1328b41d3e",
+    "MyPageLayout298$Service.smali": "19ed59e977d480de61305673741b13c76d7131afe0b146c2d2f13fe94f583e50",
+    "MyPageLayout298.smali": "679fe2714d4940ff71c7b795579b0e8259a048a9585145939d155ce1fbf87452",
+    "MyPageWebChrome300.smali": "27d5001bd24581924d1d4cfa5b9f355e18cf8d8061b8c33b527559e4dcf164df",
+    "PlaylistChromeD3$3.smali": "6fa711fe198f89254ff4d2912fdcb414d06fab059a4603c0dda64036250a0dfc",
+    "PlaylistChromeD3$4.smali": "45e9875aae734a7892f0532b605948bfcfde73cfb97dd1bfd9bb215e2c518ab0",
+    "PlaylistChromeD3$5.smali": "f941b5b2ddfce7009def51eecfbddf533124f16f9ebee254523cb7c457c4cbcf",
+    "PlaylistChromeD3$Bar.smali": "603f9cd69275ff7fae2fdd12663a808d5dc649d092b18d188dde06f61d2521a2",
+    "PlaylistChromeD3$Center.smali": "3828402959b295e9fe496ab458e55df567add0df6d5d0e8ad00ae545701deb4e",
+    "PlaylistChromeD3$ModeGlyph.smali": "9d27ea266b6922c36ff7ee6cc71be912eae2283b9e3bd52065c4080700bb37d3",
+    "PlaylistChromeD3$Shelf.smali": "930dfff3f43b73cd9865d7725af361ce247cd0f3eab4563e92f58bc30987800c",
+    "PlaylistChromeD3.smali": "688fdff8f776e8ecb1a112c0f82c98aa168d3270f378986b800df27f1895f795",
+    "Review181$0.smali": "3ae897befb00dc2cc5ea22c27bfce64b8bb06701ca4f85547531bdb076f9c1b5",
+    "Review181$1.smali": "e7e91f9b9a6f60a234014974baca919760a0248bec1fb37cdd92a52f147214d1",
+    "Review181$10.smali": "abcc83a74c67c1ec87071136d3070c1142e5c40fb9ffd75cba2d52d841ed5111",
+    "Review181$11.smali": "7cb24dc1d10c434c937768a75df7d49f9f71d3dc728f8a21c9b1e486d2bc1e60",
+    "Review181$2.smali": "f1863674b873895be5e413206fb1511f34ef4958987596638bb7dbaf01f1cbcd",
+    "Review181$3.smali": "852b24e9f8fb61e8166b52e0120d7b5381008390e07527db19b1d6a6b644aaf8",
+    "Review181$4.smali": "b78171cc2c81145b983fac78b7e8d869600254cba5da0e56b3b0c6085b819c74",
+    "Review181$5.smali": "8baa38d548cda7a47ed84b0f6dae012b8f332c0b21402ca7f3a254e024e4a290",
+    "Review181$6.smali": "3b649f6e9fd616205f7e0dfb81f0acf1299357b809ca6a660357bd5057c46f00",
+    "Review181$7.smali": "64a6458488908ef11a5dbb16cf0031776fb94c5a4068a0dd9503ccf1d3e9b3c5",
+    "Review181$8.smali": "c8f9f0137ea3aafc641f57b01e6cdc799060bf55ff2c42de2fb88a6997f9677f",
+    "Review181$9.smali": "9daa9703aa12c990f48fd44adcfc9c0c7f109c65f33cfda6b6438f03e9fae5f9",
+    "Review181$Heart.smali": "c357c0203e2040d7f417a47856a8278535ed101da3afbb0eb7cbf21e58a7213d",
+    "Review181$Taps.smali": "f18a5f29b2ba2239de64f0d6c5fc1bd5ee192a211681a8b82cf0d7800a367709",
+    "Review181.smali": "ab6d538159646e42293a70ff240b0081887dfab326f8f36f58a633f724bce442"
+  },
+  "no_runtime_donor": true,
+  "owners": {
+    "CompactFeed257": {
+      "actual_count": 25,
+      "actual_sha256": "177404eb2d2691c3e0c4f64168aeb00e74e341edacbc56ee2a618e3a4df868c4",
+      "complete": false,
+      "generated": "CompactFeed257",
+      "generated_sha256": "ba58b6c96e012bfd73b92aa5dc7a69d16578ca24b953022feba13218c43c1126",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<init>()V": {
+          "actual_sha256": "93961928c3b186b2eb92194289d49f94975c9dd5bf286b2b23219364d24f02c6",
+          "generated_sha256": "fa73431455576199de60b86e769a9a8e7659f5e11edd634a9c8489ecad4b1b36",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "access$0(Landroid/content/Context;)Z": {
+          "actual_sha256": "bd0208fd85e7ba7713f983e9f29a8bdb93c2a032d2074c51f3d3425db0811473",
+          "generated_sha256": "91c28ccca22e85e7a1b693e366e989a462c281aaf2f1aca75f51604a83b2a895",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "access$1(Landroid/content/Context;I)I": {
+          "actual_sha256": "787b0bef3b48ce30f11b32469daa21bbd599493265a0c5c9babcfe784e74f645",
+          "generated_sha256": "601be6692ac3cbcbb4f125adab6a37814d287a6005cdde1aa0dbc108a9e666f9",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "access$2(Landroid/widget/ImageButton;)V": {
+          "actual_sha256": "263641a98d86f226a7264e2c66bec811eed665e3b0965e3e638b7c4fd0240021",
+          "generated_sha256": "ac9b50f85240e37d68f6f2bb7c997ff465165bdfa33f152c200c6d4e3f7545ca",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "compact(Landroid/content/Context;)Z": {
+          "actual_sha256": "c7486869582298ed6a520319faecc60d5a1ccd4c985e6fae50f40d16465d4865",
+          "generated_sha256": "d9efe5ad2a1595f6fcbf7aaeeeef4f6c09f5e6bcdad8d9c0f2884ccdcdb199b9",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "dp(Landroid/content/Context;I)I": {
+          "actual_sha256": "26ba829fb5d5f9f364d730c806684ed9269d57c958deebf0d5c3ea57d5bdd187",
+          "generated_sha256": "7d2e20457b3db1890c1dffe469f6461962296b07eba824e544310fc2198b3a31",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "iconButton(Landroid/content/Context;)Landroid/widget/ImageButton;": {
+          "actual_sha256": "940e7f89841b0d2a0dc8e35e2158f502c61c65bfd0fc03e6808fbb8b34a68a02",
+          "generated_sha256": "6c0ce3b93c814f3d65852ed1925bae48a4f726727a5cabaf62327a34966ec6f5",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "label(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": {
+          "actual_sha256": "c7118b0f71bfde525b04b30955771109fee4f81376f936a3e73f2f2ce7267020",
+          "generated_sha256": "49290b45104502066230845fbd52b38bda7e416075eb9423c437054ddf2c1cdf",
+          "mode": "effects",
+          "paths": [
+            10,
+            0
+          ]
+        },
+        "toolbar(Landroid/widget/LinearLayout;Landroid/widget/Button;Le/e/a/FollowFeed$State;)V": {
+          "actual_sha256": "3da4c5ad49d5aab067bd63b67ce1df8c2d48b4602e503ce04f9be5f1783ac517",
+          "generated_sha256": "4a37e0f799a8119570859d7008257dc504b6011804506700188f0617294188cc",
+          "mode": "effects",
+          "paths": [
+            2,
+            0
+          ]
+        }
+      }
+    },
+    "CompactFeed257$1": {
+      "actual_count": 2,
+      "actual_sha256": "43dfefabf7db10784f63e904e7106d39296bdc552097911de92f62c68f78d2f1",
+      "complete": true,
+      "generated": "CompactFeed257$1",
+      "generated_sha256": "05cf47efb0151ee692345c02aceb9fedfc89fde7137fe414de220ee7b566f690",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<init>(Landroid/widget/Button;)V": {
+          "actual_sha256": "6964f423ac58fb5be9b7b2acb3cbeec68d53d1fc2c5236d09103cdf91c9c9d6a",
+          "generated_sha256": "5e710c21b09d6d3897ffbf52d5ab31b82016f15bee1ffa53cba177b6af3e508b",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onClick(Landroid/view/View;)V": {
+          "actual_sha256": "a6f9a8adc36aa9e6819c4db796684b69b463bc0995f3d6efba8993cfbf9dbdcb",
+          "generated_sha256": "3b4c3b350300061132a8922bf0c876ac17a1ce9fc0eaa0c1815e22bd36c0567f",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "CompactFeed257$2": {
+      "actual_count": 2,
+      "actual_sha256": "70e61873ef070d869710f910b47a2bff7d536df4d58131f1a393a1d62141e73c",
+      "complete": true,
+      "generated": "CompactFeed257$2",
+      "generated_sha256": "f7ac87419241ccf2672fb1fa32701f36f620b4004038325f00948b0311c5ecd4",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<init>(Le/e/a/FollowFeed$State;Landroid/content/Context;Landroid/widget/ImageButton;)V": {
+          "actual_sha256": "eed25102d12a2bd3eb00bdd540042009a910c280a236b05d378de5f6bafdd41c",
+          "generated_sha256": "3bdf33f7ef1ffbb391c6633e0f9a0d6f584dad69b09017bf7ca0dd267d938a89",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onClick(Landroid/view/View;)V": {
+          "actual_sha256": "ad5df584f1ef7e0c9da0690b39cf7fa4009920e0aa43faf42130fb671f16b776",
+          "generated_sha256": "b55148606e3ff9ab52013731ad9c85e1aa6822dab6acd3f265e0caa347716853",
+          "mode": "zero-moves",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "CompactFeed257$3": {
+      "actual_count": 3,
+      "actual_sha256": "75245b1c375d93616c50e2caa6c894ddf4fcbf0f97f4423d4a1c78401e9da372",
+      "complete": true,
+      "generated": "CompactFeed257$3",
+      "generated_sha256": "f0a6dce1ef66ffe159bfde594ca53f1ef017b1626454563998548093899d2daf",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<init>()V": {
+          "actual_sha256": "a6af2a16fb000daf07870eb30e9e5875851d9cea6a229c9d4823c44798ad15ea",
+          "generated_sha256": "a204109316ed27ed4ca2d26cfdebe3c255dacc05ca340acb3c0b08453a3f86a2",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onViewAttachedToWindow(Landroid/view/View;)V": {
+          "actual_sha256": "4cad1c171a8573ff257bf9aa5f7d47af9d63e85103b5727171b3f28838ef97b8",
+          "generated_sha256": "7c50dbc8e35bd3c3e77a6b6db8584b92912724cc625914085cae66626a221765",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onViewDetachedFromWindow(Landroid/view/View;)V": {
+          "actual_sha256": "9a81c20d3dc09606f7d27577ceeeb16847c8fed0daa9d57078c66b02b820672f",
+          "generated_sha256": "49dd387f10bd16994d08c7eccf636a92cf4a62abe669362be8b1fa45c1058953",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "CompactFeed257$Glyph": {
+      "actual_count": 7,
+      "actual_sha256": "ba019b7f3f3320b31eaf6520f818f62f2e841e71cb2ff1fe08fcab92cb6dddaf",
+      "complete": true,
+      "generated": "CompactFeed257$Glyph",
+      "generated_sha256": "c01e03f347a0d04113f92bf37937af9823bca178ff11f487e5059662b697bb37",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<init>(II)V": {
+          "actual_sha256": "0de15f0199d4d33c1ccda8d580e8b6578dfc69401e32850c4736fbd8704ecb3d",
+          "generated_sha256": "5964f32f499e1fd579a1d81ad5d99d97aa28ac9c6669c5b8870744366d3d4dd5",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "draw(Landroid/graphics/Canvas;)V": {
+          "actual_sha256": "b0a62dbc16d5cbffe2850644ddd5e9a9a33bc39b1921acb793f4ac146536b35a",
+          "generated_sha256": "73e59a0c3ea647627045d614d3039580d5d16a952a76b17f619e383c61be662e",
+          "mode": "glyph-loop",
+          "paths": [
+            5,
+            0
+          ]
+        },
+        "getIntrinsicHeight()I": {
+          "actual_sha256": "76b338ebaee6823b7e01b5b832ef8438cda05be3bbab976522ed6e3846320e50",
+          "generated_sha256": "9c81af15f8df6449ed088b0519fd6c2dc915cb0b09471ad6ac722b1246978a39",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "getIntrinsicWidth()I": {
+          "actual_sha256": "f633fcb69644f1a67c58f832c7e10155122fa5828088b9b7892b76a4782d0616",
+          "generated_sha256": "21d1c548eaba53a62b9e39df8ab8eff8014f30b50ff5b2ff4d7db54cbbd43a27",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "getOpacity()I": {
+          "actual_sha256": "e45bd4ca82cc95124cdb043691ebe318c9e0ca12ce0cf6c0b1e66f7ff9da9a5b",
+          "generated_sha256": "d1b29c20f8fa0c5c1dccff6700ad9af9d5e40d159fb68d7fee386ae468aac417",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "setAlpha(I)V": {
+          "actual_sha256": "c7d6e6978e3c9a9cf210d270be56c4c547ef1d8256df8d00878a76c6156365c4",
+          "generated_sha256": "4674e71b9841d41abf991e2e1af53a96b68749d9897988b537210ab071cac2f7",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "setColorFilter(Landroid/graphics/ColorFilter;)V": {
+          "actual_sha256": "b3468d1c4c58b5aa375efe66246a1e053b919940ad8e54f90fe90d862a7ae1b2",
+          "generated_sha256": "4158b972dafee115bb6a91672b01fb194bb784acc9d7382ec7266790d40c6df9",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "MyPageLayout298": {
+      "actual_count": 27,
+      "actual_sha256": "423c98613dcc7b72db8cc3963cfc645881e5f28bf2a2959f3b1aed1252914fb7",
+      "complete": false,
+      "generated": "MyPageLayout298",
+      "generated_sha256": "679fe2714d4940ff71c7b795579b0e8259a048a9585145939d155ce1fbf87452",
+      "member": "nicoid/material-slider.mpe",
+      "methods": {
+        "<init>()V": {
+          "actual_sha256": "2c751279835b35ea0dc7041716df2c6f40f54a3c516ef8bffa1d0bb09ae666e6",
+          "generated_sha256": "fa73431455576199de60b86e769a9a8e7659f5e11edd634a9c8489ecad4b1b36",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "avatarUrl(Ljava/lang/String;)Z": {
+          "actual_sha256": "fb4be055b53a73be1a8236cb8faba654c45598705faedb8276e925b61dfffe84",
+          "generated_sha256": "ef3d5cb36d91d4f5364c8e49bbbeb500cdbbc038a4d459cab627b7234c370863",
+          "mode": "effects",
+          "paths": [
+            13,
+            0
+          ]
+        },
+        "dp(Landroid/content/Context;I)I": {
+          "actual_sha256": "eb12f7fda2a7437e520cc99e06328f8012718f9c379d34f0a450501545b8861e",
+          "generated_sha256": "51f04950fedc44cb378a3dd100ee5f62639fcd6d3815ba60f029a4682fa5564d",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "sp(Landroid/content/Context;F)F": {
+          "actual_sha256": "d343f18a494d52908a067e7217c48b7e006d884e9ec41c7a031a84bca7af178b",
+          "generated_sha256": "b54d61ebcc3d336cb78013a97f6cd51e9185d0b17270e5abd150e2e5f6739ecb",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": {
+          "actual_sha256": "945152d06741bbf092de7ae091478ca7084da4f0713fbf1f581474224387a9a5",
+          "generated_sha256": "230307b1cca9eaf6de778e7c6a06a9857a78e5655dd9f10de1ee2bc5e16fc797",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "validId(Ljava/lang/String;)Z": {
+          "actual_sha256": "32749595d68b7f54d5cacd58fbb38992ee76cd2c44db4ce03efb35bf90a922db",
+          "generated_sha256": "56a6b8ab4c21f72e8dc78abbd67f098aee340d1959e19e650abd078a826f23ee",
+          "mode": "valid-id-loop",
+          "paths": [
+            9,
+            0
+          ]
+        }
+      }
+    },
+    "MyPageLayout298$Bio": {
+      "actual_count": 2,
+      "actual_sha256": "48bd8c5062b85ee8a5410993e7aa2d24c23ec14ac26c9ff42f80ba0ec3175fc1",
+      "complete": true,
+      "generated": "MyPageLayout298$Bio",
+      "generated_sha256": "68f5341e39e81254bc81c96e9365fc5157e14f98925f21711c4b7d1328b41d3e",
+      "member": "nicoid/material-slider.mpe",
+      "methods": {
+        "<init>(Landroid/widget/TextView;)V": {
+          "actual_sha256": "c418f8ee19e9765f4301f82cf803661c8d192e81501fa4973b166d2e47c678fa",
+          "generated_sha256": "31b901f9224f2bf80bf78326ee8bc238d3aea419a9d80926be291c4978850ff6",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onClick(Landroid/view/View;)V": {
+          "actual_sha256": "004e0eefc711c6a0b2f24eb3c203218b7aae1165738a1b0cc219fb2277064db1",
+          "generated_sha256": "d910bedd5c66906454cf1a53882a727c65e4a3aab0b942be6a872d249e586e5f",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "MyPageLayout298$Service": {
+      "actual_count": 2,
+      "actual_sha256": "3bdef401d6c8240cac236a9ea26823fd9bd164cef83deca8fde7c6e73174ad99",
+      "complete": true,
+      "generated": "MyPageLayout298$Service",
+      "generated_sha256": "19ed59e977d480de61305673741b13c76d7131afe0b146c2d2f13fe94f583e50",
+      "member": "nicoid/material-slider.mpe",
+      "methods": {
+        "<init>(Landroid/app/Activity;I)V": {
+          "actual_sha256": "bfcb69f21e408702b5dd1656ebd9dbab41ffe9b7987045f79c1f5ef266dd535b",
+          "generated_sha256": "491154d4532c1a114b19014cb55d1e562db5c601c1ddcc004db6caf5de1a5f07",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onClick(Landroid/view/View;)V": {
+          "actual_sha256": "86c826cd13f609056b6468d2960ef53a143e420270962674add7ebfa657ec4c9",
+          "generated_sha256": "d965d4f714f1aaf99623308a17bac4d86a3b4cace6a6b8ac376010595e9e274e",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "MyPageWebChrome300": {
+      "actual_count": 26,
+      "actual_sha256": "0c88a1147224022e0566989bb4a81dd5eff06c72e9d9484602af084ebfdb1eed",
+      "complete": false,
+      "generated": "MyPageWebChrome300",
+      "generated_sha256": "27d5001bd24581924d1d4cfa5b9f355e18cf8d8061b8c33b527559e4dcf164df",
+      "member": "nicoid/material-slider.mpe",
+      "methods": {
+        "<init>(Landroid/content/Context;II)V": {
+          "actual_sha256": "e3f08f1fb07cfce95275f302e730a471b41dc910423c89a03037bcd4c92910c8",
+          "generated_sha256": "a0ccf2d384c270db888dab50bbb74131ab16801650075453416f34dca7a1b346",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "circle(I)Landroid/graphics/drawable/GradientDrawable;": {
+          "actual_sha256": "d877fe9294755065d91f2b36099892c25e859a86ec24489fd224a37d83622333",
+          "generated_sha256": "b3f7533c4d531edcd3de837ccba74f3689fce17db3ee70d3e111e8a04ad3f402",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "dp(Landroid/content/Context;I)I": {
+          "actual_sha256": "1f77746591fcfe1e78d2cf4e9c9e1a88fdb60e0779970633953d6c445d1372a1",
+          "generated_sha256": "eeb85b0e3e71ee4534cadef738482c12f3c41e1233d3e6735cb0887ac7bea360",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "getOpacity()I": {
+          "actual_sha256": "5a7e6a65c4310cfb8a054c128d66d580bbaeec38b0b870b15c9d3ef0d1e91c20",
+          "generated_sha256": "a8f5cb60dcf0f9d7596ddc6eb9d2810baa0f95b5637c970adb0b36dca9bc45f5",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "readable(IID)I": {
+          "actual_sha256": "20f51ce096055ee56ad3212c1282bf76fd36798497c400b575d3719c7e78409d",
+          "generated_sha256": "eb94cbdf8497dc3a3245e327bbad214260d3087a2984cfe7ad2ae6dff9de5462",
+          "mode": "effects",
+          "paths": [
+            3,
+            0
+          ]
+        },
+        "setAlpha(I)V": {
+          "actual_sha256": "29ae2ef4bcc280bbf67a449c02a19d1ecf935a550886efb327d198f23a07a8a0",
+          "generated_sha256": "62ef4b0a29a67d37257e553c3085db282c5d70980be568df7f97cbf0ede41fa9",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "setColorFilter(Landroid/graphics/ColorFilter;)V": {
+          "actual_sha256": "37f7ef3829b29ccd970d174fba763d7c2d7ee25ee44b3060a5f78ce6ce241a85",
+          "generated_sha256": "b3b835191572a964e027cf6bafe7a6112b33ecafaa1747d4942fb9de220abd98",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "surface(Landroid/content/Context;)I": {
+          "actual_sha256": "336a8fc62cdbd50a6c377e9383cecbd3c834111645bb85b6c76b3aa6415b5af1",
+          "generated_sha256": "0392839421313afe7e7fe7b2a109ae743b9d43db34a76935ce5e6bc738c73d0f",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "PlaylistChromeD3": {
+      "actual_count": 16,
+      "actual_sha256": "96ce9ecbc2ba77f5049312bb51e8f2da41f203c45b96b5778d7284e46e42f242",
+      "complete": false,
+      "generated": "PlaylistChromeD3",
+      "generated_sha256": "688fdff8f776e8ecb1a112c0f82c98aa168d3270f378986b800df27f1895f795",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<init>()V": {
+          "actual_sha256": "60506a8d8ae4c435f516ead81887de9743be4147f7e04c090a7aac6745bc1484",
+          "generated_sha256": "9df7451ac2397c68f971f600d0cde7e529833d4647f9697ec4bcee579947b5e4",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "basic(Landroid/content/Context;III)Landroid/graphics/drawable/Drawable;": {
+          "actual_sha256": "237b62a84d9efee2904aff5dc8c3e8d32d5ba228ffa8cbde5ea0aa7b4fd84fe5",
+          "generated_sha256": "835e3be269cd83675223b6507ff7969cf0fb8a1d5cdbb049c3e3eafea5045a00",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "common(Landroid/widget/Button;I)V": {
+          "actual_sha256": "70052de70669622ab07272ce8f291509e790d7cf5e5ad9c759455f712235a6bc",
+          "generated_sha256": "1a672168796cac8329e4d967f7889034922fbbabe166898b27e6c4d000d52c2b",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "d(Landroid/content/Context;I)I": {
+          "actual_sha256": "9682cddbfd6c44c109dd7716db275a0f12b422e7b86e117f1b3ab1c138f7b731",
+          "generated_sha256": "570d0ec99e0735932892ccb32e4ad0fd9034543711d019ed87bb20e41b040486",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "fill(Landroid/content/Context;III)Landroid/graphics/drawable/Drawable;": {
+          "actual_sha256": "c7b726bad16fd4e4abc1bc2161c00687ad3ad939765770851ac9f76d51737278",
+          "generated_sha256": "ad74f7999f72e243eed0f587572204acd2007b10226dd771dc613868cb32a19c",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "lambda$0(Le/e/a/LocalPlaylists$Page;Landroid/view/View;)V": {
+          "actual_sha256": "ee55856dfd44d1d1790b4f1cafc092fd31390cf1c6a2edd9dcd32b60a50f3899",
+          "generated_sha256": "313c0cc398320ad2d5620bba611e5b323547441148bdec5c7515eb7ea825721d",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "lambda$1(Le/e/a/LocalPlaylists$Page;Landroid/view/View;)V": {
+          "actual_sha256": "69686c2aab8001b3731c38181a63416b22adce390f4f70d4e01d3b02c88dc231",
+          "generated_sha256": "0c386bd749b4b379c0be3311f5802af42c19eb7c20f8b47f30165b6c929f0b21",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "lambda$2(Le/e/a/LocalPlaylists$Page;Landroid/view/View;)V": {
+          "actual_sha256": "c48ebe85dbb3ec8a23cf54c7cead07c2d57fe5e9d6a68ad51281f7f1f8fb65d9",
+          "generated_sha256": "93d1deac318a822b7a8dbef1a3dd565afb9018949939dbe15f459743f2ef343e",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": {
+          "actual_sha256": "ca9d1d46faac7e45159285d9d03b54cd6506f4162070a7264497e8ab4a466c0b",
+          "generated_sha256": "8c6d68c046704e1653873535c4656e1f14425c6d1e4c0716ed2a4cb05223a7a7",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "PlaylistChromeD3$0": {
+      "actual_count": 2,
+      "actual_sha256": "3a17d89edf7fc0733d40c9aa603150ef7db0487ab8fe10cf0680c3a90664ed19",
+      "complete": true,
+      "generated": "PlaylistChromeD3$5",
+      "generated_sha256": "f941b5b2ddfce7009def51eecfbddf533124f16f9ebee254523cb7c457c4cbcf",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<init>(Le/e/a/LocalPlaylists$Page;)V": {
+          "actual_sha256": "8efa18f5629dc8742b1c538f514ff08df08027d05dfdfe846b43362fe116f995",
+          "generated_sha256": "8efa18f5629dc8742b1c538f514ff08df08027d05dfdfe846b43362fe116f995",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onClick(Landroid/view/View;)V": {
+          "actual_sha256": "59fc8bf3fb244248a1aa271c7e141affbadb215a850eb431223d1bcbc16db0c2",
+          "generated_sha256": "59fc8bf3fb244248a1aa271c7e141affbadb215a850eb431223d1bcbc16db0c2",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "PlaylistChromeD3$1": {
+      "actual_count": 2,
+      "actual_sha256": "566f37784d6fcaaa967b0bf1a39f6716b9c6fdb26847fe6be98cf2630b9ec0aa",
+      "complete": true,
+      "generated": "PlaylistChromeD3$4",
+      "generated_sha256": "45e9875aae734a7892f0532b605948bfcfde73cfb97dd1bfd9bb215e2c518ab0",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<init>(Le/e/a/LocalPlaylists$Page;)V": {
+          "actual_sha256": "756cb628bd7e04aa12eccfdda16440f95b1d40d12289e3b32f8f1c339f1e1a9a",
+          "generated_sha256": "756cb628bd7e04aa12eccfdda16440f95b1d40d12289e3b32f8f1c339f1e1a9a",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onClick(Landroid/view/View;)V": {
+          "actual_sha256": "7f1dd2538c39f5fd58e93d94346ba97c67c2f960a70029c92dcd524eed61d593",
+          "generated_sha256": "7f1dd2538c39f5fd58e93d94346ba97c67c2f960a70029c92dcd524eed61d593",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "PlaylistChromeD3$2": {
+      "actual_count": 2,
+      "actual_sha256": "59d4882434d57a7020a3614313c87416d3af72daf348b5a75d5d7a6ee1826b5e",
+      "complete": true,
+      "generated": "PlaylistChromeD3$3",
+      "generated_sha256": "6fa711fe198f89254ff4d2912fdcb414d06fab059a4603c0dda64036250a0dfc",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<init>(Le/e/a/LocalPlaylists$Page;)V": {
+          "actual_sha256": "8cdac89fb535571274a2db84c03f28d0d440bf228b28159e7b15cd4ac75aaf8e",
+          "generated_sha256": "8cdac89fb535571274a2db84c03f28d0d440bf228b28159e7b15cd4ac75aaf8e",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onClick(Landroid/view/View;)V": {
+          "actual_sha256": "0415fbaf598dc3f5ee6dac38fe19b062ed2e043dac31714a259279328b93ae0d",
+          "generated_sha256": "0415fbaf598dc3f5ee6dac38fe19b062ed2e043dac31714a259279328b93ae0d",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "PlaylistChromeD3$Bar": {
+      "actual_count": 5,
+      "actual_sha256": "1fb204c77ac08e53daa6917977bce55908ea91b98601505a478cbc39178c9775",
+      "complete": false,
+      "generated": "PlaylistChromeD3$Bar",
+      "generated_sha256": "603f9cd69275ff7fae2fdd12663a808d5dc649d092b18d188dde06f61d2521a2",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<init>(Landroid/content/Context;Z)V": {
+          "actual_sha256": "29898eddda93b2749b5922dcac9ac192eb0c0b51c26816dd0da3c6acbc878abe",
+          "generated_sha256": "9a8c7e38f36af16b30e0811208f7925912a3f50b4c64f9693c314603726724a1",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "cap(II)I": {
+          "actual_sha256": "048e8f4654c0cce094971a1f60696bc8c989fdd6ec26a86d76cc43f0d9578d1f",
+          "generated_sha256": "b8fe5aa876226ea1048a60f61142cb032b62b9e6067ec2fde7ced28eb26a95b7",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onLayout(ZIIII)V": {
+          "actual_sha256": "3c63575f9cd33e20bf155eaf2e813e8957f3f4252364939136bef19a55e51af8",
+          "generated_sha256": "6ef1f8cdb8d3940924a744be0548ff22dde13381877be6fab76a1a2d6589d57c",
+          "mode": "layout-zero-move",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "put(Landroid/view/View;)V": {
+          "actual_sha256": "c81023fdf4916a979d794d05acaafc45d7ff2e4ea1bbcad535c482c64a1759ac",
+          "generated_sha256": "c1ee543833b2b082fb19aeece60cbe1bf35df9dc2e431501769cec6529b84c50",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "PlaylistChromeD3$Center": {
+      "actual_count": 6,
+      "actual_sha256": "a3dfe8ad9350aec64dd76eb47ac1f88a1b79db27003097afda9eb13fc6688d22",
+      "complete": true,
+      "generated": "PlaylistChromeD3$Center",
+      "generated_sha256": "3828402959b295e9fe496ab458e55df567add0df6d5d0e8ad00ae545701deb4e",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<init>(Landroid/graphics/drawable/Drawable;I)V": {
+          "actual_sha256": "4743d0feb7376a4db59b5958e9dcf9dc50884503bf15adce84d8f8fbd325e073",
+          "generated_sha256": "866b62346e1d34e1d1a426bb73e1d864f58c75b1e7bb97f58cf6d1ed8a24f145",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "draw(Landroid/graphics/Canvas;)V": {
+          "actual_sha256": "cbb698ee16726e1004bdf2a816e8d0460cb45d13892564ac94df7e32c3e7d894",
+          "generated_sha256": "a7fb09fd912f4f3319a3c334db7057ed21c38cbbf84798286591f2e646f5f5a7",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "getOpacity()I": {
+          "actual_sha256": "404b0c6afca9f1d74c90117115acb98fa9f4672e5a28d9922f173f04aaeff636",
+          "generated_sha256": "f93e18feef44ea8e7ded12928dc4acc45c7b4c56aac54561d0b2ebf2ee171de5",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onBoundsChange(Landroid/graphics/Rect;)V": {
+          "actual_sha256": "8e535bd78b02e36c972e6e7d82801c5039af45e108d7de22b8f6ab0bbfd69fa3",
+          "generated_sha256": "c11b4a8415177b16795e461f82d681c0f8f3fe836d4ac0b72faa05e7a03a1fee",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "setAlpha(I)V": {
+          "actual_sha256": "3726f3704c20d954fa124804ea75fbe5494d552f54ba1cd2ca2a478be099e8ab",
+          "generated_sha256": "5885673a6d063b0f2a323dc4e3a8717961f3756ff7e0ef3bc2ec9dc790277ca7",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "setColorFilter(Landroid/graphics/ColorFilter;)V": {
+          "actual_sha256": "778627d77550854328bc81c23f13f7f1ebc40420eabb3ad3bf504f53d1046b54",
+          "generated_sha256": "72f418976dc3d973b79d86bc01c8a2448c2f645d8badcba12035dad1c2b4303f",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "PlaylistChromeD3$ModeGlyph": {
+      "actual_count": 7,
+      "actual_sha256": "6f54f8ce6de5dfca87dd12164db3e740d4f56c62045890ea52da942f0be6aa08",
+      "complete": true,
+      "generated": "PlaylistChromeD3$ModeGlyph",
+      "generated_sha256": "9d27ea266b6922c36ff7ee6cc71be912eae2283b9e3bd52065c4080700bb37d3",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<init>(Landroid/content/Context;III)V": {
+          "actual_sha256": "76eafc06218ac243ab75ed0f962514d871febddc1717bc5d33e4685a530d0938",
+          "generated_sha256": "f30cd85867a5389ede0ddd8fb094e9bdcb5db401e1ed4a7566e9928d2b06999c",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "draw(Landroid/graphics/Canvas;)V": {
+          "actual_sha256": "fe33e667bb4744a5a647af430948622aa0b80d91ef56931ed42bb19f2f4434f6",
+          "generated_sha256": "d399ae0d4e9227117728c32fb487ad6b7bdad7aa3023650d2df0bfbeb099470e",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "getIntrinsicHeight()I": {
+          "actual_sha256": "764c2d6d902542c34a9740709196ca250deb6966ec96d111631b40702edd642c",
+          "generated_sha256": "2373504928e6d35f16297da9b3feab98ea857da817dc3ce75e342074072e2fc8",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "getIntrinsicWidth()I": {
+          "actual_sha256": "385b564fe538417a4e40fde9889800df116b5cd9061f22c01735b5e1feb27a3b",
+          "generated_sha256": "6597f0fde4f9cb4247ee5987ccb9bca5368d25bd65bac2c68612154e0a514f9d",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "getOpacity()I": {
+          "actual_sha256": "9f695a3bd1505ce2eb8e155f9b3286ff62f41da602b257cb0302349a53939507",
+          "generated_sha256": "e8409f2e274349a7cb5f755f0a722f9c1845c79d5e11c2e45022539c5178cc93",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "setAlpha(I)V": {
+          "actual_sha256": "d152546675983e820a2c4d268dc64ed612cab11c3c93ad06490304dc30c17d42",
+          "generated_sha256": "2345a1c016c80594c7a60b4472b43a85acdfe8f2feb459b5fe644775fb2a763f",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "setColorFilter(Landroid/graphics/ColorFilter;)V": {
+          "actual_sha256": "e36cbccc7e2eb93fed8d9ea6da67e35f75420a111786d6bef76b0fec6797ba02",
+          "generated_sha256": "79c5c6c30cc1ccd021728864e4cedadb05a0fea8a0bf50f4f51274ab818ac9c3",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "PlaylistChromeD3$Shelf": {
+      "actual_count": 4,
+      "actual_sha256": "cad4ddd5a353759b7ca647f841c18d40152e4c3cabc6aa154117c2fc451c05ca",
+      "complete": true,
+      "generated": "PlaylistChromeD3$Shelf",
+      "generated_sha256": "930dfff3f43b73cd9865d7725af361ce247cd0f3eab4563e92f58bc30987800c",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<init>(Landroid/content/Context;)V": {
+          "actual_sha256": "51cb8e738856ea1c1a54ebea7423b31832416ae43933ae9af35e5b50155be7e2",
+          "generated_sha256": "4b54336651eb0d795ff60f4ca67cdae5bc38ac1325f38c4cfa49debc8a1d07b2",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "budget(I)I": {
+          "actual_sha256": "578f1b0aae43d756ccdb8963cfbba98f4b48faea5dcee468f0fc7c97752d0000",
+          "generated_sha256": "e89158c3b90aa1a22305fff5551d2662b613a592aa58ca9a793abcc64128de15",
+          "mode": "wide-2addr",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onInterceptTouchEvent(Landroid/view/MotionEvent;)Z": {
+          "actual_sha256": "58ac775dffd574ba699889752c932e26dc397bf10061d046cc422a94c94887d8",
+          "generated_sha256": "aac5832fccf9d29db755bc882e268f06c8e09fe49e1e99581036418449119c35",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onMeasure(II)V": {
+          "actual_sha256": "40a72e2a92b5ad5f9d3240033cfa7330b09a2f2fb993f66a9821d6ed2b465c15",
+          "generated_sha256": "97ec2a1802824849ea9eb4de4a48de78ab024507a6de8e1a34deddec8e0c66b5",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Review181": {
+      "actual_count": 34,
+      "actual_sha256": "cfc7a74dd8127206bd794e4d0e743be05b37790f89fba1c4345b523606ac1719",
+      "complete": false,
+      "generated": "Review181",
+      "generated_sha256": "ab6d538159646e42293a70ff240b0081887dfab326f8f36f58a633f724bce442",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<clinit>()V": {
+          "actual_sha256": "3c33ba101cac4170d4b366ae140b88f9c848bd3d5e6016d87819d4fafb6697bb",
+          "generated_sha256": "3c33ba101cac4170d4b366ae140b88f9c848bd3d5e6016d87819d4fafb6697bb",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "<init>()V": {
+          "actual_sha256": "95884d789f1258cc585b47cc53ba3bc46a597588b1622d37ec328bc452c35d0c",
+          "generated_sha256": "95884d789f1258cc585b47cc53ba3bc46a597588b1622d37ec328bc452c35d0c",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "access$0(Landroid/content/Context;I)Ljava/lang/String;": {
+          "actual_sha256": "26dbb9c43410750326a1d881391577ce135441fe794950b6778c0a9932f182bc",
+          "generated_sha256": "26dbb9c43410750326a1d881391577ce135441fe794950b6778c0a9932f182bc",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;": {
+          "actual_sha256": "d915f3196a8327a8e4c20ab792fa04b1637ffe0f4240782b6a791279d4a9fba1",
+          "generated_sha256": "d915f3196a8327a8e4c20ab792fa04b1637ffe0f4240782b6a791279d4a9fba1",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "lambda$0(Landroid/preference/PreferenceActivity;Landroid/preference/Preference;Landroid/preference/Preference;)Z": {
+          "actual_sha256": "4c1697e6af4597faa5813e5b56a1dcf403afa95fd1bab13d8a8466fd21d3832c",
+          "generated_sha256": "4c1697e6af4597faa5813e5b56a1dcf403afa95fd1bab13d8a8466fd21d3832c",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "lambda$1(Landroid/preference/PreferenceActivity;II)V": {
+          "actual_sha256": "5b3a68f392ce3a5071cd56b4f2124298fa38e685151a2036f6547c4a6b7b9710",
+          "generated_sha256": "5b3a68f392ce3a5071cd56b4f2124298fa38e685151a2036f6547c4a6b7b9710",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "lambda$2(Landroid/preference/PreferenceActivity;Landroid/preference/Preference;Landroid/widget/SeekBar;Landroid/content/DialogInterface;I)V": {
+          "actual_sha256": "b2519421bdd7d44ecd174bf725341f74158bfa8440d747379b98b06ea349392c",
+          "generated_sha256": "b2519421bdd7d44ecd174bf725341f74158bfa8440d747379b98b06ea349392c",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "lambda$3(Landroid/widget/SeekBar;Landroid/view/View;)V": {
+          "actual_sha256": "4cd85dcfe0ec6eea3390726379fc34f246ec02b9dd94d3f22adc71f00864d736",
+          "generated_sha256": "4cd85dcfe0ec6eea3390726379fc34f246ec02b9dd94d3f22adc71f00864d736",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "lambda$5(Landroid/app/Activity;Landroid/view/View;)V": {
+          "actual_sha256": "f17b2ab6818dab3e9e955ef6cd8f010e5c3ba6f80ceb17b2684a11d0011981c4",
+          "generated_sha256": "f17b2ab6818dab3e9e955ef6cd8f010e5c3ba6f80ceb17b2684a11d0011981c4",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "lambda$7(Landroid/app/Activity;Landroid/widget/EditText;Landroid/content/DialogInterface;I)V": {
+          "actual_sha256": "64d5683e9c86a1dba59b71b3bebc4e948584a154fd23a7b9950d1895d28245a1",
+          "generated_sha256": "c6f3377f425283f325f7d504d77da95d16acd329c81739fbad48e372b86d5af8",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "latest()Lorg/json/JSONObject;": {
+          "actual_sha256": "3bdc5914299f3066d0003e221b57c88e5187e9a026a2f08e2deaa38a674be452",
+          "generated_sha256": "3bdc5914299f3066d0003e221b57c88e5187e9a026a2f08e2deaa38a674be452",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "named(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;": {
+          "actual_sha256": "7665b8b087b59050ff78d4243efbe19de860e954401406f98546ee020787965d",
+          "generated_sha256": "7665b8b087b59050ff78d4243efbe19de860e954401406f98546ee020787965d",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "parent(Landroid/preference/PreferenceGroup;Landroid/preference/Preference;)Landroid/preference/PreferenceGroup;": {
+          "actual_sha256": "c680baccf2b6dd08cbf2bac8fe70d1e9502b9af685911cc7e88233418f6a45c9",
+          "generated_sha256": "c680baccf2b6dd08cbf2bac8fe70d1e9502b9af685911cc7e88233418f6a45c9",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "seekLabel(Landroid/content/Context;I)Ljava/lang/String;": {
+          "actual_sha256": "1153d1261292f5d5f0349886cf21362f30bc783d71af4f3d25556f62c4195e96",
+          "generated_sha256": "7cfce022eca2bc077b8fc2fe370dd2a893028f933a0206bed6a6d47dadd10351",
+          "mode": "effects",
+          "paths": [
+            2,
+            0
+          ]
+        },
+        "seekSeconds(Landroid/content/Context;)I": {
+          "actual_sha256": "0c995e07d9eb39bc2da4ec9720564cd508d119379c9d67c8fc028ffee475e7f9",
+          "generated_sha256": "0c995e07d9eb39bc2da4ec9720564cd508d119379c9d67c8fc028ffee475e7f9",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "shortControls(Landroid/app/Activity;IF)V": {
+          "actual_sha256": "3339e23af23484f6fb19e27a16f52a5934d7f8123242e55a5b1870f2d4544a74",
+          "generated_sha256": "3339e23af23484f6fb19e27a16f52a5934d7f8123242e55a5b1870f2d4544a74",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "shortTap(Landroid/app/Activity;Landroid/view/MotionEvent;)V": {
+          "actual_sha256": "c8d879b0aabb7429e85b4e515863d62ecf133a067611a19d3d311b044a5ec8ec",
+          "generated_sha256": "73c9400be1b3f63f153a9b607a4e9c082a8e96fe229513125d6af3959ceb5741",
+          "mode": "effects",
+          "paths": [
+            10,
+            27
+          ]
+        },
+        "tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": {
+          "actual_sha256": "c8019f2e63d4c1153c628d589b58dca706c162c01c313ba575e7a130240fd1c2",
+          "generated_sha256": "c8019f2e63d4c1153c628d589b58dca706c162c01c313ba575e7a130240fd1c2",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Review181$4": {
+      "actual_count": 2,
+      "actual_sha256": "0a6469f09b4a4e0eb815dc2d293c6dd3eb7e5d41b5407ca970974fc7fa50e0b0",
+      "complete": true,
+      "generated": "Review181$4",
+      "generated_sha256": "b78171cc2c81145b983fac78b7e8d869600254cba5da0e56b3b0c6085b819c74",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<init>(Landroid/os/Bundle;Landroid/widget/ImageButton;Landroid/app/Activity;Landroid/widget/Button;)V": {
+          "actual_sha256": "18dfa743499456325ecbb191a85b328a330b3246ffbaea3409410ba0bbf9000a",
+          "generated_sha256": "18dfa743499456325ecbb191a85b328a330b3246ffbaea3409410ba0bbf9000a",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "onPreDraw()Z": {
+          "actual_sha256": "7570e53915a38af499fd4a8ac280ec2c6da266b2a03dae722bf07448470c106e",
+          "generated_sha256": "eb2a4db391fc27a9ede49ea2177fcd7010dbb0ead51e426581045bd859929007",
+          "mode": "effects",
+          "paths": [
+            33,
+            0
+          ]
+        }
+      }
+    },
+    "Review181$Heart": {
+      "actual_count": 5,
+      "actual_sha256": "da0ed9305b09408419130fa244daf551bfbe328dc96ce85326431d892300984f",
+      "complete": true,
+      "generated": "Review181$Heart",
+      "generated_sha256": "c357c0203e2040d7f417a47856a8278535ed101da3afbb0eb7cbf21e58a7213d",
+      "member": "nicoid/helpers.mpe",
+      "methods": {
+        "<init>(IZ)V": {
+          "actual_sha256": "ab730c0267e571b2c114f06ad3fcb59c7416a5c6736102623da5d211e8692fc9",
+          "generated_sha256": "9c4a8a4ef4e6b84aa5e60a3234bdf0a451efdd4f6805b4fc468ac52f9ec562e1",
+          "mode": "effects",
+          "paths": [
+            2,
+            0
+          ]
+        },
+        "draw(Landroid/graphics/Canvas;)V": {
+          "actual_sha256": "1b438f9d97f8fdb8b06e93b292bcb6d4e62a7625c574b0aff17668781b87a5f2",
+          "generated_sha256": "beaf1c7e3441e7f8fc5dc4bce70948526be8dff122696e21e1c77347ee58fa37",
+          "mode": "effects",
+          "paths": [
+            1,
+            0
+          ]
+        },
+        "getOpacity()I": {
+          "actual_sha256": "d969e8312218dbe34f77ce7f0f08bb058f6bed7ef2cc84e87d02b12231c345ff",
+          "generated_sha256": "8e010e523a6a39e7dd723bdd2fbbcbd9952b6054aa424165c8e18fc0d143681b",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "setAlpha(I)V": {
+          "actual_sha256": "93a451cdc102c6a313e4162d40482278ef9246af75668eaf8562efa07a446420",
+          "generated_sha256": "180c048dac3a9faccfab28aa7b7bb68a500ec0487d813dc8f8757c1574d725c6",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        },
+        "setColorFilter(Landroid/graphics/ColorFilter;)V": {
+          "actual_sha256": "7d4dff43aef19f58c41215a2119145911b68faa63306ddd25a68992decee2838",
+          "generated_sha256": "8cd3241c7575fa0406fb6f0825cab26be35604239ed43cc02a168c09828ab759",
+          "mode": "exact",
+          "paths": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "prior_review": {
+    "caught_paths": 27,
+    "complete": 14,
+    "methods": 102,
+    "new_method_proofs": 91,
+    "ordered_paths": 92,
+    "partial": 6,
+    "previous_review_outer_overlap": 11
+  },
+  "schema": 1,
+  "sources": [
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/CompactFeed257.java",
+      "sha256": "bc10a871c5ceb5308d08082f80bd9943b0ffb3776807bb69f4cce13c3d45874e"
+    },
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/MyPageLayout298.java",
+      "sha256": "e6d2bcb65ca1ef378f36f933cdbf1b3ea4471aebf0bd7451a7c0b239ec7b388a"
+    },
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/MyPageWebChrome300.java",
+      "sha256": "c446470795553c50cf33b429ba2b72c66aba984ffdae259b3879ea6dde7aefa5"
+    },
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/PlaylistChromeD3.java",
+      "sha256": "2e7b93744a1330b8c49a3ce96b037a987b3a0ff979db92efb8d31307f718f51b"
+    },
+    {
+      "path": "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/Review181.java",
+      "sha256": "dcd9d758d8ad44a6c50d85609e0cebccd728a62daf2b96e396b97a58b78df648"
+    }
+  ],
+  "trace": {
+    "parser_sha256": "4bbe398a598abb255fe15aa78e4d28c16b7665cf3c3ba377f53ca27a3368f50f",
+    "sources": {
+      "CompactFeed257.java": {
+        "bodies": [
+          {
+            "arity": 2,
+            "body": [
+              14,
+              43,
+              14,
+              110
+            ],
+            "name": "dp"
+          },
+          {
+            "arity": 1,
+            "body": [
+              15,
+              46,
+              15,
+              125
+            ],
+            "name": "compact"
+          },
+          {
+            "arity": 4,
+            "body": [
+              16,
+              73,
+              22,
+              5
+            ],
+            "name": "label"
+          },
+          {
+            "arity": 1,
+            "body": [
+              24,
+              53,
+              27,
+              5
+            ],
+            "name": "iconButton"
+          },
+          {
+            "arity": 3,
+            "body": [
+              34,
+              104,
+              60,
+              5
+            ],
+            "name": "toolbar"
+          },
+          {
+            "arity": 1,
+            "body": [
+              41,
+              97,
+              41,
+              128
+            ],
+            "name": "onClick"
+          },
+          {
+            "arity": 1,
+            "body": [
+              44,
+              97,
+              54,
+              9
+            ],
+            "name": "onClick"
+          },
+          {
+            "arity": 1,
+            "body": [
+              56,
+              55,
+              56,
+              85
+            ],
+            "name": "onViewAttachedToWindow"
+          },
+          {
+            "arity": 2,
+            "body": [
+              63,
+              34,
+              63,
+              157
+            ],
+            "name": "<init>"
+          },
+          {
+            "arity": 1,
+            "body": [
+              64,
+              35,
+              71,
+              9
+            ],
+            "name": "draw"
+          },
+          {
+            "arity": 0,
+            "body": [
+              72,
+              39,
+              72,
+              50
+            ],
+            "name": "getIntrinsicWidth"
+          },
+          {
+            "arity": 0,
+            "body": [
+              72,
+              82,
+              72,
+              93
+            ],
+            "name": "getIntrinsicHeight"
+          },
+          {
+            "arity": 0,
+            "body": [
+              72,
+              117,
+              72,
+              149
+            ],
+            "name": "getOpacity"
+          },
+          {
+            "arity": 1,
+            "body": [
+              73,
+              36,
+              73,
+              68
+            ],
+            "name": "setAlpha"
+          },
+          {
+            "arity": 1,
+            "body": [
+              73,
+              110,
+              73,
+              148
+            ],
+            "name": "setColorFilter"
+          }
+        ],
+        "lambdas": [],
+        "path": "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/CompactFeed257.java",
+        "references": [],
+        "sha256": "bc10a871c5ceb5308d08082f80bd9943b0ffb3776807bb69f4cce13c3d45874e"
+      },
+      "MyPageLayout298.java": {
+        "bodies": [
+          {
+            "arity": 2,
+            "body": [
+              15,
+              43,
+              15,
+              67
+            ],
+            "name": "dp"
+          },
+          {
+            "arity": 2,
+            "body": [
+              16,
+              47,
+              16,
+              123
+            ],
+            "name": "sp"
+          },
+          {
+            "arity": 4,
+            "body": [
+              17,
+              70,
+              17,
+              101
+            ],
+            "name": "tr"
+          },
+          {
+            "arity": 1,
+            "body": [
+              18,
+              49,
+              23,
+              5
+            ],
+            "name": "avatarUrl"
+          },
+          {
+            "arity": 1,
+            "body": [
+              24,
+              46,
+              28,
+              5
+            ],
+            "name": "validId"
+          },
+          {
+            "arity": 1,
+            "body": [
+              37,
+              27,
+              37,
+              43
+            ],
+            "name": "<init>"
+          },
+          {
+            "arity": 1,
+            "body": [
+              38,
+              36,
+              38,
+              115
+            ],
+            "name": "onClick"
+          },
+          {
+            "arity": 2,
+            "body": [
+              42,
+              38,
+              42,
+              65
+            ],
+            "name": "<init>"
+          },
+          {
+            "arity": 1,
+            "body": [
+              43,
+              36,
+              43,
+              131
+            ],
+            "name": "onClick"
+          }
+        ],
+        "lambdas": [],
+        "path": "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/MyPageLayout298.java",
+        "references": [],
+        "sha256": "e6d2bcb65ca1ef378f36f933cdbf1b3ea4471aebf0bd7451a7c0b239ec7b388a"
+      },
+      "MyPageWebChrome300.java": {
+        "bodies": [
+          {
+            "arity": 3,
+            "body": [
+              8,
+              61,
+              8,
+              203
+            ],
+            "name": "<init>"
+          },
+          {
+            "arity": 1,
+            "body": [
+              9,
+              54,
+              9,
+              138
+            ],
+            "name": "circle"
+          },
+          {
+            "arity": 2,
+            "body": [
+              10,
+              43,
+              10,
+              110
+            ],
+            "name": "dp"
+          },
+          {
+            "arity": 3,
+            "body": [
+              17,
+              58,
+              20,
+              5
+            ],
+            "name": "readable"
+          },
+          {
+            "arity": 1,
+            "body": [
+              21,
+              34,
+              25,
+              5
+            ],
+            "name": "surface"
+          },
+          {
+            "arity": 0,
+            "body": [
+              41,
+              28,
+              41,
+              60
+            ],
+            "name": "getOpacity"
+          },
+          {
+            "arity": 1,
+            "body": [
+              42,
+              36,
+              42,
+              76
+            ],
+            "name": "setAlpha"
+          },
+          {
+            "arity": 1,
+            "body": [
+              43,
+              51,
+              43,
+              98
+            ],
+            "name": "setColorFilter"
+          }
+        ],
+        "lambdas": [],
+        "path": "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/MyPageWebChrome300.java",
+        "references": [],
+        "sha256": "c446470795553c50cf33b429ba2b72c66aba984ffdae259b3879ea6dde7aefa5"
+      },
+      "PlaylistChromeD3.java": {
+        "bodies": [
+          {
+            "arity": 2,
+            "body": [
+              12,
+              34,
+              12,
+              58
+            ],
+            "name": "d"
+          },
+          {
+            "arity": 4,
+            "body": [
+              13,
+              62,
+              13,
+              100
+            ],
+            "name": "tr"
+          },
+          {
+            "arity": 4,
+            "body": [
+              14,
+              65,
+              14,
+              119
+            ],
+            "name": "basic"
+          },
+          {
+            "arity": 4,
+            "body": [
+              15,
+              65,
+              19,
+              5
+            ],
+            "name": "fill"
+          },
+          {
+            "arity": 2,
+            "body": [
+              20,
+              42,
+              25,
+              5
+            ],
+            "name": "common"
+          },
+          {
+            "arity": 2,
+            "body": [
+              31,
+              33,
+              31,
+              52
+            ],
+            "name": "<init>"
+          },
+          {
+            "arity": 1,
+            "body": [
+              32,
+              35,
+              32,
+              46
+            ],
+            "name": "draw"
+          },
+          {
+            "arity": 1,
+            "body": [
+              33,
+              46,
+              33,
+              112
+            ],
+            "name": "onBoundsChange"
+          },
+          {
+            "arity": 0,
+            "body": [
+              34,
+              32,
+              34,
+              64
+            ],
+            "name": "getOpacity"
+          },
+          {
+            "arity": 1,
+            "body": [
+              35,
+              36,
+              35,
+              51
+            ],
+            "name": "setAlpha"
+          },
+          {
+            "arity": 1,
+            "body": [
+              36,
+              50,
+              36,
+              71
+            ],
+            "name": "setColorFilter"
+          },
+          {
+            "arity": 1,
+            "body": [
+              39,
+              25,
+              39,
+              79
+            ],
+            "name": "<init>"
+          },
+          {
+            "arity": 1,
+            "body": [
+              40,
+              33,
+              40,
+              72
+            ],
+            "name": "budget"
+          },
+          {
+            "arity": 1,
+            "body": [
+              41,
+              60,
+              41,
+              150
+            ],
+            "name": "onInterceptTouchEvent"
+          },
+          {
+            "arity": 2,
+            "body": [
+              42,
+              46,
+              42,
+              179
+            ],
+            "name": "onMeasure"
+          },
+          {
+            "arity": 4,
+            "body": [
+              46,
+              57,
+              57,
+              9
+            ],
+            "name": "<init>"
+          },
+          {
+            "arity": 1,
+            "body": [
+              58,
+              35,
+              58,
+              179
+            ],
+            "name": "draw"
+          },
+          {
+            "arity": 0,
+            "body": [
+              59,
+              40,
+              59,
+              53
+            ],
+            "name": "getIntrinsicHeight"
+          },
+          {
+            "arity": 0,
+            "body": [
+              60,
+              39,
+              60,
+              52
+            ],
+            "name": "getIntrinsicWidth"
+          },
+          {
+            "arity": 0,
+            "body": [
+              61,
+              32,
+              61,
+              64
+            ],
+            "name": "getOpacity"
+          },
+          {
+            "arity": 1,
+            "body": [
+              62,
+              36,
+              62,
+              68
+            ],
+            "name": "setAlpha"
+          },
+          {
+            "arity": 1,
+            "body": [
+              63,
+              50,
+              63,
+              88
+            ],
+            "name": "setColorFilter"
+          },
+          {
+            "arity": 2,
+            "body": [
+              68,
+              37,
+              68,
+              133
+            ],
+            "name": "<init>"
+          },
+          {
+            "arity": 2,
+            "body": [
+              69,
+              44,
+              69,
+              86
+            ],
+            "name": "cap"
+          },
+          {
+            "arity": 1,
+            "body": [
+              70,
+              25,
+              70,
+              71
+            ],
+            "name": "put"
+          },
+          {
+            "arity": 5,
+            "body": [
+              71,
+              73,
+              78,
+              9
+            ],
+            "name": "onLayout"
+          }
+        ],
+        "lambdas": [
+          [
+            26,
+            73,
+            26,
+            99
+          ],
+          [
+            27,
+            75,
+            27,
+            103
+          ],
+          [
+            28,
+            75,
+            28,
+            103
+          ]
+        ],
+        "path": "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/PlaylistChromeD3.java",
+        "references": [],
+        "sha256": "2e7b93744a1330b8c49a3ce96b037a987b3a0ff979db92efb8d31307f718f51b"
+      },
+      "Review181.java": {
+        "bodies": [
+          {
+            "arity": 4,
+            "body": [
+              19,
+              59,
+              19,
+              87
+            ],
+            "name": "tr"
+          },
+          {
+            "arity": 2,
+            "body": [
+              20,
+              62,
+              20,
+              105
+            ],
+            "name": "field"
+          },
+          {
+            "arity": 2,
+            "body": [
+              21,
+              46,
+              21,
+              152
+            ],
+            "name": "named"
+          },
+          {
+            "arity": 1,
+            "body": [
+              44,
+              46,
+              44,
+              198
+            ],
+            "name": "seekSeconds"
+          },
+          {
+            "arity": 2,
+            "body": [
+              45,
+              59,
+              45,
+              128
+            ],
+            "name": "seekLabel"
+          },
+          {
+            "arity": 2,
+            "body": [
+              48,
+              83,
+              48,
+              326
+            ],
+            "name": "parent"
+          },
+          {
+            "arity": 0,
+            "body": [
+              81,
+              31,
+              81,
+              160
+            ],
+            "name": "latest"
+          },
+          {
+            "arity": 2,
+            "body": [
+              94,
+              59,
+              103,
+              5
+            ],
+            "name": "shortTap"
+          },
+          {
+            "arity": 3,
+            "body": [
+              104,
+              77,
+              110,
+              5
+            ],
+            "name": "shortControls"
+          },
+          {
+            "arity": 0,
+            "body": [
+              122,
+              1507,
+              122,
+              1852
+            ],
+            "name": "onPreDraw"
+          },
+          {
+            "arity": 2,
+            "body": [
+              127,
+              31,
+              133,
+              9
+            ],
+            "name": "<init>"
+          },
+          {
+            "arity": 1,
+            "body": [
+              134,
+              57,
+              134,
+              293
+            ],
+            "name": "draw"
+          },
+          {
+            "arity": 0,
+            "body": [
+              137,
+              32,
+              137,
+              81
+            ],
+            "name": "getOpacity"
+          }
+        ],
+        "lambdas": [
+          [
+            39,
+            43,
+            39,
+            84
+          ],
+          [
+            42,
+            45,
+            42,
+            100
+          ],
+          [
+            47,
+            895,
+            47,
+            1067
+          ],
+          [
+            47,
+            1251,
+            47,
+            1272
+          ],
+          [
+            117,
+            345,
+            117,
+            357
+          ],
+          [
+            122,
+            1214,
+            122,
+            1362
+          ],
+          [
+            141,
+            443,
+            141,
+            551
+          ]
+        ],
+        "path": "porting/source-ownership/fragments/phase5-batch4-ui/java/e/e/a/Review181.java",
+        "references": [
+          {
+            "body": [
+              56,
+              43,
+              56,
+              53
+            ],
+            "name": "recreate"
+          }
+        ],
+        "sha256": "dcd9d758d8ad44a6c50d85609e0cebccd728a62daf2b96e396b97a58b78df648"
+      }
+    }
+  },
+  "trace_classes": [
+    "e/e/a/CompactFeed257$1.class",
+    "e/e/a/CompactFeed257$2.class",
+    "e/e/a/CompactFeed257$3.class",
+    "e/e/a/CompactFeed257$Glyph.class",
+    "e/e/a/CompactFeed257.class",
+    "e/e/a/MyPageLayout298$Bio.class",
+    "e/e/a/MyPageLayout298$Service.class",
+    "e/e/a/MyPageLayout298.class",
+    "e/e/a/MyPageWebChrome300.class",
+    "e/e/a/PlaylistChromeD3$Bar.class",
+    "e/e/a/PlaylistChromeD3$Center.class",
+    "e/e/a/PlaylistChromeD3$ModeGlyph.class",
+    "e/e/a/PlaylistChromeD3$Shelf.class",
+    "e/e/a/PlaylistChromeD3.class",
+    "e/e/a/Review181$1.class",
+    "e/e/a/Review181$2.class",
+    "e/e/a/Review181$3.class",
+    "e/e/a/Review181$4.class",
+    "e/e/a/Review181$Heart.class",
+    "e/e/a/Review181$Taps.class",
+    "e/e/a/Review181.class"
+  ],
+  "unproved": {
+    "MyPageLayout298$Glyph": {
+      "actual_count": 12,
+      "actual_sha256": "12d7e4efdd29f6188b2d1d59ab54696ec924c65612004b9e48e5e39655a26041",
+      "member": "nicoid/material-slider.mpe"
+    },
+    "MyPageLayout298$Row": {
+      "actual_count": 2,
+      "actual_sha256": "e2a947dfe13d7ab9bbe32c850d258b2e908b00707f007072c3601e92ad9d9719",
+      "member": "nicoid/material-slider.mpe"
+    }
+  }
+}

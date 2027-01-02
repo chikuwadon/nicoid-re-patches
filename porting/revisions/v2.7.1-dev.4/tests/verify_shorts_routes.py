@@ -27,7 +27,11 @@ has('ShortsBrowser','render','ShortsBrowser$Cards;','ShortsChrome274;->sortLabel
 has('ShortsBrowser$Cards','getView','instance-of','ShortsBrowser$Card;','ShortsBrowser$Card;->bind(')
 has('ShortsBrowser$Card','<init>','ShortsCard274$Thumbnail;','ShortsCard274;->info(','ShortsCard274;->title(','ShortsCard274;->dateStyle(','ShortsCard274;->menu(','->setClipToOutline(Z)V','->setOnClickListener(','->setOnLongClickListener(')
 has('ShortsBrowser$Card','bind','ShortsCard274;->bindDate(','ShortsBrowser;->access$400(','ShortsBrowser;->access$500(')
-has('ShortsBrowser$Card','onMeasure','ShortsCard274;->cardHeight(')
+if (helper/'e/e/a/ListLayout279.smali').is_file():
+    has('ShortsBrowser$Card','onMeasure','ListLayout279;->cardHeightSpec(','invoke-super','FrameLayout;->onMeasure(II)V')
+    has('ListLayout279','cardHeightSpec','View$MeasureSpec;->getSize(','ShortsCard274;->cardHeight(','View$MeasureSpec;->makeMeasureSpec(')
+else:
+    has('ShortsBrowser$Card','onMeasure','ShortsCard274;->cardHeight(')
 has('ShortsBrowser$Card','lambda$new$0$e-e-a-ShortsBrowser$Card','ShortsVideoMenu;->onLongClick(Landroid/view/View;)Z')
 has('ShortsBrowser','date','ShortsCard274;->posted(')
 if (helper/'e/e/a/ShortsList278.smali').is_file():

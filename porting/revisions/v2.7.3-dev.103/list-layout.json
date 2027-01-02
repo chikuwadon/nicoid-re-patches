@@ -1,0 +1,103 @@
+{
+  "accepted_candidate": "ea86eab30373dc2851f3eec6f71f10787fa7dbbbcfead1f4ce4092e7ce90491d",
+  "compile_only_abi": [
+    "Le/e/a/CatalogReorder98$Item;",
+    "Le/e/a/CatalogReorder98;",
+    "Le/e/a/PlaylistCatalogD2;",
+    "Le/e/a/PlaylistVisualD2;",
+    "Le/e/a/ShortsCard274;"
+  ],
+  "generated_sha256": "40d16bc53c2f81b2d8390e2f252d1885595979f4383503f55e21e525449868c8",
+  "methods": {
+    "Le/e/a/CatalogReorder98;": {
+      "clearHover()V": {
+        "after": "c253cbfabe07d0783ead0c88ea3b92e25bba62af91e6543ea1d7259a97697c58",
+        "before": "3a9391ed7073bb3bd548114d440ed38ef02e9fcde15a280a80d41395f86b47ac",
+        "bridge": ".method clearHover()V\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/ListLayout279;->clearHover(Le/e/a/CatalogReorder98;)V\n\n    return-void\n.end method"
+      },
+      "find(Landroid/view/View;)Landroid/widget/ScrollView;": {
+        "after": "3d6dca380bd9b273a6582f6982a0b81169dffefce81877519b4e81f9f1d5d46e",
+        "before": "040147f76f01df7266893bfe6ddc16ca8f93a729a677945e6446fae54b81bad9",
+        "bridge": ".method static find(Landroid/view/View;)Landroid/widget/ScrollView;\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/ListLayout279;->find(Landroid/view/View;)Landroid/widget/ScrollView;\n\n    move-result-object p0\n\n    return-object p0\n.end method"
+      },
+      "ids(Ljava/util/List;I)Ljava/util/ArrayList;": {
+        "after": "5c7d1a4793d8c0e46e4994cdcc628d7767d5b44ce6e03ad3cf84b0ba4bd3aa3f",
+        "before": "d3469a9851ad5ea4131c9def0d4243d84bacf3b46cfc0ca7384ec25c83ced848",
+        "bridge": ".method ids(Ljava/util/List;I)Ljava/util/ArrayList;\n    .registers 3\n    .annotation system Ldalvik/annotation/Signature;\n        value = {\n            \"(\",\n            \"Ljava/util/List<\",\n            \"Landroid/view/View;\",\n            \">;I)\",\n            \"Ljava/util/ArrayList<\",\n            \"Ljava/lang/String;\",\n            \">;\"\n        }\n    .end annotation\n\n    invoke-static {p0, p1, p2}, Le/e/a/ListLayout279;->ids(Le/e/a/CatalogReorder98;Ljava/util/List;I)Ljava/util/ArrayList;\n\n    move-result-object p0\n\n    return-object p0\n.end method"
+      },
+      "item(Landroid/view/View;)Le/e/a/CatalogReorder98$Item;": {
+        "after": "42961d1425d75c44e7b15d1b60f8632eab2c8e4cbce6de12a225350fd9179597",
+        "before": "8c0039df44587e551fc98e11cfce20b17b4ec73329516e6e1be32fac70fc581e",
+        "bridge": ".method static item(Landroid/view/View;)Le/e/a/CatalogReorder98$Item;\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/ListLayout279;->item(Landroid/view/View;)Le/e/a/CatalogReorder98$Item;\n\n    move-result-object p0\n\n    return-object p0\n.end method"
+      },
+      "row(Landroid/view/View;)Landroid/view/View;": {
+        "after": "856cd74cbb730fb54fb213dfa0330e8edebd89d45113eaae18bdab2a8c3dd059",
+        "before": "db085d840505b277e7e938a63bd5c10f2434f95fb3eb66c6b82283997fea15d6",
+        "bridge": ".method static row(Landroid/view/View;)Landroid/view/View;\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/ListLayout279;->row(Landroid/view/View;)Landroid/view/View;\n\n    move-result-object p0\n\n    return-object p0\n.end method"
+      }
+    },
+    "Le/e/a/PlaylistCatalogD2;": {
+      "breakdown(Landroid/content/Context;ZZII)Ljava/lang/String;": {
+        "after": "556a1efd3ccc4a2389ca4b0f1d52c8295287058d739a9974fe8558a4c22ce9de",
+        "before": "816bde86684f798ffd04d21b0c4a5384db7b4247ab4cefe213407cb8f1ab0632",
+        "bridge": ".method static breakdown(Landroid/content/Context;ZZII)Ljava/lang/String;\n    .registers 5\n\n    invoke-static {p0, p1, p2, p3, p4}, Le/e/a/ListLayout279;->breakdown(Landroid/content/Context;ZZII)Ljava/lang/String;\n\n    move-result-object p0\n\n    return-object p0\n.end method"
+      },
+      "detach(Landroid/view/View;)V": {
+        "after": "e482ba19e5bf72c9e140e2ef9a5a6aee7b619bb4c890f19b965a93ba32edf2bf",
+        "before": "a3823f8a6d1ec66ebc7ae63e0996ad4eb80a49b57513b699e4793ebd711ef82d",
+        "bridge": ".method static detach(Landroid/view/View;)V\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/ListLayout279;->detach(Landroid/view/View;)V\n\n    return-void\n.end method"
+      },
+      "hideIme()V": {
+        "after": "9dbeb7290b5664c411a8b88ccde0430e3887e03a98bb5b79157ebb151694fde4",
+        "before": "cf8249eca5e8b37e5167e06459d5880ff18e6cf6f2cf78a0a5687b243a8cf347",
+        "bridge": ".method hideIme()V\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/ListLayout279;->hideIme(Le/e/a/PlaylistCatalogD2;)V\n\n    return-void\n.end method"
+      },
+      "place(Landroid/view/View;Landroid/view/View;)V": {
+        "after": "f6c5596bcb7c52653de2dfcf81bd06511fa54180b8841f2bf659b81dc0c393b7",
+        "before": "ab4b97edab1481b7c22ae84aafb1d354816290067951ee54520f605060038ef4",
+        "bridge": ".method place(Landroid/view/View;Landroid/view/View;)V\n    .registers 3\n\n    invoke-static {p0, p1, p2}, Le/e/a/ListLayout279;->place(Le/e/a/PlaylistCatalogD2;Landroid/view/View;Landroid/view/View;)V\n\n    return-void\n.end method"
+      },
+      "section(Ljava/lang/String;)Landroid/widget/TextView;": {
+        "after": "72adef9ee7feccd8b39e48e71a5e464ddb58c632d5175244664b76d6cd786747",
+        "before": "54b59d5facbe32ed28b741c99bf2037c04b7fec9ec963ad1af04e8bc42889853",
+        "bridge": ".method section(Ljava/lang/String;)Landroid/widget/TextView;\n    .registers 2\n\n    invoke-static {p0, p1}, Le/e/a/ListLayout279;->section(Le/e/a/PlaylistCatalogD2;Ljava/lang/String;)Landroid/widget/TextView;\n\n    move-result-object p0\n\n    return-object p0\n.end method"
+      }
+    },
+    "Le/e/a/ShortsBrowser$Card;": {
+      "onMeasure(II)V": {
+        "after": "790c683191195797ca83b7738c37aa9d3c9c996f6e43c40e7cd8114f538c8fc7",
+        "before": "6688f61feb3287d6d9ba89cdf058f4da5797372aa3595cf4f7679cae5eb99778",
+        "bridge": ".method protected onMeasure(II)V\n    .registers 3\n\n    invoke-static {p0, p1}, Le/e/a/ListLayout279;->cardHeightSpec(Landroid/widget/FrameLayout;I)I\n\n    move-result p2\n\n    invoke-super {p0, p1, p2}, Landroid/widget/FrameLayout;->onMeasure(II)V\n\n    return-void\n.end method"
+      }
+    }
+  },
+  "new_registration": [
+    "Le/e/a/ListLayout279;"
+  ],
+  "owner": "Le/e/a/ListLayout279;",
+  "owners": {
+    "Le/e/a/CatalogReorder98;": {
+      "after": "91cb27f0aa944f93c9d29ea8c4a0d9225af5ec1a79a31741feb8a2019d7c8dd1",
+      "before": "1efbf301b8248652d35ef9e54f9fcba8a75d2e3e871fc28c91e16cc8d52e11be"
+    },
+    "Le/e/a/PlaylistCatalogD2;": {
+      "after": "e084fa4d5e48967639929bd76b562768ceb6c61872494fc0fe8a6fcefd296a9a",
+      "before": "721fc170c3f37bc573e438487988d89dc8093b7ce48d63d67628f4ba68609197"
+    },
+    "Le/e/a/ShortsBrowser$Card;": {
+      "after": "ddc14d0d87b9980096b2cdb830f5b9bdf3094788452de78fb8bc5885bf3d1df0",
+      "before": "7979a7672379f4726e8ecd313f0d79084a09460d33105d2edba8e8982e08e298"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 2,
+  "source": {
+    "path": "porting/source-ownership/java/e/e/a/ListLayout279.java",
+    "sha256": "fb9066dc0a4c4ff3f0ef12ed150eff0e338857c117c43ef1b2bf0c31027b1101"
+  },
+  "version": "2.7.3-dev.103"
+}

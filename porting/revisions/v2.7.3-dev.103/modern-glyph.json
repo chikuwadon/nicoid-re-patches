@@ -1,0 +1,34 @@
+{
+  "accepted_candidate": "ea86eab30373dc2851f3eec6f71f10787fa7dbbbcfead1f4ce4092e7ce90491d",
+  "adapter_proof": {
+    "path": "porting/revisions/v2.7.3-dev.103/tests/verify_modern_glyph_trace.py",
+    "sha256": "b00d2c9cbdba584a8fe3b006fec9d7e72fbdf6ccf941d5a9ae634e2e36103901"
+  },
+  "definitions": {
+    "Le/e/a/ModernShorts$1;": {
+      "comparison": "adapter-trace",
+      "dex": "helper",
+      "generated_sha256": "69d32f83262dc15113aa69f730b6f9891478b07888ccda84f35d3bbeedb41098",
+      "registration": "inherited-absent",
+      "sha256": "a055adf57136e815845271f8afe57f0ec4870c26a6c01785d02cef75b0fc609c",
+      "synthetic_constructor": ""
+    }
+  },
+  "extra_shell_classes": [],
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 2,
+  "shell_classes": [
+    "e/e/a/ModernShorts.class"
+  ],
+  "sources": {
+    "ModernShorts": {
+      "path": "porting/source-ownership/fragments/batch7/java/e/e/a/ModernShorts.java",
+      "sha256": "4555b3b454f499132c1497383c603cd9c66ea29b20433f5384bdaacb4b0d7733"
+    }
+  },
+  "version": "2.7.3-dev.103"
+}

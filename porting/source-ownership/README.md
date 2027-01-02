@@ -149,3 +149,17 @@ Future staged migration may proceed from this boundary after CI verification;
 retain the passive mount, exclusive service ownership and explicit return
 invariants, and re-pin each changed owner independently. Historical
 batch-6 reserved-scope tests remain unchanged.
+
+## Phase 4 batch 7 — integrated playback baseline and list presentation
+
+[Current dev.103](../revisions/v2.7.3-dev.103/README.md) resumes the
+migration on the device-approved, integrated dev.102 playback correction.
+Canonical composition first reproduces the dev.8 and dev.102 raw checkpoints
+exactly, then applies only the new reviewed runtime leaves. It never downloads
+or compresses a historical private MPP. Anchor, State30 and the existing
+ModernShorts scratch-cached Drawable receive current Java provenance with
+the original accepted complete emitted definitions retained. The 18 new
+list/Shorts presentation leaves preserve the original binary ABI and
+cumulative 35 prior leaves. The integrated 103-definition playback, native
+Fragment/service, direct reference and registry boundary remains pinned
+exactly; the already-authoritative PlaybackTabReturn Java is not duplicated.

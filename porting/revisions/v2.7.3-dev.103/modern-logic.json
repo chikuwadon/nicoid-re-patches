@@ -1,0 +1,64 @@
+{
+  "accepted_candidate": "ea86eab30373dc2851f3eec6f71f10787fa7dbbbcfead1f4ce4092e7ce90491d",
+  "generated_sha256": "121a12b93602332045225dee115d9d5a4a90e8a98bccd2bd967bb48f22990fcc",
+  "methods": {
+    "Le/e/a/ModernShorts;": {
+      "find(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;": {
+        "after": "52a5853bbec4d91739442748c2dbb24e8575fc1e2ca3b64ffcc5d79df2b01be1",
+        "before": "9124efa26033f0594ded98db0f145805e397fbaceb93df497c315b7d4d76bd54",
+        "bridge": ".method private static find(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;\n    .registers 3\n\n    invoke-static {p0, p1}, Le/e/a/ModernShortsLogic279;->find(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;\n\n    move-result-object v0\n\n    return-object v0\n.end method"
+      },
+      "hasTitle(Ljava/lang/Object;Ljava/lang/String;)Z": {
+        "after": "c7851d98a1eb7bba642ac6ed037599e26aff76df008ea7d4339ebdcdc1e9938c",
+        "before": "055ad38649145e5108df6f63f87b169a0f76ad7cdadda7e540ecbb43173a015e",
+        "bridge": ".method private static hasTitle(Ljava/lang/Object;Ljava/lang/String;)Z\n    .registers 3\n\n    invoke-static {p0, p1}, Le/e/a/ModernShortsLogic279;->hasTitle(Ljava/lang/Object;Ljava/lang/String;)Z\n\n    move-result v0\n\n    return v0\n.end method"
+      },
+      "isRefreshing(Landroid/view/View;)Z": {
+        "after": "1736a0272e9b6ca04bbb412a39960172568ad04d828f8efd2d5d7c5be6a66dff",
+        "before": "0bc356bfb6fdf08dad6e7eaaa51a088f3d53da64ffa7627aeab10a9b5787b329",
+        "bridge": ".method private static isRefreshing(Landroid/view/View;)Z\n    .registers 2\n\n    invoke-static {p0}, Le/e/a/ModernShortsLogic279;->isRefreshing(Landroid/view/View;)Z\n\n    move-result v0\n\n    return v0\n.end method"
+      },
+      "log(Ljava/lang/Exception;)V": {
+        "after": "2ebd26ab8562c7e25080e4e3e0fb7f94d3488ba4d0b30a615601a7d3ac737e9f",
+        "before": "8f48dde7b89a7a02999d3813f0a5d1a4330977e0247fdf65d751b29dd497cd26",
+        "bridge": ".method private static log(Ljava/lang/Exception;)V\n    .registers 1\n\n    invoke-static {p0}, Le/e/a/ModernShortsLogic279;->log(Ljava/lang/Exception;)V\n\n    return-void\n.end method"
+      },
+      "prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;": {
+        "after": "b0c4a7e0aa81bf12730a3c8d866a69bf074852548b6ceb42993604311a55a470",
+        "before": "1d5741c6aac951da8e410a9e6965b7277c9e67a0bc6735bc05eabc4ada943138",
+        "bridge": ".method private static prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;\n    .registers 2\n\n    invoke-static {p0}, Le/e/a/ModernShortsLogic279;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;\n\n    move-result-object v0\n\n    return-object v0\n.end method"
+      },
+      "removeMovedMenuRows(Ljava/util/ArrayList;)V": {
+        "after": "cd0021545cbfde43e7e199da5b73ac3cf82139de83b0d24102634e6cf58731b8",
+        "before": "4127f2cc109bd1ec30c627925b3053137e1af88c5b37eccaee2339225133a149",
+        "bridge": ".method private static removeMovedMenuRows(Ljava/util/ArrayList;)V\n    .registers 1\n    .annotation system Ldalvik/annotation/Signature;\n        value = {\n            \"(\",\n            \"Ljava/util/ArrayList<\",\n            \"*>;)V\"\n        }\n    .end annotation\n\n    invoke-static {p0}, Le/e/a/ModernShortsLogic279;->removeMovedMenuRows(Ljava/util/ArrayList;)V\n\n    return-void\n.end method"
+      },
+      "setRefreshing(Landroid/view/View;Z)V": {
+        "after": "73e16f3b71970a9768da6e86f47313f0dd395ecaf91ce4a45fbc8d9cf311ff16",
+        "before": "9063b8d4e07dbce94db0c65f457f96d227380a1c478d967e48edfa8a5c3c59ae",
+        "bridge": ".method private static setRefreshing(Landroid/view/View;Z)V\n    .registers 2\n\n    invoke-static {p0, p1}, Le/e/a/ModernShortsLogic279;->setRefreshing(Landroid/view/View;Z)V\n\n    return-void\n.end method"
+      }
+    }
+  },
+  "new_registration": [
+    "Le/e/a/ModernShortsLogic279;"
+  ],
+  "owner": "Le/e/a/ModernShortsLogic279;",
+  "owners": {
+    "Le/e/a/ModernShorts;": {
+      "after": "98876b7935fa6402ae5453703d89d95c078f5ce63f4aaeff117b781aeaa7c81f",
+      "before": "dcef4e8316b118a2e9491afde6eb190b6dd8c5c593baf807ac69bea7319cda83"
+    }
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/java/e/e/a/ModernShortsLogic279.java",
+    "sha256": "e5cfe7abab22a3afb6f7b4896cc0e4fa98a1b73b20ac9096b71b07de6ccb9ed6"
+  },
+  "version": "2.7.3-dev.103"
+}

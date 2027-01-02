@@ -11,7 +11,8 @@ BATCH4='2.7.3-dev.6'
 BATCH5='2.7.3-dev.7'
 BATCH6='2.7.3-dev.8'
 contract=json.loads((ROOT/'porting/current-build.json').read_text())
-integrated=contract['source_owner']=='2.7.3-dev.102'
+successor=contract['source_owner']=='2.7.3-dev.103'
+integrated=contract['source_owner']=='2.7.3-dev.102' or successor
 playback_source='porting/revisions/v2.7.3-dev.102/java/e/e/a/PlaybackTabReturn.java'
 # The integrated owner inherits the complete batch6 extraction inventory;
 # additionally require the actual approved playback Java callables below.
@@ -65,7 +66,7 @@ if contract['source_owner'] in (BATCH2,BATCH3,BATCH4,BATCH5,BATCH6):
                 path_name=successor['sources']['CommentSearchUi268']['source']['path']
             ui_expected.add(path_name)
             older.add(row['historical_source']['path'])
-    fragment_recipe=ROOT/'porting/revisions'/('v'+contract['source_owner'])
+    fragment_recipe=ROOT/'porting/revisions'/('v2.7.3-dev.103' if successor else 'v'+contract['source_owner'])
     fragment_names=['data-fragments']+(['shorts-adapters'] if contract['source_owner'] in (BATCH4,BATCH5,BATCH6) else [])
     for filename in fragment_names:
         recipe_path=ROOT/'porting/revisions'/('v'+BATCH5) if filename=='shorts-adapters' and contract['source_owner']==BATCH6 else fragment_recipe
@@ -101,6 +102,17 @@ if contract['source_owner']==BATCH6:
     recipe6=ROOT/'porting/revisions'/('v'+BATCH6)
     path_name=json.loads((recipe6/'shorts-list.json').read_text())['source']['path']
     ui_expected.add(path_name);new_helpers[path_name]={'appended','filters','storedOrder','sortNames','round','text','showCounts','bindThumbnail','bindOrderRow'}
+if successor:
+    recipe7=ROOT/'porting/revisions/v2.7.3-dev.103'
+    new_sources={}
+    for file,names in [('list-layout',{'find','item','row','clearHover','ids','breakdown','detach','hideIme','place','section','cardHeightSpec'}),
+                       ('modern-logic',{'find','prefs','hasTitle','removeMovedMenuRows','isRefreshing','setRefreshing','log'})]:
+        row=json.loads((recipe7/(file+'.json')).read_text())['source']
+        ui_expected.add(row['path']);new_helpers[row['path']]=names;new_sources[row['path']]=row['sha256']
+    glyph=json.loads((recipe7/'modern-glyph.json').read_text())['sources']['ModernShorts']
+    selection=json.loads((recipe7/'data-fragments.json').read_text())['sources']['SelectionD4']
+    ui_expected.add(glyph['path']);new_sources[glyph['path']]=glyph['sha256']
+    new_sources[selection['path']]=selection['sha256']
 if integrated:ui_expected.add(playback_source)
 with tempfile.TemporaryDirectory() as temp:
     bqrs=Path(temp)/'proof.bqrs';rows=Path(temp)/'proof.csv'
@@ -166,11 +178,24 @@ with tempfile.TemporaryDirectory() as temp:
             verify_factories(ROOT,path,java[0],ROOT/'porting/revisions'/('v'+BATCH5)/'shorts-browser-callbacks.json')
             print('PASS CodeQL actual five view leaves, State, drawable, current catalog callbacks and composite surface',flush=True)
         if contract['source_owner']==BATCH6:
-            need([prefix+'SelectionD4.java','draw','Mark'] in results,'current Mark drawable extraction')
+            need([(selection['path'] if successor else prefix+'SelectionD4.java'),'draw','Mark'] in results,'current Mark drawable extraction')
             need({r[1] for r in results if r[0]==prefix+'PlaylistCatalogD2.java' and r[2]=='Tail' and r[1] in {'update','onApplyWindowInsets'}}=={'update','onApplyWindowInsets'},'current Tail layout source extraction')
             from verify_list_factories import verify as verify_lists
             verify_lists(ROOT,path,java[0],recipe6/'list-callbacks.json')
             print('PASS CodeQL actual nine list leaves, Mark and Tail current source and 25 captured list callbacks',flush=True)
+        if successor:
+            need({r[1] for r in results if r[0]==glyph['path']}==
+                 {'draw','scratch','getIntrinsicHeight','getIntrinsicWidth','getOpacity','setAlpha','setColorFilter'},'actual scratch-cached glyph source')
+            for name,methods in [('Anchor',{'clear','position','onLayoutChange'}),('State30',{'get','set'})]:
+                need({r[1] for r in results if r[0]==selection['path'] and r[2]==name and r[1] in methods}==methods,'actual Selection '+name+' callable extraction')
+            from zipfile import ZipFile
+            with ZipFile(java[0]/'src.zip') as z:
+                for source_name,source_hash in new_sources.items():
+                    raw=(ROOT/source_name).read_bytes()
+                    need(hashlib.sha256(raw).hexdigest()==source_hash,'current source SHA '+source_name)
+                    members=[n for n in z.namelist() if n==source_name or n.endswith('/'+source_name)]
+                    need(len(members)==1 and z.read(members[0])==raw,'actual source archive bytes '+source_name)
+            print('PASS actual 18 list/Shorts runtime leaf callables, Anchor/State30 and scratch-cached glyph source archive',flush=True)
         if integrated:
             from zipfile import ZipFile
             owner=json.loads((ROOT/'porting/revisions/v2.7.3-dev.102/integration-ownership.json').read_text())

@@ -4,12 +4,18 @@ from pathlib import Path
 from reproduce_ui import old,ROOT,REV,HERE,VERSION,need,run
 BASE,previous,owners,module=old.base.BASE,old.previous,old.base.owners,old.base.module
 
-def main(work,android,history,cache,javac):
+def main(work,android,history,cache,javac,*,successor=None):
     work.mkdir(parents=True,exist_ok=False)
-    ui,groups,leaves,callback,factory,lists=owners()
+    if successor is None:
+        ui,groups,leaves,callback,factory,lists=owners()
+        version=VERSION
+    else:
+        source_owners,leaves,_=successor['owners']
+        ui,groups,_,callback,factory,lists=source_owners
+        version=successor['version']
     ci=module('current_leaf_successor_trace',ROOT/'porting/patcher-compat/ci/current_build.py')
     contract,_,_=ci.load(ROOT)
-    need(contract['source_owner']==VERSION and contract['public_parent']['sha256']==BASE,
+    need(contract['source_owner']==version and contract['public_parent']['sha256']==BASE,
          'wrong authoritative integrated playback trace recipe')
     run(sys.executable,'-B',REV/'v2.6.8-dev.15/trace_current.py',work/'accepted',android,history,cache,javac)
     phase1=module('search_owner',ROOT/'porting/source-ownership/owner.py').load(

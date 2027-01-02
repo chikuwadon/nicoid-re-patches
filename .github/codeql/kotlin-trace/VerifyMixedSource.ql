@@ -82,6 +82,20 @@ where p = c.getFile().getRelativePath() and
        c.getDeclaringType().getName() = "Tail" and (c.getName() = "update" or c.getName() = "onApplyWindowInsets")) or
     p.matches("%/source-ownership/fragments/batch6/java/e/e/a/SelectionD4.java") and
       c.getDeclaringType().getName() = "Mark" and c.getName() = "draw" or
+    p = "porting/source-ownership/java/e/e/a/ListLayout279.java" and
+      (c.getName() = "find" or c.getName() = "item" or c.getName() = "row" or c.getName() = "clearHover" or c.getName() = "ids" or
+       c.getName() = "breakdown" or c.getName() = "detach" or c.getName() = "hideIme" or c.getName() = "place" or c.getName() = "section" or c.getName() = "cardHeightSpec") or
+    p = "porting/source-ownership/java/e/e/a/ModernShortsLogic279.java" and
+      (c.getName() = "find" or c.getName() = "prefs" or c.getName() = "hasTitle" or c.getName() = "removeMovedMenuRows" or
+       c.getName() = "isRefreshing" or c.getName() = "setRefreshing" or c.getName() = "log") or
+    p = "porting/source-ownership/fragments/batch7/java/e/e/a/ModernShorts.java" and
+      (c.getName() = "draw" or c.getName() = "scratch" or c.getName() = "getIntrinsicHeight" or c.getName() = "getIntrinsicWidth" or
+       c.getName() = "getOpacity" or c.getName() = "setAlpha" or c.getName() = "setColorFilter") or
+    p = "porting/source-ownership/fragments/batch7/java/e/e/a/SelectionD4.java" and
+      ((c instanceof Constructor and (c.getDeclaringType().getName() = "Mark" or c.getDeclaringType().getName() = "Anchor" or c.getDeclaringType().getName() = "State30")) or
+       c.getDeclaringType().getName() = "Mark" and c.getName() = "draw" or
+       c.getDeclaringType().getName() = "Anchor" and (c.getName() = "clear" or c.getName() = "position" or c.getName() = "onLayoutChange") or
+       c.getDeclaringType().getName() = "State30" and (c.getName() = "get" or c.getName() = "set")) or
     p = "porting/revisions/v2.7.3-dev.102/java/e/e/a/PlaybackTabReturn.java" and
       (c.getDeclaringType().getName() = "PlaybackTabReturn" and
         (c.getName() = "started" or c.getName() = "destroyed" or c.getName() = "matches" or c.getName() = "install" or c.getName() = "isPassive") or

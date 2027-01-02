@@ -50,6 +50,13 @@ where p = c.getFile().getRelativePath() and
       (c.getDeclaringType().getName() = "Glyph" and c.getName() = "draw" or
        c.getDeclaringType().getName() = "State" and
          (c.getName() = "open" or c.getName() = "close" or c.getName() = "onViewDetachedFromWindow")) or
+    p = "porting/source-ownership/java/batch10/e/e/a/SelectionSurface263.java" or
+    p = "porting/source-ownership/fragments/batch10-catalog/java/e/e/a/CatalogReorder98.java" and
+      (c.getDeclaringType().getName() = "CatalogReorder98" and (c.getName() = "canMoveInto" or c.getName() = "catalogMoveCallback" or c.getName() = "changed" or c.getName() = "clearHover" or c.getName() = "clearSelectionCallback" or c.getName() = "clickMode" or c.getName() = "commitCatalog" or c.getName() = "currentGroup" or c.getName() = "exit" or c.getName() = "find" or c.getName() = "finish" or c.getName() = "folderMiddle" or c.getName() = "ids" or c.getName() = "item" or c.getName() = "lambda$addSelectionButton$12" or c.getName() = "lambda$back$0" or c.getName() = "lambda$save$13" or c.getName() = "lambda$toggleSelection$7" or c.getName() = "layout" or c.getName() = "onRender" or c.getName() = "renderCallback" or c.getName() = "reorder" or c.getName() = "row" or c.getName() = "savedCallback" or c.getName() = "selectAll" or c.getName() = "selectAllCallback" or c.getName() = "selectChecked" or c.getName() = "selectionCount" or c.getName() = "sortCompare" or c.getName() = "stage" or c.getName() = "tr" or c.getName() = "validateOrder") or
+       c instanceof Constructor and c.getDeclaringType().getName() = "Item" or c.getName() = "onItemSelected" or c.getName() = "onNothingSelected") or
+    p = "porting/source-ownership/fragments/batch10-catalog/java/e/e/a/PlaylistCatalogD2.java" and
+      (c.getDeclaringType().getName() = "PlaylistCatalogD2" and (c.getName() = "apply" or c.getName() = "breakdown" or c.getName() = "catalogSelection" or c.getName() = "detach" or c.getName() = "fold" or c.getName() = "hideIme" or c.getName() = "index" or c.getName() = "install" or c.getName() = "match" or c.getName() = "mode" or c.getName() = "normal" or c.getName() = "normalize" or c.getName() = "outside" or c.getName() = "place" or c.getName() = "remember" or c.getName() = "rules" or c.getName() = "saved" or c.getName() = "section" or c.getName() = "sections" or c.getName() = "startBar" or c.getName() = "tailPadding" or c.getName() = "tools" or c.getName() = "tr" or c.getName() = "updateSelection" or c.getName() = "wraps") or
+       c instanceof Constructor and (c.getDeclaringType().getName() = "Entry" or c.getDeclaringType().getName() = "Cover" or c.getDeclaringType().getName() = "Labels" or c.getDeclaringType().getName() = "Tail" or c.getDeclaringType().getName() = "Tools") or c.getName() = "onClick" or c.getName() = "onTextChanged" or c.getName() = "onEditorAction" or c.getDeclaringType().getName() = "Tail" and (c.getName() = "update" or c.getName() = "onApplyWindowInsets") or c.getDeclaringType().getName() = "Tools" and (c.getName() = "onMeasure" or c.getName() = "onLayout")) or
     p.matches("%/source-ownership/java/e/e/a/SelectionSurface263.java") and
       (c.getName() = "source" or c.getName() = "draw" or c.getName() = "wrap") or
     p.matches("%/e/e/a/ShortsViewLogic277.java") and
@@ -102,9 +109,11 @@ where p = c.getFile().getRelativePath() and
        c.getName() = "onClick" or c.getName() = "onTextChanged" or c.getName() = "onEditorAction" or
        c.getDeclaringType().getName() = "Tail" and (c.getName() = "update" or c.getName() = "onApplyWindowInsets") or
        c.getDeclaringType().getName() = "Tools" and (c.getName() = "onMeasure" or c.getName() = "onLayout")) or
-    (p = "porting/revisions/v2.7.3-dev.105/trace-java/e/e/a/ShortsBrowser.java" or p = "porting/revisions/v2.7.3-dev.106/trace-java/e/e/a/ShortsBrowser.java") and
+    (p = "porting/revisions/v2.7.3-dev.105/trace-java/e/e/a/ShortsBrowser.java" or p = "porting/revisions/v2.7.3-dev.106/trace-java/e/e/a/ShortsBrowser.java" or p = "porting/revisions/v2.7.3-dev.107/trace-java/e/e/a/ShortsBrowser.java") and
       (c.getDeclaringType().getName() = "ShortsBrowser" and
-       (c.getName() = "date" or c.getName() = "firstIndex277" or c.getName() = "merge" or c.getName() = "prefs" or c.getName() = "label" or c.getName() = "applyOrder" or c.getName() = "sort") or
+       (c.getName() = "date" or c.getName() = "firstIndex277" or c.getName() = "merge" or c.getName() = "prefs" or c.getName() = "label" or c.getName() = "applyOrder" or c.getName() = "sort" or
+        p = "porting/revisions/v2.7.3-dev.107/trace-java/e/e/a/ShortsBrowser.java" and
+          (c.getName() = "attach" or c.getName() = "render" or c.getName() = "showOrder" or c.getName() = "dp" or c.getName() = "sortNames" or c.getName() = "text" or c.getName() = "round" or c.getName() = "showCounts" or c.getName() = "bindThumbnail")) or
        (c.getDeclaringType().getName() = "Card" or c.getDeclaringType().getName() = "OrderRow") and
        (c instanceof Constructor or c.getName() = "bind" or c.getName() = "onMeasure") or
        c instanceof Constructor and

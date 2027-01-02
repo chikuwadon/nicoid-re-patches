@@ -1,0 +1,60 @@
+{
+  "accepted_candidate": "fcd2fcdffdc256ae8b80188fd93f2981717467c616d3ac2927b2e68b646b7ac0",
+  "classes": [
+    "e/e/a/SelectionSurface263.class"
+  ],
+  "definition": {
+    "Le/e/a/SelectionSurface263;": "756ebb43e09b4cd91e86dbab560cec5cb844a3b990887c1fc041207bac327231"
+  },
+  "generated": {
+    "dex": "4bc0e7c55dd5d804131cb5f55160bd0fd8e4791f68be75dfa47d392e69594377",
+    "smali": "f749c8a9b41b3863b2b4302e546261ea3339432953a3ca590945d634da407754"
+  },
+  "historical": {
+    "path": "porting/revisions/v2.7.3-dev.7/selection-surface-ownership.json",
+    "sha256": "24a575d3e1e4cf0c4f378320c644a54bf6da3054049c7d8d5b23e9ec1d05fa23"
+  },
+  "methods": {
+    "<init>(Landroid/view/View;Landroid/graphics/drawable/Drawable;)V": "fe2ff1eb75492a64afa4c1a551896c1d0aefb8b6ed180908523295db4dd03b26",
+    "bind(Landroid/view/View;Landroid/view/View;Landroid/view/View;)V": "de3234bbacc104e96610287bf998a665553e3474d345224799e81232bb18ebfd",
+    "change(Z)V": "7e8e7291d6186ea8be2caeb02f80470757a765f0e1a51435ae663afd1d146f0d",
+    "clear(Landroid/view/View;)V": "706685cb78634b6673ce55eae7cea7c49905aee8f449e54959d72061dfe1466c",
+    "draw(Landroid/graphics/Canvas;)V": "def60eaf9ea425be1b32ebb1ea65444fb68eef964509638e40bd32f60d53c5aa",
+    "list(Landroid/graphics/Canvas;)Z": "22aa2f8e456194d96119f337e38b94693d8cf4ec4ace2bc8dc7a3110f5fa4828",
+    "margin(Landroid/view/View;ZI)V": "f8503a2da245bbec344912419a8e740d7ceba26112ffaa1a7b04d5afd358a02e",
+    "onGlobalLayout()V": "a333237ec73495a6ab04a0ba2a17425176cee05eb9b6265362a66083ff43f116",
+    "onScrollChanged()V": "a2db8f75b0a58449a6a8873559fe03d266ebfa9a36727e965bd0ead7baa80247",
+    "onViewAttachedToWindow(Landroid/view/View;)V": "8f9b0e9a0aa916bf30c4005a2036813af70af1c45d1724bca3c1441146ec8d77",
+    "onViewDetachedFromWindow(Landroid/view/View;)V": "fdc00fc904c92cf269a61cedffb88192e1f7b325351495e57be79685c7c88593",
+    "refresh(Landroid/view/View;)V": "32e5bdd985ab7ef6fdbff728f7b999aa4c2c86b4506113028b4f22f2d21c171d",
+    "reserve(Landroid/view/View;Z)I": "c77781418594be096d386e725034561132ac84e349efd7ac9fb83c53eba688cf",
+    "restore(Landroid/view/View;)V": "4af02d33199db97d5117b305db8d3cc4edb85d04675010898c5279c9e49217cd",
+    "selected(Landroid/view/View;)Z": "cc944e84efa4620518a142d87717941701e23823866c17fdd239dca5ec6deacd",
+    "source()Landroid/view/View;": "4c78064bc700ad9d41f405eebf4a76180dcc4df17b195a9d3d659857e287664d",
+    "stop()V": "abad0dd120136e4d9c7456725721a991b0cec77d197234655a9198e8eb2e3c6b",
+    "stopSurface(Landroid/view/View;)V": "98b179be3a75970f35baa848cf772c5aa18b960895353344c7c636cc2fbe78eb",
+    "swipe(Landroid/view/View;Landroid/view/View;)V": "7ff46da2727682f5885e985217b12850ddc2bc5f1554659de1e101e7393a3422",
+    "track()V": "aad918c3005805191d3775e3450f95b3ce56a20bb06ee4fe44b031a8ae5790f4",
+    "wrap(Landroid/view/View;Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;": "0c2aa2a356f370c730192b185f321881b96a42dc93798548041b12ce418e2ff4",
+    "wrapSource(Landroid/view/View;Landroid/graphics/drawable/Drawable;Landroid/view/View;)Landroid/graphics/drawable/Drawable;": "d697066385932c19fc331764d02eacac3cb2c48f234d653bef41391110841251"
+  },
+  "negative": {
+    "path": "porting/revisions/v2.7.3-dev.107/tests/test_surface.py",
+    "sha256": "d10e5b982fb809d86f0599c09475923946a3b50aea16b27032c95a8d248a80bb"
+  },
+  "proof": {
+    "path": "porting/revisions/v2.7.3-dev.107/tests/verify_surface.py",
+    "sha256": "f82d2e844dde13f675fdb3223de491cf1e7176bab93d21f050c3785ad8092718"
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/java/batch10/e/e/a/SelectionSurface263.java",
+    "sha256": "8df041b7586785bd9f80a781f0663a6f999a8c25841465f73fcaf729bff74162"
+  },
+  "version": "2.7.3-dev.107"
+}

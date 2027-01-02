@@ -1,0 +1,32 @@
+{
+  "accepted_candidate": "fcd2fcdffdc256ae8b80188fd93f2981717467c616d3ac2927b2e68b646b7ac0",
+  "adapters": {
+    "e/e/a/ShortsBrowser$$ExternalSyntheticLambda0.smali": "f003e85bc0e1ecd98fe0b7252cfda7e1234b8dcf08342c0085960b9412f0dddc",
+    "e/e/a/ShortsBrowser$$ExternalSyntheticLambda1.smali": "7577a87b7b6bf43155b31a689036c2cb96f98d9f88aaf983fc634780d8d5e086",
+    "e/e/a/ShortsBrowser$1.smali": "8ab44ccfa09e036e0b0926f47f16d97a54c20dc717049229333dff0288bb2ea1"
+  },
+  "generated": {
+    "com/android/tools/r8/annotations/LambdaMethod.smali": "580b7431e46832fc80a158ea731b7c047701383b9109606512ff5cad56d27df6",
+    "e/e/a/ShortsBrowser$0.smali": "0f0066b925161b66c1572d7b211b1dd68409f4b25efe41c612e2cd0abde97470",
+    "e/e/a/ShortsBrowser$1.smali": "8d7b1fa58ba4075a8538b2bfdbf7e507a67a505e813eee4d07ee20a586d034d2",
+    "e/e/a/ShortsBrowser$2.smali": "c2aee15eb6a62b9c27024fc6e37d1391bf857a9f60aab6b2e145d9411964462b",
+    "e/e/a/ShortsBrowser.smali": "4fdfc89204165bfaac2ab00457224a25e4ea1194721fc9cbe5343c1ecf71169c"
+  },
+  "methods": {
+    "attach(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V": "d59fde1767dba724a235e67b92594fca053b3d0278b9f65b018f47e93fb71316",
+    "dp(Landroid/content/Context;I)I": "f0d74404f3a75cfed3bf5c6f639daedf5eb44ef29388611138cd4a3d493840d4",
+    "lambda$attach$3(Le/e/a/ModernShorts$Home;Landroid/app/Activity;Le/e/a/ModernShorts$State;Landroid/view/MenuItem;)Z": "dc5b5e2fed4352820ef5b9d015093c472deaa43af6820a092a768dd1d5b474f5",
+    "lambda$attach$4(Landroid/app/Activity;Le/e/a/ModernShorts$Home;Le/e/a/ModernShorts$State;Landroid/view/View;)V": "75f0615a6397300ab04d172744a439b4807e9bc42d951900c035b4e5a4f98309"
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/fragments/batch10-attach/java/e/e/a/ShortsBrowser.java",
+    "sha256": "af03e4d5251ead76bd9c93397f25e6bdc5d0d6028d76d84da6a88987d9d8380f"
+  },
+  "version": "2.7.3-dev.107"
+}

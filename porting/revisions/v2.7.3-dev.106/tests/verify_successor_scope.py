@@ -8,7 +8,7 @@ from compose import prior103,prior104,owners,need,sha,DATE,BROWSER
 from glass_fix import load,verify_final,verify_negative_hooks,OWNER,SIG,HELPER,REL
 old=prior103.old
 import verify_reserved_scope as scope
-def main(parent,candidate,cache,helper,material,native):
+def main(parent,candidate,cache,helper,material,native,*,candidate_lock=None):
     data,_,_,_,_,life,cards,header,seq,stages=owners()
     ui,groups,_,callback,factory,lists=data
     callbacks={**callback.defs,**factory.defs,**lists.defs}
@@ -22,6 +22,15 @@ def main(parent,candidate,cache,helper,material,native):
     for n,row in callbacks.items():need(sha(helper/(n[1:-1]+'.smali'))==row['sha256'],'final callback body drift')
     lock=json.loads((REV/'v2.7.3-dev.102/integration-ownership.json').read_text())
     pin=json.loads((HERE/'candidate.json').read_text())
+    if candidate_lock is not None:
+        # Explicit successor is version-only. Every old source/binary scope
+        # continues to be checked against the same prior contracts.
+        successor_path=REV/'v2.7.3-dev.107/candidate.json'
+        need(Path(candidate_lock).resolve()==successor_path,'unreviewed scope successor')
+        next_pin=json.loads(successor_path.read_text())
+        t='Le/e/a/PatchVersion237;'
+        need(set(next_pin['owners'])=={t} and next_pin['owners'][t]['before']==pin['owners'][t]['after'],'nonversion successor scope')
+        pin=next_pin
     need(sha(candidate)==pin['mpp'],'actual successor candidate identity')
     need(sha(REV/'v2.7.3-dev.102/java/e/e/a/PlaybackTabReturn.java')==lock['source_sha256'],'authoritative playback Java drift')
     for key,root in (('helper',helper),('native',native)):

@@ -47,11 +47,14 @@ class JavaFragments:
     def compile(self,abi,cache,work,runner,*,javac=None,trace_abi=(),omit_owners=()):
         need(not trace_abi,'unexpected fragment trace ABI')
         omit=set(omit_owners)
-        need(not omit or javac is not None and omit=={'SelectionD4'} and self.names=={'CatalogReorder98','ModernShorts','PlaylistCatalogD2','SelectionD4'},'unreviewed trace-only fragment exclusion')
+        need(not omit or javac is not None and omit in ({'SelectionD4'},{'SelectionD4','CatalogReorder98','PlaylistCatalogD2'}) and self.names=={'CatalogReorder98','ModernShorts','PlaylistCatalogD2','SelectionD4'},'unreviewed trace-only fragment exclusion')
         sources=[p for p in self.sources if p.stem not in omit]
         classes={p for p in self.classes if p.split('/')[-1].split('$')[0] not in omit}
         shells={p for p in self.shells if p.split('/')[-1].split('$')[0].split('.')[0] not in omit}
-        need(not omit or self.classes-classes=={'e/e/a/SelectionD4$Anchor.class','e/e/a/SelectionD4$Mark.class','e/e/a/SelectionD4$State30.class'} and self.shells-shells=={'e/e/a/SelectionD4.class'},'excluded trace class inventory')
+        selection={'e/e/a/SelectionD4$Anchor.class','e/e/a/SelectionD4$Mark.class','e/e/a/SelectionD4$State30.class'}
+        catalog={'e/e/a/CatalogReorder98$'+n+'.class' for n in ('1','Item')}|{'e/e/a/PlaylistCatalogD2$'+n+'.class' for n in ('1','2','3','4','Entry','Cover','Labels','Tail','Tools')}
+        removed=selection|(catalog if len(omit)==3 else set())
+        need(not omit or self.classes-classes==removed and self.shells-shells=={'e/e/a/'+n+'.class' for n in omit},'excluded trace class inventory')
         out=work/'program';out.mkdir()
         prefix=[javac,'-source','8','-target','8'] if javac else ['java','-jar',cache/'deps/ecj.jar','-8','-nowarn']
         runner(*prefix,'-g:lines,source','-encoding','UTF-8','-proc:none','-cp',

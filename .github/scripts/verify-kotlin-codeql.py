@@ -11,7 +11,9 @@ BATCH4='2.7.3-dev.6'
 BATCH5='2.7.3-dev.7'
 BATCH6='2.7.3-dev.8'
 contract=json.loads((ROOT/'porting/current-build.json').read_text())
-batch9=contract['source_owner']=='2.7.3-dev.106'
+batch10=contract['source_owner']=='2.7.3-dev.107'
+batch9=contract['source_owner']=='2.7.3-dev.106' or batch10
+if batch10:catalog_doc=json.loads((ROOT/'porting/revisions/v2.7.3-dev.107/catalog-outer-ownership.json').read_text())
 batch8=contract['source_owner']=='2.7.3-dev.105' or batch9
 glass_fix=contract['source_owner']=='2.7.3-dev.104' or batch8
 successor=contract['source_owner']=='2.7.3-dev.103' or glass_fix
@@ -77,17 +79,19 @@ if contract['source_owner'] in (BATCH2,BATCH3,BATCH4,BATCH5,BATCH6):
         for name,row in fragment['sources'].items():
             path_name=row['path']
             if batch8 and filename=='shorts-adapters':
-                trace_recipe=ROOT/'porting/revisions/v2.7.3-dev.106' if batch9 else fragment_recipe
+                trace_recipe=ROOT/'porting/revisions/v2.7.3-dev.107' if batch10 else ROOT/'porting/revisions/v2.7.3-dev.106' if batch9 else fragment_recipe
                 trace_short=json.loads((trace_recipe/'shorts-trace.json').read_text())
                 path_name=trace_short['source']
             if batch9 and name=='SelectionD4':
                 header_doc=json.loads((ROOT/'porting/revisions/v2.7.3-dev.106/header-ownership.json').read_text())
                 path_name=header_doc['source']['path']
+            if batch10 and name in catalog_doc['sources']:path_name=catalog_doc['sources'][name]['path']
             ui_expected.add(path_name)
             fragments[path_name]={t.rsplit('$',1)[1][:-1] for t in fragment['definitions']
                                   if t.split('/')[-1].startswith(name+'$') and not t.rsplit('$',1)[1][:-1].isdigit()}
             if batch8 and filename=='shorts-adapters':fragments[path_name]|={'Card','OrderRow','ShortsBrowser'}
             if batch9 and name=='SelectionD4':fragments[path_name]|={'SelectionD4','Header'}
+            if batch10 and name in catalog_doc['sources']:fragments[path_name].add(name)
 new_names={'CatalogLogic275.java','ShortsLogic275.java'}
 new_helpers={}
 if contract['source_owner'] in (BATCH3,BATCH4,BATCH5,BATCH6):
@@ -109,6 +113,9 @@ if contract['source_owner'] in (BATCH5,BATCH6):
     path_name=json.loads((recipe/'shorts-view-logic.json').read_text())['source']['path']
     ui_expected.add(path_name);new_helpers[path_name]={'active','cooldown','dp','color','tint'}
     surface=json.loads((recipe/'selection-surface-ownership.json').read_text())['sources']['SelectionSurface263']['source']['path']
+    if batch10:
+        surface_doc=json.loads((ROOT/'porting/revisions/v2.7.3-dev.107/surface-ownership.json').read_text())
+        surface=surface_doc['source']['path']
     ui_expected.add(surface)
 batch6_names={'ShortsList278.java','SelectionD4.java'}
 if contract['source_owner']==BATCH6:
@@ -118,6 +125,7 @@ if contract['source_owner']==BATCH6:
 if successor:
     recipe7=ROOT/'porting/revisions/v2.7.3-dev.103'
     new_sources={}
+    if batch10:new_sources[surface]=surface_doc['source']['sha256']
     for file,names in [('list-layout',{'find','item','row','clearHover','ids','breakdown','detach','hideIme','place','section','cardHeightSpec'}),
                        ('modern-logic',{'find','prefs','hasTitle','removeMovedMenuRows','isRefreshing','setRefreshing','log'})]:
         row=json.loads((recipe7/(file+'.json')).read_text())['source']
@@ -132,6 +140,10 @@ if successor:
 if batch8:
     recipe8=ROOT/'porting/revisions/v2.7.3-dev.105'
     playlist=json.loads((recipe8/'data-fragments.json').read_text())['sources']['PlaylistCatalogD2']
+    if batch10:
+        playlist=catalog_doc['sources']['PlaylistCatalogD2']
+        catalog=catalog_doc['sources']['CatalogReorder98']
+        new_sources[catalog['path']]=catalog['sha256']
     new_sources[playlist['path']]=playlist['sha256']
     current_card={'path':trace_short['source'],'sha256':trace_short['sha256']}
     lifecycle=json.loads((recipe8/'modern-lifecycle.json').read_text())['source']
@@ -170,6 +182,8 @@ with tempfile.TemporaryDirectory() as temp:
             values={v for v in values if Path(v).name not in batch5_names}
         if contract['source_owner']!=BATCH6:
             values={v for v in values if Path(v).name not in batch6_names}
+        if not batch10:
+            values={v for v in values if not ('/batch10/' in v or '/batch10-catalog/' in v or '/v2.7.3-dev.107/trace-java/' in v)}
         if not batch9:
             values={v for v in values if not ("/batch9-header/" in v or "/v2.7.3-dev.106/trace-java/" in v or v.endswith(('/CatalogData281.java','/ShortsMetadata281.java','extensions/extension/src/main/java/e/e/a/ModernShorts.java')))}
         if not batch8:
@@ -209,15 +223,26 @@ with tempfile.TemporaryDirectory() as temp:
             verify(ROOT,path,java[0],ROOT/'porting/revisions'/('v'+BATCH4)/'shorts-callbacks.json')
         if contract['source_owner'] in (BATCH5,BATCH6):
             need({r[1] for r in results if r[0]==glyph_path and r[2]=='State'}=={'open','close','onViewDetachedFromWindow'},'current Java State callable proof')
-            need({r[1] for r in results if r[0]==surface}=={'source','draw','wrap'},'historical surface Java extraction')
+            if batch10:
+                expected_names={k.split('(',1)[0] for k in surface_doc['methods']}
+                actual_names={'<init>' if r[1]=='SelectionSurface263' else r[1] for r in results if r[0]==surface and r[2]=='SelectionSurface263'}
+                need(actual_names==expected_names and len(actual_names)==22 and not any(r[0]==surface and r[2]!='SelectionSurface263' for r in results),'current complete surface 22 callable extraction')
+                print('PASS actual complete current SelectionSurface 22 Java callables, superseded composite not extracted',flush=True)
+                for n,row in catalog_doc['sources'].items():
+                    methods={sig.split('(',1)[0] for sig in row['selected']} - {'<clinit>'}
+                    actual={r[1] for r in results if r[0]==row['path'] and r[2]==n}
+                    need(actual==methods,'current partial catalog real declared methods '+n+str(sorted(actual-methods)))
+                print('PASS actual Catalog/Playlist 57 explicitly declared selected callables plus pinned static initialization and 11 predecessor nested sources',flush=True)
+            else:need({r[1] for r in results if r[0]==surface}=={'source','draw','wrap'},'historical surface Java extraction')
             prefix='porting/source-ownership/fragments/'+('batch6' if contract['source_owner']==BATCH6 else 'batch5')+'/java/e/e/a/'
             for file,names in [('CatalogReorder98.java',{'onItemSelected','onNothingSelected'}),('PlaylistCatalogD2.java',{'onClick','onTextChanged','onEditorAction'})]:
                 source_path=playlist['path'] if batch8 and file=='PlaylistCatalogD2.java' else prefix+file
+                if batch10:source_path=catalog_doc['sources'][file.removesuffix('.java')]['path']
                 need({r[1] for r in results if r[0]==source_path and r[1] in names}==names,'catalog anonymous callable extraction')
             need([browser,'draw','SearchGlyph'] in results,'current SearchGlyph extraction')
             from verify_shorts_factories import verify as verify_factories
             verify_factories(ROOT,path,java[0],ROOT/'porting/revisions'/('v'+BATCH5)/'shorts-browser-callbacks.json')
-            print('PASS CodeQL actual five view leaves, State, drawable, current catalog callbacks and composite surface',flush=True)
+            print('PASS CodeQL actual five view leaves, State, drawable, current catalog callbacks and '+('complete surface' if batch10 else 'composite surface'),flush=True)
         if contract['source_owner']==BATCH6:
             need([(selection['path'] if successor else prefix+'SelectionD4.java'),'draw','Mark'] in results,'current Mark drawable extraction')
             need({r[1] for r in results if r[0]==(playlist['path'] if batch8 else prefix+'PlaylistCatalogD2.java') and r[2]=='Tail' and r[1] in {'update','onApplyWindowInsets'}}=={'update','onApplyWindowInsets'},'current Tail layout source extraction')
@@ -234,13 +259,15 @@ with tempfile.TemporaryDirectory() as temp:
             if batch8:
                 need({r[1] for r in results if r[0]==playlist['path'] and r[2]=='Tools' and r[1] in {'onMeasure','onLayout'}}=={'onMeasure','onLayout'},'actual Tools layout')
                 need({r[1] for r in results if r[0]==lifecycle['path']}=={'onActivityCreated','onActivityStarted','onActivityResumed','onActivityPaused','onActivityStopped','onActivitySaveInstanceState','onActivityDestroyed'},'actual current lifecycle')
-                need({r[1] for r in results if r[0]==current_card['path'] and r[2]=='ShortsBrowser'}=={'date','firstIndex277','merge','prefs','label','applyOrder','sort'},'actual selected Shorts methods')
+                expected_short={'date','firstIndex277','merge','prefs','label','applyOrder','sort'}
+                if batch10:expected_short|={'attach','render','showOrder','dp','sortNames','text','round','showCounts','bindThumbnail'}
+                need({r[1] for r in results if r[0]==current_card['path'] and r[2]=='ShortsBrowser'}==expected_short,'actual selected Shorts methods')
                 cards_actual={(r[2],r[1]) for r in results if r[0]==current_card['path'] and r[1] in {'bind','onMeasure'}}
                 need(cards_actual=={('Card','bind'),('Card','onMeasure'),('OrderRow','bind')},'actual Shorts Card/OrderRow '+str(sorted(cards_actual)))
                 print('PASS combined source current three Card/OrderRow actual methods and earlier four adapter definitions',flush=True)
                 from verify_shorts_current_ui import verify as verify_current_ui
-                verify_current_ui(ROOT,path,java[0],(recipe9 if batch9 else recipe8)/'shorts-trace.json')
-                print('PASS actual Tools, lifecycle, Card/OrderRow, seven selected outer methods and thirteen successor leaves',flush=True)
+                verify_current_ui(ROOT,path,java[0],(ROOT/'porting/revisions/v2.7.3-dev.107' if batch10 else recipe9 if batch9 else recipe8)/'shorts-trace.json')
+                print('PASS actual Tools, lifecycle, Card/OrderRow, '+('sixteen declared current Shorts outer callables' if batch10 else 'seven selected outer methods')+' and thirteen successor leaves',flush=True)
                 if batch9:
                     expected_names={sig.split('(')[0] for sig in header_doc['outer_methods']} - {'<init>'}
                     seen={r[1] for r in results if r[0]==selection['path'] and r[2]=='SelectionD4'}

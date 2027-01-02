@@ -9,6 +9,9 @@ POSITIONS={(41,86),(42,86),(43,84),(86,43),(94,55),(164,45),(165,36),(166,32),(2
 SUCCESSOR_SOURCE='porting/revisions/v2.7.3-dev.106/trace-java/e/e/a/ShortsBrowser.java'
 SUCCESSOR_POSITIONS={(41,86),(42,86),(43,84),(82,43),(90,55),(160,45),(161,36),(162,32),(209,45)}
 
+CURRENT_SOURCE='porting/revisions/v2.7.3-dev.107/trace-java/e/e/a/ShortsBrowser.java'
+CURRENT_POSITIONS={(260, 46), (47, 84), (94, 55), (86, 43), (158, 45), (160, 32), (305, 38), (357, 61), (207, 45), (264, 46), (286, 67), (45, 86), (330, 41), (46, 86), (333, 46), (159, 36)}
+
 def need(ok,msg):
     if not ok:raise ValueError(msg)
 
@@ -17,8 +20,8 @@ def source(root,db,manifest):
     module_spec=importlib.util.spec_from_file_location('combined_shorts_trace_input',manifest.with_name('shorts_trace_input.py'))
     module=importlib.util.module_from_spec(module_spec);module_spec.loader.exec_module(module)
     lock,expected=module.contract(root)
-    source_name=spec['source'];positions=POSITIONS if source_name==SOURCE else SUCCESSOR_POSITIONS
-    need(source_name in (SOURCE,SUCCESSOR_SOURCE) and lock==spec and {tuple(v) for v in spec['lambda_positions']}==positions,'combined source manifest/AST drift')
+    source_name=spec['source'];positions=POSITIONS if source_name==SOURCE else SUCCESSOR_POSITIONS if source_name==SUCCESSOR_SOURCE else CURRENT_POSITIONS
+    need(source_name in (SOURCE,SUCCESSOR_SOURCE,CURRENT_SOURCE) and lock==spec and {tuple(v) for v in spec['lambda_positions']}==positions,'combined source manifest/AST drift')
     path=root/source_name
     need(path.is_file() and path.resolve()==path,'unexpected combined source ownership')
     raw=path.read_bytes();need(raw==expected and hashlib.sha256(raw).hexdigest()==spec['sha256'],'combined source SHA drift')

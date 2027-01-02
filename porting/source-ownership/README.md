@@ -163,3 +163,21 @@ list/Shorts presentation leaves preserve the original binary ABI and
 cumulative 35 prior leaves. The integrated 103-definition playback, native
 Fragment/service, direct reference and registry boundary remains pinned
 exactly; the already-authoritative PlaybackTabReturn Java is not duplicated.
+
+
+## Phase 4 batch 10 — full surface and Shorts method provenance
+
+[Current dev.107](../revisions/v2.7.3-dev.107/README.md) retains the entire
+device-approved dev.106 binary, changing the version literal only. The
+historical SelectionSurface composite remains reproducible, but all 22
+current methods now have real current Java source and exact instruction
+or exhaustive symbolic proofs. All 43 ShortsBrowser methods are covered
+by the actual prior/new source definitions, pinned helper bridges and
+six naturally compiled Java accessors. The complete approved binary
+definitions remain the runtime compatibility form; the proof-only
+compiler outputs are not duplicate MPP donors. The two catalog enclosing
+owners remain explicitly partial (32/46 and 26/28 methods), with unchanged
+11 real nested source bodies; ModernShorts remains partial. Current
+CodeQL traces each combined source once, not the superseded enclosing
+stubs. No frozen playback, related glass hook, registration or dependency
+change is introduced.

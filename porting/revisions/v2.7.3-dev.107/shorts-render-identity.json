@@ -1,0 +1,25 @@
+{
+  "accepted_candidate": "fcd2fcdffdc256ae8b80188fd93f2981717467c616d3ac2927b2e68b646b7ac0",
+  "adapter_sha256": "0c5578a9d314600c3c122a1fbb59c42d00cfeb7ea7f0492ba761fe0de27e69cf",
+  "generated": {
+    "com/android/tools/r8/annotations/LambdaMethod.smali": "580b7431e46832fc80a158ea731b7c047701383b9109606512ff5cad56d27df6",
+    "e/e/a/ShortsBrowser$0.smali": "e0cb7929d97f243e1c551544ffdb62e88ed56faa4c6bc416f0a58dcae8676738",
+    "e/e/a/ShortsBrowser$Cards.smali": "e4ad75c817d6955243f576e23b21735e980f81f061fead68b249d4781675499b",
+    "e/e/a/ShortsBrowser.smali": "96ebdc1792180da26cce5ff2d7081aa7972cd264a0f6e50a0c0c81144421fb43"
+  },
+  "methods": {
+    "lambda$render$5(Le/e/a/ModernShorts$Home;)Ljava/lang/Long;": "7dc8f31d52842a56c44042c6fd65d2cc4f154d765c5cda17d18b482985c054df",
+    "render(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V": "c8dc6a94847eaa063aeb7cbbc620358b09fa15726b94979dccdc80d894ef6bad"
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/fragments/batch10-render/java/e/e/a/ShortsBrowser.java",
+    "sha256": "88543e0d22d7df4175d79c4f1385932d6a0946a7905c101db17c6286d2e88f89"
+  },
+  "version": "2.7.3-dev.107"
+}

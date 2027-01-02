@@ -1,0 +1,36 @@
+{
+  "accepted_candidate": "fcd2fcdffdc256ae8b80188fd93f2981717467c616d3ac2927b2e68b646b7ac0",
+  "adapters": {
+    "e/e/a/ShortsBrowser$$ExternalSyntheticLambda10.smali": "f345f67ec52c57d4678e48b901b21d753ab5e93f599d45a22740ba9a6ce63275",
+    "e/e/a/ShortsBrowser$$ExternalSyntheticLambda11.smali": "a87e095789370d02824709ee004143af805ebc02b9931f20fd04241fb15f30f7",
+    "e/e/a/ShortsBrowser$$ExternalSyntheticLambda8.smali": "cd7d4ef1f4537fa3e59f03e039b5b0f66be235b4283ad5cb5e47cb3559bbc586",
+    "e/e/a/ShortsBrowser$$ExternalSyntheticLambda9.smali": "c7d8af97d6330c6529fd4a0c15ef8528ef71a7bb3e001bb70e990cffe2188b74"
+  },
+  "generated": {
+    "com/android/tools/r8/annotations/LambdaMethod.smali": "580b7431e46832fc80a158ea731b7c047701383b9109606512ff5cad56d27df6",
+    "e/e/a/ShortsBrowser$0.smali": "407c8266f1c96e0846b63279049a785353aa2e13cbfd933ad46bba64a25385e1",
+    "e/e/a/ShortsBrowser$1.smali": "801cc50d631d249e10729afc30cae3caebe6526eefb0e2fcac54d0eeb6929207",
+    "e/e/a/ShortsBrowser$2.smali": "78cba5d6aa826de77cac71d5e7999cfc64f47394acc909ad3547bda4ac3074fd",
+    "e/e/a/ShortsBrowser$3.smali": "7ff8d253f543208c051dfa7ec77f7c4219ce0965268881fb75123f5e0bd95e6c",
+    "e/e/a/ShortsBrowser$OrderRows.smali": "e955895f85117d6a175477c57add6a21e81be9e03261281cd2acf990058a630a",
+    "e/e/a/ShortsBrowser.smali": "7c266df0e429573586553f1055ac40fe94bbb8df9d58a751f32f4f0b3d30fa1d"
+  },
+  "methods": {
+    "lambda$showOrder$6(Landroid/app/Activity;Landroid/widget/ListView;Ljava/util/ArrayList;Le/e/a/ShortsBrowser$OrderRows;Landroid/view/View;Landroid/view/DragEvent;)Z": "145a5e5bd4be55f2ccbc41a38d85ceab815ae12505c7be2695dbed02b9d40a56",
+    "lambda$showOrder$7(Ljava/util/ArrayList;Le/e/a/ModernShorts$State;Landroid/app/Activity;Le/e/a/ShortsBrowser$OrderRows;Landroid/widget/ListView;Landroid/widget/TextView;[Ljava/lang/String;Landroid/view/MenuItem;)Z": "3ecc723bc069ffe64b552b8d1e8dab371179aac50c07ff117be24f6b42629ff3",
+    "lambda$showOrder$8(Landroid/app/Activity;Landroid/widget/TextView;[Ljava/lang/String;Ljava/util/ArrayList;Le/e/a/ModernShorts$State;Le/e/a/ShortsBrowser$OrderRows;Landroid/widget/ListView;Landroid/view/View;)V": "a9e4e3e8842d2a52c4f7fb4f2d2f38b671effb60e24b79caa9f69efa9f539e0f",
+    "lambda$showOrder$9(Ljava/util/ArrayList;Landroid/app/Activity;Le/e/a/ModernShorts$Home;Le/e/a/ModernShorts$State;Landroid/content/DialogInterface;I)V": "9b4ea44380419fb936869154878a243fae975c4e618f9d79c021144935d68d62",
+    "showOrder(Landroid/app/Activity;Le/e/a/ModernShorts$State;Le/e/a/ModernShorts$Home;)V": "584b7cfba3f2eee3f82c95d89cf1b056137c5cfdd1b85a26e487ba3c47991bf7"
+  },
+  "public_parent": {
+    "bytes": 12014018,
+    "sha256": "b617940948c72e23ea14cc536ff1400ea914a8967e928397958d550eac236c90",
+    "version": "2.7.2"
+  },
+  "schema": 1,
+  "source": {
+    "path": "porting/source-ownership/fragments/batch10-order/java/e/e/a/ShortsBrowser.java",
+    "sha256": "cc4a2ea32eb989c5cdea1f439c56ae68fb69df8b7b85f65231b416078085a282"
+  },
+  "version": "2.7.3-dev.107"
+}

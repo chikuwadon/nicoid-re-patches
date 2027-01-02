@@ -28,5 +28,5 @@ def verify(root,cli,db,manifest):
    need(len(matches)<=1,'ambiguous current source body');seen.update(matches)
   need(seen==set(range(len(spans))),'missing actual current source bodies '+path+' '+str([spans[i] for i in set(range(len(spans)))-seen]))
   count+=len(seen)
- need(count==d['body_count'] and (count,d['selected_methods'],len(spec)) in ((44,48,2),(147,153,3)),'exact selected body evidence')
+ need(count==d['body_count'] and (count,d['selected_methods'],len(spec)) in ((44,48,2),(147,153,3),(194,200,3)),'exact selected body evidence')
  print('PASS actual current NormalVideoInsets/UiDialogs',count,'bodies,',d['selected_methods']-count,'separately proved implicit/empty methods,',len(spec),'exact source archives',flush=True)

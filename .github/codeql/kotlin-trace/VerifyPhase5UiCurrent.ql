@@ -9,6 +9,7 @@ where
     path.matches("porting/source-ownership/fragments/phase5-batch4-playback/ui/java/e/e/a/%.java") or
     path.matches("porting/source-ownership/fragments/phase5-batch5-ui/java/e/e/a/%.java") or
     path.matches("porting/source-ownership/fragments/phase5-batch6-ui/java/e/e/a/%.java") or
+    path.matches("porting/source-ownership/fragments/phase5-batch7-ui/java/e/e/a/%.java") or
     path = "porting/source-ownership/fragments/phase5-batch5-playback/presentation/java/e/e/a/PlaybackPresentation.java"
   ) and
   (

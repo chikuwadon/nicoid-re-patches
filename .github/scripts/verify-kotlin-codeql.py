@@ -11,7 +11,8 @@ BATCH4='2.7.3-dev.6'
 BATCH5='2.7.3-dev.7'
 BATCH6='2.7.3-dev.8'
 contract=json.loads((ROOT/'porting/current-build.json').read_text())
-phase5_sixth=contract['source_owner']=='2.7.3-dev.116'
+phase5_seventh=contract['source_owner']=='2.7.3-dev.117'
+phase5_sixth=contract['source_owner']=='2.7.3-dev.116' or phase5_seventh
 phase5_fifth=contract['source_owner']=='2.7.3-dev.115' or phase5_sixth
 phase5_fourth=contract['source_owner']=='2.7.3-dev.114' or phase5_fifth
 cross_tab=contract['source_owner']=='2.7.3-dev.113' or phase5_fourth
@@ -354,10 +355,23 @@ with tempfile.TemporaryDirectory() as temp:
                             inline=json.loads((fifth/'inline-ownership.json').read_text())
                             if phase5_sixth:
                                 sixth=ROOT/'porting/revisions/v2.7.3-dev.116'
-                                active=json.loads((sixth/'inline-next-ownership.json').read_text())
-                                replacements[inline['prior_source']['path']]=active['source']
-                                from verify_inline_next_trace import verify as verify_inline_current
-                                verify_inline_current(ROOT,path,java[0],sixth/'inline-next-ownership.json')
+                                if phase5_seventh:
+                                    seventh=ROOT/'porting/revisions/v2.7.3-dev.117'
+                                    active=json.loads((seventh/'inline-more-ownership.json').read_text())
+                                    replacements[inline['prior_source']['path']]=active['source']
+                                    from verify_inline_more_trace import verify as verify_inline_current
+                                    verify_inline_current(ROOT,path,java[0],seventh/'inline-more-ownership.json')
+                                    states=json.loads((seventh/'state-next-ownership.json').read_text())
+                                    for r in states['sources']:
+                                        if Path(r['path']).stem in {'PlaybackTransfer221','PopupReturn244'}:replacements['porting/source-ownership/fragments/phase5-batch1-data/java/e/e/a/'+Path(r['path']).name]=r
+                                    with ZipFile(java[0]/'src.zip') as z:
+                                        obsolete=[r['prior_path'] for r in states['sources']]+[json.loads((seventh/'dialogs-more-ownership.json').read_text())['prior_source']['path']]
+                                        for oldpath in obsolete:need(not any(n==oldpath or n.endswith('/'+oldpath) for n in z.namelist()),'superseded current source not extracted twice '+oldpath)
+                                else:
+                                    active=json.loads((sixth/'inline-next-ownership.json').read_text())
+                                    replacements[inline['prior_source']['path']]=active['source']
+                                    from verify_inline_next_trace import verify as verify_inline_current
+                                    verify_inline_current(ROOT,path,java[0],sixth/'inline-next-ownership.json')
                                 with ZipFile(java[0]/'src.zip') as z:
                                     successor=json.loads((sixth/'mini-complete-ownership.json').read_text())
                                     obsolete=[r['prior_path'] for r in successor['sources']]+[extra['sources'][1]['path']]
@@ -367,18 +381,18 @@ with tempfile.TemporaryDirectory() as temp:
                                 from verify_inline_trace import verify as verify_inline_current
                                 verify_inline_current(ROOT,path,java[0],fifth/'inline-ownership.json')
                             from verify_insets_dialogs_trace import verify as verify_insets_dialogs_current
-                            verify_insets_dialogs_current(ROOT,path,java[0],sixth/'dialogs-next-trace.json' if phase5_sixth else fifth/'insets-dialogs-trace.json')
+                            verify_insets_dialogs_current(ROOT,path,java[0],seventh/'dialogs-more-trace.json' if phase5_seventh else sixth/'dialogs-next-trace.json' if phase5_sixth else fifth/'insets-dialogs-trace.json')
                         verify_playback_trace(ROOT,path,java[0],p5/'playback-ownership.json',replacements)
-                        verify_ui_current(ROOT,path,java[0],sixth/'ui-trace-successor.json' if phase5_sixth else fifth/'ui-trace-successor.json' if phase5_fifth else fourth/'ui-trace-successor.json' if phase5_fourth else nextp/'phase5-ui-ownership.json')
+                        verify_ui_current(ROOT,path,java[0],seventh/'ui-trace-successor.json' if phase5_seventh else sixth/'ui-trace-successor.json' if phase5_sixth else fifth/'ui-trace-successor.json' if phase5_fifth else fourth/'ui-trace-successor.json' if phase5_fourth else nextp/'phase5-ui-ownership.json')
                         verify_comment_current(ROOT,path,java[0],nextp/'comment-current.json')
                         if phase5_third:
                             from verify_playback_current_trace import verify as verify_state_current
                             from verify_mini_background_trace import verify as verify_mini_background
                             from verify_video_details_complete_trace import verify as verify_details_complete
-                            verify_state_current(ROOT,path,java[0],fourth/'state-trace-successor.json' if phase5_fourth else third/'playback-current.json')
+                            verify_state_current(ROOT,path,java[0],seventh/'state-trace-successor.json' if phase5_seventh else fourth/'state-trace-successor.json' if phase5_fourth else third/'playback-current.json')
                             verify_mini_background(ROOT,path,java[0],sixth/'mini-trace-successor.json' if phase5_sixth else fifth/'mini-trace-successor.json' if phase5_fifth else fourth/'mini-trace-successor.json' if phase5_fourth else third/'mini-background-ownership.json')
                             verify_details_complete(ROOT,path,java[0],third/'video-details-complete.json')
-                            print('PASS actual Phase5 sixth source proof; 200 complete types, 1315 selected methods; 14 focused types remain' if phase5_sixth else 'PASS actual Phase5 fifth source proof; 193 complete types, 1038 selected methods; 21 focused types remain' if phase5_fifth else 'PASS actual Phase5 fourth source proof; 180 complete types, 927 selected methods; 34 focused types remain' if phase5_fourth else 'PASS actual Phase5 third source proof; 161 complete types, 785 selected methods; 53 focused types remain',flush=True)
+                            print('PASS actual Phase5 seventh source proof; 202 complete types, 1422 selected methods; 12 focused types remain' if phase5_seventh else 'PASS actual Phase5 sixth source proof; 200 complete types, 1315 selected methods; 14 focused types remain' if phase5_sixth else 'PASS actual Phase5 fifth source proof; 193 complete types, 1038 selected methods; 21 focused types remain' if phase5_fifth else 'PASS actual Phase5 fourth source proof; 180 complete types, 927 selected methods; 34 focused types remain' if phase5_fourth else 'PASS actual Phase5 third source proof; 161 complete types, 785 selected methods; 53 focused types remain',flush=True)
                         else:
                             verify_details_next(ROOT,path,java[0],nextp/'video-details-next.json')
                             print('PASS actual Phase5 successor source proof; 105 complete types, 527 selected methods; 109 focused types remain',flush=True)

@@ -16,7 +16,9 @@ where
     path = "porting/source-ownership/fragments/phase5-batch5-playback/presentation/java/e/e/a/PlaybackPresentation.java" or
     path = "porting/source-ownership/fragments/phase5-batch5-insets/java/e/e/a/NormalVideoInsets.java" or
     path = "porting/source-ownership/fragments/phase5-batch5-inline/java/e/e/a/VideoTabInlineController248.java" or
-    path = "porting/source-ownership/fragments/phase5-batch6-inline/java/e/e/a/VideoTabInlineController248.java"
+    path = "porting/source-ownership/fragments/phase5-batch6-inline/java/e/e/a/VideoTabInlineController248.java" or
+    path = "porting/source-ownership/fragments/phase5-batch7-inline/java/e/e/a/VideoTabInlineController248.java" or
+    path.matches("porting/source-ownership/fragments/phase5-batch7-playback/state/java/e/e/a/%.java")
   ) and
   (
     exists(Callable c |

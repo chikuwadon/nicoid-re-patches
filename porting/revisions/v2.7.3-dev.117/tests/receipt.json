@@ -1,0 +1,87 @@
+{
+  "actual_sha256": "3c20d5d8a6801df03391c39ff9f9266b09535254ec89ab2264f24ad1e0fdabe0",
+  "files": {
+    "decoded/e/e/a/UiDialogs.smali": "7ed31a4fad5adf64e2077bd0b7e72c2551afbd5a930e0042a19eb338e520578b",
+    "dex/classes.dex": "a6e5cfa5e9f345414bda0d673743bfbbc7de8fe9ff60d039e63ed0fb0507438f",
+    "parts.json": "3834b974b7329609bc042fefd6438d8fd57bca7ccfb3ed4a64cf37c34fe1809c",
+    "sort_proof.py": "b7d09645bcc650d1ed063ec1cb86c69ca6b7c92c7c67ebfa7ca179b705eae48b",
+    "src/UiDialogs.java": "599278e69a3b2ed80a63dea041b131bdcb73769cc70461d496a18f7880060482",
+    "test_sort_negative.py": "7278ef20c81c383ea14f3e0c0c18c3413cc4e5bc053f16d11f584b35505ba8c1"
+  },
+  "methods": {
+    "cropGeometry261(Landroid/view/View;Landroid/view/View;Landroid/graphics/drawable/Drawable;Landroid/graphics/Rect;[I[I)Z": {
+      "actual_sha256": "8a5514effbffdba7f643131be9facf863f379c0355f198a83e3225f9f25fda5a",
+      "generated_sha256": "cafaafb009da681e56921eb8ae8d43f9331189bbbc4176684445f5d7272c7725",
+      "mode": "same-newly-written-array-value",
+      "paths": [
+        33,
+        0
+      ]
+    },
+    "glassBlend23([I[II)V": {
+      "actual_sha256": "45d084c7ebaffd6d5d3fe8ad87b043af7eaddba49065835c67ac68f7ca5ced2b",
+      "generated_sha256": "9d5885f33a6f5b8d9acd2076f911c341cd87ba4bb0fbe74b70ead02fa6defa3c",
+      "mode": "integer-induction",
+      "paths": [
+        5,
+        0
+      ]
+    },
+    "glassBox22([I[IIIIZ)V": {
+      "actual_sha256": "ecbaabe7798e404a601884f123b3292be8b5a8537d1d36a461efc60f949709ea",
+      "generated_sha256": "0ea7dc71025d37d26289cafca5663a6abb43be525867e5bf32d3073cb19d5750",
+      "mode": "integer-induction",
+      "paths": [
+        9,
+        0
+      ]
+    },
+    "glassCompose258(Landroid/content/Context;Landroid/view/View;IIIII[ILandroid/graphics/Rect;ZZ)Landroid/graphics/drawable/Drawable;": {
+      "actual_sha256": "32dcb86c0dd8e8ce3ae334f877cc45c0a8fbb6a08bec8f284d2827f4bf5fc5bf",
+      "generated_sha256": "443c043414c9fa25a765e1bcc98755e7253a8e6005b0287318e2e94948592da7",
+      "mode": "integer-scaled-effects",
+      "paths": [
+        864,
+        0
+      ]
+    },
+    "glassSort33(Landroid/view/View;Z)V": {
+      "actual_sha256": "590bf751c5d9f65b08b8290d7239a71854ce6da2d68ef2ab6a3ae5e2d1b1ccd5",
+      "generated_sha256": "cc35bf410129088e7446747ef5113de1ca00d65dde36557a776d872c09d3504a",
+      "mode": "two-catch",
+      "paths": [
+        193,
+        2224
+      ]
+    },
+    "glassSortCrop253(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/Rect;F)Landroid/graphics/Bitmap;": {
+      "actual_sha256": "69d3db6563f95d819407cb83f8065119c31b42b9a2be8efa9813c9b5bc6de38d",
+      "generated_sha256": "20956b40f0d5afcbc9b0df0a68b61ef7aed7fd6eddd9acc950973e87848132c2",
+      "mode": "exact",
+      "paths": [
+        0,
+        0
+      ]
+    },
+    "glassSortGeometry253(Landroid/view/View;)[Ljava/lang/Object;": {
+      "actual_sha256": "616f922244d1361183d8f98cdd8e66fa6b0ed8627b11c6f7d3ed1ad63ea118eb",
+      "generated_sha256": "dd5e9a0647b8918692cde2439ef6b90d366444e65d0d248f05ec6445d0d650d2",
+      "mode": "effects",
+      "paths": [
+        17,
+        0
+      ]
+    },
+    "glassSortPane38(Landroid/view/ViewGroup;Landroid/widget/Spinner;)V": {
+      "actual_sha256": "d3188dabeb202351c87c9c1e824d7483a75f7041e8e8da03028d32474b76f210",
+      "generated_sha256": "30c2f23f83fabe70a62d36afada6994ce313d5a80d0c71b5e5a1e6462dd40045",
+      "mode": "effects",
+      "paths": [
+        7,
+        0
+      ]
+    }
+  },
+  "no_runtime_donor": true,
+  "schema": 1
+}

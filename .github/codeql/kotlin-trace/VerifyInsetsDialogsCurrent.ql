@@ -6,7 +6,8 @@ where
     path = "porting/source-ownership/fragments/phase5-batch5-insets/java/e/e/a/NormalVideoInsets.java" or
     path = "porting/source-ownership/fragments/phase5-batch5-dialogs/java/e/e/a/UiDialogs.java" or
     path = "porting/source-ownership/fragments/phase5-batch6-dialogs/java/e/e/a/UiDialogs.java" or
-    path = "porting/source-ownership/fragments/phase5-batch6-dialogs/java/e/e/a/UiDialogs$0.java"
+    path = "porting/source-ownership/fragments/phase5-batch6-dialogs/java/e/e/a/UiDialogs$0.java" or
+    path = "porting/source-ownership/fragments/phase5-batch7-dialogs/java/e/e/a/UiDialogs.java"
   ) and
   exists(Stmt statement, Callable c |
     statement.getFile().getRelativePath() = path and statement.getEnclosingCallable() = c and

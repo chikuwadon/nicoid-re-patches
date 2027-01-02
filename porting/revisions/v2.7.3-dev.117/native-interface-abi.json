@@ -1,0 +1,109 @@
+{
+  "compiler_jar_sha256": "99e8d2314089316821968b1788d1929cb8587a12afb28f3e78f52e0aafd40afd",
+  "interfaces": [
+    {
+      "compiler_class_sha256": "1ef18689b288560b758375bc7fc7973eaf8d520ce85e1f7099ea3db541150dc7",
+      "header": [
+        ".class public interface abstract Le/e/a/l3/c;",
+        ".super Ljava/lang/Object;",
+        ".implements Ljava/util/EventListener;"
+      ],
+      "methods": [
+        ".method public abstract b(I)V",
+        ".method public abstract b(Ljava/util/ArrayList;)V",
+        ".method public abstract g()V"
+      ],
+      "original_stock_sha256": "ef4844f6dbc750fa44e7b407f1a7f8fbe41322139a120e4e4ac8fb54b2761c45",
+      "type": "Le/e/a/l3/c;"
+    },
+    {
+      "compiler_class_sha256": "2e03a9648d11fe7f87ff7a2aa1a38b2cbe05765cdb40d01a60935474301974d6",
+      "header": [
+        ".class public interface abstract Le/e/a/l3/f;",
+        ".super Ljava/lang/Object;",
+        ".implements Ljava/util/EventListener;"
+      ],
+      "methods": [
+        ".method public abstract a(Ljava/lang/String;Ljava/lang/Boolean;)V",
+        ".method public abstract c()V"
+      ],
+      "original_stock_sha256": "9b3f90b1a269020ce799ebf0841657cdb1452c7a7303e6658015a2ab20c7f16d",
+      "type": "Le/e/a/l3/f;"
+    },
+    {
+      "compiler_class_sha256": "3dee13c08796f57b6428c4dfb44439d8d42c4195c1ca0510d9e83a61322b0952",
+      "header": [
+        ".class public interface abstract Le/e/a/l3/g;",
+        ".super Ljava/lang/Object;",
+        ".implements Ljava/util/EventListener;"
+      ],
+      "methods": [
+        ".method public abstract a(Ljava/lang/String;Ljava/lang/String;)V",
+        ".method public abstract a(Ljava/lang/String;Ljava/lang/String;I)V",
+        ".method public abstract c(Ljava/lang/String;)V",
+        ".method public abstract m()V",
+        ".method public abstract n()V",
+        ".method public abstract o()V",
+        ".method public abstract p()V",
+        ".method public abstract q()V",
+        ".method public abstract r()V",
+        ".method public abstract s()V",
+        ".method public abstract t()[Ljava/lang/Boolean;",
+        ".method public abstract u()V",
+        ".method public abstract v()V"
+      ],
+      "original_stock_sha256": "667e3e8d451d4a00b8b899f8d0c376f184a6ed4e241c293a3459ef63d87743ea",
+      "type": "Le/e/a/l3/g;"
+    },
+    {
+      "compiler_class_sha256": "a6a474b9f696308040a65dab1575825c7ba36e7bdbe42eb84282e33fb5cbcc7f",
+      "header": [
+        ".class public interface abstract Le/e/a/l3/j;",
+        ".super Ljava/lang/Object;",
+        ".implements Ljava/util/EventListener;"
+      ],
+      "methods": [
+        ".method public abstract a()V",
+        ".method public abstract a(Landroid/os/Bundle;)V",
+        ".method public abstract a(Ljava/lang/String;)V",
+        ".method public abstract a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;Ljava/lang/String;Ljava/lang/String;)V",
+        ".method public abstract a(Ljava/lang/String;Lorg/apache/http/client/CookieStore;)V",
+        ".method public abstract a(Ljava/lang/String;Lorg/apache/http/client/CookieStore;Ljava/lang/String;)V",
+        ".method public abstract a(Z)V"
+      ],
+      "original_stock_sha256": "20f32c3d89a58d585c68ca61911d2eb2c48ea7fc0da1677789307514f095d8ed",
+      "type": "Le/e/a/l3/j;"
+    },
+    {
+      "compiler_class_sha256": "9b423133c4e17f35681b1800bfa60e47679e58edfbdb13252209444ea427658c",
+      "header": [
+        ".class public interface abstract Le/e/a/l3/l;",
+        ".super Ljava/lang/Object;",
+        ".implements Ljava/util/EventListener;"
+      ],
+      "methods": [
+        ".method public abstract a(ILjava/lang/String;Ljava/lang/String;)V",
+        ".method public abstract a(Ljava/lang/String;Ljava/lang/Boolean;)V",
+        ".method public abstract c()V",
+        ".method public abstract c(I)V"
+      ],
+      "original_stock_sha256": "010e5b404fa8a1d33a24b66ee27ab1d12a44751ff596d7cba87822d056d3200b",
+      "type": "Le/e/a/l3/l;"
+    },
+    {
+      "compiler_class_sha256": "cfefc06c9b9102d2aaff8cbb19c65056c75d5c5b6a3493830fb8b6742aa30e60",
+      "header": [
+        ".class public interface abstract Le/e/a/l3/m;",
+        ".super Ljava/lang/Object;",
+        ".implements Ljava/util/EventListener;"
+      ],
+      "methods": [
+        ".method public abstract a(I)V",
+        ".method public abstract e()V"
+      ],
+      "original_stock_sha256": "f75d607f90a5fa03701c796b02c3613292b89a6079d13d0559582fa5cbebe21e",
+      "type": "Le/e/a/l3/m;"
+    }
+  ],
+  "stock_input_sha256": "17fc6b46228af184437ade7e6f5573915bc655b86996307ff3270fdf35279cce"
+}
